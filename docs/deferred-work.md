@@ -812,6 +812,26 @@ The tool, with a 5-sprite list the user confirmed, scores 10% found and 20% fals
 
 **Fidelity gap this leaves.** None for gameplay; the home screen keeps today's look and its Training / Challenge switch.
 
+### D81 - Sprites, Audio And Non-Combat Dungeon Content In The Archive
+
+**What.** Add sprites, audio, loot tables, dialogue, quest/shop content, procedural map generators and world-flow data from the Exalted Sanctum extract to `exalted-sanctum-data/`.
+
+**Why deferred.** Plan V62 (DC-V62-3/7) first imports combat-relevant normalized data and fixed boss-room records only; direct extracted image/audio assets require the explicit permission/licensing record, and non-combat content expands the archive beyond fight data.
+
+**Blocked on.** An explicit permission/licensing decision covering the assets and non-combat content, followed by an approved extension to plan V62 or a new plan.
+
+**Fidelity gap this leaves.** The archive has no sprite/audio binaries and no loot, dialogue, procedural dungeon layout or world-flow records; those remain only in the external extract.
+
+### D82 - Transpose The Archive Into Runtime Encounters
+
+**What.** Wire the normalized `exalted-sanctum-data/` records into `app/src/game/data` encounters and add any generic engine primitives needed for unsupported mechanics.
+
+**Why deferred.** Plan V62 (DC-V62-1/5/10) is an archive-only effort: `app/` and its schema remain unchanged, and unsupported mechanics are recorded in `transposition-gaps.json`.
+
+**Blocked on.** Completion of the archive phases 173-176, then a separate `/brainstorm` for each vertical encounter slice and generic engine changes.
+
+**Fidelity gap this leaves.** The imported archive is not yet playable; only the plan V61 Nest fight is shipped in the app.
+
 ## Out Of Scope - Not Planned
 
 These are standing non-goals from the original draft and the confirmed design. They are listed so a step never proposes them as an improvement.

@@ -1,0 +1,1339 @@
+{
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "radius": 10
+          },
+          "behavior": "ShootVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:110"
+        },
+        {
+          "arguments": {
+            "arg0": 1,
+            "arg1": 2,
+            "arg2": 10
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:110"
+        },
+        {
+          "arguments": {
+            "coolDown": 999999,
+            "positional": [
+              15
+            ],
+            "projectileIndex": 1
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:182"
+        },
+        {
+          "arguments": {
+            "coolDown": 999999,
+            "positional": [
+              15,
+              2,
+              180
+            ],
+            "projectileIndex": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:186"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:102"
+        },
+        {
+          "arguments": {
+            "arg0": 1,
+            "arg1": 2,
+            "arg2": 10
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:110"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.186
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:102"
+        },
+        {
+          "arguments": {
+            "speed": 0.092,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:103"
+        }
+      ],
+      "objectId": "Armor Guard",
+      "phases": [
+        {
+          "name": "near",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:107"
+        },
+        {
+          "name": "burst",
+          "parentState": "near",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:109"
+        },
+        {
+          "name": "rest",
+          "parentState": "near",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:113"
+        },
+        {
+          "name": "spin rest",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:188"
+        },
+        {
+          "name": "far",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:189"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:98"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 8000,
+            "coolDownOffset": 4000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:105"
+        },
+        {
+          "behavior": "ShootVolleys",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:110"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 999999
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:182"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 999999
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:186"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:100",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:102",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:103",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:105",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:107",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:108",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:109",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:110",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:111",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:113",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:114",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:178",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:179",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:182",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:183",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:186",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:187",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:188",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:189",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:98"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "max": 1,
+            "min": 1,
+            "probability": 1,
+            "returnToSpawn": false,
+            "target": "Helmet Head"
+          },
+          "behavior": "TransformOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:100"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": null,
+            "child": "RockBomb",
+            "coolDown": 8000,
+            "coolDownOffset": 4000,
+            "picture": null,
+            "randomToss": false,
+            "range": 8
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:105"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 10,
+            "inGrace": false,
+            "targetState": "spin 0"
+          },
+          "fromState": "near",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:108",
+          "targetState": "spin 0",
+          "type": "NoPlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rest",
+            "time": 1000
+          },
+          "fromState": "burst",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:111",
+          "targetState": "rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "burst",
+            "time": 1800
+          },
+          "fromState": "rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:114",
+          "targetState": "burst",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              10,
+              "near"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:179",
+          "targetState": null,
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              600
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:183",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              600
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:187",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2000,
+              "spin 0"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:188",
+          "targetState": null,
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0187",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:178"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "nosferatu": 2
+          },
+          "behavior": "CoffinOpen",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:77"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Coffin",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:75"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:75",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:77"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "CoffinCreature",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:46"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Coffin Creature",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:44"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:44",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:46",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:47"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 6,
+            "obj": "Vampire Bat Swarmer",
+            "probability": 1
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:47"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "nosferatu": 1
+          },
+          "behavior": "CoffinOpen",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:83"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Coffin Deux",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:81"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:81",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:83"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 8
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:141"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "cooldown": 2500,
+            "variance": 300
+          },
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:137"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:138"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "range": 14.5,
+            "speed": 1.67
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:137"
+        },
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.75
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:138"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:139"
+        }
+      ],
+      "objectId": "Hellhound",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:134"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Cooldown",
+          "cycle": {
+            "cooldown": 2500
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:137"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:141"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:134",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:137",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:138",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:139",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:141"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:159"
+        },
+        {
+          "arguments": {
+            "armorPierce": true,
+            "color": 0,
+            "coolDown": 400,
+            "damage": 30,
+            "effect": "ConditionEffectIndex.Nothing",
+            "effectMs": 0,
+            "flightMs": 0,
+            "radius": 1.4,
+            "range": 0,
+            "sight": 15
+          },
+          "behavior": "DeadwaterBlast",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:162"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 0,
+            "skip": 0,
+            "speed": 0.587
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:159"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:160"
+        }
+      ],
+      "objectId": "Helmet Head",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:156"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "DeadwaterBlast",
+          "cycle": {
+            "coolDown": 400,
+            "effectMs": 0,
+            "flightMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:162"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:156",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:159",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:160",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:162"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 4
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:152"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:148"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:149"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 9,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.587
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:148"
+        },
+        {
+          "arguments": {
+            "acquireRange": 13,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.497
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:149"
+        },
+        {
+          "arguments": {
+            "speed": 0.317,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:150"
+        }
+      ],
+      "objectId": "Lesser Bald Vampire",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:145"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:152"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:145",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:148",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:149",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:150",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:152"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 12
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:173"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:169"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:170"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 9,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.497
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:169"
+        },
+        {
+          "arguments": {
+            "acquireRange": 13,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.371
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:170"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:171"
+        }
+      ],
+      "objectId": "Lil Feratu",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:166"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:173"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:166",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:169",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:170",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:171",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:173"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "RuthvenFight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:15"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Lord Ruthven",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:13"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:13",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:15",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:16"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Realm Portal",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:16"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 25
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:93"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 3000,
+            "coolDownOffset": 1000,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": 4
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:94"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:90"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 9,
+            "skip": 0,
+            "speed": 0.497
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:90"
+        },
+        {
+          "arguments": {
+            "speed": 0.092,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:91"
+        }
+      ],
+      "objectId": "Nosferatu",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:87"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:93"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 3000,
+            "coolDownOffset": 1000,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:94"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:87",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:90",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:91",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:93",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:94"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:126"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "RockBomb",
+      "phases": [
+        {
+          "name": "lit",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:122"
+        },
+        {
+          "name": "burst",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:125"
+        },
+        {
+          "name": "gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:129"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:120"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:126"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:120",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:122",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:123",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:125",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:126",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:127",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:129"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "burst",
+            "time": 1800
+          },
+          "fromState": "lit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:123",
+          "targetState": "burst",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "gone",
+            "time": 200
+          },
+          "fromState": "burst",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:127",
+          "targetState": "gone",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:72"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:69"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 0,
+            "skip": 0,
+            "speed": 1.083
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:69"
+        },
+        {
+          "arguments": {
+            "speed": 0.5,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:70"
+        }
+      ],
+      "objectId": "Vampire Bat Swarmer",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:66"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:72"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:66",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:69",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:72"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 3,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:53"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "radius": 1,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 1.67,
+            "speedVariance": null,
+            "target": "Lord Ruthven"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:52"
+        }
+      ],
+      "objectId": "Vampire Bat Swarmer Boss",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:50"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:53"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:50",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:52",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:53"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 3,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:63"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.948,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:61"
+        }
+      ],
+      "objectId": "Vampire Bat Swarmer Ruthven",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:57"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:63"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:57",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:60",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:61",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:63"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 2,
+            "speed": 0.948
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:60"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    }
+  ],
+  "schema": "exalted-sanctum-behavior-v1",
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:100",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:102",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:103",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:105",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:107",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:108",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:109",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:110",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:111",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:113",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:114",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:120",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:122",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:123",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:125",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:126",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:127",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:129",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:13",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:134",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:137",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:138",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:139",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:145",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:148",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:149",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:15",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:150",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:152",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:156",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:159",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:16",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:160",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:162",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:166",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:169",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:170",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:171",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:173",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:178",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:179",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:182",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:183",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:186",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:187",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:188",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:189",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:44",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:46",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:47",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:50",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:52",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:53",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:57",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:60",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:61",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:63",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:66",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:69",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:70",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:72",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:75",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:77",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:81",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:83",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:87",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:90",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:91",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:93",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:94",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt:98"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
+  "world": "manor-of-the-immortals"
+}

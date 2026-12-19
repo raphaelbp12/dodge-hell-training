@@ -1,0 +1,84 @@
+{
+  "behaviorFile": "behaviors/cursed-library.json",
+  "bosses": [
+    "Library Avalon the Archivist",
+    "Library Corruption Phantom"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/CursedLibraryMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [],
+  "minions": [],
+  "primaryEnemies": [
+    "Library Avalon Candle Helper",
+    "Library Beholder",
+    "Library Book Bomb",
+    "Library Bookwyrm",
+    "Library Corruption Phantom Wisp Charger",
+    "Library Corruption Phantom Wisp Ravager",
+    "Library Corruption Phantom Wisp Stalker",
+    "Library Corruption Phantom Wisp Watcher",
+    "Library Deholder",
+    "Library Eye of the Edified",
+    "Library Hand of the Helpless",
+    "Library Headless Specter",
+    "Library Lips of the Lost",
+    "Library Maggot",
+    "Library Poltergeist",
+    "Library Soulless Scholar",
+    "Library Soulless Scribe",
+    "Library Soulless Student"
+  ],
+  "projectiles": [
+    "Library Avalon Candle Helper#0",
+    "Library Avalon the Archivist#1",
+    "Library Avalon the Archivist#2",
+    "Library Avalon the Archivist#3",
+    "Library Avalon the Archivist#4",
+    "Library Beholder#0",
+    "Library Beholder#1",
+    "Library Bookwyrm#0",
+    "Library Corruption Phantom Wisp Charger#0",
+    "Library Corruption Phantom Wisp Charger#1",
+    "Library Corruption Phantom Wisp Ravager#0",
+    "Library Corruption Phantom Wisp Stalker#0",
+    "Library Corruption Phantom Wisp Watcher#0",
+    "Library Deholder#0",
+    "Library Hand of the Helpless#0",
+    "Library Headless Specter#0",
+    "Library Headless Specter#1",
+    "Library Headless Specter#2",
+    "Library Lips of the Lost#0",
+    "Library Poltergeist#0",
+    "Library Soulless Scholar#0",
+    "Library Soulless Scribe#0",
+    "Library Soulless Student#0"
+  ],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/CursedLibrary.cs.txt",
+    "extract/source-text/server/wServer/logic/behaviors/CursedLibraryMinions.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CursedLibrary.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CursedLibraryBosses.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/CursedLibrary.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/CursedLibraryMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/CursedLibraryPrefabs.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/RealmEyeLore.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
+  "world": "cursed-library",
+  "worldClass": "CursedLibrary",
+  "worldClasses": [
+    "CursedLibrary",
+    "CursedLibraryMapGenerator",
+    "CursedLibraryPrefabs"
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "behaviorFile": "behaviors/toxic-sewers.json",
+  "bosses": [
+    "DS Gulpord the Slime God"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/ToxicSewersMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [
+    "DS Master Rat Box",
+    "DS Sewer Dummy"
+  ],
+  "minions": [],
+  "primaryEnemies": [
+    "DS Alligator",
+    "DS Bat",
+    "DS Blue Turtle",
+    "DS Brown Slime",
+    "DS Brown Slime Trail",
+    "DS Fly",
+    "DS Goblin Brute",
+    "DS Goblin Knight",
+    "DS Goblin Peon",
+    "DS Goblin Sorcerer",
+    "DS Goblin Warlock",
+    "DS Golden Rat",
+    "DS Gulpord M1",
+    "DS Gulpord M2",
+    "DS Gulpord S1",
+    "DS Gulpord S2",
+    "DS Gulpord S3",
+    "DS Gulpord S4",
+    "DS Master Rat",
+    "DS Natural Slime God",
+    "DS Orange Turtle",
+    "DS Purple Turtle",
+    "DS Radioactive Fly",
+    "DS Rat",
+    "DS Red Turtle",
+    "DS Yellow Slime",
+    "DS Yellow Slime Trail"
+  ],
+  "projectiles": [
+    "DS Alligator#0",
+    "DS Bat#0",
+    "DS Brown Slime Trail#0",
+    "DS Brown Slime#0",
+    "DS Goblin Brute#0",
+    "DS Goblin Brute#1",
+    "DS Goblin Brute#2",
+    "DS Goblin Knight#0",
+    "DS Goblin Peon#0",
+    "DS Goblin Sorcerer#0",
+    "DS Goblin Warlock#0",
+    "DS Gulpord M1#0",
+    "DS Gulpord M1#1",
+    "DS Gulpord M1#2",
+    "DS Gulpord M2#0",
+    "DS Gulpord M2#1",
+    "DS Gulpord M2#2",
+    "DS Gulpord S1#1",
+    "DS Gulpord S2#1",
+    "DS Gulpord S3#1",
+    "DS Gulpord S4#1",
+    "DS Gulpord the Slime God#0",
+    "DS Gulpord the Slime God#1",
+    "DS Gulpord the Slime God#2",
+    "DS Master Rat#0",
+    "DS Master Rat#1",
+    "DS Natural Slime God#0",
+    "DS Natural Slime God#1",
+    "DS Rat#0",
+    "DS Yellow Slime Trail#0",
+    "DS Yellow Slime#0"
+  ],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/ToxicSewers.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ToxicSewers.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/SewerPrefab.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/ToxicSewers.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/ToxicSewersMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/ToxicSewersPrefabs.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
+  "world": "toxic-sewers",
+  "worldClass": "ToxicSewers",
+  "worldClasses": [
+    "SewerPrefab",
+    "ToxicSewers",
+    "ToxicSewersMapGenerator",
+    "ToxicSewersPrefabs"
+  ]
+}

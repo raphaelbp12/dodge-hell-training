@@ -1,0 +1,79 @@
+{
+  "behaviorFile": "behaviors/parasite-chambers.json",
+  "bosses": [
+    "pD Boss"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/ParasiteChambersMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [
+    "Infested pD Pterasite Colony",
+    "Uninfected Chest",
+    "pD Blob",
+    "pD Blob Guardian",
+    "pD Boss Support",
+    "pD Infested Chest",
+    "pD Stalker"
+  ],
+  "minions": [],
+  "primaryEnemies": [
+    "pD Barrel",
+    "pD Blob Colony",
+    "pD Blob Scout",
+    "pD Blood Slurp",
+    "pD Bows",
+    "pD Daggers",
+    "pD Katanas",
+    "pD Maw",
+    "pD Obstacle",
+    "pD Obstacle Explosion",
+    "pD Painling",
+    "pD Pterasite",
+    "pD Pterasite Bomb",
+    "pD Pterasite Colony",
+    "pD Staves",
+    "pD Swarm Colony",
+    "pD Tongue",
+    "pD Walker",
+    "pD Wands"
+  ],
+  "projectiles": [
+    "pD Blob Scout#0",
+    "pD Blood Slurp#0",
+    "pD Blood Slurp#1",
+    "pD Bows#0",
+    "pD Daggers#0",
+    "pD Katanas#0",
+    "pD Painling#0",
+    "pD Pterasite Bomb#0",
+    "pD Pterasite#0",
+    "pD Staves#0",
+    "pD Wands#0"
+  ],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/InfestedAttacks.cs.txt",
+    "extract/source-text/server/wServer/logic/behaviors/ParasiteChambers.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/ParasiteChambers.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/ParasiteChambersMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/ParasiteChambersPrefabs.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
+  "world": "parasite-chambers",
+  "worldClass": "ParasiteChambers",
+  "worldClasses": [
+    "ParasiteChambers",
+    "ParasiteChambersMapGenerator",
+    "ParasiteChambersPrefabs"
+  ]
+}

@@ -1,0 +1,2248 @@
+{
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 1,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:79"
+        },
+        {
+          "arguments": {
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "radius": 10
+          },
+          "behavior": "ShootVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:83"
+        },
+        {
+          "arguments": {
+            "arg0": 1
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:83"
+        },
+        {
+          "arguments": {
+            "arg0": 2
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:83"
+        },
+        {
+          "arguments": {
+            "arg0": 3
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:83"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:76"
+        },
+        {
+          "arguments": {
+            "arg0": 1
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:83"
+        },
+        {
+          "arguments": {
+            "arg0": 2
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:83"
+        },
+        {
+          "arguments": {
+            "arg0": 3
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:83"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "distance": 6,
+            "speed": 0.18
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:75"
+        },
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 7,
+            "skip": 0,
+            "speed": 0.18
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:76"
+        }
+      ],
+      "objectId": "Basilisk",
+      "phases": [
+        {
+          "name": "acid",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:78"
+        },
+        {
+          "name": "beam",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:82"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:72"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 1,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:79"
+        },
+        {
+          "behavior": "ShootVolleys",
+          "cycle": {
+            "coolDown": 800,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:83"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:72",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:75",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:76",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:78",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:79",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:80",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:82",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:83",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:84"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "beam",
+            "time": 1200
+          },
+          "fromState": "acid",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:80",
+          "targetState": "beam",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "acid",
+            "time": 2400
+          },
+          "fromState": "beam",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:84",
+          "targetState": "acid",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 1,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:95"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 401,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:96"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:92"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "protectee": "Basilisk",
+            "protectionRange": 6,
+            "reprotectRange": 3,
+            "speed": 0.95
+          },
+          "behavior": "Protect",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:91"
+        },
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 3.5,
+            "skip": 0,
+            "speed": 0.95
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:92"
+        },
+        {
+          "arguments": {
+            "speed": 0.31,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:93"
+        }
+      ],
+      "objectId": "Basilisk Baby",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:88"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 1,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:95"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 401,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:96"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:88",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:91",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:92",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:93",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:95",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:96"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 800,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": 30,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 25,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:223"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 1000,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 25,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:224"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 3000,
+            "coolDownOffset": 2200,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": 30,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 25,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:228"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 3000,
+            "coolDownOffset": 2800,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 25,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:229"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Boss Totem",
+      "phases": [
+        {
+          "name": "Still",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:216"
+        },
+        {
+          "name": "Spirits",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:217"
+        },
+        {
+          "name": "Walls",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:221"
+        },
+        {
+          "name": "Slow walls",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:226"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:214"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 3000,
+            "coolDownOffset": 800
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:218"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 800,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:223"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 1000,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:224"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 3000,
+            "coolDownOffset": 2200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:228"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 3000,
+            "coolDownOffset": 2800,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:229"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:214",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:216",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:217",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:218",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:219",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:221",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:222",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:223",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:224",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:226",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:227",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:228",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:229"
+      ],
+      "spawns": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 0,
+            "child": "Totem Spirit",
+            "coolDown": 3000,
+            "coolDownOffset": 800,
+            "picture": null,
+            "randomToss": false,
+            "range": 0
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:218"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Still",
+            "time": 4400
+          },
+          "fromState": "Spirits",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:219",
+          "targetState": "Still",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "dist": 40,
+            "sameOne": false,
+            "target": "Mixcoatl the Masked God",
+            "targetState": "Still"
+          },
+          "fromState": "Walls",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:222",
+          "targetState": "Still",
+          "type": "EntityNotExistsTransition"
+        },
+        {
+          "arguments": {
+            "dist": 40,
+            "sameOne": false,
+            "target": "Mixcoatl the Masked God",
+            "targetState": "Still"
+          },
+          "fromState": "Slow walls",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:227",
+          "targetState": "Still",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 700,
+            "coolDownOffset": 600,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:39"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 10,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": 36
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:40"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.4,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:33"
+        }
+      ],
+      "objectId": "Great Coil Snake",
+      "phases": [
+        {
+          "name": "Waiting",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:35"
+        },
+        {
+          "name": "Attacking",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:38"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:28"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 700,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:39"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:40"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 5000,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:41"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 5000,
+            "coolDownOffset": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:42"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 5000,
+            "coolDownOffset": 1200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:43"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 5000,
+            "coolDownOffset": 1800
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:44"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:28",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:30",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:32",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:35",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:36",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:38",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:39",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:40",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:41",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:42",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:44",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:45"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Forbidden Jungle Portal",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 5,
+            "speed": 0.8
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:32"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 0,
+            "child": "Great Snake Egg",
+            "coolDown": 5000,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 4
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:41"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 90,
+            "child": "Great Snake Egg",
+            "coolDown": 5000,
+            "coolDownOffset": 600,
+            "picture": null,
+            "randomToss": false,
+            "range": 4
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:42"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 180,
+            "child": "Great Snake Egg",
+            "coolDown": 5000,
+            "coolDownOffset": 1200,
+            "picture": null,
+            "randomToss": false,
+            "range": 4
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:43"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 270,
+            "child": "Great Snake Egg",
+            "coolDown": 5000,
+            "coolDownOffset": 1800,
+            "picture": null,
+            "randomToss": false,
+            "range": 4
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:44"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 15,
+            "inGrace": false,
+            "targetState": "Attacking"
+          },
+          "fromState": "Waiting",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:36",
+          "targetState": "Attacking",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "dist": 30,
+            "inGrace": false,
+            "targetState": "Waiting"
+          },
+          "fromState": "Attacking",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:45",
+          "targetState": "Waiting",
+          "type": "NoPlayerWithinTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Great Snake Egg",
+      "phases": [
+        {
+          "name": "Wait",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:52"
+        },
+        {
+          "name": "Explode",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:56"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:49"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:49",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:51",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:52",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:53",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:54",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:56"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "max": 2,
+            "min": 1,
+            "probability": 1,
+            "returnToSpawn": false,
+            "target": "Great Temple Snake"
+          },
+          "behavior": "TransformOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:51"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Explode",
+            "time": 2500
+          },
+          "fromState": "Wait",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:53",
+          "targetState": "Explode",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "dist": 2,
+            "inGrace": false,
+            "targetState": "Explode"
+          },
+          "fromState": "Wait",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:54",
+          "targetState": "Explode",
+          "type": "PlayerWithinTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 7
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:67"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 600,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:68"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:64"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 6,
+            "skip": 0,
+            "speed": 0.6
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:64"
+        },
+        {
+          "arguments": {
+            "speed": 0.4,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:65"
+        }
+      ],
+      "objectId": "Great Temple Snake",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:61"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:67"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:68"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:61",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:64",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:65",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:67",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:68"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 5000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 15,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:101"
+        },
+        {
+          "arguments": {
+            "coolDown": "period",
+            "leadMs": "LeadMs",
+            "positional": [
+              25,
+              1,
+              0,
+              "projectile"
+            ]
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:15"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [
+        {
+          "arguments": {
+            "amount": 30,
+            "chain": false,
+            "coolDown": 3000,
+            "group": "Jungle Men",
+            "kind": null,
+            "range": 5
+          },
+          "behavior": "Heal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:103"
+        }
+      ],
+      "movements": [],
+      "objectId": "Jungle Fire",
+      "phases": [
+        {
+          "name": "fire",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:102"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:99"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 5000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:101"
+        },
+        {
+          "behavior": "Heal",
+          "cycle": {
+            "coolDown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:103"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:101",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:102",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:103",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:15",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:99"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0014",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:15"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 9,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 20
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:108"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Jungle Totem",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:106"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:108"
+        },
+        {
+          "behavior": "Reproduce",
+          "cycle": {
+            "coolDown": 3600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:109"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:106",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:108",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:109"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "children": "Totem Spirit",
+            "coolDown": 3600,
+            "densityMax": 5,
+            "densityRadius": 8,
+            "spawnRadius": 0
+          },
+          "behavior": "Reproduce",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:109"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 1,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:126"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 201,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:127"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:123"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "radius": 3,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.31,
+            "speedVariance": null,
+            "target": "Jungle Fire"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:122"
+        },
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.31
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:123"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:124"
+        }
+      ],
+      "objectId": "Mask Hunter",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:119"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 1,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:126"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 201,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:127"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:119",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:122",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:123",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:124",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:126",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:127"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": 337.5,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:137"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:134"
+        }
+      ],
+      "heals": [
+        {
+          "arguments": {
+            "amount": 30,
+            "chain": false,
+            "coolDown": 3000,
+            "group": "Jungle Men",
+            "kind": null,
+            "range": 5
+          },
+          "behavior": "Heal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:138"
+        }
+      ],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "radius": 3,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.19,
+            "speedVariance": null,
+            "target": "Jungle Fire"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:133"
+        },
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 6,
+            "skip": 0,
+            "speed": 0.19
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:134"
+        },
+        {
+          "arguments": {
+            "speed": 0.19,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:135"
+        }
+      ],
+      "objectId": "Mask Shaman",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:130"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:137"
+        },
+        {
+          "behavior": "Heal",
+          "cycle": {
+            "coolDown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:138"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:130",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:133",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:134",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:135",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:137",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:138"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 5,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:148"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "radius": 3,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.38,
+            "speedVariance": null,
+            "target": "Jungle Fire"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:144"
+        },
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "radius": 2.5,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.38,
+            "speedVariance": null,
+            "target": null
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:145"
+        },
+        {
+          "arguments": {
+            "speed": 0.24,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:146"
+        }
+      ],
+      "objectId": "Mask Warrior",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:141"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:148"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:141",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:144",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:145",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:146",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:148"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 600,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": 22.5,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 25,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:188"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 1,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 25,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:196"
+        },
+        {
+          "arguments": {
+            "positional": [
+              6,
+              200,
+              100000,
+              2
+            ]
+          },
+          "behavior": "FireballRun",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:181"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "name": "Realm Portal"
+          },
+          "behavior": "SpawnAtSpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:154"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:194"
+        },
+        {
+          "arguments": {
+            "positional": [
+              6,
+              200,
+              100000,
+              2
+            ]
+          },
+          "behavior": "FireballRun",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:181"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.14,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:176"
+        },
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.43
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:194"
+        },
+        {
+          "arguments": {
+            "speed": 0.43,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:194"
+        }
+      ],
+      "objectId": "Mixcoatl the Masked God",
+      "phases": [
+        {
+          "name": "Totems",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:155"
+        },
+        {
+          "name": "Asleep",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:163"
+        },
+        {
+          "name": "Dance",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:166"
+        },
+        {
+          "name": "Fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:173"
+        },
+        {
+          "name": "Pick",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:179"
+        },
+        {
+          "name": "Spiral",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:180"
+        },
+        {
+          "name": "Fireballs",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:181"
+        },
+        {
+          "name": "Rally",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:183"
+        },
+        {
+          "name": "Charge",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:191"
+        },
+        {
+          "name": "Pick 2",
+          "parentState": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:195"
+        },
+        {
+          "name": "Ring",
+          "parentState": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:196"
+        },
+        {
+          "name": "Spiral 2",
+          "parentState": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:197"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:152"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 100000,
+            "coolDownOffset": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:157"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 100000,
+            "coolDownOffset": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:158"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 100000,
+            "coolDownOffset": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:159"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 100000,
+            "coolDownOffset": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:160"
+        },
+        {
+          "behavior": "StyleCycle",
+          "cycle": {
+            "periodMs": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:167"
+        },
+        {
+          "behavior": "StyleCycle",
+          "cycle": {
+            "periodMs": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:184"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:188"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 1,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:196"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:152",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:154",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:155",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:156",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:157",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:158",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:159",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:160",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:161",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:163",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:164",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:166",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:167",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:169",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:171",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:173",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:176",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:177",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:178",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:179",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:180",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:181",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:183",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:184",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:186",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:188",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:189",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:191",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:194",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:195",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:196",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:197"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "name": "Realm Portal"
+          },
+          "behavior": "SpawnAtSpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:154"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 45,
+            "child": "Boss Totem",
+            "coolDown": 100000,
+            "coolDownOffset": 200,
+            "picture": null,
+            "randomToss": false,
+            "range": 8.49
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:157"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 135,
+            "child": "Boss Totem",
+            "coolDown": 100000,
+            "coolDownOffset": 200,
+            "picture": null,
+            "randomToss": false,
+            "range": 8.49
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:158"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 225,
+            "child": "Boss Totem",
+            "coolDown": 100000,
+            "coolDownOffset": 200,
+            "picture": null,
+            "randomToss": false,
+            "range": 8.49
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:159"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 315,
+            "child": "Boss Totem",
+            "coolDown": 100000,
+            "coolDownOffset": 200,
+            "picture": null,
+            "randomToss": false,
+            "range": 8.49
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:160"
+        },
+        {
+          "arguments": {
+            "once": false,
+            "speed": 1
+          },
+          "behavior": "ReturnToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:169"
+        },
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 6,
+            "speed": 0.14
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:176"
+        },
+        {
+          "arguments": {
+            "once": false,
+            "speed": 1
+          },
+          "behavior": "ReturnToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:186"
+        },
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 6,
+            "speed": 0.43
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:194"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 15,
+            "target": "Boss Totem",
+            "targetState": "Asleep"
+          },
+          "fromState": "Totems",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:156",
+          "targetState": "Asleep",
+          "type": "EntityExistsTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Asleep",
+            "time": 1000
+          },
+          "fromState": "Totems",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:161",
+          "targetState": "Asleep",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "Dance",
+            "threshold": 0.9995
+          },
+          "fromState": "Asleep",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:164",
+          "targetState": "Dance",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Fight",
+            "time": 4000
+          },
+          "fromState": "Dance",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:171",
+          "targetState": "Fight",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "Rally",
+            "threshold": 0.5
+          },
+          "fromState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:177",
+          "targetState": "Rally",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Dance",
+            "time": 10300
+          },
+          "fromState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:178",
+          "targetState": "Dance",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetStates": [
+              "Spiral",
+              "Fireballs"
+            ],
+            "time": 0
+          },
+          "fromState": "Pick",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:179",
+          "targetState": null,
+          "type": "RandomTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Charge",
+            "time": 4000
+          },
+          "fromState": "Rally",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:189",
+          "targetState": "Charge",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetStates": [
+              "Ring",
+              "Ring",
+              "Spiral 2"
+            ],
+            "time": 0
+          },
+          "fromState": "Pick 2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:195",
+          "targetState": null,
+          "type": "RandomTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Pick 2",
+            "time": 1000
+          },
+          "fromState": "Ring",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:196",
+          "targetState": "Pick 2",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              3200,
+              "Pick"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:180",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              1600,
+              "Pick"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:181",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              3200,
+              "Pick 2"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:197",
+          "targetState": null,
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0015",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:180"
+        },
+        {
+          "ref": "U0016",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:181"
+        },
+        {
+          "ref": "U0017",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:197"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 1,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:115"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 201,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:116"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.18,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:114"
+        }
+      ],
+      "objectId": "Totem Spirit",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:112"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 1,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:115"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 201,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:116"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:112",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:114",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:115",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:116"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 3,
+            "speed": 0.18
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:114"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    }
+  ],
+  "schema": "exalted-sanctum-behavior-v1",
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:101",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:102",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:103",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:106",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:108",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:109",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:112",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:114",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:115",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:116",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:119",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:122",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:123",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:124",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:126",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:127",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:130",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:133",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:134",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:135",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:137",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:138",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:144",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:145",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:146",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:148",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:15",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:152",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:154",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:155",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:156",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:157",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:158",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:159",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:160",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:161",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:163",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:164",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:166",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:167",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:169",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:171",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:173",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:176",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:177",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:178",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:179",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:180",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:181",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:183",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:184",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:186",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:188",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:189",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:191",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:194",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:195",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:196",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:197",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:214",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:216",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:217",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:218",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:219",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:221",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:222",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:223",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:224",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:226",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:227",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:228",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:229",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:28",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:30",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:32",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:33",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:35",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:36",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:38",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:39",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:40",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:41",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:42",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:43",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:44",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:45",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:49",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:51",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:52",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:53",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:54",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:56",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:61",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:64",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:65",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:67",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:68",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:72",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:75",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:76",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:78",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:79",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:80",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:82",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:83",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:84",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:88",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:91",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:92",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:93",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:95",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:96",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt:99"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
+  "world": "forbidden-jungle"
+}

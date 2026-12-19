@@ -1,0 +1,54 @@
+{
+  "behaviors": [
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "windowMs": 25000
+          },
+          "behavior": "DamageWindow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Beachzone.cs.txt:15"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Masked Party God",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Beachzone.cs.txt:13"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "DamageWindow",
+          "cycle": {
+            "windowMs": 25000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Beachzone.cs.txt:15"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Beachzone.cs.txt:13",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Beachzone.cs.txt:15"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    }
+  ],
+  "schema": "exalted-sanctum-behavior-v1",
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Beachzone.cs.txt:13",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Beachzone.cs.txt:15"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
+  "world": "beachzone"
+}

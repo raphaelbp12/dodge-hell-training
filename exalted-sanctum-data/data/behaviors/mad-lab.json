@@ -1,0 +1,1520 @@
+{
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:136"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:141"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 10,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:146"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 3,
+            "radius": 10,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:151"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:132"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.41
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:132"
+        },
+        {
+          "arguments": {
+            "speed": 0.41,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:133"
+        }
+      ],
+      "objectId": "Crusher Abomination",
+      "phases": [
+        {
+          "name": "full",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:135"
+        },
+        {
+          "name": "hurt",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:139"
+        },
+        {
+          "name": "half",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:144"
+        },
+        {
+          "name": "last",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:149"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:129"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:136"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:141"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:146"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:151"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:129",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:132",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:133",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:135",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:136",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:137",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:139",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:141",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:142",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:144",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:146",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:147",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:149",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:151"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "targetState": "hurt",
+            "threshold": 0.75
+          },
+          "fromState": "full",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:137",
+          "targetState": "hurt",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "half",
+            "threshold": 0.5
+          },
+          "fromState": "hurt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:142",
+          "targetState": "half",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "last",
+            "threshold": 0.25
+          },
+          "fromState": "half",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:147",
+          "targetState": "last",
+          "type": "HpLessTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "hex": false
+          },
+          "behavior": "VatHex",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:74"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "DeHexxer",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:74"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:74"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "DrTerribleFight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:19"
+        },
+        {
+          "arguments": {},
+          "behavior": "LabDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:20"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Dr Terrible",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:17"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:20"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0182",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:20"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:115"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:112"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.41
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:112"
+        },
+        {
+          "arguments": {
+            "speed": 0.41,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:113"
+        }
+      ],
+      "objectId": "Dr Terrible Escaped Experiment",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:109"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:115"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:109",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:112",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:113",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:115"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:172"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:169"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.41
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:169"
+        },
+        {
+          "arguments": {
+            "speed": 0.41,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:170"
+        }
+      ],
+      "objectId": "Dr Terrible Mini Bot",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:89"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:172"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:169",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:170",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:172",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:89"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:184"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:190"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 0,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:198"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:180"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:198"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.32
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:180"
+        },
+        {
+          "arguments": {
+            "speed": 0.32,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:181"
+        }
+      ],
+      "objectId": "Dr Terrible Rampage Cyborg",
+      "phases": [
+        {
+          "name": "chase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:183"
+        },
+        {
+          "name": "rage",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:188"
+        },
+        {
+          "name": "fuse",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:193"
+        },
+        {
+          "name": "blow",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:197"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:95"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:184"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.1
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:189"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:190"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.1
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:194"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:198"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:180",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:181",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:183",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:184",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:185",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:186",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:188",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:189",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:190",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:191",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:193",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:194",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:195",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:197",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:198",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:95"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "targetState": "fuse",
+            "threshold": 0.4
+          },
+          "fromState": "chase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:185",
+          "targetState": "fuse",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "rage",
+            "threshold": 0.65
+          },
+          "fromState": "chase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:186",
+          "targetState": "rage",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "fuse",
+            "threshold": 0.4
+          },
+          "fromState": "rage",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:191",
+          "targetState": "fuse",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "blow",
+            "time": 1000
+          },
+          "fromState": "fuse",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:195",
+          "targetState": "blow",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:123"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 2.4,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:124"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:120"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.41
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:120"
+        },
+        {
+          "arguments": {
+            "speed": 0.41,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:121"
+        }
+      ],
+      "objectId": "Enforcer Bot 3000",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:117"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:123"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:124"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:117",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:120",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:121",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:123",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:124",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:125",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:126",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:127"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Mini Bot",
+            "probability": 1
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:125"
+        },
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Mini Bot",
+            "probability": 0.5
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:126"
+        },
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Mini Bot",
+            "probability": 0.5
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:127"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:102"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:99"
+        }
+      ],
+      "heals": [
+        {
+          "arguments": {
+            "amount": 300,
+            "chain": false,
+            "coolDown": 3000,
+            "group": "Mad Lab",
+            "kind": "Crusher Abomination",
+            "range": 8
+          },
+          "behavior": "Heal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:103"
+        }
+      ],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.41
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:99"
+        },
+        {
+          "arguments": {
+            "speed": 0.41,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:100"
+        }
+      ],
+      "objectId": "Escaped Experiment",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:96"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:102"
+        },
+        {
+          "behavior": "Heal",
+          "cycle": {
+            "coolDown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:103"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:100",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:102",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:103",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:96",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:99"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 1000,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": 150,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 0,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:78"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Green Potion",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:75"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.1
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:77"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 1000,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:78"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:75",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:77",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:78"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "hex": true
+          },
+          "behavior": "VatHex",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:73"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Hexxer",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:73"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:73"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "CreationFight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:50"
+        },
+        {
+          "arguments": {},
+          "behavior": "LabDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:51"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Horrific Creation",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:48"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:48",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:50",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:51"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0183",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:51"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:172"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:169"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.41
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:169"
+        },
+        {
+          "arguments": {
+            "speed": 0.41,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:170"
+        }
+      ],
+      "objectId": "Mini Bot",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:88"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:172"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:169",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:170",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:172",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:88"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:184"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:190"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 0,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:198"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:180"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:198"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.32
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:180"
+        },
+        {
+          "arguments": {
+            "speed": 0.32,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:181"
+        }
+      ],
+      "objectId": "Rampage Cyborg",
+      "phases": [
+        {
+          "name": "chase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:183"
+        },
+        {
+          "name": "rage",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:188"
+        },
+        {
+          "name": "fuse",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:193"
+        },
+        {
+          "name": "blow",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:197"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:90"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:184"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.1
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:189"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:190"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.1
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:194"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:198"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:180",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:181",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:183",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:184",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:185",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:186",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:188",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:189",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:190",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:191",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:193",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:194",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:195",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:197",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:198",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:90"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "targetState": "fuse",
+            "threshold": 0.4
+          },
+          "fromState": "chase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:185",
+          "targetState": "fuse",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "rage",
+            "threshold": 0.65
+          },
+          "fromState": "chase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:186",
+          "targetState": "rage",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "fuse",
+            "threshold": 0.4
+          },
+          "fromState": "rage",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:191",
+          "targetState": "fuse",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "blow",
+            "time": 1000
+          },
+          "fromState": "fuse",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:195",
+          "targetState": "blow",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:84"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Turret Attack",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:82"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:84"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:82",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:84"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    }
+  ],
+  "schema": "exalted-sanctum-behavior-v1",
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:100",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:102",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:103",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:109",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:112",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:113",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:115",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:117",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:120",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:121",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:123",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:124",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:125",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:126",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:127",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:129",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:132",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:133",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:135",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:136",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:137",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:139",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:142",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:144",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:146",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:147",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:149",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:151",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:169",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:17",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:170",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:172",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:180",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:181",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:183",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:184",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:185",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:186",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:188",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:189",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:19",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:190",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:191",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:193",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:194",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:195",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:197",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:198",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:20",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:48",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:50",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:51",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:73",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:74",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:75",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:77",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:78",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:82",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:84",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:88",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:89",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:90",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:95",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:96",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt:99"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
+  "world": "mad-lab"
+}

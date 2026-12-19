@@ -1,0 +1,5076 @@
+{
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "count": 10,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 36
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:197"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Coral Bomb Big",
+      "phases": [
+        {
+          "name": "fuse",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:193"
+        },
+        {
+          "name": "big burst",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:196"
+        },
+        {
+          "name": "big gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:206"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:191"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:197"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:198"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:199"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:200"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:201"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:202"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:203"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:191",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:193",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:194",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:196",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:197",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:198",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:199",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:200",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:201",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:202",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:203",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:204",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:206"
+      ],
+      "spawns": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 0,
+            "child": "Coral Bomb Small",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 2.5
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:198"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 60,
+            "child": "Coral Bomb Small",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 2.5
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:199"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 120,
+            "child": "Coral Bomb Small",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 2.5
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:200"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 180,
+            "child": "Coral Bomb Small",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 2.5
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:201"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 240,
+            "child": "Coral Bomb Small",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 2.5
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:202"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 300,
+            "child": "Coral Bomb Small",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 2.5
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:203"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "big burst",
+            "time": 400
+          },
+          "fromState": "fuse",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:194",
+          "targetState": "big burst",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "big gone",
+            "time": 200
+          },
+          "fromState": "big burst",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:204",
+          "targetState": "big gone",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": 30,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:217"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Coral Bomb Small",
+      "phases": [
+        {
+          "name": "fuse",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:213"
+        },
+        {
+          "name": "small burst",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:216"
+        },
+        {
+          "name": "small gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:220"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:211"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:217"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:211",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:213",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:214",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:216",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:217",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:218",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:220"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "small burst",
+            "time": 400
+          },
+          "fromState": "fuse",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:214",
+          "targetState": "small burst",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "small gone",
+            "time": 200
+          },
+          "fromState": "small burst",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:218",
+          "targetState": "small gone",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Coral Gift",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:150"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:150"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 1,
+            "projectileIndex": 3,
+            "radius": 5,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:185"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 200,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 1,
+            "projectileIndex": 2,
+            "radius": 5,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:186"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 400,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 1,
+            "projectileIndex": 1,
+            "radius": 5,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:187"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 600,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 1,
+            "projectileIndex": 0,
+            "radius": 5,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:188"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:183"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 8,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.6
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:183"
+        }
+      ],
+      "objectId": "Deep Sea Beast",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:179"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:185"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:186"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:187"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:188"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:179",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:182",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:183",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:185",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:186",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:187",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:188"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 4,
+            "speed": 0.6
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:182"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:231"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:233"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:228"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 8,
+            "duration": 0,
+            "land": false,
+            "range": 5,
+            "skip": 0,
+            "speed": 1
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:228"
+        },
+        {
+          "arguments": {
+            "speed": 0.25,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:229"
+        }
+      ],
+      "objectId": "Fishman",
+      "phases": [
+        {
+          "name": "far",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:232"
+        },
+        {
+          "name": "near",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:236"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 3,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:225"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:231"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:233"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:225",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:228",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:229",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:231",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:232",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:233",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:234",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:236",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:237"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 3,
+            "inGrace": false,
+            "targetState": "near"
+          },
+          "fromState": "far",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:234",
+          "targetState": "near",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "dist": 3,
+            "inGrace": false,
+            "targetState": "far"
+          },
+          "fromState": "near",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:237",
+          "targetState": "far",
+          "type": "NoPlayerWithinTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:173"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 500,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 11,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:174"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 4000,
+            "coolDownOffset": 2000,
+            "count": 12,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 9,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:175"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:170"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.5
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:170"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:171"
+        }
+      ],
+      "objectId": "Fishman Warrior",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:167"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:173"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 500,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:174"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 4000,
+            "coolDownOffset": 2000,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:175"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:167",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:170",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:171",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:173",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:174",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:175"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 500,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:304"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:301"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 8,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 1.5
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:301"
+        },
+        {
+          "arguments": {
+            "speed": 0.25,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:302"
+        }
+      ],
+      "objectId": "Giant Squid",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:297"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 500,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:304"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:297",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:301",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:302",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:304"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:259"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:256"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 8,
+            "duration": 0,
+            "land": false,
+            "range": 5,
+            "skip": 0,
+            "speed": 1
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:256"
+        },
+        {
+          "arguments": {
+            "speed": 0.25,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:257"
+        }
+      ],
+      "objectId": "Grey Sea Slurp",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:253"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:259"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:253",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:256",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:257",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:259"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 500,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:294"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:291"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 8,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 1.5
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:291"
+        },
+        {
+          "arguments": {
+            "speed": 0.25,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:292"
+        }
+      ],
+      "objectId": "Ink Bubble",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:288"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 500,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:294"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:288",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:291",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:292",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:294"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "period": 1210,
+            "range": 0
+          },
+          "behavior": "TrenchCycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:189"
+        },
+        {
+          "arguments": {
+            "arg0": 0
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:189"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "OT Blue Coral Turret",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:188"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TrenchCycle",
+          "cycle": {
+            "period": 1210
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:189"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:188",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:189"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0226",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:189"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "OT Coral Gift",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:42"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:42"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.08288288288288288,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:240"
+        }
+      ],
+      "objectId": "OT Crustation Critters",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:240"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:240"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 3,
+            "speed": 0.08288288288288288
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:240"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "NewSlurp",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304"
+        },
+        {
+          "arguments": {},
+          "behavior": "NewSlurp",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "tps"
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "tps"
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2.4
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2.4
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              10,
+              1
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        }
+      ],
+      "objectId": "OT Cyan Sea Slurp",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:230"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:230",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0230",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "DeepSeaBeast",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:53"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "OT Deep Sea Beast",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:53"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:53"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:57"
+        },
+        {
+          "arguments": {
+            "arg0": 14,
+            "arg1": 1010
+          },
+          "behavior": "TrenchEvery",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:58"
+        },
+        {
+          "arguments": {
+            "period": 808,
+            "range": 6
+          },
+          "behavior": "TrenchCycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:59"
+        },
+        {
+          "arguments": {
+            "arg0": 0
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:60"
+        },
+        {
+          "arguments": {
+            "arg0": 404
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:61"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.9477477477477477
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:57"
+        },
+        {
+          "arguments": {
+            "speed": 0.40720720720720716,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:57"
+        }
+      ],
+      "objectId": "OT Fishman",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:55"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TrenchCycle",
+          "cycle": {
+            "period": 808
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:59"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:55",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:57",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:58",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:59",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:60",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:61"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0190",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:58"
+        },
+        {
+          "ref": "U0191",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:60"
+        },
+        {
+          "ref": "U0192",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:61"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "positional": [
+              "h",
+              "t"
+            ]
+          },
+          "behavior": "AxeRing",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:78"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "h",
+              "t"
+            ]
+          },
+          "behavior": "AxeRing",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:79"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "h",
+              "t"
+            ]
+          },
+          "behavior": "AxeRing",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:80"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "h",
+              "t"
+            ]
+          },
+          "behavior": "AxeRing",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:81"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "h",
+              "t"
+            ]
+          },
+          "behavior": "WaveRing",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:85"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "h",
+              "t"
+            ]
+          },
+          "behavior": "WaveRing",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:88"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:76"
+        },
+        {
+          "arguments": {
+            "period": 6900,
+            "range": 0
+          },
+          "behavior": "TrenchCycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:77"
+        },
+        {
+          "arguments": {
+            "arg0": 0
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:78"
+        },
+        {
+          "arguments": {
+            "arg0": 1000
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:79"
+        },
+        {
+          "arguments": {
+            "arg0": 2000
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:80"
+        },
+        {
+          "arguments": {
+            "arg0": 3000
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:81"
+        },
+        {
+          "arguments": {
+            "arg0": 4200
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:82"
+        },
+        {
+          "arguments": {
+            "arg0": 4400
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:83"
+        },
+        {
+          "arguments": {
+            "arg0": 5000
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:88"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "h",
+              "t"
+            ]
+          },
+          "behavior": "BigAxe",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:78"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "h",
+              "t"
+            ]
+          },
+          "behavior": "BigAxe",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:78"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "h",
+              "t"
+            ]
+          },
+          "behavior": "AxeRing",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:78"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "h",
+              "t"
+            ]
+          },
+          "behavior": "AxeRing",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:79"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "h",
+              "t"
+            ]
+          },
+          "behavior": "BigAxe",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:80"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "h",
+              "t"
+            ]
+          },
+          "behavior": "BigAxe",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:80"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "h",
+              "t"
+            ]
+          },
+          "behavior": "AxeRing",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:80"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "h",
+              "t"
+            ]
+          },
+          "behavior": "AxeRing",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:81"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "h",
+              "t"
+            ]
+          },
+          "behavior": "WaveRing",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:85"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "h",
+              "t"
+            ]
+          },
+          "behavior": "WaveRing",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:88"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 16,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.06486486486486488
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:76"
+        },
+        {
+          "arguments": {
+            "speed": 0,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:76"
+        }
+      ],
+      "objectId": "OT Fishman Berserker",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:74"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TrenchCycle",
+          "cycle": {
+            "period": 6900
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:77"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:74",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:76",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:77",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:78",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:79",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:80",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:81",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:82",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:83",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:85",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:88"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0196",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:78"
+        },
+        {
+          "ref": "U0197",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:79"
+        },
+        {
+          "ref": "U0198",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:80"
+        },
+        {
+          "ref": "U0199",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:81"
+        },
+        {
+          "ref": "U0200",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:82"
+        },
+        {
+          "ref": "U0201",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:83"
+        },
+        {
+          "ref": "U0202",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:88"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:67"
+        },
+        {
+          "arguments": {
+            "arg0": 12,
+            "arg1": 1004
+          },
+          "behavior": "TrenchEvery",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:68"
+        },
+        {
+          "arguments": {
+            "arg0": 6,
+            "arg1": 1008
+          },
+          "behavior": "TrenchEvery",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:69"
+        },
+        {
+          "arguments": {
+            "arg0": 4,
+            "arg1": 3030
+          },
+          "behavior": "TrenchEvery",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:70"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 4,
+            "radius": 3,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.7675675675675675,
+            "speedVariance": null,
+            "target": null
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:67"
+        },
+        {
+          "arguments": {
+            "acquireRange": 16,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.31711711711711715
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:67"
+        },
+        {
+          "arguments": {
+            "speed": 0.04684684684684685,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:67"
+        }
+      ],
+      "objectId": "OT Fishman Warrior",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:65"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:65",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:67",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:68",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:69",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:70"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0193",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:68"
+        },
+        {
+          "ref": "U0194",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:69"
+        },
+        {
+          "ref": "U0195",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:70"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2021,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 135,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 31,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:96"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:95"
+        },
+        {
+          "arguments": {
+            "period": 4040,
+            "range": 0
+          },
+          "behavior": "TrenchCycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:97"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 14,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.31711711711711715
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:95"
+        },
+        {
+          "arguments": {
+            "speed": 0.04684684684684685,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:95"
+        }
+      ],
+      "objectId": "OT Fishmancer",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:93"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2021,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:96"
+        },
+        {
+          "behavior": "TrenchCycle",
+          "cycle": {
+            "period": 4040
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:97"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:268",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:93",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:95",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:96",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:97"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0203",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:268"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:158"
+        },
+        {
+          "arguments": {},
+          "behavior": "InkThrow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:159"
+        },
+        {
+          "arguments": {
+            "period": 6000,
+            "range": 10
+          },
+          "behavior": "TrenchCycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:160"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.8576576576576577
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:158"
+        },
+        {
+          "arguments": {
+            "speed": 0.04684684684684685,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:158"
+        }
+      ],
+      "objectId": "OT Giant Squid",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:156"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TrenchCycle",
+          "cycle": {
+            "period": 6000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:160"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:156",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:158",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:159",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:160",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:276"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0218",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:276"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ClamWatch",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:238"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "OT Gigantic Clam",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:238"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:238"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "period": 1200,
+            "range": 0
+          },
+          "behavior": "TrenchCycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:209"
+        },
+        {
+          "arguments": {
+            "arg0": 0
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:209"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "OT Green Coral Turret",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:208"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TrenchCycle",
+          "cycle": {
+            "period": 1200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:209"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:208",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:209"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0228",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:209"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "NewSlurp",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304"
+        },
+        {
+          "arguments": {},
+          "behavior": "NewSlurp",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "tps"
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "tps"
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2.4
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2.4
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              10,
+              1
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        }
+      ],
+      "objectId": "OT Grey Sea Slurp",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:224"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:224",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0230",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "period": 60000,
+            "range": 0
+          },
+          "behavior": "TrenchCycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:166"
+        },
+        {
+          "arguments": {
+            "arg0": 1000
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:167"
+        },
+        {
+          "arguments": {
+            "arg0": 2000
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:168"
+        },
+        {
+          "arguments": {
+            "arg0": 3000
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:169"
+        },
+        {
+          "arguments": {
+            "arg0": 4000
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:170"
+        },
+        {
+          "arguments": {
+            "arg0": 5200
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:171"
+        },
+        {
+          "arguments": {
+            "arg1": 0,
+            "arg2": null
+          },
+          "behavior": "LastGasp",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:173"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "OT Ink Bubble",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:164"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TrenchCycle",
+          "cycle": {
+            "period": 60000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:166"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:164",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:166",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:167",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:168",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:169",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:170",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:171",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:173"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0219",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:167"
+        },
+        {
+          "ref": "U0220",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:168"
+        },
+        {
+          "ref": "U0221",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:169"
+        },
+        {
+          "ref": "U0222",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:170"
+        },
+        {
+          "ref": "U0223",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:171"
+        },
+        {
+          "ref": "U0224",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:173"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "NewSlurp",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304"
+        },
+        {
+          "arguments": {},
+          "behavior": "NewSlurp",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "tps"
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "tps"
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2.4
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2.4
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              10,
+              1
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        }
+      ],
+      "objectId": "OT Lime Sea Slurp",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:231"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:231",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0230",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1010,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:297"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:296"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 8,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.22702702702702704
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:296"
+        },
+        {
+          "arguments": {
+            "speed": 0.22702702702702704,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:296"
+        }
+      ],
+      "objectId": "OT Lost Blue Cnidarian",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:177"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1010,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:297"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:177",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:296",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:297"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1010,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:297"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:296"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 8,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.22702702702702704
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:296"
+        },
+        {
+          "arguments": {
+            "speed": 0.22702702702702704,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:296"
+        }
+      ],
+      "objectId": "OT Lost Green Cnidarian",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:178"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1010,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:297"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:178",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:296",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:297"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1010,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:297"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:296"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 8,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.22702702702702704
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:296"
+        },
+        {
+          "arguments": {
+            "speed": 0.22702702702702704,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:296"
+        }
+      ],
+      "objectId": "OT Lost Pink Cnidarian",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:176"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1010,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:297"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:176",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:296",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:297"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "colour": 65280,
+            "kindA": "OT Cyan Sea Slurp",
+            "kindB": "OT Lime Sea Slurp",
+            "turret": "OT Green Coral Turret"
+          },
+          "behavior": "SlurpHome",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:222"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "colour": 65280,
+            "kindA": "OT Cyan Sea Slurp",
+            "kindB": "OT Lime Sea Slurp",
+            "turret": "OT Green Coral Turret"
+          },
+          "behavior": "SlurpHome",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:222"
+        }
+      ],
+      "objectId": "OT Magic Slurp Home",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:222"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:222"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:146"
+        },
+        {
+          "arguments": {
+            "period": 1012,
+            "range": 10
+          },
+          "behavior": "TrenchCycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:147"
+        },
+        {
+          "arguments": {
+            "arg0": 0
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:148"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.8576576576576577
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:146"
+        },
+        {
+          "arguments": {
+            "speed": 0.04684684684684685,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:146"
+        }
+      ],
+      "objectId": "OT Marlin",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:144"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TrenchCycle",
+          "cycle": {
+            "period": 1012
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:147"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:144",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:146",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:147",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:148"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0217",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:148"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:103"
+        },
+        {
+          "arguments": {
+            "arg0": 7,
+            "arg1": 606
+          },
+          "behavior": "TrenchEvery",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:104"
+        },
+        {
+          "arguments": {
+            "arg0": 7,
+            "arg1": 3000
+          },
+          "behavior": "TrenchEvery",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:105"
+        },
+        {
+          "arguments": {
+            "arg1": 200
+          },
+          "behavior": "LastGasp",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:106"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 14,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.4612612612612612
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:103"
+        },
+        {
+          "arguments": {
+            "speed": 0.04684684684684685,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:103"
+        }
+      ],
+      "objectId": "OT Native Hermit Minion",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:101"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:101",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:103",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:104",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:105",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:106"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0204",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:104"
+        },
+        {
+          "ref": "U0205",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:105"
+        },
+        {
+          "ref": "U0206",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:106"
+        },
+        {
+          "ref": "U0207",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:106"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "colour": 16761035,
+            "kindA": "OT Pink Sea Slurp",
+            "kindB": "OT Purple Sea Slurp",
+            "turret": "OT Pink Coral Turret"
+          },
+          "behavior": "SlurpHome",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:223"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "colour": 16761035,
+            "kindA": "OT Pink Sea Slurp",
+            "kindB": "OT Purple Sea Slurp",
+            "turret": "OT Pink Coral Turret"
+          },
+          "behavior": "SlurpHome",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:223"
+        }
+      ],
+      "objectId": "OT Offensive Slurp Home",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:223"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:223"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "NewSlurp",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304"
+        },
+        {
+          "arguments": {},
+          "behavior": "NewSlurp",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "tps"
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "tps"
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2.4
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2.4
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              10,
+              1
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        }
+      ],
+      "objectId": "OT Orange Sea Slurp",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:226"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:226",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0230",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "period": 1400,
+            "range": 0
+          },
+          "behavior": "TrenchCycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:181"
+        },
+        {
+          "arguments": {
+            "arg0": 0
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:181"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "OT Pink Coral Turret",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:180"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TrenchCycle",
+          "cycle": {
+            "period": 1400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:181"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:180",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:181"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0225",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:181"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "NewSlurp",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304"
+        },
+        {
+          "arguments": {},
+          "behavior": "NewSlurp",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "tps"
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "tps"
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2.4
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2.4
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              10,
+              1
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        }
+      ],
+      "objectId": "OT Pink Sea Slurp",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:232"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:232",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0230",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "NewSlurp",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304"
+        },
+        {
+          "arguments": {},
+          "behavior": "NewSlurp",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "tps"
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "tps"
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2.4
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2.4
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              10,
+              1
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        }
+      ],
+      "objectId": "OT Purple Sea Slurp",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:233"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:233",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0230",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "colour": 16776960,
+            "kindA": "OT Orange Sea Slurp",
+            "kindB": "OT Yellow Sea Slurp",
+            "turret": "OT Yellow Coral Turret"
+          },
+          "behavior": "SlurpHome",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:221"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "colour": 16776960,
+            "kindA": "OT Orange Sea Slurp",
+            "kindB": "OT Yellow Sea Slurp",
+            "turret": "OT Yellow Coral Turret"
+          },
+          "behavior": "SlurpHome",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:221"
+        }
+      ],
+      "objectId": "OT Quick Slurp Home",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:221"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:221"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1832,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:118"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1019,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": 5
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:119"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 6055,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:120"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "leash": 8.2,
+            "lengths": [
+              97,
+              83,
+              17,
+              15,
+              5,
+              3,
+              3,
+              3,
+              1
+            ],
+            "offs": [
+              162,
+              86,
+              80,
+              46,
+              27,
+              21,
+              11,
+              11,
+              7,
+              10,
+              9,
+              13
+            ],
+            "speedCounts": [
+              286,
+              169,
+              27
+            ],
+            "speeds": [
+              4.0,
+              5.0,
+              5.5
+            ],
+            "starts": [
+              3,
+              25,
+              61,
+              54,
+              44,
+              23,
+              16,
+              5
+            ],
+            "ticks": [
+              16,
+              165,
+              280,
+              501,
+              839,
+              832,
+              841,
+              472
+            ]
+          },
+          "behavior": "TrenchDart",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:114"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.18198198198198198,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:117"
+        }
+      ],
+      "objectId": "OT Sea Horse",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:111"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1832,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:118"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1019,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:119"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 6055,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:120"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:111",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:114",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:117",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:118",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:119",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:120"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 3,
+            "speed": 0.18198198198198198
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:117"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "leash": 8.9,
+            "lengths": [
+              8,
+              8,
+              4,
+              2,
+              5,
+              1
+            ],
+            "offs": [
+              20,
+              12,
+              7,
+              7,
+              4,
+              4,
+              9,
+              3,
+              6,
+              1,
+              2,
+              2
+            ],
+            "speedCounts": [
+              1
+            ],
+            "speeds": [
+              7.0
+            ],
+            "starts": [
+              3,
+              1,
+              9,
+              4,
+              2,
+              10
+            ],
+            "ticks": [
+              8,
+              23,
+              43,
+              56,
+              35,
+              84
+            ]
+          },
+          "behavior": "TrenchDart",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:126"
+        },
+        {
+          "arguments": {
+            "period": 8300,
+            "range": 0
+          },
+          "behavior": "TrenchCycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:130"
+        },
+        {
+          "arguments": {
+            "arg0": 0
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:131"
+        },
+        {
+          "arguments": {
+            "arg0": 400
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:132"
+        },
+        {
+          "arguments": {
+            "arg0": 800
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:133"
+        },
+        {
+          "arguments": {
+            "arg0": 2000
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:134"
+        },
+        {
+          "arguments": {
+            "arg0": 2400
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:135"
+        },
+        {
+          "arguments": {
+            "arg0": 2800
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:136"
+        },
+        {
+          "arguments": {
+            "arg0": 4800
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:137"
+        },
+        {
+          "arguments": {
+            "arg0": 5200
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:138"
+        },
+        {
+          "arguments": {
+            "arg0": 5600
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:139"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "distance": 8,
+            "speed": 0.22702702702702704
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:129"
+        },
+        {
+          "arguments": {
+            "speed": 0.04684684684684685,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:129"
+        }
+      ],
+      "objectId": "OT Sea Mare",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:123"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TrenchCycle",
+          "cycle": {
+            "period": 8300
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:130"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:123",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:126",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:129",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:130",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:131",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:132",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:133",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:134",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:135",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:136",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:137",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:138",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:139"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 8,
+            "speed": 0.40720720720720716
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:129"
+        }
+      ],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0208",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:131"
+        },
+        {
+          "ref": "U0209",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:132"
+        },
+        {
+          "ref": "U0210",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:133"
+        },
+        {
+          "ref": "U0211",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:134"
+        },
+        {
+          "ref": "U0212",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:135"
+        },
+        {
+          "ref": "U0213",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:136"
+        },
+        {
+          "ref": "U0214",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:137"
+        },
+        {
+          "ref": "U0215",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:138"
+        },
+        {
+          "ref": "U0216",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:139"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "colour": 0,
+            "kindA": "OT Grey Sea Slurp",
+            "kindB": "OT White Sea Slurp",
+            "turret": "OT Blue Coral Turret"
+          },
+          "behavior": "SlurpHome",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:220"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "colour": 0,
+            "kindA": "OT Grey Sea Slurp",
+            "kindB": "OT White Sea Slurp",
+            "turret": "OT Blue Coral Turret"
+          },
+          "behavior": "SlurpHome",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:220"
+        }
+      ],
+      "objectId": "OT Tanky Slurp Home",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:220"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:220"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {},
+          "behavior": "CoralBombFuse",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:50"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "CoralBombFuse",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:50"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "OT Thessal Big Coral Bomb",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:50"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:50"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "BubbleHelperOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:52"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {},
+          "behavior": "BubbleHelperOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:52"
+        }
+      ],
+      "objectId": "OT Thessal Bubble Helper",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:52"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:52"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "FishTargetHunt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:51"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "OT Thessal Fish Target",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:51"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:51"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ThessalFight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:18"
+        },
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:18"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "OT Thessal the Mermaid Goddess",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:17"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:18"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.28108108108108104,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:239"
+        }
+      ],
+      "objectId": "OT Tropical Fish Critters",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:239"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:239"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 5,
+            "speed": 0.28108108108108104
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:239"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "NewSlurp",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304"
+        },
+        {
+          "arguments": {},
+          "behavior": "NewSlurp",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "tps"
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "tps"
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2.4
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2.4
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              10,
+              1
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        }
+      ],
+      "objectId": "OT White Sea Slurp",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:225"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:225",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0230",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "period": 1600,
+            "range": 0
+          },
+          "behavior": "TrenchCycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:201"
+        },
+        {
+          "arguments": {
+            "arg0": 0
+          },
+          "behavior": "TrenchCycle.Step",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:201"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "OT Yellow Coral Turret",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:200"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TrenchCycle",
+          "cycle": {
+            "period": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:201"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:200",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:201"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0227",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:201"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "NewSlurp",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304"
+        },
+        {
+          "arguments": {},
+          "behavior": "NewSlurp",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "tps"
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "tps"
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2.4
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2.4
+            ]
+          },
+          "behavior": "TrenchTps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              10,
+              1
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+        }
+      ],
+      "objectId": "OT Yellow Sea Slurp",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:227"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:227",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0230",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:250"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:247"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 8,
+            "duration": 0,
+            "land": false,
+            "range": 5,
+            "skip": 0,
+            "speed": 1
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:247"
+        },
+        {
+          "arguments": {
+            "speed": 0.25,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:248"
+        }
+      ],
+      "objectId": "Sea Horse",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:244"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:250"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:244",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:247",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:248",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:250"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:281"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 8,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:283"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:278"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 8,
+            "duration": 0,
+            "land": false,
+            "range": 5,
+            "skip": 0,
+            "speed": 1
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:278"
+        },
+        {
+          "arguments": {
+            "speed": 0.25,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:279"
+        }
+      ],
+      "objectId": "Sea Mare",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:275"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:281"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:283"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:275",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:278",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:279",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:281",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:283"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Sea Slurp Home",
+      "phases": [
+        {
+          "name": "default",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:266"
+        },
+        {
+          "name": "basic",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:269"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:264"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Reproduce",
+          "cycle": {
+            "coolDown": 1000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:270"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:264",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:266",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:267",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:269",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:270"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "children": "Grey Sea Slurp",
+            "coolDown": 1000,
+            "densityMax": 1,
+            "densityRadius": 10,
+            "spawnRadius": 1
+          },
+          "behavior": "Reproduce",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:270"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 4,
+            "inGrace": false,
+            "targetState": "basic"
+          },
+          "fromState": "default",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:267",
+          "targetState": "basic",
+          "type": "PlayerWithinTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "child": "Deep Sea Beast",
+            "radius": 16,
+            "respawnMs": 5000,
+            "vent": "Ocean Vent"
+          },
+          "behavior": "KeepOnVents",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:22"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Thessal the Mermaid Goddess",
+      "phases": [
+        {
+          "name": "default",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:18"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:21"
+        },
+        {
+          "name": "phase1",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:23"
+        },
+        {
+          "name": "phase2",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:41"
+        },
+        {
+          "name": "phase3",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:70"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:14"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "KeepOnVents",
+          "cycle": {
+            "respawnMs": 5000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:22"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:14",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:16",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:21",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:22",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:23",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:41",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Glowing Realm Portal",
+            "probability": 1
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:16"
+        },
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Thessal the Mermaid Goddess Wounded",
+            "probability": 0.1
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:17"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 8,
+            "inGrace": false,
+            "targetState": "fight"
+          },
+          "fromState": "default",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:19",
+          "targetState": "fight",
+          "type": "PlayerWithinTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:138"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 25,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:139"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 300,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 45,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 25,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:140"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 25,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:141"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 800,
+            "count": 16,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 3,
+            "radius": 20,
+            "shootAngle": 22.5
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:142"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Thessal the Mermaid Goddess Wounded",
+      "phases": [
+        {
+          "name": "ask",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:123"
+        },
+        {
+          "name": "thanks",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:128"
+        },
+        {
+          "name": "lies",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:135"
+        },
+        {
+          "name": "gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:145"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:121"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:130"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:131"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:132"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.5
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:137"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:138"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:139"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 300,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:140"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:141"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 800,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:142"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:121",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:123",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:125",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:126",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:128",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:130",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:131",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:132",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:133",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:135",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:137",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:138",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:139",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:140",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:141",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:142",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:143",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:145"
+      ],
+      "spawns": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 90,
+            "child": "Coral Gift",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 3
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:130"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 210,
+            "child": "Coral Gift",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 3
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:131"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 330,
+            "child": "Coral Gift",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 3
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:132"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 20,
+            "redactedDialogueFields": [
+              "words"
+            ],
+            "targetState": "thanks",
+            "words": null
+          },
+          "fromState": "ask",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:125",
+          "targetState": "thanks",
+          "type": "ChatTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "lies",
+            "time": 8000
+          },
+          "fromState": "ask",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:126",
+          "targetState": "lies",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "gone",
+            "time": 1500
+          },
+          "fromState": "thanks",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:133",
+          "targetState": "gone",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "gone",
+            "time": 10000
+          },
+          "fromState": "lies",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:143",
+          "targetState": "gone",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    }
+  ],
+  "schema": "exalted-sanctum-behavior-v1",
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:121",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:123",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:125",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:126",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:128",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:130",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:131",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:132",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:133",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:135",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:137",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:138",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:139",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:14",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:140",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:142",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:143",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:145",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:150",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:16",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:167",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:17",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:170",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:171",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:173",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:174",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:175",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:179",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:18",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:182",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:183",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:185",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:186",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:187",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:188",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:19",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:191",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:193",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:194",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:196",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:197",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:198",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:199",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:200",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:201",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:202",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:203",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:204",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:206",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:21",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:211",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:213",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:214",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:216",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:217",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:218",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:22",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:220",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:225",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:228",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:229",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:23",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:231",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:232",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:233",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:234",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:236",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:237",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:244",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:247",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:248",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:250",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:253",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:256",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:257",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:259",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:264",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:266",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:267",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:269",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:270",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:275",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:278",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:279",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:281",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:283",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:288",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:291",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:292",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:294",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:297",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:301",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:302",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:304",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:41",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:70",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:101",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:103",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:104",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:105",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:106",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:111",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:114",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:117",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:118",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:119",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:120",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:123",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:126",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:129",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:130",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:131",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:132",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:133",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:134",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:135",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:136",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:137",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:138",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:139",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:144",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:146",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:147",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:148",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:156",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:158",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:159",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:160",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:164",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:166",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:167",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:168",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:169",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:17",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:170",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:171",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:173",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:176",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:177",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:178",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:18",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:180",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:181",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:188",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:189",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:200",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:201",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:208",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:209",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:220",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:221",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:222",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:223",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:224",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:225",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:226",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:227",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:230",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:231",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:232",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:233",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:238",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:239",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:240",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:268",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:276",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:296",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:297",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:304",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:305",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:42",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:50",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:51",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:52",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:53",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:55",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:57",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:58",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:59",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:60",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:61",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:65",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:67",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:68",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:69",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:70",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:74",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:76",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:77",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:78",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:79",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:80",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:81",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:82",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:83",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:85",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:88",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:93",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:95",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:96",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:97",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
+  "world": "ocean-trench"
+}

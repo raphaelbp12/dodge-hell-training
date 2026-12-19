@@ -1,0 +1,57 @@
+{
+  "behaviorFile": "behaviors/the-hive.json",
+  "bosses": [
+    "TH Queen Bee"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/HiveMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [],
+  "minions": [],
+  "primaryEnemies": [
+    "TH Fat Bees",
+    "TH Fat Bees 2",
+    "TH Maggot Egg1",
+    "TH Maggot Egg2",
+    "TH Maggot Egg3",
+    "TH Maggots",
+    "TH Mini Hive",
+    "TH Red Fat Bees",
+    "TH Red Fat Bees 2",
+    "TH Small Bees"
+  ],
+  "projectiles": [
+    "TH Fat Bees 2#0",
+    "TH Fat Bees#0",
+    "TH Maggots#0",
+    "TH Queen Bee#0",
+    "TH Queen Bee#1",
+    "TH Red Fat Bees 2#0",
+    "TH Red Fat Bees#0",
+    "TH Small Bees#0"
+  ],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/HiveAttacks.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/Hive.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/HiveMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/HivePrefabs.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
+  "world": "the-hive",
+  "worldClass": "Hive",
+  "worldClasses": [
+    "Hive",
+    "HiveMapGenerator",
+    "HivePrefabs"
+  ]
+}

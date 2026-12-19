@@ -1,0 +1,4397 @@
+{
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1250,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": 20
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:31"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1250,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 12,
+            "shootAngle": 20
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:32"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "armorPierce": false,
+            "color": 240,
+            "damage": 200,
+            "effect": "ConditionEffectIndex.Nothing",
+            "effectMs": 0,
+            "flightMs": 1400,
+            "radius": 3,
+            "range": 11,
+            "sight": 10
+          },
+          "behavior": "DeadwaterBlast",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:33"
+        },
+        {
+          "arguments": {
+            "cooldown": 4000,
+            "variance": 1000
+          },
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:33"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.32
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:30"
+        }
+      ],
+      "objectId": "Citadel Big Yeti",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:28"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1250,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:31"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1250,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:32"
+        },
+        {
+          "behavior": "DeadwaterBlast",
+          "cycle": {
+            "effectMs": 0,
+            "flightMs": 1400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:33"
+        },
+        {
+          "behavior": "Cooldown",
+          "cycle": {
+            "cooldown": 4000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:33"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:28",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:30",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:31",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:32",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:33"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 45,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 12,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:46"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 45,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 12,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:47"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 800,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 4,
+            "radius": 12,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:48"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.01,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:45"
+        }
+      ],
+      "objectId": "Citadel Lilzicle",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:43"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 45,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:46"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 45,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:47"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 800,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:48"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:45",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:46",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:47",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:48"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 45,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 12,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:38"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 45,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 12,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:39"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 45,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 3,
+            "radius": 12,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:40"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 800,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 4,
+            "radius": 12,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:41"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.05,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:37"
+        }
+      ],
+      "objectId": "Citadel Lizicle",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:35"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 45,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:38"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 45,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:39"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 45,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:40"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 800,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:41"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:35",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:37",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:38",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:39",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:40",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:41"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:26"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:24"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:25"
+        },
+        {
+          "arguments": {
+            "cooldown": 1200,
+            "variance": 400
+          },
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:26"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 8,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.95
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:24"
+        },
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.1
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:25"
+        }
+      ],
+      "objectId": "Citadel Mini Yeti",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:21"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:26"
+        },
+        {
+          "behavior": "Cooldown",
+          "cycle": {
+            "cooldown": 1200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:26"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:21",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:24",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:25",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:26"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:58"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "backMs": 0
+          },
+          "behavior": "IcPollySegment",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:57"
+        },
+        {
+          "arguments": {
+            "cooldown": 600,
+            "variance": 200
+          },
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:58"
+        },
+        {
+          "arguments": {
+            "armorPierce": false,
+            "color": 0,
+            "coolDown": 1015,
+            "damage": 0,
+            "effect": "ConditionEffectIndex.Slowed",
+            "effectMs": 1000,
+            "flightMs": 0,
+            "radius": 1.2,
+            "range": 0,
+            "sight": 10
+          },
+          "behavior": "DeadwaterBlast",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:59"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Citadel Rolly Polly Body",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:55"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "IcPollySegment",
+          "cycle": {
+            "backMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:57"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:58"
+        },
+        {
+          "behavior": "Cooldown",
+          "cycle": {
+            "cooldown": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:58"
+        },
+        {
+          "behavior": "DeadwaterBlast",
+          "cycle": {
+            "coolDown": 1015,
+            "effectMs": 1000,
+            "flightMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:59"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:55",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:57",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:58",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:59"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "bodies": 9,
+            "body": "Citadel Rolly Polly Body",
+            "spacing": 0.8,
+            "tail": "Citadel Rolly Polly Tail"
+          },
+          "behavior": "IcPollyChain",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:51"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:53"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:54"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 4,
+            "duration": 0,
+            "land": false,
+            "range": 0.5,
+            "skip": 0,
+            "speed": 0.77
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:53"
+        },
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 0.5,
+            "skip": 0,
+            "speed": 0.4
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:54"
+        }
+      ],
+      "objectId": "Citadel Rolly Polly Head",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:49"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:49",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:51",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:53",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:54"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "backMs": 609
+          },
+          "behavior": "IcPollySegment",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:62"
+        },
+        {
+          "arguments": {
+            "armorPierce": false,
+            "color": 0,
+            "coolDown": 1015,
+            "damage": 0,
+            "effect": "ConditionEffectIndex.Slowed",
+            "effectMs": 1000,
+            "flightMs": 0,
+            "radius": 1.2,
+            "range": 0,
+            "sight": 10
+          },
+          "behavior": "DeadwaterBlast",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:63"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Citadel Rolly Polly Tail",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:60"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "IcPollySegment",
+          "cycle": {
+            "backMs": 609
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:62"
+        },
+        {
+          "behavior": "DeadwaterBlast",
+          "cycle": {
+            "coolDown": 1015,
+            "effectMs": 1000,
+            "flightMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:63"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:60",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:62",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:63"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "backMs": 0
+          },
+          "behavior": "IcPollySegment",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:71"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Citadel Snom Polly Body",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:71"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "IcPollySegment",
+          "cycle": {
+            "backMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:71"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:71"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8.4,
+            "shootAngle": 25
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:70"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "bodies": 4,
+            "body": "Citadel Snom Polly Body",
+            "spacing": 0.6,
+            "tail": "Citadel Snom Polly Tail"
+          },
+          "behavior": "IcPollyChain",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:66"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:68"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:69"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 8,
+            "duration": 0,
+            "land": false,
+            "range": 0.5,
+            "skip": 0,
+            "speed": 1.11
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:68"
+        },
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 0.5,
+            "skip": 0,
+            "speed": 0.55
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:69"
+        }
+      ],
+      "objectId": "Citadel Snom Polly Head",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:64"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:70"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:64",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:66",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:68",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:69",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:70"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "backMs": 0
+          },
+          "behavior": "IcPollySegment",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:72"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Citadel Snom Polly Tail",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:72"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "IcPollySegment",
+          "cycle": {
+            "backMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:72"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:72"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 90,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 15,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:19"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "radius": 7,
+            "radiusVariance": 3,
+            "reverse": false,
+            "speed": 0.9,
+            "speedVariance": null,
+            "target": null
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "speed": 0.5,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:18"
+        }
+      ],
+      "objectId": "Citadel Snow Bat",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:14"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:19"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:14",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:19"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "count": 15,
+            "defaultAngle": null,
+            "fixedAngle": 192,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 24
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:257"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "count": 15,
+            "defaultAngle": null,
+            "fixedAngle": 204,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 20,
+            "shootAngle": 24
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:258"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 15,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:260"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:254"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.14
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:254"
+        }
+      ],
+      "objectId": "Creepy Weird Dark Spirit Mental Manifestation 1",
+      "phases": [
+        {
+          "name": "wait",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:255"
+        },
+        {
+          "name": "ring",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:256"
+        },
+        {
+          "name": "stream",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:260"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:76"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:257"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:258"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:260"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:254",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:255",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:256",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:257",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:258",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:259",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:260",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:76"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 12,
+            "inGrace": false,
+            "targetState": "ring"
+          },
+          "fromState": "wait",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:255",
+          "targetState": "ring",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "stream",
+            "time": 2000
+          },
+          "fromState": "ring",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:259",
+          "targetState": "stream",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "count": 15,
+            "defaultAngle": null,
+            "fixedAngle": 192,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 24
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:257"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "count": 15,
+            "defaultAngle": null,
+            "fixedAngle": 204,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 20,
+            "shootAngle": 24
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:258"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 15,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:260"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:254"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.5
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:254"
+        }
+      ],
+      "objectId": "Creepy Weird Dark Spirit Mental Manifestation 2",
+      "phases": [
+        {
+          "name": "wait",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:255"
+        },
+        {
+          "name": "ring",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:256"
+        },
+        {
+          "name": "stream",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:260"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:77"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:257"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:258"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:260"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:254",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:255",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:256",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:257",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:258",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:259",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:260",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:77"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 12,
+            "inGrace": false,
+            "targetState": "ring"
+          },
+          "fromState": "wait",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:255",
+          "targetState": "ring",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "stream",
+            "time": 2000
+          },
+          "fromState": "ring",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:259",
+          "targetState": "stream",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "count": 15,
+            "defaultAngle": null,
+            "fixedAngle": 192,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 24
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:257"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "count": 15,
+            "defaultAngle": null,
+            "fixedAngle": 204,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 20,
+            "shootAngle": 24
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:258"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 15,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:260"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:254"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.3
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:254"
+        }
+      ],
+      "objectId": "Creepy Weird Dark Spirit Mental Manifestation 3",
+      "phases": [
+        {
+          "name": "wait",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:255"
+        },
+        {
+          "name": "ring",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:256"
+        },
+        {
+          "name": "stream",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:260"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:78"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:257"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:258"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:260"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:254",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:255",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:256",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:257",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:258",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:259",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:260",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:78"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 12,
+            "inGrace": false,
+            "targetState": "ring"
+          },
+          "fromState": "wait",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:255",
+          "targetState": "ring",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "stream",
+            "time": 2000
+          },
+          "fromState": "ring",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:259",
+          "targetState": "stream",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "count": 15,
+            "defaultAngle": null,
+            "fixedAngle": 192,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 24
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:257"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "count": 15,
+            "defaultAngle": null,
+            "fixedAngle": 204,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 20,
+            "shootAngle": 24
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:258"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 15,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:260"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:254"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.14
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:254"
+        }
+      ],
+      "objectId": "Creepy Weird Dark Spirit Mental Manifestation 4",
+      "phases": [
+        {
+          "name": "wait",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:255"
+        },
+        {
+          "name": "ring",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:256"
+        },
+        {
+          "name": "stream",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:260"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:79"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:257"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:258"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:260"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:254",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:255",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:256",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:257",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:258",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:259",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:260",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:79"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 12,
+            "inGrace": false,
+            "targetState": "ring"
+          },
+          "fromState": "wait",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:255",
+          "targetState": "ring",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "stream",
+            "time": 2000
+          },
+          "fromState": "ring",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:259",
+          "targetState": "stream",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "count": 15,
+            "defaultAngle": null,
+            "fixedAngle": 192,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 24
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:257"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "count": 15,
+            "defaultAngle": null,
+            "fixedAngle": 204,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 20,
+            "shootAngle": 24
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:258"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 15,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:260"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:254"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.5
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:254"
+        }
+      ],
+      "objectId": "Creepy Weird Dark Spirit Mental Manifestation 5",
+      "phases": [
+        {
+          "name": "wait",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:255"
+        },
+        {
+          "name": "ring",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:256"
+        },
+        {
+          "name": "stream",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:260"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:80"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:257"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:258"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:260"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:254",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:255",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:256",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:257",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:258",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:259",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:260",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:80"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 12,
+            "inGrace": false,
+            "targetState": "ring"
+          },
+          "fromState": "wait",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:255",
+          "targetState": "ring",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "stream",
+            "time": 2000
+          },
+          "fromState": "ring",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:259",
+          "targetState": "stream",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 30,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:184"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Ice Citadel Ceiling Crash",
+      "phases": [
+        {
+          "name": "wait",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:182"
+        },
+        {
+          "name": "fall",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:183"
+        },
+        {
+          "name": "gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:186"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:180"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:184"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:180",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:182",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:183",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:184",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:185",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:186"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "fall",
+            "time": 2200
+          },
+          "fromState": "wait",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:182",
+          "targetState": "fall",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "gone",
+            "time": 400
+          },
+          "fromState": "fall",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:185",
+          "targetState": "gone",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 12,
+            "randomEach": true,
+            "scatter": false,
+            "shootAngle": null,
+            "startAngle": 0,
+            "turn": 0,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:245"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDownOffset": 0,
+            "count": 1,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 12,
+            "randomEach": true,
+            "scatter": false,
+            "shootAngle": null,
+            "startAngle": 0,
+            "turn": 0,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:248"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:242"
+        },
+        {
+          "arguments": {
+            "cooldown": 600,
+            "variance": 400
+          },
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:248"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.23
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:242"
+        },
+        {
+          "arguments": {
+            "speed": 0.1,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:243"
+        }
+      ],
+      "objectId": "Minor Creepy Weird Dark Spirit Mental Manifestation 1",
+      "phases": [
+        {
+          "name": "open",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:244"
+        },
+        {
+          "name": "loose",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:247"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:73"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:245"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:248"
+        },
+        {
+          "behavior": "Cooldown",
+          "cycle": {
+            "cooldown": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:248"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:242",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:243",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:244",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:245",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:246",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:247",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:248",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:73"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "loose",
+            "time": 1200
+          },
+          "fromState": "open",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:246",
+          "targetState": "loose",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 12,
+            "randomEach": true,
+            "scatter": false,
+            "shootAngle": null,
+            "startAngle": 0,
+            "turn": 0,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:245"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDownOffset": 0,
+            "count": 1,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 12,
+            "randomEach": true,
+            "scatter": false,
+            "shootAngle": null,
+            "startAngle": 0,
+            "turn": 0,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:248"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:242"
+        },
+        {
+          "arguments": {
+            "cooldown": 600,
+            "variance": 400
+          },
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:248"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.23
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:242"
+        },
+        {
+          "arguments": {
+            "speed": 0.1,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:243"
+        }
+      ],
+      "objectId": "Minor Creepy Weird Dark Spirit Mental Manifestation 2",
+      "phases": [
+        {
+          "name": "open",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:244"
+        },
+        {
+          "name": "loose",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:247"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:74"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:245"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:248"
+        },
+        {
+          "behavior": "Cooldown",
+          "cycle": {
+            "cooldown": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:248"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:242",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:243",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:244",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:245",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:246",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:247",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:248",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:74"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "loose",
+            "time": 1200
+          },
+          "fromState": "open",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:246",
+          "targetState": "loose",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 12,
+            "randomEach": true,
+            "scatter": false,
+            "shootAngle": null,
+            "startAngle": 0,
+            "turn": 0,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:245"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDownOffset": 0,
+            "count": 1,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 12,
+            "randomEach": true,
+            "scatter": false,
+            "shootAngle": null,
+            "startAngle": 0,
+            "turn": 0,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:248"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:242"
+        },
+        {
+          "arguments": {
+            "cooldown": 600,
+            "variance": 400
+          },
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:248"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.23
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:242"
+        },
+        {
+          "arguments": {
+            "speed": 0.1,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:243"
+        }
+      ],
+      "objectId": "Minor Creepy Weird Dark Spirit Mental Manifestation 3",
+      "phases": [
+        {
+          "name": "open",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:244"
+        },
+        {
+          "name": "loose",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:247"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:75"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:245"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:248"
+        },
+        {
+          "behavior": "Cooldown",
+          "cycle": {
+            "cooldown": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:248"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:242",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:243",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:244",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:245",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:246",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:247",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:248",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:75"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "loose",
+            "time": 1200
+          },
+          "fromState": "open",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:246",
+          "targetState": "loose",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "armorPierce": false,
+            "color": 8421504,
+            "coolDown": 60000,
+            "damage": 60,
+            "effect": "ConditionEffectIndex.Nothing",
+            "effectMs": 0,
+            "flightMs": 0,
+            "radius": 2,
+            "range": 0,
+            "sight": 10
+          },
+          "behavior": "DeadwaterBlast",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:191"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "TM Nightmare Air Strike",
+      "phases": [
+        {
+          "name": "wait",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:189"
+        },
+        {
+          "name": "hit",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:190"
+        },
+        {
+          "name": "gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:193"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:187"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "DeadwaterBlast",
+          "cycle": {
+            "coolDown": 60000,
+            "effectMs": 0,
+            "flightMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:191"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:187",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:189",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:190",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:191",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:192",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:193"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "hit",
+            "time": 600
+          },
+          "fromState": "wait",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:189",
+          "targetState": "hit",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "gone",
+            "time": 600
+          },
+          "fromState": "hit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:192",
+          "targetState": "gone",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "count": 36,
+            "defaultAngle": null,
+            "fixedAngle": 185,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:94"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 400,
+            "count": 36,
+            "defaultAngle": null,
+            "fixedAngle": 180,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:95"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 600,
+            "count": 2,
+            "lanes": null,
+            "projectileIndex": 1,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 180,
+            "startAngle": 180,
+            "turn": 10,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:96"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 8,
+            "lanes": null,
+            "projectileIndex": 3,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 5.6,
+            "startAngle": 0,
+            "turn": 45,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:99"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 8,
+            "lanes": null,
+            "projectileIndex": 3,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 5.6,
+            "startAngle": 180,
+            "turn": 45,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:100"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 1000,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 20,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:106"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 2,
+            "lanes": null,
+            "projectileIndex": 1,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 180,
+            "startAngle": 0,
+            "turn": 10,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:113"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 72
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:114"
+        },
+        {
+          "arguments": {},
+          "behavior": "IcEsbenP2Attacks",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:128"
+        },
+        {
+          "arguments": {},
+          "behavior": "IcEsbenP2Attacks",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:131"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 5030,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 14,
+            "radius": 20,
+            "shootAngle": 72
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:140"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 5030,
+            "coolDownOffset": 2515,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 15,
+            "radius": 20,
+            "shootAngle": 72
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:141"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "armorPiercing": null,
+            "coolDown": 670,
+            "coolDownOffset": 0,
+            "count": 1,
+            "damage": 60,
+            "effect": "ConditionEffectIndex.Slowed",
+            "effectMs": 4000,
+            "fixedAngle": null,
+            "flightMs": 2600,
+            "radius": 3,
+            "range": 12,
+            "spread": 0,
+            "thrown": null
+          },
+          "behavior": "Grenade",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:142"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 2,
+            "lanes": null,
+            "projectileIndex": 1,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 180,
+            "startAngle": 0,
+            "turn": 5,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:151"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 8,
+            "lanes": null,
+            "projectileIndex": 3,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 5.6,
+            "startAngle": 0,
+            "turn": 45,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:156"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "IcShutDoors",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:104"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angles": [
+              0,
+              90,
+              180,
+              270
+            ],
+            "dist": 13,
+            "kind": "ic Neurotic CreepyTime"
+          },
+          "behavior": "IcPlace",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:127"
+        },
+        {
+          "arguments": {},
+          "behavior": "IcEsbenP2Attacks",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:128"
+        },
+        {
+          "arguments": {},
+          "behavior": "IcEsbenP2Attacks",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:131"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angles": [
+              0
+            ],
+            "dist": 0,
+            "kind": "ic Esben the Neurotic Munin"
+          },
+          "behavior": "IcPlace",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:136"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angles": [
+              270
+            ],
+            "dist": 3,
+            "kind": "ic Neurotic CreepyTime N"
+          },
+          "behavior": "IcPlace",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:146"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angles": [
+              90
+            ],
+            "dist": 3,
+            "kind": "ic Neurotic CreepyTime S"
+          },
+          "behavior": "IcPlace",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:147"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angles": [
+              0
+            ],
+            "dist": 3,
+            "kind": "ic Neurotic CreepyTime E"
+          },
+          "behavior": "IcPlace",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:148"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angles": [
+              180
+            ],
+            "dist": 3,
+            "kind": "ic Neurotic CreepyTime W"
+          },
+          "behavior": "IcPlace",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:149"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.05,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:91"
+        },
+        {
+          "arguments": {
+            "coolDown": 1600,
+            "range": 15,
+            "speed": 0.81
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:112"
+        },
+        {
+          "arguments": {
+            "speed": 0.6,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:139"
+        },
+        {
+          "arguments": {
+            "speed": 1.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:150"
+        },
+        {
+          "arguments": {
+            "speed": 0.05,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:155"
+        }
+      ],
+      "objectId": "ic Esben the Neurotic",
+      "phases": [
+        {
+          "name": "asleep",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:83"
+        },
+        {
+          "name": "taunt",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:86"
+        },
+        {
+          "name": "p1",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:90"
+        },
+        {
+          "name": "bat",
+          "parentState": "p1",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:93"
+        },
+        {
+          "name": "bone",
+          "parentState": "p1",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:98"
+        },
+        {
+          "name": "p1end",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:102"
+        },
+        {
+          "name": "bear",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:108"
+        },
+        {
+          "name": "charge",
+          "parentState": "bear",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:110"
+        },
+        {
+          "name": "stop",
+          "parentState": "bear",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:116"
+        },
+        {
+          "name": "p2start",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:120"
+        },
+        {
+          "name": "p2",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:125"
+        },
+        {
+          "name": "p2open",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:130"
+        },
+        {
+          "name": "p2end",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:133"
+        },
+        {
+          "name": "munin",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:138"
+        },
+        {
+          "name": "p3",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:144"
+        },
+        {
+          "name": "end",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:154"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:81"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:94"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:95"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:96"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 600,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:99"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 600,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:100"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 60000,
+            "coolDownOffset": 1000,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:106"
+        },
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:112"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:113"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:114"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:118"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 5030,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:140"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 5030,
+            "coolDownOffset": 2515,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:141"
+        },
+        {
+          "behavior": "Grenade",
+          "cycle": {
+            "coolDown": 670,
+            "coolDownOffset": 0,
+            "effectMs": 4000,
+            "flightMs": 2600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:142"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:151"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 600,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:156"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:100",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:101",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:102",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:104",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:106",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:107",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:108",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:109",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:110",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:112",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:113",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:114",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:115",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:116",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:118",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:119",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:120",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:122",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:124",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:125",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:127",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:128",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:129",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:130",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:131",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:132",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:133",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:136",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:137",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:138",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:139",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:140",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:141",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:142",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:143",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:144",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:146",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:147",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:148",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:149",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:150",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:151",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:152",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:154",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:155",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:156",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:81",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:83",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:85",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:86",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:89",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:90",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:91",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:92",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:93",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:94",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:95",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:96",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:97",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:98",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:99"
+      ],
+      "spawns": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": null,
+            "child": "Ice Citadel Ceiling Crash",
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": true,
+            "range": 6
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:118"
+        },
+        {
+          "arguments": {
+            "once": true,
+            "speed": 1
+          },
+          "behavior": "ReturnToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:122"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 25,
+            "inGrace": false,
+            "targetState": "taunt"
+          },
+          "fromState": "asleep",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:85",
+          "targetState": "taunt",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "p1",
+            "time": 5240
+          },
+          "fromState": "taunt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:89",
+          "targetState": "p1",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "p1end",
+            "threshold": 0.875
+          },
+          "fromState": "p1",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:92",
+          "targetState": "p1end",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "bone",
+            "time": 6640
+          },
+          "fromState": "bat",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:97",
+          "targetState": "bone",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "bat",
+            "time": 6640
+          },
+          "fromState": "bone",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:101",
+          "targetState": "bat",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "bear",
+            "time": 2620
+          },
+          "fromState": "p1end",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:107",
+          "targetState": "bear",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "p2start",
+            "threshold": 0.6666666666666666
+          },
+          "fromState": "bear",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:109",
+          "targetState": "p2start",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "stop",
+            "time": 1600
+          },
+          "fromState": "charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:115",
+          "targetState": "stop",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "charge",
+            "time": 3000
+          },
+          "fromState": "stop",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:119",
+          "targetState": "charge",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "p2",
+            "time": 7640
+          },
+          "fromState": "p2start",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:124",
+          "targetState": "p2",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "childrens": [
+              "ic Neurotic CreepyTime"
+            ],
+            "dist": 30,
+            "targetState": "p2open"
+          },
+          "fromState": "p2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:129",
+          "targetState": "p2open",
+          "type": "EntitiesNotExistsTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "p2end",
+            "threshold": 0.47
+          },
+          "fromState": "p2open",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:132",
+          "targetState": "p2end",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "munin",
+            "time": 5230
+          },
+          "fromState": "p2end",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:137",
+          "targetState": "munin",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "childrens": [
+              "ic Esben the Neurotic Munin"
+            ],
+            "dist": 40,
+            "targetState": "p3"
+          },
+          "fromState": "munin",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:143",
+          "targetState": "p3",
+          "type": "EntitiesNotExistsTransition"
+        },
+        {
+          "arguments": {
+            "childrens": [
+              "ic Neurotic CreepyTime N",
+              "ic Neurotic CreepyTime S",
+              "ic Neurotic CreepyTime E",
+              "ic Neurotic CreepyTime W"
+            ],
+            "dist": 40,
+            "targetState": "end"
+          },
+          "fromState": "p3",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:152",
+          "targetState": "end",
+          "type": "EntitiesNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 4030,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 9,
+            "radius": 20,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:162"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 4030,
+            "coolDownOffset": 1210,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 10,
+            "radius": 20,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:163"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 4030,
+            "coolDownOffset": 2420,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 11,
+            "radius": 20,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:164"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 4030,
+            "coolDownOffset": 3220,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 12,
+            "radius": 20,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:165"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "coolDown": 400,
+            "kind": "TM Nightmare Air Strike"
+          },
+          "behavior": "IcDrop",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:166"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "radius": 7,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 1.45,
+            "speedVariance": null,
+            "target": "ic Esben the Neurotic"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:161"
+        }
+      ],
+      "objectId": "ic Esben the Neurotic Munin",
+      "phases": [
+        {
+          "name": "fly",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:160"
+        },
+        {
+          "name": "going",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:168"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:158"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 4030,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:162"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 4030,
+            "coolDownOffset": 1210,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:163"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 4030,
+            "coolDownOffset": 2420,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:164"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 4030,
+            "coolDownOffset": 3220,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:165"
+        },
+        {
+          "behavior": "IcDrop",
+          "cycle": {
+            "coolDown": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:166"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:158",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:160",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:161",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:162",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:163",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:164",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:165",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:166",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:167",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:168"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "targetState": "going",
+            "threshold": 0.061
+          },
+          "fromState": "fly",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:167",
+          "targetState": "going",
+          "type": "HpLessTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 20,
+            "startAngle": 0,
+            "turn": 20,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:173"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 20,
+            "startAngle": 180,
+            "turn": 20,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:174"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "ic Neurotic CreepyTime",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:171"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 400,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:173"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 400,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:174"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:171",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:173",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:174",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:175"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "ic Ase's Soul",
+            "probability": 1
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:175"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:203"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 500,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 20,
+            "shootAngle": 72
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:204"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "radius": 6,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 1,
+            "speedVariance": null,
+            "target": "ic Esben the Neurotic"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:198"
+        }
+      ],
+      "objectId": "ic Neurotic CreepyTime E",
+      "phases": [
+        {
+          "name": "hold",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:199"
+        },
+        {
+          "name": "fire",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:202"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:178"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:203"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 500,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:204"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:178",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:198",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:199",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:201",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:202",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:203",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:204"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "fire",
+            "time": 4230
+          },
+          "fromState": "hold",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:201",
+          "targetState": "fire",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:203"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 500,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 20,
+            "shootAngle": 72
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:204"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "radius": 6,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 1,
+            "speedVariance": null,
+            "target": "ic Esben the Neurotic"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:198"
+        }
+      ],
+      "objectId": "ic Neurotic CreepyTime N",
+      "phases": [
+        {
+          "name": "hold",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:199"
+        },
+        {
+          "name": "fire",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:202"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:176"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:203"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 500,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:204"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:176",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:198",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:199",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:201",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:202",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:203",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:204"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "fire",
+            "time": 4230
+          },
+          "fromState": "hold",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:201",
+          "targetState": "fire",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:203"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 500,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 20,
+            "shootAngle": 72
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:204"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "radius": 6,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 1,
+            "speedVariance": null,
+            "target": "ic Esben the Neurotic"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:198"
+        }
+      ],
+      "objectId": "ic Neurotic CreepyTime S",
+      "phases": [
+        {
+          "name": "hold",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:199"
+        },
+        {
+          "name": "fire",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:202"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:177"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:203"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 500,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:204"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:177",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:198",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:199",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:201",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:202",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:203",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:204"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "fire",
+            "time": 4230
+          },
+          "fromState": "hold",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:201",
+          "targetState": "fire",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:203"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 500,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 20,
+            "shootAngle": 72
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:204"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "radius": 6,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 1,
+            "speedVariance": null,
+            "target": "ic Esben the Neurotic"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:198"
+        }
+      ],
+      "objectId": "ic Neurotic CreepyTime W",
+      "phases": [
+        {
+          "name": "hold",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:199"
+        },
+        {
+          "name": "fire",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:202"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:179"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:203"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 500,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:204"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:179",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:198",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:199",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:201",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:202",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:203",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:204"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "fire",
+            "time": 4230
+          },
+          "fromState": "hold",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:201",
+          "targetState": "fire",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    }
+  ],
+  "schema": "exalted-sanctum-behavior-v1",
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:100",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:101",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:102",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:104",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:106",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:107",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:108",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:109",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:110",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:112",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:113",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:114",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:115",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:116",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:118",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:119",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:120",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:122",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:124",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:125",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:127",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:128",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:129",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:130",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:131",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:132",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:133",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:136",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:137",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:138",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:139",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:14",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:140",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:142",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:143",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:144",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:146",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:147",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:148",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:149",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:150",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:151",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:152",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:154",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:155",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:156",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:158",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:160",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:161",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:162",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:163",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:164",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:165",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:166",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:167",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:168",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:17",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:171",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:173",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:174",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:175",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:176",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:177",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:178",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:179",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:18",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:180",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:182",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:183",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:184",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:185",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:186",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:187",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:189",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:19",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:190",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:191",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:192",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:193",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:198",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:199",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:201",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:202",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:203",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:204",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:21",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:24",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:242",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:243",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:244",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:245",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:246",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:247",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:248",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:25",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:254",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:255",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:256",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:257",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:258",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:259",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:26",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:260",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:28",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:30",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:31",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:32",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:33",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:35",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:37",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:38",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:39",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:40",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:41",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:43",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:45",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:46",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:47",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:48",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:49",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:51",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:53",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:54",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:55",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:57",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:58",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:59",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:60",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:62",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:63",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:64",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:66",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:68",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:69",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:70",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:71",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:72",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:73",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:74",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:75",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:76",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:77",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:78",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:79",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:80",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:81",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:83",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:85",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:86",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:89",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:90",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:91",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:92",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:93",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:94",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:95",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:96",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:97",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:98",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt:99"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
+  "world": "ice-citadel"
+}

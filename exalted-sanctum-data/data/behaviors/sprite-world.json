@@ -1,0 +1,3132 @@
+{
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 3000,
+            "coolDownOffset": "at",
+            "fixedAngle": "sideA",
+            "positional": [
+              0
+            ],
+            "projectileIndex": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:64"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 3000,
+            "coolDownOffset": "at",
+            "fixedAngle": "sideB",
+            "positional": [
+              0
+            ],
+            "projectileIndex": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:65"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 600,
+            "coolDownOffset": "at",
+            "fixedAngle": "sideA",
+            "positional": [
+              0
+            ],
+            "projectileIndex": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:70"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 600,
+            "coolDownOffset": "at",
+            "fixedAngle": "sideB",
+            "positional": [
+              0
+            ],
+            "projectileIndex": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:71"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 3000,
+            "coolDownOffset": "at",
+            "fixedAngle": "diagonal",
+            "positional": [
+              0
+            ],
+            "projectileIndex": 1
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:74"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 200,
+            "fixedAngle": "sideA",
+            "positional": [
+              0
+            ],
+            "projectileIndex": "iceBeam"
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:77"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 200,
+            "fixedAngle": "sideB",
+            "positional": [
+              0
+            ],
+            "projectileIndex": "iceBeam"
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:78"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 200,
+            "fixedAngle": "sideA",
+            "positional": [
+              0
+            ],
+            "projectileIndex": "darkBeam"
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:86"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 200,
+            "fixedAngle": "sideB",
+            "positional": [
+              0
+            ],
+            "projectileIndex": "darkBeam"
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:87"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 10000,
+            "fixedAngle": "diagonal",
+            "positional": [
+              0,
+              5,
+              15
+            ]
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:90"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 10000,
+            "coolDownOffset": 200,
+            "fixedAngle": "diagonal",
+            "positional": [
+              0,
+              6,
+              15
+            ]
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:91"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 10000,
+            "coolDownOffset": 400,
+            "fixedAngle": "diagonal",
+            "positional": [
+              0,
+              5,
+              15
+            ]
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:92"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "positional": [
+              2
+            ]
+          },
+          "behavior": "IceWall",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:80"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2
+            ]
+          },
+          "behavior": "IceWall",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:80"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Limon Element 1",
+      "phases": [
+        {
+          "name": "Idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:83"
+        },
+        {
+          "name": "Base",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:84"
+        },
+        {
+          "name": "Darkness",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:85"
+        },
+        {
+          "name": "Darkness Beams",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:88"
+        },
+        {
+          "name": "Darkness Stars",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:89"
+        },
+        {
+          "name": "Ice",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:96"
+        },
+        {
+          "name": "Last",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:97"
+        },
+        {
+          "name": "Gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:98"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:318"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:64"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:65"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:70"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:71"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:74"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:77"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:78"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:86"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:87"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 10000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:90"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 10000,
+            "coolDownOffset": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:91"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 10000,
+            "coolDownOffset": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:92"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:318",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:60",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:64",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:65",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:71",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:74",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:77",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:78",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:80",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:82",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:83",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:84",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:85",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:86",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:87",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:88",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:89",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:90",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:91",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:92",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:93",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:96",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:97",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:98"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "positional": [
+              "Limon the Sprite God",
+              40,
+              "Gone"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:82",
+          "targetState": null,
+          "type": "EntityNotExistsTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              600,
+              "Darkness Beams"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:93",
+          "targetState": null,
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0454",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:60"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 3000,
+            "coolDownOffset": "at",
+            "fixedAngle": "sideA",
+            "positional": [
+              0
+            ],
+            "projectileIndex": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:64"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 3000,
+            "coolDownOffset": "at",
+            "fixedAngle": "sideB",
+            "positional": [
+              0
+            ],
+            "projectileIndex": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:65"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 600,
+            "coolDownOffset": "at",
+            "fixedAngle": "sideA",
+            "positional": [
+              0
+            ],
+            "projectileIndex": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:70"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 600,
+            "coolDownOffset": "at",
+            "fixedAngle": "sideB",
+            "positional": [
+              0
+            ],
+            "projectileIndex": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:71"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 3000,
+            "coolDownOffset": "at",
+            "fixedAngle": "diagonal",
+            "positional": [
+              0
+            ],
+            "projectileIndex": 1
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:74"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 200,
+            "fixedAngle": "sideA",
+            "positional": [
+              0
+            ],
+            "projectileIndex": "iceBeam"
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:77"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 200,
+            "fixedAngle": "sideB",
+            "positional": [
+              0
+            ],
+            "projectileIndex": "iceBeam"
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:78"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 200,
+            "fixedAngle": "sideA",
+            "positional": [
+              0
+            ],
+            "projectileIndex": "darkBeam"
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:86"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 200,
+            "fixedAngle": "sideB",
+            "positional": [
+              0
+            ],
+            "projectileIndex": "darkBeam"
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:87"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 10000,
+            "fixedAngle": "diagonal",
+            "positional": [
+              0,
+              5,
+              15
+            ]
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:90"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 10000,
+            "coolDownOffset": 200,
+            "fixedAngle": "diagonal",
+            "positional": [
+              0,
+              6,
+              15
+            ]
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:91"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 10000,
+            "coolDownOffset": 400,
+            "fixedAngle": "diagonal",
+            "positional": [
+              0,
+              5,
+              15
+            ]
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:92"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "positional": [
+              2
+            ]
+          },
+          "behavior": "IceWall",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:80"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2
+            ]
+          },
+          "behavior": "IceWall",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:80"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Limon Element 2",
+      "phases": [
+        {
+          "name": "Idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:83"
+        },
+        {
+          "name": "Base",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:84"
+        },
+        {
+          "name": "Darkness",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:85"
+        },
+        {
+          "name": "Darkness Beams",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:88"
+        },
+        {
+          "name": "Darkness Stars",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:89"
+        },
+        {
+          "name": "Ice",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:96"
+        },
+        {
+          "name": "Last",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:97"
+        },
+        {
+          "name": "Gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:98"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:319"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:64"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:65"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:70"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:71"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:74"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:77"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:78"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:86"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:87"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 10000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:90"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 10000,
+            "coolDownOffset": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:91"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 10000,
+            "coolDownOffset": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:92"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:319",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:60",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:64",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:65",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:71",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:74",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:77",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:78",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:80",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:82",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:83",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:84",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:85",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:86",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:87",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:88",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:89",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:90",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:91",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:92",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:93",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:96",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:97",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:98"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "positional": [
+              "Limon the Sprite God",
+              40,
+              "Gone"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:82",
+          "targetState": null,
+          "type": "EntityNotExistsTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              600,
+              "Darkness Beams"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:93",
+          "targetState": null,
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0454",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:60"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 3000,
+            "coolDownOffset": "at",
+            "fixedAngle": "sideA",
+            "positional": [
+              0
+            ],
+            "projectileIndex": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:64"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 3000,
+            "coolDownOffset": "at",
+            "fixedAngle": "sideB",
+            "positional": [
+              0
+            ],
+            "projectileIndex": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:65"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 600,
+            "coolDownOffset": "at",
+            "fixedAngle": "sideA",
+            "positional": [
+              0
+            ],
+            "projectileIndex": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:70"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 600,
+            "coolDownOffset": "at",
+            "fixedAngle": "sideB",
+            "positional": [
+              0
+            ],
+            "projectileIndex": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:71"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 3000,
+            "coolDownOffset": "at",
+            "fixedAngle": "diagonal",
+            "positional": [
+              0
+            ],
+            "projectileIndex": 1
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:74"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 200,
+            "fixedAngle": "sideA",
+            "positional": [
+              0
+            ],
+            "projectileIndex": "iceBeam"
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:77"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 200,
+            "fixedAngle": "sideB",
+            "positional": [
+              0
+            ],
+            "projectileIndex": "iceBeam"
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:78"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 200,
+            "fixedAngle": "sideA",
+            "positional": [
+              0
+            ],
+            "projectileIndex": "darkBeam"
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:86"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 200,
+            "fixedAngle": "sideB",
+            "positional": [
+              0
+            ],
+            "projectileIndex": "darkBeam"
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:87"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 10000,
+            "fixedAngle": "diagonal",
+            "positional": [
+              0,
+              5,
+              15
+            ]
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:90"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 10000,
+            "coolDownOffset": 200,
+            "fixedAngle": "diagonal",
+            "positional": [
+              0,
+              6,
+              15
+            ]
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:91"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 10000,
+            "coolDownOffset": 400,
+            "fixedAngle": "diagonal",
+            "positional": [
+              0,
+              5,
+              15
+            ]
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:92"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "positional": [
+              2
+            ]
+          },
+          "behavior": "IceWall",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:80"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2
+            ]
+          },
+          "behavior": "IceWall",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:80"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Limon Element 3",
+      "phases": [
+        {
+          "name": "Idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:83"
+        },
+        {
+          "name": "Base",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:84"
+        },
+        {
+          "name": "Darkness",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:85"
+        },
+        {
+          "name": "Darkness Beams",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:88"
+        },
+        {
+          "name": "Darkness Stars",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:89"
+        },
+        {
+          "name": "Ice",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:96"
+        },
+        {
+          "name": "Last",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:97"
+        },
+        {
+          "name": "Gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:98"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:320"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:64"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:65"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:70"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:71"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:74"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:77"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:78"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:86"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:87"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 10000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:90"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 10000,
+            "coolDownOffset": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:91"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 10000,
+            "coolDownOffset": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:92"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:320",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:60",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:64",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:65",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:71",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:74",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:77",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:78",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:80",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:82",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:83",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:84",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:85",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:86",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:87",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:88",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:89",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:90",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:91",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:92",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:93",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:96",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:97",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:98"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "positional": [
+              "Limon the Sprite God",
+              40,
+              "Gone"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:82",
+          "targetState": null,
+          "type": "EntityNotExistsTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              600,
+              "Darkness Beams"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:93",
+          "targetState": null,
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0454",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:60"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 3000,
+            "coolDownOffset": "at",
+            "fixedAngle": "sideA",
+            "positional": [
+              0
+            ],
+            "projectileIndex": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:64"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 3000,
+            "coolDownOffset": "at",
+            "fixedAngle": "sideB",
+            "positional": [
+              0
+            ],
+            "projectileIndex": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:65"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 600,
+            "coolDownOffset": "at",
+            "fixedAngle": "sideA",
+            "positional": [
+              0
+            ],
+            "projectileIndex": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:70"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 600,
+            "coolDownOffset": "at",
+            "fixedAngle": "sideB",
+            "positional": [
+              0
+            ],
+            "projectileIndex": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:71"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 3000,
+            "coolDownOffset": "at",
+            "fixedAngle": "diagonal",
+            "positional": [
+              0
+            ],
+            "projectileIndex": 1
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:74"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 200,
+            "fixedAngle": "sideA",
+            "positional": [
+              0
+            ],
+            "projectileIndex": "iceBeam"
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:77"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 200,
+            "fixedAngle": "sideB",
+            "positional": [
+              0
+            ],
+            "projectileIndex": "iceBeam"
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:78"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 200,
+            "fixedAngle": "sideA",
+            "positional": [
+              0
+            ],
+            "projectileIndex": "darkBeam"
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:86"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 200,
+            "fixedAngle": "sideB",
+            "positional": [
+              0
+            ],
+            "projectileIndex": "darkBeam"
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:87"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 10000,
+            "fixedAngle": "diagonal",
+            "positional": [
+              0,
+              5,
+              15
+            ]
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:90"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 10000,
+            "coolDownOffset": 200,
+            "fixedAngle": "diagonal",
+            "positional": [
+              0,
+              6,
+              15
+            ]
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:91"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 10000,
+            "coolDownOffset": 400,
+            "fixedAngle": "diagonal",
+            "positional": [
+              0,
+              5,
+              15
+            ]
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:92"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "positional": [
+              2
+            ]
+          },
+          "behavior": "IceWall",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:80"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2
+            ]
+          },
+          "behavior": "IceWall",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:80"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Limon Element 4",
+      "phases": [
+        {
+          "name": "Idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:83"
+        },
+        {
+          "name": "Base",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:84"
+        },
+        {
+          "name": "Darkness",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:85"
+        },
+        {
+          "name": "Darkness Beams",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:88"
+        },
+        {
+          "name": "Darkness Stars",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:89"
+        },
+        {
+          "name": "Ice",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:96"
+        },
+        {
+          "name": "Last",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:97"
+        },
+        {
+          "name": "Gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:98"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:321"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:64"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:65"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:70"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:71"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:74"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:77"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:78"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:86"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:87"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 10000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:90"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 10000,
+            "coolDownOffset": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:91"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 10000,
+            "coolDownOffset": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:92"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:321",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:60",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:64",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:65",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:71",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:74",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:77",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:78",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:80",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:82",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:83",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:84",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:85",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:86",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:87",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:88",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:89",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:90",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:91",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:92",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:93",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:96",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:97",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:98"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "positional": [
+              "Limon the Sprite God",
+              40,
+              "Gone"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:82",
+          "targetState": null,
+          "type": "EntityNotExistsTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              600,
+              "Darkness Beams"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:93",
+          "targetState": null,
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0454",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:60"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "LimonDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:210"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "Sprite Square White"
+            ]
+          },
+          "behavior": "ArenaFloor",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:44"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "Sprite Square White"
+            ]
+          },
+          "behavior": "ArenaFloor",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:44"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "colour"
+            ]
+          },
+          "behavior": "ArenaFloor",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "colour"
+            ]
+          },
+          "behavior": "ArenaFloor",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "Sprite Square White"
+            ]
+          },
+          "behavior": "ArenaFloor",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:46"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "Sprite Square White"
+            ]
+          },
+          "behavior": "ArenaFloor",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:46"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "floor"
+            ]
+          },
+          "behavior": "ArenaFloor",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:49"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "floor"
+            ]
+          },
+          "behavior": "ArenaFloor",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:49"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "elements"
+            ]
+          },
+          "behavior": "OrderAllElements",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:35"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "elements"
+            ]
+          },
+          "behavior": "OrderAllElements",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:35"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Limon the Sprite God",
+      "phases": [
+        {
+          "name": "Asleep",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:211"
+        },
+        {
+          "name": "Wake",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:215"
+        },
+        {
+          "name": "Wake 0",
+          "parentState": "Wake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:218"
+        },
+        {
+          "name": "Wake 1",
+          "parentState": "Wake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:219"
+        },
+        {
+          "name": "Phase 1",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:221"
+        },
+        {
+          "name": "Pick form",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:255"
+        },
+        {
+          "name": "Darkness",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:258"
+        },
+        {
+          "name": "Ice",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:267"
+        },
+        {
+          "name": "Last",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:276"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:208"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.25
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:216"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:208",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:210",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:211",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:213",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:215",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:216",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:218",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:219",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:221",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:255",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:258",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:267",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:276",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:29",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:32",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:35",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:44",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:45",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:46",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:49",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:50",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:52"
+      ],
+      "spawns": [
+        {
+          "arguments": {},
+          "behavior": "LimonDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:210"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 12,
+            "inGrace": false,
+            "targetState": "Wake"
+          },
+          "fromState": "Asleep",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:213",
+          "targetState": "Wake",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Wake 1",
+            "time": 1000
+          },
+          "fromState": "Wake 0",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:218",
+          "targetState": "Wake 1",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetStates": [
+              "To Darkness",
+              "To Ice"
+            ],
+            "time": 0
+          },
+          "fromState": "Pick form",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:255",
+          "targetState": null,
+          "type": "RandomTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              0,
+              "next"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:50",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              200
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:52",
+          "targetState": null,
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0452",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:29"
+        },
+        {
+          "ref": "U0453",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:32"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 1.127927927927928,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:153"
+        }
+      ],
+      "objectId": "Native Craig",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:152"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:152",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:153"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 8
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:148"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "cooldown": 1600,
+            "variance": 400
+          },
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:148"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 1.2900900900900902,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:147"
+        }
+      ],
+      "objectId": "Native Darkness Sprite",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:145"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:148"
+        },
+        {
+          "behavior": "Cooldown",
+          "cycle": {
+            "cooldown": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:148"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:145",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:147",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:148"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 7
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:120"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.7675675675675675,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:119"
+        }
+      ],
+      "objectId": "Native Fire Sprite",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:117"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:120"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:117",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:119",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:120"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 9,
+            "shootAngle": 14
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:186"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "cooldown": 2000,
+            "variance": 600
+          },
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:186"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "coolDown": 2800,
+            "range": 9,
+            "speed": 3.2900900900900907
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:185"
+        }
+      ],
+      "objectId": "Native Greater Darkness Sprite",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:183"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 2800
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:185"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:186"
+        },
+        {
+          "behavior": "Cooldown",
+          "cycle": {
+            "cooldown": 2000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:186"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:183",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:185",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:186"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 0,
+            "coolDown": 400,
+            "count": 5,
+            "gap": 9,
+            "half": 180,
+            "projectile": 0,
+            "radius": 8
+          },
+          "behavior": "ShootArc",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:158"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "angle": 0,
+            "coolDown": 400,
+            "count": 5,
+            "gap": 9,
+            "half": 180,
+            "projectile": 0,
+            "radius": 8
+          },
+          "behavior": "ShootArc",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:158"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "distance": 4,
+            "speed": 0.45225225225225224
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:157"
+        },
+        {
+          "arguments": {
+            "speed": 0.45225225225225224,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:157"
+        }
+      ],
+      "objectId": "Native Greater Fire Sprite",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:155"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootArc",
+          "cycle": {
+            "coolDown": 400,
+            "gap": 9
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:158"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:155",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:157",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:158"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 3200,
+            "coolDownOffset": 0,
+            "count": 10,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 36
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:165"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "coolDown": 3200,
+            "range": 8,
+            "speed": 1.3981981981981981
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:164"
+        }
+      ],
+      "objectId": "Native Greater Ice Sprite",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:162"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 3200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:164"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 3200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:165"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:162",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:164",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:165"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "counts": [
+              1,
+              2,
+              3
+            ],
+            "gaps": [
+              0,
+              12.0,
+              10
+            ],
+            "projectile": 0,
+            "radius": 14
+          },
+          "behavior": "ShootRandomVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:172"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "counts": [
+              1,
+              2,
+              3
+            ],
+            "gaps": [
+              0,
+              12.0,
+              10
+            ],
+            "projectile": 0,
+            "radius": 14
+          },
+          "behavior": "ShootRandomVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:172"
+        },
+        {
+          "arguments": {
+            "cooldown": 800,
+            "variance": 200
+          },
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:172"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "distance": 6,
+            "speed": 0.22702702702702704
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:171"
+        },
+        {
+          "arguments": {
+            "speed": 0.22702702702702704,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:171"
+        }
+      ],
+      "objectId": "Native Greater Magic Sprite",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:169"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Cooldown",
+          "cycle": {
+            "cooldown": 800
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:172"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:169",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:171",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:172"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:179"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "radius": 4,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 1.218018018018018,
+            "speedVariance": null,
+            "target": null
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:178"
+        },
+        {
+          "arguments": {
+            "speed": 0.40720720720720716,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:178"
+        }
+      ],
+      "objectId": "Native Greater Nature Sprite",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:176"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:179"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:176",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:178",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:179"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:127"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:126"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.27207207207207207
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:126"
+        },
+        {
+          "arguments": {
+            "speed": 0.27207207207207207,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:126"
+        }
+      ],
+      "objectId": "Native Ice Sprite",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:124"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:127"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:124",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:126",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:127"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 14,
+            "shootAngle": 7
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:134"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 1.218018018018018,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:133"
+        }
+      ],
+      "objectId": "Native Magic Sprite",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:131"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:134"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:131",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:133",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:134"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:141"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "radius": 3,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.5873873873873874,
+            "speedVariance": null,
+            "target": null
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:140"
+        },
+        {
+          "arguments": {
+            "speed": 0.28108108108108104,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:140"
+        }
+      ],
+      "objectId": "Native Nature Sprite",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:138"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:141"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:138",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:140",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:141"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "positional": [
+              0.5,
+              "Changed"
+            ]
+          },
+          "behavior": "HpFloor",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:98"
+        },
+        {
+          "arguments": {
+            "positional": [
+              0.5,
+              "Changed"
+            ]
+          },
+          "behavior": "HpFloor",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:98"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "f"
+            ]
+          },
+          "behavior": "SpriteChange",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:94"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "f"
+            ]
+          },
+          "behavior": "SpriteChange",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:94"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "f"
+            ]
+          },
+          "behavior": "SpriteSecondForm",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:94"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "f"
+            ]
+          },
+          "behavior": "SpriteSecondForm",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:94"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2
+            ]
+          },
+          "behavior": "Tps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:97"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2
+            ]
+          },
+          "behavior": "Tps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:97"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2
+            ]
+          },
+          "behavior": "Tps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:97"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2
+            ]
+          },
+          "behavior": "Tps",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:97"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "f"
+            ]
+          },
+          "behavior": "SpriteForm",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:101"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "f"
+            ]
+          },
+          "behavior": "SpriteForm",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:101"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:97"
+        }
+      ],
+      "objectId": "Native Sprite God",
+      "phases": [
+        {
+          "name": "Pick",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:99"
+        },
+        {
+          "name": "Changed",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:102"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:116"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:101",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:102",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:116",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:92",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:94",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:97",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:98",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:99"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "positional": [
+              2
+            ]
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:97"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "positional": [
+              0,
+              "SpriteForms"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:99",
+          "targetState": null,
+          "type": "RandomTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0004",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:92"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "SpritePortalSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:201"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Sprite Portal Active",
+      "phases": [
+        {
+          "name": "Spawn",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:201"
+        },
+        {
+          "name": "Next",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:202"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:199"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:199",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:201",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:202"
+      ],
+      "spawns": [
+        {
+          "arguments": {},
+          "behavior": "SpritePortalSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:201"
+        },
+        {
+          "arguments": {
+            "target": "Sprite Portal Close"
+          },
+          "behavior": "Transform",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:202"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Next",
+            "time": 1600
+          },
+          "fromState": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:201",
+          "targetState": "Next",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Sprite Portal Close",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:205"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:205"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Sprite Portal Generator",
+      "phases": [
+        {
+          "name": "Wait",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:192"
+        },
+        {
+          "name": "Open",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:193"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:190"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:190",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:192",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:193"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "target": "Sprite Portal Summon"
+          },
+          "behavior": "Transform",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:193"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 12,
+            "inGrace": false,
+            "targetState": "Open"
+          },
+          "fromState": "Wait",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:192",
+          "targetState": "Open",
+          "type": "PlayerWithinTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Sprite Portal Summon",
+      "phases": [
+        {
+          "name": "Summon",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:197"
+        },
+        {
+          "name": "Next",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:197"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:196"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:196",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:197"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "target": "Sprite Portal Active"
+          },
+          "behavior": "Transform",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:197"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Next",
+            "time": 1600
+          },
+          "fromState": "Summon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:197",
+          "targetState": "Next",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    }
+  ],
+  "schema": "exalted-sanctum-behavior-v1",
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:101",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:102",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:116",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:92",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:94",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:97",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:98",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:99",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:117",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:119",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:120",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:124",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:126",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:127",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:131",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:133",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:134",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:138",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:140",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:145",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:147",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:148",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:152",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:153",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:155",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:157",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:158",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:162",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:164",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:165",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:169",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:171",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:172",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:176",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:178",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:179",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:183",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:185",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:186",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:190",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:192",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:193",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:196",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:197",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:199",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:201",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:202",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:205",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:208",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:210",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:211",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:213",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:215",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:216",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:218",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:219",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:221",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:255",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:258",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:267",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:276",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:29",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:318",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:319",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:32",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:320",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:321",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:35",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:44",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:45",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:46",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:49",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:50",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:52",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:60",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:64",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:65",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:70",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:71",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:74",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:77",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:78",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:80",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:82",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:83",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:84",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:85",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:86",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:87",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:88",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:89",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:90",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:91",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:92",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:93",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:96",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:97",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:98"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
+  "world": "sprite-world"
+}

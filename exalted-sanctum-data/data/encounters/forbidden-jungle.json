@@ -1,0 +1,72 @@
+{
+  "behaviorFile": "behaviors/forbidden-jungle.json",
+  "bosses": [
+    "Mixcoatl the Masked God"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/ForbiddenJungleMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [],
+  "minions": [
+    "Basilisk",
+    "Basilisk Baby",
+    "Great Coil Snake",
+    "Great Snake Egg",
+    "Great Temple Snake",
+    "Jungle Fire",
+    "Jungle Totem",
+    "Mask Hunter",
+    "Mask Shaman",
+    "Mask Warrior",
+    "Totem Spirit"
+  ],
+  "primaryEnemies": [
+    "Boss Totem"
+  ],
+  "projectiles": [
+    "Basilisk Baby#0",
+    "Basilisk#0",
+    "Basilisk#1",
+    "Basilisk#2",
+    "Basilisk#3",
+    "Boss Totem#0",
+    "Great Coil Snake#0",
+    "Great Coil Snake#1",
+    "Great Temple Snake#0",
+    "Great Temple Snake#1",
+    "Jungle Fire#0",
+    "Jungle Fire#1",
+    "Jungle Totem#0",
+    "Mask Hunter#0",
+    "Mask Shaman#0",
+    "Mask Warrior#0",
+    "Mixcoatl the Masked God#0",
+    "Mixcoatl the Masked God#1",
+    "Mixcoatl the Masked God#2",
+    "Totem Spirit#0"
+  ],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/ForbiddenJungle.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/ForbiddenJungle.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/ForbiddenJungleMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/ForbiddenJunglePrefabs.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
+  "world": "forbidden-jungle",
+  "worldClass": "ForbiddenJungle",
+  "worldClasses": [
+    "ForbiddenJungle",
+    "ForbiddenJungleMapGenerator",
+    "ForbiddenJunglePrefabs"
+  ]
+}

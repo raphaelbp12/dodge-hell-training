@@ -1,0 +1,199 @@
+{
+  "behaviorFile": "behaviors/marble-colossus.json",
+  "bosses": [
+    "LH Marble Colossus",
+    "LH Marble Defender"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "arena": {
+        "height": 35,
+        "shape": "rect",
+        "tiles": [
+          [
+            157,
+            150
+          ],
+          [
+            218,
+            184
+          ]
+        ],
+        "unit": "tiles",
+        "width": 62
+      },
+      "dimensions": {
+        "height": 192,
+        "unit": "tiles",
+        "width": 224
+      },
+      "embeddedGrid": {
+        "height": 35,
+        "source": "extract/source-text/server/wServer/realm/worlds/MarbleColossusRoom.cs.txt",
+        "wallChar": "#",
+        "wallResolution": "LH Main Wall if present in runtime data, else Grey Wall",
+        "wallTiles": 209,
+        "width": 62,
+        "x0": 157,
+        "y0": 150
+      },
+      "groundRegions": [
+        {
+          "ground": "LH Gem Tile",
+          "tiles": 4
+        },
+        {
+          "ground": "LH Hall Tile",
+          "tiles": 63
+        },
+        {
+          "ground": "LH Main Tile",
+          "tiles": 1332
+        },
+        {
+          "ground": "LH Main Tile B",
+          "tiles": 15
+        },
+        {
+          "ground": "LH Main Tile BL",
+          "tiles": 1
+        },
+        {
+          "ground": "LH Main Tile Bloody",
+          "tiles": 36
+        },
+        {
+          "ground": "LH Main Tile L",
+          "tiles": 15
+        },
+        {
+          "ground": "LH Main Tile U",
+          "tiles": 15
+        },
+        {
+          "ground": "LH Main Tile UL",
+          "tiles": 1
+        }
+      ],
+      "hazards": [],
+      "kind": "boss",
+      "layoutKind": "fixed",
+      "objectPlacements": [],
+      "portalPlacements": [],
+      "regions": [],
+      "sourceFiles": [
+        "extract/source-text/server/wServer/realm/worlds/MarbleColossusRoom.cs.txt"
+      ],
+      "spawnPoints": [
+        {
+          "condition": "withDefender",
+          "tile": [
+            162,
+            167
+          ]
+        },
+        {
+          "condition": "withoutDefender",
+          "tile": [
+            187,
+            167
+          ]
+        }
+      ],
+      "spawnTiles": [
+        [
+          162,
+          167
+        ],
+        [
+          187,
+          167
+        ]
+      ],
+      "units": {
+        "angles": "degrees",
+        "positions": "tiles"
+      },
+      "worldClass": "MarbleColossusRoom"
+    }
+  ],
+  "helpers": [],
+  "minions": [],
+  "primaryEnemies": [
+    "LH Colossus Pillar",
+    "LH Colossus Rock 1",
+    "LH Colossus Rock 10",
+    "LH Colossus Rock 11",
+    "LH Colossus Rock 12",
+    "LH Colossus Rock 13",
+    "LH Colossus Rock 14",
+    "LH Colossus Rock 2",
+    "LH Colossus Rock 3",
+    "LH Colossus Rock 4",
+    "LH Colossus Rock 5",
+    "LH Colossus Rock 6",
+    "LH Colossus Rock 7",
+    "LH Colossus Rock 8",
+    "LH Colossus Rock 9",
+    "LH Marble Core 1",
+    "LH Marble Core 2",
+    "LH Marble Core 3",
+    "LH Marble Core 4",
+    "LH Marble Core 5",
+    "LH Marble Core 6",
+    "LH Marble Core 7",
+    "LH Marble Core 8"
+  ],
+  "projectiles": [],
+  "scriptedPlacements": [
+    {
+      "objectId": "LH Marble Colossus",
+      "source": "extract/source-text/server/wServer/realm/worlds/MarbleColossusRoom.cs.txt:110",
+      "table": "add",
+      "units": "world-units",
+      "x": 200.5,
+      "y": 167.5
+    },
+    {
+      "objectId": "LH Marble Defender",
+      "source": "extract/source-text/server/wServer/realm/worlds/MarbleColossusRoom.cs.txt:107",
+      "table": "add",
+      "units": "world-units",
+      "x": 175.5,
+      "y": 167.5
+    },
+    {
+      "objectId": "LH Marble Defender S",
+      "source": "extract/source-text/server/wServer/realm/worlds/MarbleColossusRoom.cs.txt:105",
+      "table": "add",
+      "units": "world-units",
+      "x": 159.5,
+      "y": 159.5
+    },
+    {
+      "objectId": "LH Marble Defender S",
+      "source": "extract/source-text/server/wServer/realm/worlds/MarbleColossusRoom.cs.txt:106",
+      "table": "add",
+      "units": "world-units",
+      "x": 159.5,
+      "y": 175.5
+    }
+  ],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/LostHalls.cs.txt",
+    "extract/source-text/server/wServer/logic/behaviors/MarbleColossus.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/MarbleColossusRoom.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
+  "world": "marble-colossus",
+  "worldClass": "MarbleColossusRoom",
+  "worldClasses": [
+    "MarbleColossusRoom"
+  ]
+}

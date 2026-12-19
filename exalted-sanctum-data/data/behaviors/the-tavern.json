@@ -1,0 +1,4971 @@
+{
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "firstMs": 0,
+            "loop": true,
+            "loopMs": 400
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:270"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 4,
+            "gap": 25,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 400,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 3,
+            "gap": 25,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 400,
+            "loop": true,
+            "loopMs": 1200
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:271"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Centre",
+            "angle": 135,
+            "count": 4,
+            "gap": 90,
+            "id": 2,
+            "jitter": 0,
+            "turn": 45
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 1200,
+            "aim": "TavernAim.Centre",
+            "angle": 135,
+            "count": 4,
+            "gap": 90,
+            "id": 2,
+            "jitter": 0,
+            "turn": 45
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 2400,
+            "loop": true,
+            "loopMs": 400
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:278"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Fixed",
+            "angle": 315,
+            "count": 4,
+            "gap": 90,
+            "id": 1,
+            "jitter": 0,
+            "turn": 45
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 400,
+            "aim": "TavernAim.Fixed",
+            "angle": 292.5,
+            "count": 8,
+            "gap": 45,
+            "id": 1,
+            "jitter": 0,
+            "turn": 22.5
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 400,
+            "aim": "TavernAim.Fixed",
+            "angle": 285,
+            "count": 6,
+            "gap": 60,
+            "id": 1,
+            "jitter": 0,
+            "turn": 15
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 400,
+            "aim": "TavernAim.Fixed",
+            "angle": 288,
+            "count": 10,
+            "gap": 36,
+            "id": 1,
+            "jitter": 0,
+            "turn": 18
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 2400
+          },
+          "behavior": "TavernBossBombs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:283"
+        },
+        {
+          "arguments": {
+            "firstMs": 2800,
+            "loop": true,
+            "loopMs": 400
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:293"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 2,
+            "gap": 30,
+            "id": 4,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 400,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 4,
+            "gap": 25,
+            "id": 5,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 3400,
+            "loop": true,
+            "loopMs": 1000
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:294"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 6,
+            "gap": 60,
+            "id": 4,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 1000,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 6,
+            "gap": 60,
+            "id": 5,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "HeroicHealthScale.DungeonBossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:252"
+        },
+        {
+          "arguments": {},
+          "behavior": "TavernDieAtOne",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:253"
+        },
+        {
+          "arguments": {},
+          "behavior": "TavernBossDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:254"
+        },
+        {
+          "arguments": {
+            "ms": 6000
+          },
+          "behavior": "TavernInvulnerable",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:256"
+        },
+        {
+          "arguments": {
+            "redactedDialogueFields": [
+              "text"
+            ],
+            "text": null
+          },
+          "behavior": "TavernSay",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:260"
+        },
+        {
+          "arguments": {
+            "colour": 4294952448,
+            "dist": 8,
+            "duration": 0.8,
+            "inward": false
+          },
+          "behavior": "TavernCrossThrow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:261"
+        },
+        {
+          "arguments": {
+            "name": "Tavern Beer Barrel E",
+            "offsets": [
+              800,
+              0,
+              8,
+              0
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:262"
+        },
+        {
+          "arguments": {
+            "name": "Tavern Beer Barrel W",
+            "offsets": [
+              800,
+              0,
+              -8,
+              0
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:263"
+        },
+        {
+          "arguments": {
+            "name": "Tavern Beer Barrel S",
+            "offsets": [
+              800,
+              0,
+              0,
+              8
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:264"
+        },
+        {
+          "arguments": {
+            "name": "Tavern Beer Barrel N",
+            "offsets": [
+              800,
+              0,
+              0,
+              -8
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:265"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "clockwise": false,
+            "radius": 6.5,
+            "rampTps": 5,
+            "startAngle": null,
+            "tilesPerSec": 5
+          },
+          "behavior": "TavernCircle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:269"
+        },
+        {
+          "arguments": {
+            "firstMs": 0,
+            "loop": true,
+            "loopMs": 400
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:270"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 4,
+            "gap": 25,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 400,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 3,
+            "gap": 25,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 400,
+            "loop": true,
+            "loopMs": 1200
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:271"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Centre",
+            "angle": 135,
+            "count": 4,
+            "gap": 90,
+            "id": 2,
+            "jitter": 0,
+            "turn": 45
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 1200,
+            "aim": "TavernAim.Centre",
+            "angle": 135,
+            "count": 4,
+            "gap": 90,
+            "id": 2,
+            "jitter": 0,
+            "turn": 45
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "redactedDialogueFields": [
+              "text"
+            ],
+            "text": null
+          },
+          "behavior": "TavernSay",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:276"
+        },
+        {
+          "arguments": {
+            "ms": 5000
+          },
+          "behavior": "TavernInvulnerable",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:277"
+        },
+        {
+          "arguments": {
+            "firstMs": 2400,
+            "loop": true,
+            "loopMs": 400
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:278"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Fixed",
+            "angle": 315,
+            "count": 4,
+            "gap": 90,
+            "id": 1,
+            "jitter": 0,
+            "turn": 45
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 400,
+            "aim": "TavernAim.Fixed",
+            "angle": 292.5,
+            "count": 8,
+            "gap": 45,
+            "id": 1,
+            "jitter": 0,
+            "turn": 22.5
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 400,
+            "aim": "TavernAim.Fixed",
+            "angle": 285,
+            "count": 6,
+            "gap": 60,
+            "id": 1,
+            "jitter": 0,
+            "turn": 15
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 400,
+            "aim": "TavernAim.Fixed",
+            "angle": 288,
+            "count": 10,
+            "gap": 36,
+            "id": 1,
+            "jitter": 0,
+            "turn": 18
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 2400
+          },
+          "behavior": "TavernBossBombs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:283"
+        },
+        {
+          "arguments": {
+            "dx": 0,
+            "dy": 0,
+            "tilesPerSec": 4
+          },
+          "behavior": "TavernWalk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:286"
+        },
+        {
+          "arguments": {
+            "redactedDialogueFields": [
+              "text"
+            ],
+            "text": null
+          },
+          "behavior": "TavernSay",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:289"
+        },
+        {
+          "arguments": {
+            "ms": 5000
+          },
+          "behavior": "TavernInvulnerable",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:290"
+        },
+        {
+          "arguments": {
+            "objectType": 17702,
+            "seconds": 1.4
+          },
+          "behavior": "TavernThrowPicture",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:291"
+        },
+        {
+          "arguments": {
+            "name": "Tavern Beer Barrel C",
+            "offsets": [
+              1400,
+              0,
+              0,
+              0
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:292"
+        },
+        {
+          "arguments": {
+            "firstMs": 2800,
+            "loop": true,
+            "loopMs": 400
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:293"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 2,
+            "gap": 30,
+            "id": 4,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 400,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 4,
+            "gap": 25,
+            "id": 5,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 3400,
+            "loop": true,
+            "loopMs": 1000
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:294"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 6,
+            "gap": 60,
+            "id": 4,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 1000,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 6,
+            "gap": 60,
+            "id": 5,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {},
+          "behavior": "TavernDash",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:295"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Barkeep Boss",
+      "phases": [
+        {
+          "name": "land",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:255"
+        },
+        {
+          "name": "welcome",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:259"
+        },
+        {
+          "name": "lap",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:268"
+        },
+        {
+          "name": "selection",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:275"
+        },
+        {
+          "name": "pause",
+          "parentState": "selection",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:285"
+        },
+        {
+          "name": "walk",
+          "parentState": "selection",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:286"
+        },
+        {
+          "name": "topshelf",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:288"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:250"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TavernInvulnerable",
+          "cycle": {
+            "ms": 6000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:256"
+        },
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 0,
+            "loopMs": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:270"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 25
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 400,
+            "gap": 25
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 400,
+            "loopMs": 1200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:271"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 90
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 1200,
+            "gap": 90
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernInvulnerable",
+          "cycle": {
+            "ms": 5000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:277"
+        },
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 2400,
+            "loopMs": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:278"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 90
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 400,
+            "gap": 45
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 400,
+            "gap": 60
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 400,
+            "gap": 36
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernBossBombs",
+          "cycle": {
+            "firstMs": 2400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:283"
+        },
+        {
+          "behavior": "TavernInvulnerable",
+          "cycle": {
+            "ms": 5000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:290"
+        },
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 2800,
+            "loopMs": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:293"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 30
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 400,
+            "gap": 25
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 3400,
+            "loopMs": 1000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:294"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 60
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 1000,
+            "gap": 60
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:250",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:252",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:253",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:254",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:255",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:256",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:257",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:259",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:260",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:261",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:262",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:263",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:264",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:265",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:266",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:268",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:269",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:270",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:271",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:273",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:275",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:276",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:277",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:278",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:283",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:284",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:285",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:286",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:288",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:289",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:290",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:291",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:292",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:293",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:294",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:295"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "name": "Tavern Beer Barrel E",
+            "offsets": [
+              800,
+              0,
+              8,
+              0
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:262"
+        },
+        {
+          "arguments": {
+            "name": "Tavern Beer Barrel W",
+            "offsets": [
+              800,
+              0,
+              -8,
+              0
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:263"
+        },
+        {
+          "arguments": {
+            "name": "Tavern Beer Barrel S",
+            "offsets": [
+              800,
+              0,
+              0,
+              8
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:264"
+        },
+        {
+          "arguments": {
+            "name": "Tavern Beer Barrel N",
+            "offsets": [
+              800,
+              0,
+              0,
+              -8
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:265"
+        },
+        {
+          "arguments": {
+            "name": "Tavern Beer Barrel C",
+            "offsets": [
+              1400,
+              0,
+              0,
+              0
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:292"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "welcome",
+            "time": 3000
+          },
+          "fromState": "land",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:257",
+          "targetState": "welcome",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "lap",
+            "time": 1400
+          },
+          "fromState": "welcome",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:266",
+          "targetState": "lap",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "selection",
+            "threshold": 0.7
+          },
+          "fromState": "lap",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:273",
+          "targetState": "selection",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "topshelf",
+            "threshold": 0.35
+          },
+          "fromState": "selection",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:284",
+          "targetState": "topshelf",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "walk",
+            "time": 200
+          },
+          "fromState": "pause",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:285",
+          "targetState": "walk",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "firstMs": 2000,
+            "periodMs": 4200
+          },
+          "behavior": "TavernBarrel",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:328"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Beer Barrel C",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:328"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TavernBarrel",
+          "cycle": {
+            "firstMs": 2000,
+            "periodMs": 4200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:328"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:328"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "firstMs": 6000,
+            "periodMs": 9000
+          },
+          "behavior": "TavernBarrel",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:326"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Beer Barrel E",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:326"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TavernBarrel",
+          "cycle": {
+            "firstMs": 6000,
+            "periodMs": 9000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:326"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:326"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "firstMs": 2000,
+            "periodMs": 9000
+          },
+          "behavior": "TavernBarrel",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:324"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Beer Barrel N",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:324"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TavernBarrel",
+          "cycle": {
+            "firstMs": 2000,
+            "periodMs": 9000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:324"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:324"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "firstMs": 4000,
+            "periodMs": 9000
+          },
+          "behavior": "TavernBarrel",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:325"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Beer Barrel S",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:325"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TavernBarrel",
+          "cycle": {
+            "firstMs": 4000,
+            "periodMs": 9000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:325"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:325"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "firstMs": 8000,
+            "periodMs": 9000
+          },
+          "behavior": "TavernBarrel",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:327"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Beer Barrel W",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:327"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TavernBarrel",
+          "cycle": {
+            "firstMs": 8000,
+            "periodMs": 9000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:327"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:327"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "delayMs": 0
+          },
+          "behavior": "TavernBoneSpike",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:102"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Bone Spike 1s",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:102"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TavernBoneSpike",
+          "cycle": {
+            "delayMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:102"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:102"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "delayMs": 2000
+          },
+          "behavior": "TavernBoneSpike",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:103"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Bone Spike 2s",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:103"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TavernBoneSpike",
+          "cycle": {
+            "delayMs": 2000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:103"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:103"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "delayMs": 4000
+          },
+          "behavior": "TavernBoneSpike",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:104"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Bone Spike 3s",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:104"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TavernBoneSpike",
+          "cycle": {
+            "delayMs": 4000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:104"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:104"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "firstMs": 800,
+            "loop": true,
+            "loopMs": 600
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:177"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Polar",
+            "angle": -90,
+            "count": 4,
+            "gap": 60,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 800,
+            "loop": true,
+            "loopMs": 400
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:182"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 5,
+            "gap": 40,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 400,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 4,
+            "gap": 40,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 1200,
+            "loop": true,
+            "loopMs": 1000
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:183"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.PlayerFirst",
+            "angle": 90,
+            "count": 4,
+            "gap": 90,
+            "id": 2,
+            "jitter": 0,
+            "turn": 45
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "HeroicHealthScale.DungeonBossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:166"
+        },
+        {
+          "arguments": {},
+          "behavior": "TavernDieAtOne",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:167"
+        },
+        {
+          "arguments": {
+            "dx": 3,
+            "dy": 0,
+            "tilesPerSec": 5
+          },
+          "behavior": "TavernWalk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:170"
+        },
+        {
+          "arguments": {
+            "ms": 4000
+          },
+          "behavior": "TavernInvulnerable",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:174"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "clockwise": false,
+            "radius": 3,
+            "rampTps": 6,
+            "startAngle": null,
+            "tilesPerSec": 6
+          },
+          "behavior": "TavernCircle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:176"
+        },
+        {
+          "arguments": {
+            "firstMs": 800,
+            "loop": true,
+            "loopMs": 600
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:177"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Polar",
+            "angle": -90,
+            "count": 4,
+            "gap": 60,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "stop": 2,
+            "tilesPerSec": 5
+          },
+          "behavior": "TavernChase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:181"
+        },
+        {
+          "arguments": {
+            "firstMs": 800,
+            "loop": true,
+            "loopMs": 400
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:182"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 5,
+            "gap": 40,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 400,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 4,
+            "gap": 40,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 1200,
+            "loop": true,
+            "loopMs": 1000
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:183"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.PlayerFirst",
+            "angle": 90,
+            "count": 4,
+            "gap": 90,
+            "id": 2,
+            "jitter": 0,
+            "turn": 45
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Demon Brawler Brute",
+      "phases": [
+        {
+          "name": "enter",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:168"
+        },
+        {
+          "name": "orbit",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:173"
+        },
+        {
+          "name": "chase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:180"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:164"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TavernInvulnerable",
+          "cycle": {
+            "ms": 4000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:174"
+        },
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 800,
+            "loopMs": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:177"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 60
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 800,
+            "loopMs": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:182"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 40
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 400,
+            "gap": 40
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 1200,
+            "loopMs": 1000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:183"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 90
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:164",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:166",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:167",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:168",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:170",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:171",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:173",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:174",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:176",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:177",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:178",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:180",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:181",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:182",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:183",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "orbit",
+            "time": 3000
+          },
+          "fromState": "enter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:171",
+          "targetState": "orbit",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "chase",
+            "time": 3600
+          },
+          "fromState": "orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:178",
+          "targetState": "chase",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "firstMs": 800,
+            "loop": true,
+            "loopMs": 800
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:200"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Centre",
+            "angle": 0,
+            "count": 6,
+            "gap": 45,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 800,
+            "aim": "TavernAim.Centre",
+            "angle": 0,
+            "count": 5,
+            "gap": 45,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 800,
+            "periodMs": 2600
+          },
+          "behavior": "TavernMageBomb",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:207"
+        },
+        {
+          "arguments": {
+            "firstMs": 1200,
+            "loop": true,
+            "loopMs": 400
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:208"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Fixed",
+            "angle": 252,
+            "count": 6,
+            "gap": 72,
+            "id": 1,
+            "jitter": 0,
+            "turn": 18
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 1600,
+            "loop": true,
+            "loopMs": 800
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:209"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 6,
+            "gap": 60,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "HeroicHealthScale.DungeonBossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:190"
+        },
+        {
+          "arguments": {},
+          "behavior": "TavernDieAtOne",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:191"
+        },
+        {
+          "arguments": {
+            "dx": -3,
+            "dy": 0,
+            "tilesPerSec": 5
+          },
+          "behavior": "TavernWalk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:194"
+        },
+        {
+          "arguments": {
+            "ms": 4000
+          },
+          "behavior": "TavernInvulnerable",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:198"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "clockwise": true,
+            "radius": 9.5,
+            "rampTps": 3,
+            "startAngle": null,
+            "tilesPerSec": 6
+          },
+          "behavior": "TavernCircle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:199"
+        },
+        {
+          "arguments": {
+            "firstMs": 800,
+            "loop": true,
+            "loopMs": 800
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:200"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Centre",
+            "angle": 0,
+            "count": 6,
+            "gap": 45,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 800,
+            "aim": "TavernAim.Centre",
+            "angle": 0,
+            "count": 5,
+            "gap": 45,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 800,
+            "periodMs": 2600
+          },
+          "behavior": "TavernMageBomb",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:207"
+        },
+        {
+          "arguments": {
+            "firstMs": 1200,
+            "loop": true,
+            "loopMs": 400
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:208"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Fixed",
+            "angle": 252,
+            "count": 6,
+            "gap": 72,
+            "id": 1,
+            "jitter": 0,
+            "turn": 18
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 1600,
+            "loop": true,
+            "loopMs": 800
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:209"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 6,
+            "gap": 60,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "ms": 1000
+          },
+          "behavior": "TavernInvulnerable",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:211"
+        },
+        {
+          "arguments": {
+            "dist": 4,
+            "tilesPerSec": 4
+          },
+          "behavior": "TavernInward",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:212"
+        },
+        {
+          "arguments": {
+            "stop": 0.5,
+            "tilesPerSec": 3
+          },
+          "behavior": "TavernChase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:216"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Demon Brawler Mage",
+      "phases": [
+        {
+          "name": "enter",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:192"
+        },
+        {
+          "name": "orbit",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:197"
+        },
+        {
+          "name": "grief",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:203"
+        },
+        {
+          "name": "rage",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:206"
+        },
+        {
+          "name": "lunge",
+          "parentState": "rage",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:210"
+        },
+        {
+          "name": "follow",
+          "parentState": "rage",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:215"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:188"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TavernInvulnerable",
+          "cycle": {
+            "ms": 4000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:198"
+        },
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 800,
+            "loopMs": 800
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:200"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 45
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 800,
+            "gap": 45
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernMageBomb",
+          "cycle": {
+            "firstMs": 800,
+            "periodMs": 2600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:207"
+        },
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 1200,
+            "loopMs": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:208"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 72
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 1600,
+            "loopMs": 800
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:209"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 60
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernInvulnerable",
+          "cycle": {
+            "ms": 1000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:211"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:188",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:190",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:191",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:192",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:194",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:195",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:197",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:198",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:199",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:200",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:201",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:203",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:204",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:206",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:207",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:208",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:209",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:210",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:211",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:212",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:213",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:215",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:216"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "orbit",
+            "time": 3200
+          },
+          "fromState": "enter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:195",
+          "targetState": "orbit",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "partner": "Tavern Demon Brawler Brute",
+            "targetState": "grief"
+          },
+          "fromState": "orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:201",
+          "targetState": "grief",
+          "type": "TavernPartnerGoneTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rage",
+            "time": 200
+          },
+          "fromState": "grief",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:204",
+          "targetState": "rage",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "follow",
+            "time": 1000
+          },
+          "fromState": "lunge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:213",
+          "targetState": "follow",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Demon Brute Idle",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:31"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:31"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Demon Mage Idle",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:32"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:32"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "firstMs": 1000,
+            "loop": true,
+            "loopMs": 1000
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:245"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Fixed",
+            "angle": 0,
+            "count": 8,
+            "gap": 45,
+            "id": 0,
+            "jitter": 0,
+            "turn": 22.5
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 2000,
+            "loop": true,
+            "loopMs": 2000
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:246"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Fixed",
+            "angle": 45,
+            "count": 4,
+            "gap": 90,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "firstMs": 1000,
+            "loop": true,
+            "loopMs": 1000
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:245"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Fixed",
+            "angle": 0,
+            "count": 8,
+            "gap": 45,
+            "id": 0,
+            "jitter": 0,
+            "turn": 22.5
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 2000,
+            "loop": true,
+            "loopMs": 2000
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:246"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Fixed",
+            "angle": 45,
+            "count": 4,
+            "gap": 90,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Lightning Spike",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:242"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 1000,
+            "loopMs": 1000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:245"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 45
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 2000,
+            "loopMs": 2000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:246"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 90
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:242",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:245",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:246"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "firstMs": 2200,
+            "loop": true,
+            "loopMs": 400
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:141"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 4,
+            "gap": 90,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 400,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 6,
+            "gap": 60,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 400,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 8,
+            "gap": 45,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 400,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 10,
+            "gap": 36,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 400,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 12,
+            "gap": 30,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "HeroicHealthScale.DungeonBossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:130"
+        },
+        {
+          "arguments": {},
+          "behavior": "TavernDieAtOne",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:131"
+        },
+        {
+          "arguments": {
+            "dx": 0,
+            "dy": 0,
+            "tilesPerSec": 5
+          },
+          "behavior": "TavernWalk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:134"
+        },
+        {
+          "arguments": {
+            "ms": 4000
+          },
+          "behavior": "TavernInvulnerable",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:138"
+        },
+        {
+          "arguments": {
+            "name": "Tavern Pirate Cook",
+            "offsets": [
+              0,
+              0,
+              -0.4,
+              -0.2,
+              0.1,
+              -0.1
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:139"
+        },
+        {
+          "arguments": {
+            "name": "Tavern Pirate Sharpshooter",
+            "offsets": [
+              0,
+              0,
+              0,
+              0,
+              0.05,
+              -0.05
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:140"
+        },
+        {
+          "arguments": {
+            "firstMs": 2200,
+            "loop": true,
+            "loopMs": 400
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:141"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 4,
+            "gap": 90,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 400,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 6,
+            "gap": 60,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 400,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 8,
+            "gap": 45,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 400,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 10,
+            "gap": 36,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 400,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 12,
+            "gap": 30,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Pirate Brawler",
+      "phases": [
+        {
+          "name": "enter",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:132"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:137"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:128"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TavernInvulnerable",
+          "cycle": {
+            "ms": 4000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:138"
+        },
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 2200,
+            "loopMs": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:141"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 90
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 400,
+            "gap": 60
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 400,
+            "gap": 45
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 400,
+            "gap": 36
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 400,
+            "gap": 30
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:128",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:130",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:131",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:132",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:134",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:135",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:137",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:138",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:139",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:140",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:141",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "name": "Tavern Pirate Cook",
+            "offsets": [
+              0,
+              0,
+              -0.4,
+              -0.2,
+              0.1,
+              -0.1
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:139"
+        },
+        {
+          "arguments": {
+            "name": "Tavern Pirate Sharpshooter",
+            "offsets": [
+              0,
+              0,
+              0,
+              0,
+              0.05,
+              -0.05
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:140"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dx": 0,
+            "dy": 0,
+            "targetState": "fight"
+          },
+          "fromState": "enter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:135",
+          "targetState": "fight",
+          "type": "TavernAtTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "firstMs": 1000,
+            "loop": true,
+            "loopMs": 1000
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:154"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 1,
+            "gap": 0,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "stop": 1,
+            "tilesPerSec": 4
+          },
+          "behavior": "TavernChase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:153"
+        },
+        {
+          "arguments": {
+            "firstMs": 1000,
+            "loop": true,
+            "loopMs": 1000
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:154"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 1,
+            "gap": 0,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Pirate Cook",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:151"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 1000,
+            "loopMs": 1000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:154"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:151",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:153",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:154",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Pirate Idle",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:29"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:29"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "firstMs": 1000,
+            "loop": true,
+            "loopMs": 1000
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:160"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 1,
+            "gap": 0,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "clockwise": false,
+            "radius": 5,
+            "rampTps": 2.5,
+            "startAngle": null,
+            "tilesPerSec": 3
+          },
+          "behavior": "TavernCircle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:159"
+        },
+        {
+          "arguments": {
+            "firstMs": 1000,
+            "loop": true,
+            "loopMs": 1000
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:160"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 1,
+            "gap": 0,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Pirate Sharpshooter",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:157"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 1000,
+            "loopMs": 1000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:160"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:157",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:159",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:160",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "firstMs": 1000,
+            "loop": true,
+            "loopMs": 600
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:236"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 3,
+            "gap": 15,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 1000,
+            "loop": true,
+            "loopMs": 200
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:237"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 1,
+            "gap": 0,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "HeroicHealthScale.DungeonBossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:225"
+        },
+        {
+          "arguments": {},
+          "behavior": "TavernDieAtOne",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:226"
+        },
+        {
+          "arguments": {
+            "dx": 0,
+            "dy": 0,
+            "tilesPerSec": 5
+          },
+          "behavior": "TavernWalk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:229"
+        },
+        {
+          "arguments": {
+            "ms": 4000
+          },
+          "behavior": "TavernInvulnerable",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:233"
+        },
+        {
+          "arguments": {
+            "name": "Tavern Lightning Spike",
+            "offsets": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:234"
+        },
+        {
+          "arguments": {
+            "stop": 2,
+            "tilesPerSec": 5
+          },
+          "behavior": "TavernChase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:235"
+        },
+        {
+          "arguments": {
+            "firstMs": 1000,
+            "loop": true,
+            "loopMs": 600
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:236"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 3,
+            "gap": 15,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 1000,
+            "loop": true,
+            "loopMs": 200
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:237"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 1,
+            "gap": 0,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Robot Brawler",
+      "phases": [
+        {
+          "name": "enter",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:227"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:232"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:223"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TavernInvulnerable",
+          "cycle": {
+            "ms": 4000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:233"
+        },
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 1000,
+            "loopMs": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:236"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 15
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 1000,
+            "loopMs": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:237"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:223",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:225",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:226",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:227",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:229",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:230",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:232",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:233",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:234",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:235",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:236",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:237"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "name": "Tavern Lightning Spike",
+            "offsets": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:234"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dx": 0,
+            "dy": 0,
+            "targetState": "fight"
+          },
+          "fromState": "enter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:230",
+          "targetState": "fight",
+          "type": "TavernAtTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Robot Idle",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:34"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:34"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "firstMs": 800,
+            "loop": true,
+            "loopMs": 600
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:92"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 1,
+            "gap": 0,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 1,
+            "gap": 0,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 1,
+            "gap": 0,
+            "id": 2,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 1600,
+            "loop": true,
+            "loopMs": 1000
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:94"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 7,
+            "gap": 45,
+            "id": 3,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "HeroicHealthScale.DungeonBossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:82"
+        },
+        {
+          "arguments": {},
+          "behavior": "TavernDieAtOne",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:83"
+        },
+        {
+          "arguments": {
+            "dx": 0,
+            "dy": 0,
+            "tilesPerSec": 5
+          },
+          "behavior": "TavernWalk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:86"
+        },
+        {
+          "arguments": {
+            "ms": 4000
+          },
+          "behavior": "TavernInvulnerable",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:90"
+        },
+        {
+          "arguments": {
+            "stop": 2,
+            "tilesPerSec": 5
+          },
+          "behavior": "TavernChase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:91"
+        },
+        {
+          "arguments": {
+            "firstMs": 800,
+            "loop": true,
+            "loopMs": 600
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:92"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 1,
+            "gap": 0,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 1,
+            "gap": 0,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 1,
+            "gap": 0,
+            "id": 2,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 1600,
+            "loop": true,
+            "loopMs": 1000
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:94"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 7,
+            "gap": 45,
+            "id": 3,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "name": "Tavern Bone Spike 1s",
+            "offsets": [
+              1400,
+              10000,
+              -6,
+              -6,
+              -6,
+              6,
+              -3,
+              0,
+              3,
+              0,
+              6,
+              -6,
+              6,
+              6
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:95"
+        },
+        {
+          "arguments": {
+            "name": "Tavern Bone Spike 2s",
+            "offsets": [
+              1400,
+              10000,
+              -7,
+              -4,
+              -7,
+              4,
+              0,
+              -3,
+              0,
+              3,
+              7,
+              -4,
+              7,
+              4
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:96"
+        },
+        {
+          "arguments": {
+            "name": "Tavern Bone Spike 3s",
+            "offsets": [
+              1400,
+              10000,
+              -2,
+              -2,
+              -2,
+              2,
+              0,
+              -8,
+              0,
+              8,
+              2,
+              -2,
+              2,
+              2
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:97"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Skeleton Brawler",
+      "phases": [
+        {
+          "name": "enter",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:84"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:89"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:80"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TavernInvulnerable",
+          "cycle": {
+            "ms": 4000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:90"
+        },
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 800,
+            "loopMs": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:92"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 1600,
+            "loopMs": 1000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:94"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 45
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:80",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:82",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:83",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:84",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:86",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:87",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:89",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:90",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:91",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:92",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:94",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:95",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:96",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:97"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "name": "Tavern Bone Spike 1s",
+            "offsets": [
+              1400,
+              10000,
+              -6,
+              -6,
+              -6,
+              6,
+              -3,
+              0,
+              3,
+              0,
+              6,
+              -6,
+              6,
+              6
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:95"
+        },
+        {
+          "arguments": {
+            "name": "Tavern Bone Spike 2s",
+            "offsets": [
+              1400,
+              10000,
+              -7,
+              -4,
+              -7,
+              4,
+              0,
+              -3,
+              0,
+              3,
+              7,
+              -4,
+              7,
+              4
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:96"
+        },
+        {
+          "arguments": {
+            "name": "Tavern Bone Spike 3s",
+            "offsets": [
+              1400,
+              10000,
+              -2,
+              -2,
+              -2,
+              2,
+              0,
+              -8,
+              0,
+              8,
+              2,
+              -2,
+              2,
+              2
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:97"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dx": 0,
+            "dy": 0,
+            "targetState": "fight"
+          },
+          "fromState": "enter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:87",
+          "targetState": "fight",
+          "type": "TavernAtTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Skeleton Idle",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:30"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:30"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "firstMs": 0,
+            "loop": true,
+            "loopMs": 400
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:57"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 1,
+            "gap": 0,
+            "id": 2,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 400,
+            "loop": true,
+            "loopMs": 600
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:58"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 2,
+            "gap": 15,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 600,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 4,
+            "gap": 15,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 600,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 6,
+            "gap": 15,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 800,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 3,
+            "gap": 45,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 2,
+            "gap": 200,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 1200,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 3,
+            "gap": 45,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 2,
+            "gap": 200,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 1200,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 3,
+            "gap": 45,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 2,
+            "gap": 200,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "HeroicHealthScale.DungeonBossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:38"
+        },
+        {
+          "arguments": {},
+          "behavior": "TavernDieAtOne",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:39"
+        },
+        {
+          "arguments": {
+            "dx": 0,
+            "dy": 0,
+            "tilesPerSec": 5
+          },
+          "behavior": "TavernWalk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:42"
+        },
+        {
+          "arguments": {
+            "ms": 4200
+          },
+          "behavior": "TavernInvulnerable",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:50"
+        },
+        {
+          "arguments": {
+            "colour": 4294952448,
+            "dist": 8,
+            "duration": 1.6,
+            "inward": true
+          },
+          "behavior": "TavernCrossThrow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:51"
+        },
+        {
+          "arguments": {
+            "name": "Tavern Snake Orbiter",
+            "offsets": [
+              1600,
+              0,
+              8,
+              0,
+              0,
+              8,
+              -8,
+              0,
+              0,
+              -8
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:52"
+        },
+        {
+          "arguments": {
+            "clockwise": false,
+            "radius": 3,
+            "tilesPerSec": 5.25
+          },
+          "behavior": "TavernOrbitPlayer",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:56"
+        },
+        {
+          "arguments": {
+            "firstMs": 0,
+            "loop": true,
+            "loopMs": 400
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:57"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 1,
+            "gap": 0,
+            "id": 2,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 400,
+            "loop": true,
+            "loopMs": 600
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:58"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 2,
+            "gap": 15,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 600,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 4,
+            "gap": 15,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 600,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 6,
+            "gap": 15,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 800,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 3,
+            "gap": 45,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 2,
+            "gap": 200,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 1200,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 3,
+            "gap": 45,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 2,
+            "gap": 200,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 1200,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 3,
+            "gap": 45,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Player",
+            "angle": 0,
+            "count": 2,
+            "gap": 200,
+            "id": 1,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "clockwise": false,
+            "radius": 3,
+            "tilesPerSec": 5.25
+          },
+          "behavior": "TavernOrbitPlayer",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:56"
+        }
+      ],
+      "objectId": "Tavern Snake Brawler",
+      "phases": [
+        {
+          "name": "enter",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:40"
+        },
+        {
+          "name": "arrive",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:45"
+        },
+        {
+          "name": "telegraph",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:49"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:55"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:36"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TavernInvulnerable",
+          "cycle": {
+            "ms": 4200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:50"
+        },
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 0,
+            "loopMs": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:57"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 400,
+            "loopMs": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:58"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 15
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 600,
+            "gap": 15
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 600,
+            "gap": 15
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 800,
+            "gap": 45
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 1200,
+            "gap": 45
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 1200,
+            "gap": 45
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:36",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:38",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:39",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:40",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:42",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:45",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:47",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:49",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:50",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:51",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:52",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:53",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:55",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:56",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:57",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:58"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "name": "Tavern Snake Orbiter",
+            "offsets": [
+              1600,
+              0,
+              8,
+              0,
+              0,
+              8,
+              -8,
+              0,
+              0,
+              -8
+            ]
+          },
+          "behavior": "TavernSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:52"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dx": 0,
+            "dy": 0,
+            "targetState": "arrive"
+          },
+          "fromState": "enter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:43",
+          "targetState": "arrive",
+          "type": "TavernAtTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "telegraph",
+            "time": 200
+          },
+          "fromState": "arrive",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:47",
+          "targetState": "telegraph",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "fight",
+            "time": 2400
+          },
+          "fromState": "telegraph",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:53",
+          "targetState": "fight",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Snake Idle",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:28"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:28"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "firstMs": 200,
+            "loop": true,
+            "loopMs": 600
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:75"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Centre",
+            "angle": 0,
+            "count": 1,
+            "gap": 0,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "clockwise": false,
+            "radius": 9.5,
+            "rampTps": 2.5,
+            "startAngle": null,
+            "tilesPerSec": 5
+          },
+          "behavior": "TavernCircle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:74"
+        },
+        {
+          "arguments": {
+            "firstMs": 200,
+            "loop": true,
+            "loopMs": 600
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:75"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Centre",
+            "angle": 0,
+            "count": 1,
+            "gap": 0,
+            "id": 0,
+            "jitter": 0,
+            "turn": 0
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Snake Orbiter",
+      "phases": [
+        {
+          "name": "land",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:72"
+        },
+        {
+          "name": "circle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:73"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:69"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 200,
+            "loopMs": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:75"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:69",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:72",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:73",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:74",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:75"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "circle",
+            "time": 800
+          },
+          "fromState": "land",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:72",
+          "targetState": "circle",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "firstMs": 1000,
+            "loop": true,
+            "loopMs": 400
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:117"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Fixed",
+            "angle": 10,
+            "count": 10,
+            "gap": 36,
+            "id": 0,
+            "jitter": 15,
+            "turn": 10
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 2000,
+            "loop": true,
+            "loopMs": 5000
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:118"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Fixed",
+            "angle": 210,
+            "count": 2,
+            "gap": 180,
+            "id": 1,
+            "jitter": 0,
+            "turn": 30
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Fixed",
+            "angle": 255,
+            "count": 2,
+            "gap": 180,
+            "id": 2,
+            "jitter": 0,
+            "turn": 30
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Fixed",
+            "angle": 300,
+            "count": 2,
+            "gap": 180,
+            "id": 3,
+            "jitter": 0,
+            "turn": 30
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Fixed",
+            "angle": 345,
+            "count": 2,
+            "gap": 180,
+            "id": 4,
+            "jitter": 0,
+            "turn": 30
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "HeroicHealthScale.DungeonBossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:108"
+        },
+        {
+          "arguments": {},
+          "behavior": "TavernDieAtOne",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:109"
+        },
+        {
+          "arguments": {
+            "dx": 0,
+            "dy": 0,
+            "tilesPerSec": 5
+          },
+          "behavior": "TavernWalk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:112"
+        },
+        {
+          "arguments": {
+            "ms": 4000
+          },
+          "behavior": "TavernInvulnerable",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:116"
+        },
+        {
+          "arguments": {
+            "firstMs": 1000,
+            "loop": true,
+            "loopMs": 400
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:117"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Fixed",
+            "angle": 10,
+            "count": 10,
+            "gap": 36,
+            "id": 0,
+            "jitter": 15,
+            "turn": 10
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "firstMs": 2000,
+            "loop": true,
+            "loopMs": 5000
+          },
+          "behavior": "TavernVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:118"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Fixed",
+            "angle": 210,
+            "count": 2,
+            "gap": 180,
+            "id": 1,
+            "jitter": 0,
+            "turn": 30
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Fixed",
+            "angle": 255,
+            "count": 2,
+            "gap": 180,
+            "id": 2,
+            "jitter": 0,
+            "turn": 30
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Fixed",
+            "angle": 300,
+            "count": 2,
+            "gap": 180,
+            "id": 3,
+            "jitter": 0,
+            "turn": 30
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aim": "TavernAim.Fixed",
+            "angle": 345,
+            "count": 2,
+            "gap": 180,
+            "id": 4,
+            "jitter": 0,
+            "turn": 30
+          },
+          "behavior": "TavernVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Sprite Brawler",
+      "phases": [
+        {
+          "name": "enter",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:110"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:115"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:106"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TavernInvulnerable",
+          "cycle": {
+            "ms": 4000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:116"
+        },
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 1000,
+            "loopMs": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:117"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 36
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolleys",
+          "cycle": {
+            "firstMs": 2000,
+            "loopMs": 5000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:118"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 180
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 180
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 180
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        },
+        {
+          "behavior": "TavernVolley",
+          "cycle": {
+            "afterMs": 0,
+            "gap": 180
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:106",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:108",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:109",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:110",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:112",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:113",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:115",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:116",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:117",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:118",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dx": 0,
+            "dy": 0,
+            "targetState": "fight"
+          },
+          "fromState": "enter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:113",
+          "targetState": "fight",
+          "type": "TavernAtTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Tavern Sprite Idle",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:33"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:33"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    }
+  ],
+  "schema": "exalted-sanctum-behavior-v1",
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:102",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:103",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:104",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:106",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:108",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:109",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:110",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:112",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:113",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:115",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:116",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:117",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:118",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:128",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:130",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:131",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:132",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:134",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:135",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:137",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:138",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:139",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:140",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:151",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:153",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:154",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:157",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:159",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:160",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:164",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:166",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:167",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:168",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:170",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:171",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:173",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:174",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:176",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:177",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:178",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:180",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:181",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:182",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:183",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:188",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:19",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:190",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:191",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:192",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:194",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:195",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:197",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:198",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:199",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:200",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:201",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:203",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:204",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:206",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:207",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:208",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:209",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:210",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:211",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:212",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:213",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:215",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:216",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:223",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:225",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:226",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:227",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:229",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:230",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:232",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:233",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:234",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:235",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:236",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:237",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:242",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:245",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:246",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:250",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:252",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:253",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:254",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:255",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:256",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:257",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:259",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:260",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:261",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:262",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:263",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:264",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:265",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:266",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:268",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:269",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:270",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:271",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:273",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:275",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:276",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:277",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:278",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:28",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:283",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:284",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:285",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:286",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:288",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:289",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:29",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:290",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:291",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:292",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:293",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:294",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:295",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:30",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:31",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:32",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:324",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:325",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:326",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:327",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:328",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:33",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:34",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:36",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:38",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:39",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:40",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:42",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:43",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:45",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:47",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:49",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:50",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:51",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:52",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:53",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:55",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:56",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:57",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:58",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:69",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:72",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:73",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:74",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:75",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:80",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:82",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:83",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:84",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:86",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:87",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:89",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:90",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:91",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:92",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:94",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:95",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:96",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt:97"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
+  "world": "the-tavern"
+}

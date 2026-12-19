@@ -1,0 +1,3373 @@
+{
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1160,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:88"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:85"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "coolDown": 2000,
+            "range": 7,
+            "speed": 1.49
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:84"
+        },
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.32
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:85"
+        },
+        {
+          "arguments": {
+            "speed": 0.32,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:86"
+        }
+      ],
+      "objectId": "Ruins Antlion",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:81"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 2000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:84"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1160,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:88"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:81",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:84",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:85",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:86",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:88"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 1820,
+            "coolDownOffset": 600,
+            "count": 12,
+            "lanes": null,
+            "projectileIndex": 1,
+            "radius": 15,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 30,
+            "startAngle": -100,
+            "turn": -10,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:229"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 3240,
+            "coolDownOffset": 600,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 15,
+            "shootAngle": 18
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:230"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 3240,
+            "coolDownOffset": 1610,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 15,
+            "shootAngle": 18
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:231"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 3,
+            "radius": 15,
+            "shootAngle": 20
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:238"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 400,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 15,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:239"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 15,
+            "shootAngle": 12
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:245"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 1820,
+            "coolDownOffset": 900,
+            "count": 12,
+            "lanes": null,
+            "projectileIndex": 1,
+            "radius": 15,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 30,
+            "startAngle": 0,
+            "turn": -10,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:246"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 202,
+            "coolDownOffset": 0,
+            "count": 2,
+            "lanes": null,
+            "projectileIndex": 5,
+            "radius": 15,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 180,
+            "startAngle": -80,
+            "turn": 10,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:253"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2030,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 7,
+            "radius": 15,
+            "shootAngle": 20
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:254"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 1500,
+            "coolDownOffset": 0,
+            "count": 16,
+            "lanes": null,
+            "projectileIndex": 4,
+            "radius": 15,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 22.5,
+            "startAngle": 0,
+            "turn": 11,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:261"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 1500,
+            "coolDownOffset": 750,
+            "count": 8,
+            "lanes": null,
+            "projectileIndex": 7,
+            "radius": 15,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 45,
+            "startAngle": 22.5,
+            "turn": -11,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:262"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 1820,
+            "coolDownOffset": 0,
+            "count": 12,
+            "lanes": null,
+            "projectileIndex": 5,
+            "radius": 15,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 30,
+            "startAngle": 0,
+            "turn": 10,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:268"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 600,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 6,
+            "radius": 15,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:269"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 810,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 8,
+            "radius": 15,
+            "shootAngle": 20
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:276"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 1500,
+            "coolDownOffset": 0,
+            "count": 10,
+            "lanes": null,
+            "projectileIndex": 11,
+            "radius": 15,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 36,
+            "startAngle": 0,
+            "turn": 18,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:283"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 10,
+            "radius": 15,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:284"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 810,
+            "coolDownOffset": 0,
+            "count": 8,
+            "lanes": null,
+            "projectileIndex": 8,
+            "radius": 15,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 45,
+            "startAngle": -68,
+            "turn": 22,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:290"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": 0.2
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:197"
+        },
+        {
+          "arguments": {
+            "child": "Realm Portal"
+          },
+          "behavior": "SpawnAtHomeOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:198"
+        },
+        {
+          "arguments": {
+            "child": "Ruins Boss Spirit",
+            "dx": 2.5,
+            "dy": 0
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:201"
+        },
+        {
+          "arguments": {
+            "child": "Ruins Boss Spirit",
+            "dx": 1.9,
+            "dy": 1.6
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:201"
+        },
+        {
+          "arguments": {
+            "child": "Ruins Boss Spirit",
+            "dx": 0.4,
+            "dy": 2.5
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:201"
+        },
+        {
+          "arguments": {
+            "child": "Ruins Boss Spirit",
+            "dx": -1.25,
+            "dy": 2.2
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:202"
+        },
+        {
+          "arguments": {
+            "child": "Ruins Boss Spirit",
+            "dx": -2.35,
+            "dy": 0.85
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:202"
+        },
+        {
+          "arguments": {
+            "child": "Ruins Boss Spirit",
+            "dx": -2.35,
+            "dy": -0.85
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:202"
+        },
+        {
+          "arguments": {
+            "child": "Ruins Boss Spirit",
+            "dx": -1.25,
+            "dy": -2.2
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:203"
+        },
+        {
+          "arguments": {
+            "child": "Ruins Boss Spirit",
+            "dx": 0.4,
+            "dy": -2.5
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:203"
+        },
+        {
+          "arguments": {
+            "child": "Ruins Boss Spirit",
+            "dx": 1.9,
+            "dy": -1.6
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:203"
+        },
+        {
+          "arguments": {},
+          "behavior": "TitanExposed",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:213"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:228"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:244"
+        },
+        {
+          "arguments": {
+            "coolDown": 2400,
+            "damage": 60,
+            "effect": "ConditionEffectIndex.Silenced",
+            "effectMs": 2000,
+            "flightMs": 1600,
+            "radius": 3,
+            "range": 12
+          },
+          "behavior": "RuinsLob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:247"
+        },
+        {
+          "arguments": {
+            "radius": 3,
+            "reverse": false,
+            "tilesPerSecond": 2.5
+          },
+          "behavior": "CircleHome",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:252"
+        },
+        {
+          "arguments": {
+            "radius": 4,
+            "reverse": true,
+            "tilesPerSecond": 2.5
+          },
+          "behavior": "CircleHome",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:267"
+        },
+        {
+          "arguments": {
+            "coolDown": 2400,
+            "damage": 60,
+            "effect": "ConditionEffectIndex.Silenced",
+            "effectMs": 2000,
+            "flightMs": 1600,
+            "radius": 3,
+            "range": 12
+          },
+          "behavior": "RuinsLob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:270"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:275"
+        },
+        {
+          "arguments": {},
+          "behavior": "TitanSpiritPhase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:298"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.59
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:228"
+        },
+        {
+          "arguments": {
+            "speed": 0.4,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:228"
+        },
+        {
+          "arguments": {
+            "distance": 7,
+            "speed": 0.59
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:237"
+        },
+        {
+          "arguments": {
+            "speed": 0.4,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:237"
+        },
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.59
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:244"
+        },
+        {
+          "arguments": {
+            "speed": 0.4,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:244"
+        },
+        {
+          "arguments": {
+            "radius": 3,
+            "reverse": false,
+            "tilesPerSecond": 2.5
+          },
+          "behavior": "CircleHome",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:252"
+        },
+        {
+          "arguments": {
+            "speed": 0.4,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:260"
+        },
+        {
+          "arguments": {
+            "radius": 4,
+            "reverse": true,
+            "tilesPerSecond": 2.5
+          },
+          "behavior": "CircleHome",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:267"
+        },
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.59
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:275"
+        },
+        {
+          "arguments": {
+            "speed": 0.4,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:275"
+        },
+        {
+          "arguments": {
+            "centred": false,
+            "distance": 6,
+            "speed": 0.6
+          },
+          "behavior": "BackAndForth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:282"
+        }
+      ],
+      "objectId": "Ruins Boss Golem",
+      "phases": [
+        {
+          "name": "Dormant",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:199"
+        },
+        {
+          "name": "Wake",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:206"
+        },
+        {
+          "name": "Fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:212"
+        },
+        {
+          "name": "Choose",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:214"
+        },
+        {
+          "name": "1A",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:226"
+        },
+        {
+          "name": "1B",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:235"
+        },
+        {
+          "name": "1C",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:242"
+        },
+        {
+          "name": "2A",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:250"
+        },
+        {
+          "name": "2B",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:258"
+        },
+        {
+          "name": "2C",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:265"
+        },
+        {
+          "name": "3A",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:273"
+        },
+        {
+          "name": "3B",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:280"
+        },
+        {
+          "name": "3C",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:287"
+        },
+        {
+          "name": "Spirits",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:293"
+        },
+        {
+          "name": "Spent",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:301"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:195"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 1820,
+            "coolDownOffset": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:229"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 3240,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:230"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 3240,
+            "coolDownOffset": 1610,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:231"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 2020,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:232"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:238"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:239"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:245"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 1820,
+            "coolDownOffset": 900
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:246"
+        },
+        {
+          "behavior": "RuinsLob",
+          "cycle": {
+            "coolDown": 2400,
+            "effectMs": 2000,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:247"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 202,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:253"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2030,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:254"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 2020,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:255"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 1500,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:261"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 1500,
+            "coolDownOffset": 750
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:262"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 1820,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:268"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:269"
+        },
+        {
+          "behavior": "RuinsLob",
+          "cycle": {
+            "coolDown": 2400,
+            "effectMs": 2000,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:270"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 810,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:276"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 2020,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:277"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 1500,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:283"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:284"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 810,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:290"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:195",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:197",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:198",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:199",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:201",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:202",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:203",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:204",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:206",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:210",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:212",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:213",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:214",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:215",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:216",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:217",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:218",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:219",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:220",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:221",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:222",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:223",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:224",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:226",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:228",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:229",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:230",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:231",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:232",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:233",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:235",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:237",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:238",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:239",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:240",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:242",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:244",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:245",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:246",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:247",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:248",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:250",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:252",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:253",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:254",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:255",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:256",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:258",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:260",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:261",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:262",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:263",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:265",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:267",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:268",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:269",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:270",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:271",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:273",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:275",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:276",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:277",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:278",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:280",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:282",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:283",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:284",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:285",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:287",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:289",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:290",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:291",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:293",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:296",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:298",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:299",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:301"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "child": "Realm Portal"
+          },
+          "behavior": "SpawnAtHomeOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:198"
+        },
+        {
+          "arguments": {
+            "child": "Ruins Boss Spirit",
+            "dx": 2.5,
+            "dy": 0
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:201"
+        },
+        {
+          "arguments": {
+            "child": "Ruins Boss Spirit",
+            "dx": 1.9,
+            "dy": 1.6
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:201"
+        },
+        {
+          "arguments": {
+            "child": "Ruins Boss Spirit",
+            "dx": 0.4,
+            "dy": 2.5
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:201"
+        },
+        {
+          "arguments": {
+            "child": "Ruins Boss Spirit",
+            "dx": -1.25,
+            "dy": 2.2
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:202"
+        },
+        {
+          "arguments": {
+            "child": "Ruins Boss Spirit",
+            "dx": -2.35,
+            "dy": 0.85
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:202"
+        },
+        {
+          "arguments": {
+            "child": "Ruins Boss Spirit",
+            "dx": -2.35,
+            "dy": -0.85
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:202"
+        },
+        {
+          "arguments": {
+            "child": "Ruins Boss Spirit",
+            "dx": -1.25,
+            "dy": -2.2
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:203"
+        },
+        {
+          "arguments": {
+            "child": "Ruins Boss Spirit",
+            "dx": 0.4,
+            "dy": -2.5
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:203"
+        },
+        {
+          "arguments": {
+            "child": "Ruins Boss Spirit",
+            "dx": 1.9,
+            "dy": -1.6
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:203"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": null,
+            "child": "Ruins Boss Sand Bomb",
+            "coolDown": 2020,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": true,
+            "range": 7
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:232"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": null,
+            "child": "Ruins Boss Sand Bomb",
+            "coolDown": 2020,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": true,
+            "range": 7
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:255"
+        },
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 5,
+            "speed": 0.4
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:260"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": null,
+            "child": "Ruins Boss Sand Bomb",
+            "coolDown": 2020,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": true,
+            "range": 7
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:277"
+        },
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 3,
+            "speed": 0.3
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:289"
+        },
+        {
+          "arguments": {
+            "once": false,
+            "speed": 1.2
+          },
+          "behavior": "ReturnToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:296"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 8,
+            "inGrace": false,
+            "targetState": "Wake"
+          },
+          "fromState": "Dormant",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:204",
+          "targetState": "Wake",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Fight",
+            "time": 2000
+          },
+          "fromState": "Wake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:210",
+          "targetState": "Fight",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "left": 9,
+            "targetState": "1A"
+          },
+          "fromState": "Choose",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:215",
+          "targetState": "1A",
+          "type": "TitanSpiritsTransition"
+        },
+        {
+          "arguments": {
+            "left": 8,
+            "targetState": "1B"
+          },
+          "fromState": "Choose",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:216",
+          "targetState": "1B",
+          "type": "TitanSpiritsTransition"
+        },
+        {
+          "arguments": {
+            "left": 7,
+            "targetState": "1C"
+          },
+          "fromState": "Choose",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:217",
+          "targetState": "1C",
+          "type": "TitanSpiritsTransition"
+        },
+        {
+          "arguments": {
+            "left": 6,
+            "targetState": "2A"
+          },
+          "fromState": "Choose",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:218",
+          "targetState": "2A",
+          "type": "TitanSpiritsTransition"
+        },
+        {
+          "arguments": {
+            "left": 5,
+            "targetState": "2B"
+          },
+          "fromState": "Choose",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:219",
+          "targetState": "2B",
+          "type": "TitanSpiritsTransition"
+        },
+        {
+          "arguments": {
+            "left": 4,
+            "targetState": "2C"
+          },
+          "fromState": "Choose",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:220",
+          "targetState": "2C",
+          "type": "TitanSpiritsTransition"
+        },
+        {
+          "arguments": {
+            "left": 3,
+            "targetState": "3A"
+          },
+          "fromState": "Choose",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:221",
+          "targetState": "3A",
+          "type": "TitanSpiritsTransition"
+        },
+        {
+          "arguments": {
+            "left": 2,
+            "targetState": "3B"
+          },
+          "fromState": "Choose",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:222",
+          "targetState": "3B",
+          "type": "TitanSpiritsTransition"
+        },
+        {
+          "arguments": {
+            "left": 1,
+            "targetState": "3C"
+          },
+          "fromState": "Choose",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:223",
+          "targetState": "3C",
+          "type": "TitanSpiritsTransition"
+        },
+        {
+          "arguments": {
+            "left": 0,
+            "targetState": "Spent"
+          },
+          "fromState": "Choose",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:224",
+          "targetState": "Spent",
+          "type": "TitanSpiritsTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "Spirits"
+          },
+          "fromState": "1A",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:233",
+          "targetState": "Spirits",
+          "type": "TitanThresholdTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "Spirits"
+          },
+          "fromState": "1B",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:240",
+          "targetState": "Spirits",
+          "type": "TitanThresholdTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "Spirits"
+          },
+          "fromState": "1C",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:248",
+          "targetState": "Spirits",
+          "type": "TitanThresholdTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "Spirits"
+          },
+          "fromState": "2A",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:256",
+          "targetState": "Spirits",
+          "type": "TitanThresholdTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "Spirits"
+          },
+          "fromState": "2B",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:263",
+          "targetState": "Spirits",
+          "type": "TitanThresholdTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "Spirits"
+          },
+          "fromState": "2C",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:271",
+          "targetState": "Spirits",
+          "type": "TitanThresholdTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "Spirits"
+          },
+          "fromState": "3A",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:278",
+          "targetState": "Spirits",
+          "type": "TitanThresholdTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "Spirits"
+          },
+          "fromState": "3B",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:285",
+          "targetState": "Spirits",
+          "type": "TitanThresholdTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "Spirits"
+          },
+          "fromState": "3C",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:291",
+          "targetState": "Spirits",
+          "type": "TitanThresholdTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "Choose"
+          },
+          "fromState": "Spirits",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:299",
+          "targetState": "Choose",
+          "type": "TitanPhaseOverTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": 270,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:334"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "QuicksandTrail",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:336"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.45,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:335"
+        }
+      ],
+      "objectId": "Ruins Boss Sand Bomb",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:332"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:334"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:332",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:334",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:335",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:336"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "coolDown": 1020,
+            "damage": 20,
+            "effect": "ConditionEffectIndex.Silenced",
+            "effectMs": 3000,
+            "radius": 2,
+            "sight": 20
+          },
+          "behavior": "RuinsPulse",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:328"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "radius": 2.5,
+            "radiusVariance": 0.3,
+            "reverse": false,
+            "speed": 0.15,
+            "speedVariance": 0.05,
+            "target": "Ruins Boss Golem"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:317"
+        },
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "radius": 1,
+            "radiusVariance": 0.3,
+            "reverse": false,
+            "speed": 0.86,
+            "speedVariance": 0.1,
+            "target": "Ruins Boss Golem"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:322"
+        },
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "radius": 2,
+            "radiusVariance": 0.8,
+            "reverse": false,
+            "speed": 0.86,
+            "speedVariance": 0.1,
+            "target": "Ruins Boss Golem"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:326"
+        }
+      ],
+      "objectId": "Ruins Boss Spirit",
+      "phases": [
+        {
+          "name": "Dormant",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:315"
+        },
+        {
+          "name": "Hidden",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:319"
+        },
+        {
+          "name": "Shown",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:324"
+        },
+        {
+          "name": "Rising",
+          "parentState": "Shown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:327"
+        },
+        {
+          "name": "Blasting",
+          "parentState": "Shown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:328"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:313"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "RuinsPulse",
+          "cycle": {
+            "coolDown": 1020,
+            "effectMs": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:328"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:313",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:315",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:317",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:319",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:322",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:324",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:326",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:327",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:328"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Blasting",
+            "time": 2000
+          },
+          "fromState": "Rising",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:327",
+          "targetState": "Blasting",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {},
+          "behavior": "CactusBurst",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:179"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "coolDown": 1010,
+            "damage": 80,
+            "effect": "ConditionEffectIndex.Bleeding",
+            "effectMs": 5000,
+            "radius": 1,
+            "sight": 12
+          },
+          "behavior": "RuinsPulse",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:167"
+        },
+        {
+          "arguments": {
+            "share": 0.99995,
+            "until": "Swell"
+          },
+          "behavior": "HpFloor",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:168"
+        },
+        {
+          "arguments": {},
+          "behavior": "CactusBurst",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:179"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Ruins Cactus",
+      "phases": [
+        {
+          "name": "Still",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:166"
+        },
+        {
+          "name": "Swell",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:171"
+        },
+        {
+          "name": "Burst",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:177"
+        },
+        {
+          "name": "Gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:182"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 3,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:164"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "RuinsPulse",
+          "cycle": {
+            "coolDown": 1010,
+            "effectMs": 5000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:167"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 1
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:173"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:164",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:166",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:167",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:168",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:169",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:171",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:173",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:175",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:177",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:179",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:180",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:182"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "targetState": "Swell",
+            "threshold": 0.99999
+          },
+          "fromState": "Still",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:169",
+          "targetState": "Swell",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Burst",
+            "time": 1000
+          },
+          "fromState": "Swell",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:175",
+          "targetState": "Burst",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Gone",
+            "time": 200
+          },
+          "fromState": "Burst",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:180",
+          "targetState": "Gone",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "count": 10,
+            "defaultAngle": null,
+            "fixedAngle": 270,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 36
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:190"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Ruins Cactus Burst",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:188"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:190"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:188",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:190"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1414,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 9,
+            "shootAngle": 12
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:150"
+        },
+        {
+          "arguments": {
+            "coolDown": 808,
+            "directions": 8,
+            "projectile": 1,
+            "sight": 12
+          },
+          "behavior": "ShootRandomDirection",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:151"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:147"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "distance": 5,
+            "speed": 0.32
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:146"
+        },
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 6,
+            "skip": 0,
+            "speed": 0.32
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:147"
+        },
+        {
+          "arguments": {
+            "speed": 0.32,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:148"
+        }
+      ],
+      "objectId": "Ruins Elemental",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:143"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1414,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:150"
+        },
+        {
+          "behavior": "ShootRandomDirection",
+          "cycle": {
+            "coolDown": 808
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:151"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:143",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:146",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:147",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:148",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:150",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:151"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 202,
+            "coolDownOffset": 0,
+            "count": 4,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 15,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 90,
+            "startAngle": 135,
+            "turn": 15,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:386"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 404,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 15,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:395"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 404,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 15,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:401"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": 0.2
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:371"
+        },
+        {
+          "arguments": {
+            "radius": 1.6,
+            "reverse": false,
+            "tilesPerSecond": 5.3
+          },
+          "behavior": "CircleHome",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:385"
+        },
+        {
+          "arguments": {
+            "radius": 6,
+            "reverse": false,
+            "tilesPerSecond": 5.3
+          },
+          "behavior": "CircleHome",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:392"
+        },
+        {
+          "arguments": {
+            "radius": 6,
+            "reverse": false,
+            "tilesPerSecond": 5.3
+          },
+          "behavior": "CircleHome",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:400"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "radius": 1.6,
+            "reverse": false,
+            "tilesPerSecond": 5.3
+          },
+          "behavior": "CircleHome",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:385"
+        },
+        {
+          "arguments": {
+            "radius": 6,
+            "reverse": false,
+            "tilesPerSecond": 5.3
+          },
+          "behavior": "CircleHome",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:392"
+        },
+        {
+          "arguments": {
+            "radius": 6,
+            "reverse": false,
+            "tilesPerSecond": 5.3
+          },
+          "behavior": "CircleHome",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:400"
+        }
+      ],
+      "objectId": "Ruins Genie",
+      "phases": [
+        {
+          "name": "Taunts",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:372"
+        },
+        {
+          "name": "First",
+          "parentState": "Taunts",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:374"
+        },
+        {
+          "name": "Second",
+          "parentState": "Taunts",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:378"
+        },
+        {
+          "name": "Circle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:383"
+        },
+        {
+          "name": "Shift",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:389"
+        },
+        {
+          "name": "Moving",
+          "parentState": "Shift",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:393"
+        },
+        {
+          "name": "Firing",
+          "parentState": "Shift",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:394"
+        },
+        {
+          "name": "Edge",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:399"
+        },
+        {
+          "name": "Enough",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:404"
+        },
+        {
+          "name": "Leave",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:410"
+        },
+        {
+          "name": "Gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:414"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:369"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 202,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:386"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 404,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:395"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 404,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:401"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:369",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:371",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:372",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:374",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:376",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:378",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:380",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:383",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:385",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:386",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:387",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:389",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:392",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:393",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:394",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:395",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:396",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:399",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:400",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:401",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:402",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:404",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:408",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:410",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:412",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:414"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Second",
+            "time": 3000
+          },
+          "fromState": "First",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:376",
+          "targetState": "Second",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Circle",
+            "time": 2000
+          },
+          "fromState": "Second",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:380",
+          "targetState": "Circle",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "Shift",
+            "threshold": 0.55
+          },
+          "fromState": "Circle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:387",
+          "targetState": "Shift",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Firing",
+            "time": 3000
+          },
+          "fromState": "Moving",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:393",
+          "targetState": "Firing",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Edge",
+            "time": 1400
+          },
+          "fromState": "Firing",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:396",
+          "targetState": "Edge",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "Enough",
+            "threshold": 0.1
+          },
+          "fromState": "Edge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:402",
+          "targetState": "Enough",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Leave",
+            "time": 4000
+          },
+          "fromState": "Enough",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:408",
+          "targetState": "Leave",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Gone",
+            "time": 200
+          },
+          "fromState": "Leave",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:412",
+          "targetState": "Gone",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1212,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 6,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:109"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:106"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1.5,
+            "skip": 0,
+            "speed": 0.77
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:106"
+        },
+        {
+          "arguments": {
+            "speed": 0.5,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:107"
+        }
+      ],
+      "objectId": "Ruins Knight",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:102"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1212,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:109"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:102",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:106",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:107",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:109"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "aimed": false,
+            "coolDown": 800,
+            "flightMs": 1600,
+            "half": 6,
+            "step": 2
+          },
+          "behavior": "LampBurst",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:356"
+        },
+        {
+          "arguments": {
+            "aimed": true,
+            "coolDown": 1610,
+            "flightMs": 1600,
+            "half": 1,
+            "step": 0
+          },
+          "behavior": "LampBurst",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:359"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "child": "Ruins Genie",
+            "dx": 0,
+            "dy": 0
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:353"
+        },
+        {
+          "arguments": {
+            "aimed": false,
+            "coolDown": 800,
+            "flightMs": 1600,
+            "half": 6,
+            "step": 2
+          },
+          "behavior": "LampBurst",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:356"
+        },
+        {
+          "arguments": {
+            "aimed": true,
+            "coolDown": 1610,
+            "flightMs": 1600,
+            "half": 1,
+            "step": 0
+          },
+          "behavior": "LampBurst",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:359"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Ruins Lamp",
+      "phases": [
+        {
+          "name": "Shut",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:343"
+        },
+        {
+          "name": "Sealed",
+          "parentState": "Shut",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:345"
+        },
+        {
+          "name": "Release",
+          "parentState": "Shut",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:348"
+        },
+        {
+          "name": "Genie",
+          "parentState": "Shut",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:352"
+        },
+        {
+          "name": "Corners",
+          "parentState": "Shut",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:355"
+        },
+        {
+          "name": "Inside",
+          "parentState": "Shut",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:358"
+        },
+        {
+          "name": "Waiting",
+          "parentState": "Shut",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:361"
+        },
+        {
+          "name": "Open",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:363"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:341"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 1
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:349"
+        },
+        {
+          "behavior": "LampBurst",
+          "cycle": {
+            "coolDown": 800,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:356"
+        },
+        {
+          "behavior": "LampBurst",
+          "cycle": {
+            "coolDown": 1610,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:359"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 1
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:364"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:341",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:343",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:345",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:346",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:348",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:349",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:350",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:352",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:353",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:355",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:356",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:358",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:359",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:361",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:363",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:364"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "child": "Ruins Genie",
+            "dx": 0,
+            "dy": 0
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:353"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 6,
+            "inGrace": false,
+            "targetState": "Release"
+          },
+          "fromState": "Sealed",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:346",
+          "targetState": "Release",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Genie",
+            "time": 5000
+          },
+          "fromState": "Release",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:350",
+          "targetState": "Genie",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "coolDown": 1010,
+            "damage": 0,
+            "effect": "ConditionEffectIndex.Silenced",
+            "effectMs": 3000,
+            "radius": 7.2,
+            "sight": 9
+          },
+          "behavior": "RuinsPulse",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:157"
+        },
+        {
+          "arguments": {
+            "amount": 200,
+            "coolDown": 1020,
+            "orAmount": 0,
+            "range": 10.5
+          },
+          "behavior": "HealOthers",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:158"
+        }
+      ],
+      "heals": [
+        {
+          "arguments": {
+            "amount": 200,
+            "coolDown": 1020,
+            "orAmount": 0,
+            "range": 10.5
+          },
+          "behavior": "HealOthers",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:158"
+        }
+      ],
+      "movements": [],
+      "objectId": "Ruins Monolith",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 3,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:155"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "RuinsPulse",
+          "cycle": {
+            "coolDown": 1010,
+            "effectMs": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:157"
+        },
+        {
+          "behavior": "HealOthers",
+          "cycle": {
+            "coolDown": 1020
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:158"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:155",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:157",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:158"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1500,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 6,
+            "shootAngle": 12
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:120"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:117"
+        }
+      ],
+      "heals": [
+        {
+          "arguments": {
+            "amount": 75,
+            "chain": false,
+            "coolDown": 1000,
+            "group": "Terracotta",
+            "kind": null,
+            "range": 8
+          },
+          "behavior": "Heal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:121"
+        }
+      ],
+      "movements": [
+        {
+          "arguments": {
+            "distance": 3,
+            "speed": 0.45
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:116"
+        },
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.45
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:117"
+        },
+        {
+          "arguments": {
+            "speed": 0.4,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:118"
+        }
+      ],
+      "objectId": "Ruins Paladin",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:113"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1500,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:120"
+        },
+        {
+          "behavior": "Heal",
+          "cycle": {
+            "coolDown": 1000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:121"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:113",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:116",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:117",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:118",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:120",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:121"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1210,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:75"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2420,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:76"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2420,
+            "coolDownOffset": 1210,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:77"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:72"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "coolDown": 2400,
+            "range": 6,
+            "speed": 1.49
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:71"
+        },
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.41
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:72"
+        },
+        {
+          "arguments": {
+            "speed": 0.41,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:73"
+        }
+      ],
+      "objectId": "Ruins Scorpion",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:68"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 2400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:71"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1210,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:75"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2420,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:76"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2420,
+            "coolDownOffset": 1210,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:77"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:68",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:71",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:72",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:73",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:75",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:76",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:77"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1010,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 12
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:133"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 810,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 6
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:137"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:129"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "altitude": 3,
+            "speed": 0.77
+          },
+          "behavior": "StayAbove",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:128"
+        },
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 5,
+            "skip": 0,
+            "speed": 0.77
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:129"
+        },
+        {
+          "arguments": {
+            "speed": 0.6,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:130"
+        }
+      ],
+      "objectId": "Ruins Vulture",
+      "phases": [
+        {
+          "name": "Fans",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:132"
+        },
+        {
+          "name": "Pairs",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:136"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:125"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1010,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:133"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 810,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:137"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:125",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:128",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:129",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:130",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:132",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:133",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:134",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:136",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:137",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:138"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Pairs",
+            "time": 3030
+          },
+          "fromState": "Fans",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:134",
+          "targetState": "Pairs",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Fans",
+            "time": 2430
+          },
+          "fromState": "Pairs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:138",
+          "targetState": "Fans",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1214,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 6,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:98"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:95"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 1.08
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:95"
+        },
+        {
+          "arguments": {
+            "speed": 0.5,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:96"
+        }
+      ],
+      "objectId": "Ruins Warrior",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:92"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1214,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:98"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:92",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:95",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:96",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:98"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    }
+  ],
+  "schema": "exalted-sanctum-behavior-v1",
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:102",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:106",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:107",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:109",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:113",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:116",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:117",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:118",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:120",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:121",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:125",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:128",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:129",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:130",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:132",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:133",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:134",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:136",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:137",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:138",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:143",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:146",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:147",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:148",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:150",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:151",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:155",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:157",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:158",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:164",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:166",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:167",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:168",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:169",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:171",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:173",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:175",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:177",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:179",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:180",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:182",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:188",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:190",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:195",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:197",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:198",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:199",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:201",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:202",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:203",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:204",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:206",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:210",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:212",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:213",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:214",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:215",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:216",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:217",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:218",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:219",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:220",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:221",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:222",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:223",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:224",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:226",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:228",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:229",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:230",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:231",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:232",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:233",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:235",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:237",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:238",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:239",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:240",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:242",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:244",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:245",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:246",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:247",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:248",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:250",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:252",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:253",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:254",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:255",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:256",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:258",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:260",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:261",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:262",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:263",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:265",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:267",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:268",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:269",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:270",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:271",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:273",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:275",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:276",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:277",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:278",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:280",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:282",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:283",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:284",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:285",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:287",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:289",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:290",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:291",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:293",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:296",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:298",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:299",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:301",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:313",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:315",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:317",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:319",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:322",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:324",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:326",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:327",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:328",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:332",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:334",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:335",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:336",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:341",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:343",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:345",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:346",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:348",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:349",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:350",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:352",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:353",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:355",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:356",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:358",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:359",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:361",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:363",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:364",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:369",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:371",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:372",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:374",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:376",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:378",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:380",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:383",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:385",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:386",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:387",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:389",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:392",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:393",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:394",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:395",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:396",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:399",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:400",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:401",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:402",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:404",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:408",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:410",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:412",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:414",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:68",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:71",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:72",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:73",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:75",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:76",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:77",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:81",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:84",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:85",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:86",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:88",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:92",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:95",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:96",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt:98"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
+  "world": "ancient-ruins"
+}

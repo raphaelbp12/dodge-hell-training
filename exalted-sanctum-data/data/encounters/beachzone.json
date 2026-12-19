@@ -1,0 +1,309 @@
+{
+  "behaviorFile": "behaviors/beachzone.json",
+  "bosses": [],
+  "combatRelevant": false,
+  "fixedRooms": [
+    {
+      "arena": {
+        "height": 104,
+        "shape": "rect",
+        "tiles": [
+          [
+            0,
+            0
+          ],
+          [
+            107,
+            103
+          ]
+        ],
+        "unit": "tiles",
+        "width": 108
+      },
+      "dimensions": {
+        "height": 104,
+        "unit": "tiles",
+        "width": 108
+      },
+      "groundRegions": [
+        {
+          "ground": "Beach Towel 1",
+          "tiles": 32
+        },
+        {
+          "ground": "Beach Towel 2",
+          "tiles": 36
+        },
+        {
+          "ground": "Bridge Light",
+          "tiles": 4
+        },
+        {
+          "ground": "Dark Sand",
+          "tiles": 42
+        },
+        {
+          "ground": "Gold Sand",
+          "tiles": 1721
+        },
+        {
+          "ground": "Tropical Water Deep",
+          "tiles": 5173
+        },
+        {
+          "ground": "Tropical Water Mid",
+          "tiles": 2013
+        },
+        {
+          "ground": "Tropical Water Surf",
+          "tiles": 1244
+        },
+        {
+          "ground": "Yellow Grass",
+          "tiles": 967
+        }
+      ],
+      "hazards": [],
+      "kind": "boss",
+      "layoutKind": "fixed",
+      "mapFile": "extract/maps/server/wServer/realm/worlds/beachzone.jm.json",
+      "objectPlacements": [
+        {
+          "count": 3,
+          "objectId": "Beach Umbrella",
+          "tiles": [
+            [
+              68,
+              31
+            ],
+            [
+              71,
+              35
+            ],
+            [
+              74,
+              37
+            ]
+          ]
+        },
+        {
+          "count": 38,
+          "objectId": "Palm Tree",
+          "tiles": [
+            [
+              53,
+              38
+            ],
+            [
+              57,
+              39
+            ],
+            [
+              61,
+              39
+            ],
+            [
+              47,
+              40
+            ],
+            [
+              55,
+              40
+            ],
+            [
+              42,
+              41
+            ],
+            [
+              56,
+              41
+            ],
+            [
+              65,
+              42
+            ],
+            [
+              45,
+              43
+            ],
+            [
+              68,
+              43
+            ],
+            [
+              40,
+              45
+            ],
+            [
+              62,
+              46
+            ],
+            [
+              70,
+              46
+            ],
+            [
+              71,
+              47
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              70,
+              48
+            ],
+            [
+              72,
+              50
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              64,
+              51
+            ],
+            [
+              40,
+              52
+            ],
+            [
+              43,
+              53
+            ],
+            [
+              40,
+              54
+            ],
+            [
+              68,
+              55
+            ],
+            [
+              73,
+              55
+            ],
+            [
+              39,
+              57
+            ],
+            [
+              73,
+              58
+            ],
+            [
+              62,
+              59
+            ],
+            [
+              72,
+              59
+            ],
+            [
+              67,
+              60
+            ],
+            [
+              66,
+              61
+            ],
+            [
+              52,
+              62
+            ],
+            [
+              59,
+              62
+            ],
+            [
+              69,
+              62
+            ],
+            [
+              57,
+              63
+            ],
+            [
+              59,
+              64
+            ],
+            [
+              38,
+              65
+            ],
+            [
+              42,
+              65
+            ],
+            [
+              51,
+              66
+            ]
+          ]
+        }
+      ],
+      "portalPlacements": [],
+      "regions": [
+        {
+          "id": "Spawn",
+          "tiles": [
+            [
+              44,
+              60
+            ]
+          ]
+        }
+      ],
+      "sourceFiles": [
+        "extract/maps/server/wServer/realm/worlds/beachzone.jm.json"
+      ],
+      "spawnTiles": [
+        [
+          44,
+          60
+        ]
+      ],
+      "units": {
+        "angles": "degrees",
+        "positions": "tiles"
+      },
+      "worldClass": "Beachzone"
+    }
+  ],
+  "helpers": [],
+  "minions": [],
+  "nonCombatActors": [
+    "Masked Party God"
+  ],
+  "primaryEnemies": [],
+  "projectiles": [],
+  "scriptedPlacements": [
+    {
+      "objectId": "Masked Party God",
+      "source": "extract/source-text/server/wServer/realm/worlds/Beachzone.cs.txt:26",
+      "table": "resolve-move",
+      "units": "world-units",
+      "x": 56.5,
+      "y": 53.5
+    }
+  ],
+  "sourceFiles": [
+    "extract/maps/server/wServer/realm/worlds/beachzone.jm.json",
+    "extract/source-text/server/wServer/logic/behaviors/DamageWindow.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Beachzone.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/Beachzone.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
+  "world": "beachzone",
+  "worldClass": "Beachzone",
+  "worldClasses": [
+    "Beachzone"
+  ]
+}

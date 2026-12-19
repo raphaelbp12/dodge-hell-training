@@ -1,0 +1,62 @@
+{
+  "behaviorFile": "behaviors/cave-of-a-thousand-treasures.json",
+  "bosses": [
+    "Golden Oryx Effigy"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/CaveTreasuresMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [
+    "Treasure Dropper",
+    "Treasure Pot"
+  ],
+  "minions": [],
+  "primaryEnemies": [
+    "Boulder",
+    "Gold Planet",
+    "Log Trap Clockwise",
+    "Treasure Enemy",
+    "Treasure Flame Trap",
+    "Treasure Flame Trap Fast",
+    "Treasure Oryx Defender",
+    "Treasure Plunderer",
+    "Treasure Rat",
+    "Treasure Robber",
+    "Treasure Thief"
+  ],
+  "projectiles": [
+    "Boulder#0",
+    "Gold Planet#1",
+    "Gold Planet#2",
+    "Log Trap Clockwise#0",
+    "Treasure Enemy#0",
+    "Treasure Enemy#1",
+    "Treasure Oryx Defender#1",
+    "Treasure Rat#0",
+    "Treasure Robber#0"
+  ],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/CaveTreasures.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/CaveTreasures.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/CaveTreasuresMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/CaveTreasuresPrefabs.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
+  "world": "cave-of-a-thousand-treasures",
+  "worldClass": "CaveTreasures",
+  "worldClasses": [
+    "CaveTreasures",
+    "CaveTreasuresMapGenerator",
+    "CaveTreasuresPrefabs"
+  ]
+}

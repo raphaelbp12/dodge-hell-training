@@ -1,0 +1,75 @@
+{
+  "behaviorFile": "behaviors/pirate-cave.json",
+  "bosses": [
+    "Dreadstump the Pirate King"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/PirateCaveMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [],
+  "minions": [
+    "Cave Pirate Brawler",
+    "Cave Pirate Cabin Boy",
+    "Cave Pirate Hunchback",
+    "Cave Pirate Macaw",
+    "Cave Pirate Moll",
+    "Cave Pirate Monkey",
+    "Cave Pirate Parrot",
+    "Cave Pirate Sailor",
+    "Cave Pirate Veteran",
+    "Pirate Admiral",
+    "Pirate Captain",
+    "Pirate Commander",
+    "Pirate Lieutenant"
+  ],
+  "primaryEnemies": [
+    "PC Dreadstump Cannon",
+    "PC Dreadstump Cannon Stern",
+    "PC Floating Booze",
+    "PC Floating Crate"
+  ],
+  "projectiles": [
+    "Cave Pirate Brawler#0",
+    "Cave Pirate Sailor#0",
+    "Cave Pirate Veteran#0",
+    "Dreadstump the Pirate King#0",
+    "Dreadstump the Pirate King#1",
+    "Dreadstump the Pirate King#2",
+    "Dreadstump the Pirate King#3",
+    "PC Dreadstump Cannon Stern#0",
+    "PC Dreadstump Cannon Stern#1",
+    "PC Dreadstump Cannon#0",
+    "Pirate Admiral#0",
+    "Pirate Admiral#1",
+    "Pirate Captain#0",
+    "Pirate Captain#1",
+    "Pirate Commander#0",
+    "Pirate Lieutenant#0"
+  ],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/PirateCave.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/PirateCaveMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/PirateCavePrefabs.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
+  "unusedMapFiles": [
+    "extract/maps/server/maps/pirate-cave.jm.json"
+  ],
+  "world": "pirate-cave",
+  "worldClass": "PirateCave",
+  "worldClasses": [
+    "PirateCave",
+    "PirateCaveMapGenerator",
+    "PirateCavePrefabs"
+  ]
+}

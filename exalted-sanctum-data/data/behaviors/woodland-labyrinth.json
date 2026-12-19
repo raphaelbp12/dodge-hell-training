@@ -1,0 +1,4408 @@
+{
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 12,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:162"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": -20,
+            "coolDown": 100000,
+            "coolDownOffset": 1200,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 12,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:163"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 1200,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 12,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:164"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 20,
+            "coolDown": 100000,
+            "coolDownOffset": 1200,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 12,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:165"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 2,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 120,
+            "startAngle": 140,
+            "turn": -10,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:168"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 600,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 12,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:169"
+        },
+        {
+          "arguments": {},
+          "behavior": "LarvaPuke",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:178"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 90,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:179"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 12,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:187"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": -20,
+            "coolDown": 100000,
+            "coolDownOffset": 1200,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 12,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:188"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 1200,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 12,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:189"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 20,
+            "coolDown": 100000,
+            "coolDownOffset": 1200,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 12,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:190"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 2,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 120,
+            "startAngle": 140,
+            "turn": -10,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:193"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 600,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 12,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:194"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "HeroicHealthScale.DungeonBossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:145"
+        },
+        {
+          "arguments": {
+            "child": "Mini Larva",
+            "dx": -2,
+            "dy": 1
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:150"
+        },
+        {
+          "arguments": {
+            "child": "Mini Larva",
+            "dx": 0,
+            "dy": -1.5
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:151"
+        },
+        {
+          "arguments": {
+            "child": "Mini Larva",
+            "dx": -2,
+            "dy": -1.3
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:152"
+        },
+        {
+          "arguments": {
+            "child": "Mini Larva",
+            "dx": -0.4,
+            "dy": -1.2
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:153"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:157"
+        },
+        {
+          "arguments": {},
+          "behavior": "LarvaPuke",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:178"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:184"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 25,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.3531531531531532
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:157"
+        },
+        {
+          "arguments": {
+            "speed": 0.04684684684684685,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:158"
+        },
+        {
+          "arguments": {
+            "acquireRange": 25,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.3531531531531532
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:184"
+        },
+        {
+          "arguments": {
+            "speed": 0.04684684684684685,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:185"
+        }
+      ],
+      "objectId": "Epic Larva",
+      "phases": [
+        {
+          "name": "asleep",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:146"
+        },
+        {
+          "name": "wake",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:149"
+        },
+        {
+          "name": "attack",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:155"
+        },
+        {
+          "name": "radial",
+          "parentState": "attack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:161"
+        },
+        {
+          "name": "spiral",
+          "parentState": "attack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:167"
+        },
+        {
+          "name": "puke",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:171"
+        },
+        {
+          "name": "throw",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:176"
+        },
+        {
+          "name": "after",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:181"
+        },
+        {
+          "name": "radial2",
+          "parentState": "after",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:186"
+        },
+        {
+          "name": "spiral2",
+          "parentState": "after",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:192"
+        },
+        {
+          "name": "change",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:196"
+        },
+        {
+          "name": "become",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:201"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:143"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:162"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": -20,
+            "coolDown": 100000,
+            "coolDownOffset": 1200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:163"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 1200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:164"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 20,
+            "coolDown": 100000,
+            "coolDownOffset": 1200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:165"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:168"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:169"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:173"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:179"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:187"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": -20,
+            "coolDown": 100000,
+            "coolDownOffset": 1200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:188"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 1200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:189"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 20,
+            "coolDown": 100000,
+            "coolDownOffset": 1200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:190"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:193"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:194"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:198"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:143",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:145",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:146",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:148",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:149",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:150",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:151",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:152",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:153",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:154",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:155",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:157",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:158",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:159",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:160",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:161",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:162",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:163",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:164",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:165",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:166",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:167",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:168",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:169",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:170",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:171",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:173",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:174",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:175",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:176",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:178",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:179",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:180",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:181",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:182",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:184",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:185",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:186",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:187",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:188",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:189",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:190",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:191",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:192",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:193",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:194",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:195",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:196",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:198",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:199",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:200",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:201",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:202"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "child": "Mini Larva",
+            "dx": -2,
+            "dy": 1
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:150"
+        },
+        {
+          "arguments": {
+            "child": "Mini Larva",
+            "dx": 0,
+            "dy": -1.5
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:151"
+        },
+        {
+          "arguments": {
+            "child": "Mini Larva",
+            "dx": -2,
+            "dy": -1.3
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:152"
+        },
+        {
+          "arguments": {
+            "child": "Mini Larva",
+            "dx": -0.4,
+            "dy": -1.2
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:153"
+        },
+        {
+          "arguments": {
+            "once": false,
+            "speed": 0.5873873873873874
+          },
+          "behavior": "ReturnToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:174"
+        },
+        {
+          "arguments": {
+            "once": false,
+            "speed": 0.5873873873873874
+          },
+          "behavior": "ReturnToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:199"
+        },
+        {
+          "arguments": {
+            "target": "Epic Mama Megamoth"
+          },
+          "behavior": "Transform",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:202"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 9,
+            "inGrace": false,
+            "targetState": "wake"
+          },
+          "fromState": "asleep",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:148",
+          "targetState": "wake",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "attack",
+            "time": 200
+          },
+          "fromState": "wake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:154",
+          "targetState": "attack",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "puke",
+            "threshold": 0.3333333333333333
+          },
+          "fromState": "attack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:159",
+          "targetState": "puke",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "puke"
+          },
+          "fromState": "attack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:160",
+          "targetState": "puke",
+          "type": "LastHitPointTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "spiral",
+            "time": 2000
+          },
+          "fromState": "radial",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:166",
+          "targetState": "spiral",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "radial",
+            "time": 6000
+          },
+          "fromState": "spiral",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:170",
+          "targetState": "radial",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "throw",
+            "time": 1400
+          },
+          "fromState": "puke",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:175",
+          "targetState": "throw",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "after",
+            "time": 3200
+          },
+          "fromState": "throw",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:180",
+          "targetState": "after",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "change"
+          },
+          "fromState": "after",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:182",
+          "targetState": "change",
+          "type": "LastHitPointTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "spiral2",
+            "time": 2000
+          },
+          "fromState": "radial2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:191",
+          "targetState": "spiral2",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "radial2",
+            "time": 6000
+          },
+          "fromState": "spiral2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:195",
+          "targetState": "radial2",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "become",
+            "time": 2800
+          },
+          "fromState": "change",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:200",
+          "targetState": "become",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 270,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 20,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:216"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 3000,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 14,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:217"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 3200,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 3,
+            "radius": 14,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:218"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 3400,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 4,
+            "radius": 14,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:219"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 3600,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 5,
+            "radius": 14,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:220"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 3800,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 6,
+            "radius": 14,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:221"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 4000,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 7,
+            "radius": 14,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:222"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 4400,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 14,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:223"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 4600,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 3,
+            "radius": 14,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:224"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 4800,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 4,
+            "radius": 14,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:225"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 5000,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 5,
+            "radius": 14,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:226"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 5200,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 6,
+            "radius": 14,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:227"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 5400,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 7,
+            "radius": 14,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:228"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 15,
+            "startAngle": 51,
+            "turn": -8,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:232"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 15,
+            "startAngle": 227,
+            "turn": -8,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:233"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 15,
+            "startAngle": 51,
+            "turn": -8,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:248"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 15,
+            "startAngle": 227,
+            "turn": -8,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:249"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 270,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 20,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:253"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 3000,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 14,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:254"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 3200,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 3,
+            "radius": 14,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:255"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 3400,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 4,
+            "radius": 14,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:256"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 3600,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 5,
+            "radius": 14,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:257"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 3800,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 6,
+            "radius": 14,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:258"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 4000,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 7,
+            "radius": 14,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:259"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "HeroicHealthScale.DungeonBossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:206"
+        },
+        {
+          "arguments": {
+            "half": 9,
+            "tilesPerSecond": 2.9
+          },
+          "behavior": "SpawnCorners",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:215"
+        },
+        {
+          "arguments": {
+            "clockwise": true,
+            "radius": 8,
+            "tilesPerSecond": 2.9
+          },
+          "behavior": "CircleSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:231"
+        },
+        {
+          "arguments": {},
+          "behavior": "MammothFans",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:240"
+        },
+        {
+          "arguments": {
+            "clockwise": true,
+            "radius": 8,
+            "tilesPerSecond": 2.9
+          },
+          "behavior": "CircleSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:247"
+        },
+        {
+          "arguments": {
+            "half": 9,
+            "tilesPerSecond": 2.9
+          },
+          "behavior": "SpawnCorners",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:252"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Epic Mama Megamoth",
+      "phases": [
+        {
+          "name": "rising",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:207"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:211"
+        },
+        {
+          "name": "corners",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:214"
+        },
+        {
+          "name": "circle",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:230"
+        },
+        {
+          "name": "special",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:235"
+        },
+        {
+          "name": "fans",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:239"
+        },
+        {
+          "name": "after",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:243"
+        },
+        {
+          "name": "circle2",
+          "parentState": "after",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:246"
+        },
+        {
+          "name": "corners2",
+          "parentState": "after",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:251"
+        },
+        {
+          "name": "change",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:261"
+        },
+        {
+          "name": "become",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:266"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:204"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:209"
+        },
+        {
+          "behavior": "KeepChildren",
+          "cycle": {
+            "coolDown": 10000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:212"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:216"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 3000,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:217"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 3200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:218"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 3400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:219"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 3600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:220"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 3800,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:221"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 4000,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:222"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 4400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:223"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 4600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:224"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 4800,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:225"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 5000,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:226"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 5200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:227"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 5400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:228"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 400,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:232"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 400,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:233"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:236"
+        },
+        {
+          "behavior": "KeepChildren",
+          "cycle": {
+            "coolDown": 10000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:244"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 400,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:248"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 400,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:249"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:253"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 3000,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:254"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 3200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:255"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 3400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:256"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 3600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:257"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 3800,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:258"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 4000,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:259"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:263"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:204",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:206",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:207",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:209",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:210",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:211",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:212",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:213",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:214",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:215",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:216",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:217",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:218",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:219",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:220",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:221",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:222",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:223",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:224",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:225",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:226",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:227",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:228",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:229",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:230",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:231",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:232",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:233",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:234",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:235",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:236",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:237",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:238",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:239",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:240",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:241",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:242",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:243",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:244",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:245",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:246",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:247",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:248",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:249",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:250",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:251",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:252",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:253",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:254",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:255",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:256",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:257",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:258",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:259",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:260",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:261",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:263",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:264",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:265",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:266",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:267"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "child": "Mini Larva",
+            "coolDown": 10000,
+            "max": 5,
+            "radius": 12
+          },
+          "behavior": "KeepChildren",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:212"
+        },
+        {
+          "arguments": {
+            "half": 9,
+            "tilesPerSecond": 2.9
+          },
+          "behavior": "SpawnCorners",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:215"
+        },
+        {
+          "arguments": {
+            "clockwise": true,
+            "radius": 8,
+            "tilesPerSecond": 2.9
+          },
+          "behavior": "CircleSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:231"
+        },
+        {
+          "arguments": {
+            "once": false,
+            "speed": 0.5873873873873874
+          },
+          "behavior": "ReturnToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:237"
+        },
+        {
+          "arguments": {
+            "child": "Mini Larva",
+            "coolDown": 10000,
+            "max": 5,
+            "radius": 12
+          },
+          "behavior": "KeepChildren",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:244"
+        },
+        {
+          "arguments": {
+            "clockwise": true,
+            "radius": 8,
+            "tilesPerSecond": 2.9
+          },
+          "behavior": "CircleSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:247"
+        },
+        {
+          "arguments": {
+            "half": 9,
+            "tilesPerSecond": 2.9
+          },
+          "behavior": "SpawnCorners",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:252"
+        },
+        {
+          "arguments": {
+            "once": false,
+            "speed": 0.5873873873873874
+          },
+          "behavior": "ReturnToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:264"
+        },
+        {
+          "arguments": {
+            "target": "Murderous Megamoth"
+          },
+          "behavior": "Transform",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:267"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "fight",
+            "time": 2000
+          },
+          "fromState": "rising",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:210",
+          "targetState": "fight",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "special",
+            "threshold": 0.5
+          },
+          "fromState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:213",
+          "targetState": "special",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "circle",
+            "time": 6000
+          },
+          "fromState": "corners",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:229",
+          "targetState": "circle",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "corners",
+            "time": 6000
+          },
+          "fromState": "circle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:234",
+          "targetState": "corners",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "fans",
+            "time": 2000
+          },
+          "fromState": "special",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:238",
+          "targetState": "fans",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "change"
+          },
+          "fromState": "fans",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:241",
+          "targetState": "change",
+          "type": "LastHitPointTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "after",
+            "time": 7200
+          },
+          "fromState": "fans",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:242",
+          "targetState": "after",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "change"
+          },
+          "fromState": "after",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:245",
+          "targetState": "change",
+          "type": "LastHitPointTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "corners2",
+            "time": 6000
+          },
+          "fromState": "circle2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:250",
+          "targetState": "corners2",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "circle2",
+            "time": 6000
+          },
+          "fromState": "corners2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:260",
+          "targetState": "circle2",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "become",
+            "time": 3000
+          },
+          "fromState": "change",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:265",
+          "targetState": "become",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 75
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:135"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 400,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": 270,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 8,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:136"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "target": "Woodland Mini Megamoth",
+            "under": [
+              "Epic Mama Megamoth",
+              "Murderous Megamoth"
+            ]
+          },
+          "behavior": "EvolveOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:131"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:133"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.49909909909909905
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:133"
+        },
+        {
+          "arguments": {
+            "speed": 0.22702702702702704,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:134"
+        }
+      ],
+      "objectId": "Mini Larva",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:129"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:135"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:136"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:129",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:131",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:133",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:134",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:135",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:136"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "target": "Woodland Mini Megamoth",
+            "under": [
+              "Epic Mama Megamoth",
+              "Murderous Megamoth"
+            ]
+          },
+          "behavior": "EvolveOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:131"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 5,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 8,
+            "startAngle": 0,
+            "turn": 45,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:283"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 5,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 8,
+            "startAngle": 90,
+            "turn": 45,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:284"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 5,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 8,
+            "startAngle": 180,
+            "turn": 45,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:285"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 5,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 8,
+            "startAngle": 270,
+            "turn": 45,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:286"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 4,
+            "radius": 20,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:287"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:291"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 2,
+            "lanes": null,
+            "projectileIndex": 2,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 180,
+            "startAngle": 90,
+            "turn": 0,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:292"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 100,
+            "count": 2,
+            "lanes": null,
+            "projectileIndex": 3,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 180,
+            "startAngle": 90,
+            "turn": 0,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:293"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 20,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:301"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 5,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 8,
+            "startAngle": 0,
+            "turn": 45,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:308"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 5,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 8,
+            "startAngle": 90,
+            "turn": 45,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:309"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 5,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 8,
+            "startAngle": 180,
+            "turn": 45,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:310"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 5,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 8,
+            "startAngle": 270,
+            "turn": 45,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:311"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 4,
+            "radius": 20,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:312"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ClearPukeOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:271"
+        },
+        {
+          "arguments": {
+            "clockwise": true,
+            "radius": 8,
+            "tilesPerSecond": 3
+          },
+          "behavior": "CircleSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:290"
+        },
+        {
+          "arguments": {
+            "clockwise": false,
+            "radius": 5,
+            "tilesPerSecond": 5.8
+          },
+          "behavior": "CircleSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:300"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "coolDown": 1000,
+            "range": 12,
+            "speed": 1.6684684684684685
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:281"
+        },
+        {
+          "arguments": {
+            "speed": -0.007207207207207214,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:282"
+        },
+        {
+          "arguments": {
+            "coolDown": 1000,
+            "range": 12,
+            "speed": 1.6684684684684685
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:306"
+        },
+        {
+          "arguments": {
+            "speed": -0.007207207207207214,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:307"
+        }
+      ],
+      "objectId": "Murderous Megamoth",
+      "phases": [
+        {
+          "name": "rising",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:273"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:276"
+        },
+        {
+          "name": "lunges",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:279"
+        },
+        {
+          "name": "circle",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:289"
+        },
+        {
+          "name": "special",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:295"
+        },
+        {
+          "name": "leaves",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:299"
+        },
+        {
+          "name": "after",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:303"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:269"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "KeepChildren",
+          "cycle": {
+            "coolDown": 6000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:277"
+        },
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 1000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:281"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 1000,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:283"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 1000,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:284"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 1000,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:285"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 1000,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:286"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:287"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:291"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:292"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 100
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:293"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:296"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:301"
+        },
+        {
+          "behavior": "KeepChildren",
+          "cycle": {
+            "coolDown": 6000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:304"
+        },
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 1000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:306"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 1000,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:308"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 1000,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:309"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 1000,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:310"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 1000,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:311"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:312"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:269",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:271",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:272",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:273",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:275",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:276",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:277",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:278",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:279",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:281",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:282",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:283",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:284",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:285",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:286",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:287",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:288",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:289",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:290",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:291",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:292",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:293",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:294",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:295",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:296",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:297",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:298",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:299",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:300",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:301",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:302",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:303",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:304",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:306",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:307",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:308",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:309",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:310",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:311",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:312"
+      ],
+      "spawns": [
+        {
+          "arguments": {},
+          "behavior": "ClearPukeOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:271"
+        },
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Realm Portal",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:272"
+        },
+        {
+          "arguments": {
+            "child": "Mini Larva",
+            "coolDown": 6000,
+            "max": 7,
+            "radius": 12
+          },
+          "behavior": "KeepChildren",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:277"
+        },
+        {
+          "arguments": {
+            "clockwise": true,
+            "radius": 8,
+            "tilesPerSecond": 3
+          },
+          "behavior": "CircleSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:290"
+        },
+        {
+          "arguments": {
+            "once": false,
+            "speed": 1.6684684684684685
+          },
+          "behavior": "ReturnToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:297"
+        },
+        {
+          "arguments": {
+            "clockwise": false,
+            "radius": 5,
+            "tilesPerSecond": 5.8
+          },
+          "behavior": "CircleSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:300"
+        },
+        {
+          "arguments": {
+            "child": "Mini Larva",
+            "coolDown": 6000,
+            "max": 7,
+            "radius": 12
+          },
+          "behavior": "KeepChildren",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:304"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "fight",
+            "time": 2000
+          },
+          "fromState": "rising",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:275",
+          "targetState": "fight",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "high": 0.65,
+            "low": 0.2,
+            "targetState": "special"
+          },
+          "fromState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:278",
+          "targetState": "special",
+          "type": "HpRandomLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "circle",
+            "time": 6000
+          },
+          "fromState": "lunges",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:288",
+          "targetState": "circle",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "lunges",
+            "time": 6000
+          },
+          "fromState": "circle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:294",
+          "targetState": "lunges",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "leaves",
+            "time": 1800
+          },
+          "fromState": "special",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:298",
+          "targetState": "leaves",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "after",
+            "time": 8000
+          },
+          "fromState": "leaves",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:302",
+          "targetState": "after",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.5873873873873874,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:140"
+        }
+      ],
+      "objectId": "Woodland Butterfly",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:138"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:138",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:140"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:67"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 3,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:68"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 200,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:69"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 200,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 3,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:70"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 400,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:71"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:65"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.37657657657657656
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:65"
+        },
+        {
+          "arguments": {
+            "speed": 0.13693693693693695,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:66"
+        }
+      ],
+      "objectId": "Woodland Goblin",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:62"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:67"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:68"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:69"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:70"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:71"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:62",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:65",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:66",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:67",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:68",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:69",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:71"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:80"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:78"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "distance": 5,
+            "speed": 0.3099099099099099
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:77"
+        },
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 6,
+            "skip": 0,
+            "speed": 0.3099099099099099
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:78"
+        },
+        {
+          "arguments": {
+            "speed": 0.13693693693693695,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:79"
+        }
+      ],
+      "objectId": "Woodland Goblin Mage",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:74"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:80"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:74",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:77",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:78",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:79",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:80"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:127"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:125"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "radius": 4,
+            "radiusVariance": 1,
+            "reverse": false,
+            "speed": 0.38558558558558553,
+            "speedVariance": 0.2,
+            "target": "Murderous Megamoth"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:124"
+        },
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.38558558558558553
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:125"
+        },
+        {
+          "arguments": {
+            "speed": 0.22702702702702704,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:126"
+        }
+      ],
+      "objectId": "Woodland Guardian Megamoth",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:121"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:127"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:121",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:124",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:125",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:126",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:127"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:105"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "target": "Woodland Guardian Megamoth",
+            "under": [
+              "Murderous Megamoth"
+            ]
+          },
+          "behavior": "EvolveOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:104"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:109"
+        },
+        {
+          "arguments": {
+            "amount": 500,
+            "coolDown": 4000,
+            "orAmount": 0,
+            "range": 6
+          },
+          "behavior": "HealOthers",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:111"
+        }
+      ],
+      "heals": [
+        {
+          "arguments": {
+            "amount": 500,
+            "coolDown": 4000,
+            "orAmount": 0,
+            "range": 6
+          },
+          "behavior": "HealOthers",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:111"
+        }
+      ],
+      "movements": [
+        {
+          "arguments": {
+            "distance": 3,
+            "speed": 0.4378378378378378
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:108"
+        },
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 5,
+            "skip": 0,
+            "speed": 0.4378378378378378
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:109"
+        },
+        {
+          "arguments": {
+            "speed": 0.22702702702702704,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:110"
+        },
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "radius": 4,
+            "radiusVariance": 1,
+            "reverse": false,
+            "speed": 0.4378378378378378,
+            "speedVariance": 0.2,
+            "target": "Epic Mama Megamoth"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:116"
+        },
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "radius": 4,
+            "radiusVariance": 1,
+            "reverse": false,
+            "speed": 0.4378378378378378,
+            "speedVariance": 0.2,
+            "target": "Murderous Megamoth"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:117"
+        },
+        {
+          "arguments": {
+            "speed": 0.22702702702702704,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:118"
+        }
+      ],
+      "objectId": "Woodland Mini Megamoth",
+      "phases": [
+        {
+          "name": "room",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:106"
+        },
+        {
+          "name": "attend",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:114"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:102"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:105"
+        },
+        {
+          "behavior": "HealOthers",
+          "cycle": {
+            "coolDown": 4000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:111"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:102",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:104",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:105",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:106",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:108",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:109",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:110",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:111",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:112",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:113",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:114",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:116",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:117",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:118"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "target": "Woodland Guardian Megamoth",
+            "under": [
+              "Murderous Megamoth"
+            ]
+          },
+          "behavior": "EvolveOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:104"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 20,
+            "target": "Epic Mama Megamoth",
+            "targetState": "attend"
+          },
+          "fromState": "room",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:112",
+          "targetState": "attend",
+          "type": "EntityExistsTransition"
+        },
+        {
+          "arguments": {
+            "dist": 20,
+            "target": "Murderous Megamoth",
+            "targetState": "attend"
+          },
+          "fromState": "room",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:113",
+          "targetState": "attend",
+          "type": "EntityExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 4,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 30,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 90,
+            "startAngle": 315,
+            "turn": 45,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:38"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Woodland Paralyze Turret",
+      "phases": [
+        {
+          "name": "burst",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:37"
+        },
+        {
+          "name": "rest",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:40"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:35"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:38"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:35",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:37",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:38",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:39",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:40",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:41"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rest",
+            "time": 800
+          },
+          "fromState": "burst",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:39",
+          "targetState": "rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "burst",
+            "time": 3200
+          },
+          "fromState": "rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:41",
+          "targetState": "burst",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 30,
+            "shootAngle": 8
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:46"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 120,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 30,
+            "shootAngle": 8
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:47"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 240,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 30,
+            "shootAngle": 8
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:48"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Woodland Silence Turret",
+      "phases": [
+        {
+          "name": "burst",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:45"
+        },
+        {
+          "name": "rest",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:50"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:43"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:46"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 120,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:47"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 240,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:48"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:45",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:46",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:47",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:48",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:49",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:50",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:51"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rest",
+            "time": 1200
+          },
+          "fromState": "burst",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:49",
+          "targetState": "rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "burst",
+            "time": 3600
+          },
+          "fromState": "rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:51",
+          "targetState": "burst",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "range": 20
+          },
+          "behavior": "SwarmBombs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:348"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 3,
+            "radius": 3,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:350"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "HeroicHealthScale.DungeonBossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:343"
+        },
+        {
+          "arguments": {
+            "range": 20
+          },
+          "behavior": "SwarmBombs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:348"
+        },
+        {
+          "arguments": {},
+          "behavior": "SwarmStars",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:349"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Woodland Swarm Tree",
+      "phases": [
+        {
+          "name": "dormant",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:345"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:347"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:341"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:350"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:341",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:343",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:344",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:345",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:346",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:347",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:348",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:349",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:350",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:352"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Realm Portal",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:344"
+        },
+        {
+          "arguments": {
+            "max": 6,
+            "min": 6,
+            "probability": 1,
+            "returnToSpawn": false,
+            "target": "Woodland Mini Megamoth"
+          },
+          "behavior": "TransformOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:352"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "targetState": "fight"
+          },
+          "fromState": "dormant",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:346",
+          "targetState": "fight",
+          "type": "AnyHitTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 9,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:98"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 400,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 9,
+            "shootAngle": 25
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:99"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:96"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.2486486486486487
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:96"
+        },
+        {
+          "arguments": {
+            "speed": 0.08288288288288288,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:97"
+        }
+      ],
+      "objectId": "Woodland Ultimate Squirrel",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:93"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:98"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:99"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:93",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:96",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:97",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:98",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:99"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 2,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 30,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 180,
+            "startAngle": 195,
+            "turn": 16,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:56"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 2,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 30,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 180,
+            "startAngle": 345,
+            "turn": -16,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:57"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Woodland Weakness Turret",
+      "phases": [
+        {
+          "name": "burst",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:55"
+        },
+        {
+          "name": "rest",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:59"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:53"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:56"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:57"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:53",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:55",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:56",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:57",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:58",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:59",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:60"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rest",
+            "time": 1200
+          },
+          "fromState": "burst",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:58",
+          "targetState": "rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "burst",
+            "time": 3100
+          },
+          "fromState": "rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:60",
+          "targetState": "burst",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:89"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 600,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:90"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:87"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "coolDown": 2000,
+            "range": 8,
+            "speed": 1.3261261261261261
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:86"
+        },
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.6252252252252252
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:87"
+        },
+        {
+          "arguments": {
+            "speed": 0.22702702702702704,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:88"
+        }
+      ],
+      "objectId": "Wooland Armor Squirrel",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:83"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 2000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:86"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:89"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:90"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:83",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:86",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:87",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:88",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:89",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:90"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    }
+  ],
+  "schema": "exalted-sanctum-behavior-v1",
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:102",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:104",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:105",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:106",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:108",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:109",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:110",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:111",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:112",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:113",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:114",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:116",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:117",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:118",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:121",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:124",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:125",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:126",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:127",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:129",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:131",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:133",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:134",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:135",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:136",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:138",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:140",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:143",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:145",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:146",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:148",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:149",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:150",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:151",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:152",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:153",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:154",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:155",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:157",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:158",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:159",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:160",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:161",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:162",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:163",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:164",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:165",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:166",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:167",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:168",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:169",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:170",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:171",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:173",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:174",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:175",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:176",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:178",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:179",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:180",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:181",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:182",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:184",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:185",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:186",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:187",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:188",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:189",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:190",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:191",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:192",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:193",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:194",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:195",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:196",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:198",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:199",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:200",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:201",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:202",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:204",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:206",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:207",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:209",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:210",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:211",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:212",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:213",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:214",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:215",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:216",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:217",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:218",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:219",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:220",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:221",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:222",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:223",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:224",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:225",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:226",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:227",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:228",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:229",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:230",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:231",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:232",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:233",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:234",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:235",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:236",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:237",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:238",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:239",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:240",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:241",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:242",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:243",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:244",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:245",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:246",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:247",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:248",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:249",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:250",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:251",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:252",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:253",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:254",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:255",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:256",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:257",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:258",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:259",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:260",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:261",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:263",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:264",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:265",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:266",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:267",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:269",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:271",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:272",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:273",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:275",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:276",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:277",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:278",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:279",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:281",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:282",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:283",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:284",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:285",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:286",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:287",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:288",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:289",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:290",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:291",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:292",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:293",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:294",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:295",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:296",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:297",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:298",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:299",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:300",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:301",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:302",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:303",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:304",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:306",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:307",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:308",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:309",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:310",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:311",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:312",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:341",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:343",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:344",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:345",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:346",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:347",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:348",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:349",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:35",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:350",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:352",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:37",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:38",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:39",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:40",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:41",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:43",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:45",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:46",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:47",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:48",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:49",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:50",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:51",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:53",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:55",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:56",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:57",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:58",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:59",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:60",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:62",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:65",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:66",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:67",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:68",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:69",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:70",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:71",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:74",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:77",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:78",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:79",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:80",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:83",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:86",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:87",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:88",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:89",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:90",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:93",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:96",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:97",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:98",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt:99"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
+  "world": "woodland-labyrinth"
+}

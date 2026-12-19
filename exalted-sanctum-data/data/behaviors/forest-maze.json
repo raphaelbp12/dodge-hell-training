@@ -1,0 +1,1301 @@
+{
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1050,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 5,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:159"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:156"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 9,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.25
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:156"
+        },
+        {
+          "arguments": {
+            "speed": 0.25,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:157"
+        }
+      ],
+      "objectId": "Armored Squirrel",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:153"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1050,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:159"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:153",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:156",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:157",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:159"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 801,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:131"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 203,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:136"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:128"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 9,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.37
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:128"
+        },
+        {
+          "arguments": {
+            "speed": 0.37,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:129"
+        },
+        {
+          "arguments": {
+            "coolDown": 600,
+            "range": 10,
+            "speed": 2.4
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:135"
+        }
+      ],
+      "objectId": "Forest Goblin",
+      "phases": [
+        {
+          "name": "wander",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:126"
+        },
+        {
+          "name": "rush",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:134"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:124"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 801,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:131"
+        },
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:135"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 203,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:136"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:124",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:126",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:128",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:129",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:131",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:132",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:134",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:135",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:136",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:137"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "rush",
+            "time": 5000
+          },
+          "fromState": "wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:132",
+          "targetState": "rush",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "wander",
+            "time": 600
+          },
+          "fromState": "rush",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:137",
+          "targetState": "wander",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 804,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 9,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:149"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:146"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "distance": 4,
+            "speed": 0.31
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:145"
+        },
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 6,
+            "skip": 0,
+            "speed": 0.31
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:146"
+        },
+        {
+          "arguments": {
+            "speed": 0.31,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:147"
+        }
+      ],
+      "objectId": "Forest Goblin Mage",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:142"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 804,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:149"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:142",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:145",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:146",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:147",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:149"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "coolDown": 200,
+            "directions": 8,
+            "projectile": 0,
+            "sight": 27
+          },
+          "behavior": "ShootRandomDirection",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:38"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "count": 60,
+            "defaultAngle": null,
+            "fixedAngle": 180,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 30,
+            "shootAngle": 6
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:65"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 1005,
+            "coolDownOffset": 0,
+            "count": 4,
+            "lanes": null,
+            "projectileIndex": 2,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 90,
+            "startAngle": -16,
+            "turn": 45,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:69"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 1005,
+            "coolDownOffset": 0,
+            "count": 4,
+            "lanes": null,
+            "projectileIndex": 2,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 90,
+            "startAngle": -8,
+            "turn": 45,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:70"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 1005,
+            "coolDownOffset": 0,
+            "count": 4,
+            "lanes": null,
+            "projectileIndex": 2,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 90,
+            "startAngle": 0,
+            "turn": 45,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:71"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "child": "Mini Megamoth",
+            "dx": 0,
+            "dy": 0
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:51"
+        },
+        {
+          "arguments": {
+            "child": "Mini Megamoth",
+            "dx": 0.3,
+            "dy": 0
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:52"
+        },
+        {
+          "arguments": {
+            "child": "Mini Megamoth",
+            "dx": -0.3,
+            "dy": 0
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:53"
+        },
+        {
+          "arguments": {
+            "child": "Mini Megamoth",
+            "dx": 0,
+            "dy": 0.3
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:54"
+        },
+        {
+          "arguments": {
+            "child": "Mini Megamoth",
+            "dx": 0,
+            "dy": -0.3
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:55"
+        },
+        {
+          "arguments": {
+            "child": "Mini Megamoth",
+            "dx": 0.3,
+            "dy": 0.3
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:56"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:74"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "coolDown": 1000,
+            "range": 10,
+            "speed": 0.95
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:42"
+        },
+        {
+          "arguments": {
+            "speed": 0.12,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:44"
+        },
+        {
+          "arguments": {
+            "speed": 0.35,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:59"
+        },
+        {
+          "arguments": {
+            "coolDown": 3000,
+            "range": 10,
+            "speed": 0.95
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:73"
+        },
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.45
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:74"
+        },
+        {
+          "arguments": {
+            "speed": 0.12,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:75"
+        }
+      ],
+      "objectId": "Mama Megamoth",
+      "phases": [
+        {
+          "name": "idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:34"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:37"
+        },
+        {
+          "name": "charge",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:39"
+        },
+        {
+          "name": "heal",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:48"
+        },
+        {
+          "name": "nova",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:63"
+        },
+        {
+          "name": "shotguns",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:68"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:31"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootRandomDirection",
+          "cycle": {
+            "coolDown": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:38"
+        },
+        {
+          "behavior": "KeepChildren",
+          "cycle": {
+            "coolDown": 4600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:40"
+        },
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 1000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:42"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 1.0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:49"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:64"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:65"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 1005,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:69"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 1005,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:70"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 1005,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:71"
+        },
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:73"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:31",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:34",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:35",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:37",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:38",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:39",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:40",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:42",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:44",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:46",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:48",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:49",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:51",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:52",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:53",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:54",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:55",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:56",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:58",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:59",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:61",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:63",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:64",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:65",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:66",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:68",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:69",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:71",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:73",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:74",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:75"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Realm Portal",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:33"
+        },
+        {
+          "arguments": {
+            "child": "Mini Megamoth",
+            "coolDown": 4600,
+            "max": 6,
+            "radius": 12
+          },
+          "behavior": "KeepChildren",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:40"
+        },
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 7,
+            "speed": 0.12
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:43"
+        },
+        {
+          "arguments": {
+            "child": "Mini Megamoth",
+            "dx": 0,
+            "dy": 0
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:51"
+        },
+        {
+          "arguments": {
+            "child": "Mini Megamoth",
+            "dx": 0.3,
+            "dy": 0
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:52"
+        },
+        {
+          "arguments": {
+            "child": "Mini Megamoth",
+            "dx": -0.3,
+            "dy": 0
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:53"
+        },
+        {
+          "arguments": {
+            "child": "Mini Megamoth",
+            "dx": 0,
+            "dy": 0.3
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:54"
+        },
+        {
+          "arguments": {
+            "child": "Mini Megamoth",
+            "dx": 0,
+            "dy": -0.3
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:55"
+        },
+        {
+          "arguments": {
+            "child": "Mini Megamoth",
+            "dx": 0.3,
+            "dy": 0.3
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:56"
+        },
+        {
+          "arguments": {
+            "once": false,
+            "speed": 0.35
+          },
+          "behavior": "ReturnToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:58"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 27,
+            "inGrace": false,
+            "targetState": "fight"
+          },
+          "fromState": "idle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:35",
+          "targetState": "fight",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "heal",
+            "threshold": 0.5
+          },
+          "fromState": "charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:46",
+          "targetState": "heal",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "childrens": [
+              "Mini Megamoth"
+            ],
+            "dist": 12,
+            "targetState": "nova"
+          },
+          "fromState": "heal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:61",
+          "targetState": "nova",
+          "type": "EntitiesNotExistsTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "shotguns",
+            "time": 1000
+          },
+          "fromState": "nova",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:66",
+          "targetState": "shotguns",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 402,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 7,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:108"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 402,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 7,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:117"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:105"
+        },
+        {
+          "arguments": {
+            "amount": 10,
+            "coolDown": 1000,
+            "orAmount": 0,
+            "range": 6
+          },
+          "behavior": "HealOthers",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:109"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:115"
+        },
+        {
+          "arguments": {
+            "amount": 5,
+            "coolDown": 2300,
+            "orAmount": 10,
+            "range": 6
+          },
+          "behavior": "HealOthers",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:118"
+        }
+      ],
+      "heals": [
+        {
+          "arguments": {
+            "amount": 10,
+            "coolDown": 1000,
+            "orAmount": 0,
+            "range": 6
+          },
+          "behavior": "HealOthers",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:109"
+        },
+        {
+          "arguments": {
+            "amount": 5,
+            "coolDown": 2300,
+            "orAmount": 10,
+            "range": 6
+          },
+          "behavior": "HealOthers",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:118"
+        }
+      ],
+      "movements": [
+        {
+          "arguments": {
+            "distance": 3,
+            "speed": 0.43
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:104"
+        },
+        {
+          "arguments": {
+            "acquireRange": 9,
+            "duration": 0,
+            "land": false,
+            "range": 5,
+            "skip": 0,
+            "speed": 0.43
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:105"
+        },
+        {
+          "arguments": {
+            "speed": 0.43,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:106"
+        },
+        {
+          "arguments": {
+            "acquireRange": 14,
+            "radius": 3,
+            "radiusVariance": 1,
+            "reverse": false,
+            "speed": 0.9,
+            "speedVariance": 0.2,
+            "target": "Mama Megamoth"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:114"
+        },
+        {
+          "arguments": {
+            "acquireRange": 14,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.9
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:115"
+        }
+      ],
+      "objectId": "Mini Megamoth",
+      "phases": [
+        {
+          "name": "roam",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:102"
+        },
+        {
+          "name": "attend",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:112"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:100"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 402,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:108"
+        },
+        {
+          "behavior": "HealOthers",
+          "cycle": {
+            "coolDown": 1000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:109"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 402,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:117"
+        },
+        {
+          "behavior": "HealOthers",
+          "cycle": {
+            "coolDown": 2300
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:118"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:100",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:102",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:104",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:105",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:106",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:108",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:109",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:110",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:112",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:114",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:115",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:117",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:118",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:119"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 12,
+            "target": "Mama Megamoth",
+            "targetState": "attend"
+          },
+          "fromState": "roam",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:110",
+          "targetState": "attend",
+          "type": "EntityExistsTransition"
+        },
+        {
+          "arguments": {
+            "dist": 14,
+            "sameOne": false,
+            "target": "Mama Megamoth",
+            "targetState": "roam"
+          },
+          "fromState": "attend",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:119",
+          "targetState": "roam",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 804,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 7,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:169"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2009,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 7,
+            "shootAngle": 25
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:170"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:166"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 9,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.24
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:166"
+        },
+        {
+          "arguments": {
+            "speed": 0.24,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:167"
+        }
+      ],
+      "objectId": "Ultimate Squirrel",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:163"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 804,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:169"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2009,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:170"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:163",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:166",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:167",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:169",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:170"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    }
+  ],
+  "schema": "exalted-sanctum-behavior-v1",
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:100",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:102",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:104",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:105",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:106",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:108",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:109",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:110",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:112",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:114",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:115",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:117",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:118",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:119",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:124",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:126",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:128",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:129",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:131",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:132",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:134",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:135",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:136",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:137",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:142",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:145",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:146",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:147",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:149",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:153",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:156",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:157",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:159",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:163",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:166",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:167",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:169",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:170",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:31",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:33",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:34",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:35",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:37",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:38",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:39",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:40",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:42",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:43",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:44",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:46",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:48",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:49",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:51",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:52",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:53",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:54",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:55",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:56",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:58",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:59",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:61",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:63",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:64",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:65",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:66",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:68",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:69",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:70",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:71",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:73",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:74",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt:75"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
+  "world": "forest-maze"
+}

@@ -1,0 +1,1880 @@
+{
+  "behaviors": [
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Infested pD Pterasite Colony",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:42"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:42",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Uninfected Chest",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:114"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:114"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "boom": "pD Barrel Explosion",
+            "boomMs": 800,
+            "breaksPlayers": true,
+            "flashMs": 1400,
+            "lateBlast": true,
+            "range": 7.5,
+            "readyMs": 1800,
+            "respawnMs": 2400,
+            "speed": 7.5
+          },
+          "behavior": "RollingBarrel",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:54"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "pD Barrel",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:53"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "RollingBarrel",
+          "cycle": {
+            "boomMs": 800,
+            "flashMs": 1400,
+            "readyMs": 1800,
+            "respawnMs": 2400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:54"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:53",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:54"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "pD Blob",
+      "phases": [
+        {
+          "name": "Circle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:571"
+        },
+        {
+          "name": "Chase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:574"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:50"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:50",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:571",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:574",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ChambersHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:14"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "pD Blob Colony",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:64"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:14",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:64"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "pD Blob Guardian",
+      "phases": [
+        {
+          "name": "Circle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:571"
+        },
+        {
+          "name": "Chase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:574"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:53"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:53",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:571",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:574",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2200,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 15,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:85"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:86"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.68
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:86"
+        },
+        {
+          "arguments": {
+            "speed": 0.4,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:86"
+        }
+      ],
+      "objectId": "pD Blob Scout",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:84"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:85"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:84",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:85",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:86"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:104"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": 330,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:105"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 400,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:106"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.1,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:108"
+        }
+      ],
+      "objectId": "pD Blood Slurp",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:103"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:104"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:105"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:106"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:103",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:104",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:105",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:106",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:107",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:108"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 2,
+            "speed": 0.1
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:107"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "NightmareColonyFight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:58"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "pD Boss",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 3,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:57"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:57",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:58"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "pD Boss Support",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:62"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:62"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 8
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:20"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:21"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 8,
+            "duration": 0,
+            "land": false,
+            "range": 5,
+            "skip": 0,
+            "speed": 0.59
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:21"
+        },
+        {
+          "arguments": {
+            "speed": 0.37,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:21"
+        }
+      ],
+      "objectId": "pD Bows",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:19"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:20"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:21"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 9,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:14"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:15"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:15"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.86
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.32
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "speed": 0.32,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:15"
+        }
+      ],
+      "objectId": "pD Daggers",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:13"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:14"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:13",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:14",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:15"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "pD Infested Chest",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:111"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:111"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 14,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:17"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "farRange": 15,
+            "farSpeed": 0.62,
+            "radius": 4,
+            "speed": 0.95
+          },
+          "behavior": "TangentChase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:18"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.62,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:18"
+        }
+      ],
+      "objectId": "pD Katanas",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:16"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:17"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:16",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:18"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ChambersHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:14"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "pD Maw",
+      "phases": [
+        {
+          "name": "Fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:590"
+        },
+        {
+          "name": "Gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:591"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:88"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:590",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:591",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:14",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:88"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ObstacleFuse",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:117"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "pD Obstacle",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:117"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:117"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "centres": [
+              0,
+              15
+            ],
+            "count": 12,
+            "gap": 30,
+            "id": 0
+          },
+          "behavior": "RingOnce",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:120"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "centres": [
+              0,
+              15
+            ],
+            "count": 12,
+            "gap": 30,
+            "id": 0
+          },
+          "behavior": "RingOnce",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:120"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "pD Obstacle Explosion",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:118"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "RingOnce",
+          "cycle": {
+            "gap": 30
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:120"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:118",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:120"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "count": 10,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 99,
+            "shootAngle": 36
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:550"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:546"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:547"
+        },
+        {
+          "arguments": {
+            "damage": 150,
+            "leave": "pD Painling Explosion",
+            "leaveMs": 400,
+            "radius": 2.4
+          },
+          "behavior": "BlastLeaving",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:551"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "duration": 0,
+            "land": false,
+            "range": 0,
+            "skip": 0,
+            "speed": 1.15
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:546"
+        },
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "duration": 0,
+            "land": false,
+            "range": 0,
+            "skip": 0,
+            "speed": 1.15
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:547"
+        }
+      ],
+      "objectId": "pD Painling",
+      "phases": [
+        {
+          "name": "Run",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:546"
+        },
+        {
+          "name": "Flash",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:547"
+        },
+        {
+          "name": "Still",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:548"
+        },
+        {
+          "name": "Burst",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:549"
+        },
+        {
+          "name": "Gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:553"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:72"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.4
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:547"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:550"
+        },
+        {
+          "behavior": "BlastLeaving",
+          "cycle": {
+            "leaveMs": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:551"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:546",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:547",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:548",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:549",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:550",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:551",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:552",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:553",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:72"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 1.5,
+            "inGrace": false,
+            "targetState": "Flash"
+          },
+          "fromState": "Run",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:546",
+          "targetState": "Flash",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Still",
+            "time": 200
+          },
+          "fromState": "Flash",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:547",
+          "targetState": "Still",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Burst",
+            "time": 1000
+          },
+          "fromState": "Still",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:548",
+          "targetState": "Burst",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Gone",
+            "time": 200
+          },
+          "fromState": "Burst",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:552",
+          "targetState": "Gone",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:57"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "child": "pD Pterasite Bomb",
+            "coolDown": 1600,
+            "range": 6
+          },
+          "behavior": "DropObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:58"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "protectee": "Infested pD Pterasite Colony",
+            "protectionRange": 6,
+            "reprotectRange": 3,
+            "speed": 0.62
+          },
+          "behavior": "Protect",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:60"
+        },
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "protectee": "pD Pterasite Colony",
+            "protectionRange": 6,
+            "reprotectRange": 3,
+            "speed": 0.62
+          },
+          "behavior": "Protect",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:60"
+        },
+        {
+          "arguments": {
+            "speed": 0.62,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:61"
+        },
+        {
+          "arguments": {
+            "speed": 0.62,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:63"
+        }
+      ],
+      "objectId": "pD Pterasite",
+      "phases": [
+        {
+          "name": "Guard",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:59"
+        },
+        {
+          "name": "Orphan",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:63"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:56"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:57"
+        },
+        {
+          "behavior": "DropObject",
+          "cycle": {
+            "coolDown": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:58"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:56",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:57",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:58",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:59",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:60",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:61",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:62",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:63"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "childrens": [
+              "Infested pD Pterasite Colony",
+              "pD Pterasite Colony"
+            ],
+            "dist": 15,
+            "targetState": "Orphan"
+          },
+          "fromState": "Guard",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:62",
+          "targetState": "Orphan",
+          "type": "EntitiesNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 99,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:68"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "armorPierce": false,
+            "color": "-1",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "count": 1,
+            "damage": 120,
+            "delayMs": 0,
+            "effect": "ConditionEffectIndex.Nothing",
+            "effectMs": 0,
+            "maxRange": 0,
+            "minRange": 0,
+            "picture": "-1",
+            "radius": 2,
+            "ringStart": null,
+            "throwMs": 0,
+            "where": "SanctuaryBlast.Where.Ring"
+          },
+          "behavior": "SanctuaryBlast",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:69"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "pD Pterasite Bomb",
+      "phases": [
+        {
+          "name": "Fuse",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:66"
+        },
+        {
+          "name": "Pop",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:67"
+        },
+        {
+          "name": "Gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:71"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:64"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:68"
+        },
+        {
+          "behavior": "SanctuaryBlast",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "delayMs": 0,
+            "effectMs": 0,
+            "throwMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:69"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:64",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:66",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:67",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:68",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:69",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:71"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Pop",
+            "time": 600
+          },
+          "fromState": "Fuse",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:66",
+          "targetState": "Pop",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Gone",
+            "time": 200
+          },
+          "fromState": "Pop",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:70",
+          "targetState": "Gone",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ChambersHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:14"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "pD Pterasite Colony",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:71"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:14",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:71"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "pD Stalker",
+      "phases": [
+        {
+          "name": "Fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:590"
+        },
+        {
+          "name": "Gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:591"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:79"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:590",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:591",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:79",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 18,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:23"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.37,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:25"
+        }
+      ],
+      "objectId": "pD Staves",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:22"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:23"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:22",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:23",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:24",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:25"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 2,
+            "speed": 0.37
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:24"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ChambersHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:14"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "pD Swarm Colony",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:75"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:14",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:75"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ChambersHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:14"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "pD Tongue",
+      "phases": [
+        {
+          "name": "Fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:590"
+        },
+        {
+          "name": "Gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:591"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:92"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:590",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:591",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:14",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:92"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ChambersHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:14"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.2,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:559"
+        }
+      ],
+      "objectId": "pD Walker",
+      "phases": [
+        {
+          "name": "Idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:559"
+        },
+        {
+          "name": "Fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:560"
+        },
+        {
+          "name": "Chase",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:562"
+        },
+        {
+          "name": "Circle",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:564"
+        },
+        {
+          "name": "Gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:565"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:101"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:559",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:560",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:561",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:562",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:564",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:565",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:101",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:14"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 20,
+            "inGrace": false,
+            "targetState": "Chase"
+          },
+          "fromState": "Idle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:559",
+          "targetState": "Chase",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "dist": 20,
+            "inGrace": false,
+            "targetState": "Idle"
+          },
+          "fromState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:561",
+          "targetState": "Idle",
+          "type": "NoPlayerWithinTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:27"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:28"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "distance": 10,
+            "speed": 0.37
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:28"
+        },
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 11,
+            "skip": 0,
+            "speed": 0.37
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:28"
+        },
+        {
+          "arguments": {
+            "speed": 0.37,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:28"
+        }
+      ],
+      "objectId": "pD Wands",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:26"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:27"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:26",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:27",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:28"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    }
+  ],
+  "schema": "exalted-sanctum-behavior-v1",
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:42",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:50",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:53",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:546",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:547",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:548",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:549",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:550",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:551",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:552",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:553",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:559",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:56",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:560",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:561",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:562",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:564",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:565",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:57",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:571",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:574",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:58",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:59",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:590",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:591",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:60",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:61",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:62",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:63",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:64",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:66",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:67",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:68",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:69",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:70",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:71",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:72",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:79",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:13",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:14",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:15",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:16",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:17",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:18",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:19",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:20",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:21",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:22",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:23",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:24",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:25",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:26",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:27",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:28",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:101",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:103",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:104",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:105",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:106",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:107",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:108",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:111",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:114",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:117",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:118",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:120",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:14",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:53",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:54",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:57",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:58",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:62",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:64",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:71",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:75",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:84",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:85",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:86",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:88",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:92"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
+  "world": "parasite-chambers"
+}

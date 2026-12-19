@@ -1,0 +1,1118 @@
+{
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": 75,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 1,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:30"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "BoulderRoll",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:29"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Boulder",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:27"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:30"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:27",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:29",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:30"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 404,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 1,
+            "shootAngle": 180
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:175"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2015,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 1,
+            "shootAngle": 180
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:176"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 30,
+            "radius": 9.5,
+            "radiusVariance": 0,
+            "reverse": true,
+            "speed": 0.32,
+            "speedVariance": 0,
+            "target": "Golden Oryx Effigy"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:178"
+        },
+        {
+          "arguments": {
+            "acquireRange": 30,
+            "radius": 8,
+            "radiusVariance": 0,
+            "reverse": true,
+            "speed": 0.32,
+            "speedVariance": 0,
+            "target": "Golden Oryx Effigy"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:181"
+        }
+      ],
+      "objectId": "Gold Planet",
+      "phases": [
+        {
+          "name": "Far",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:177"
+        },
+        {
+          "name": "Near",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:180"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:173"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 404,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:175"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2015,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:176"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:173",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:175",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:176",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:177",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:178",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:180",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:181"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "EffigyFight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:153"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Golden Oryx Effigy",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:151"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:151",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:153"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 405,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 1,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:24"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "TrackRoll",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:23"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Log Trap Clockwise",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:21"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:24"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:21",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:23",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:24"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Treasure Dropper",
+      "phases": [
+        {
+          "name": "drop",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:122"
+        },
+        {
+          "name": "gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:123"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:120"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:120",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:122",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:123"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "gone",
+            "time": 400
+          },
+          "fromState": "drop",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:122",
+          "targetState": "gone",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 200,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 5,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:71"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1011,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:72"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:70"
+        },
+        {
+          "arguments": {},
+          "behavior": "MimicGuard",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:76"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 0.5,
+            "skip": 0,
+            "speed": 0.32
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:70"
+        }
+      ],
+      "objectId": "Treasure Enemy",
+      "phases": [
+        {
+          "name": "chest",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:63"
+        },
+        {
+          "name": "awake",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:67"
+        },
+        {
+          "name": "chase",
+          "parentState": "awake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:68"
+        },
+        {
+          "name": "stand",
+          "parentState": "awake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:74"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:61"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:71"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1011,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:72"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:61",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:63",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:65",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:67",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:68",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:69",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:71",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:72",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:74",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:75",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:76"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 3,
+            "inGrace": false,
+            "targetState": "awake"
+          },
+          "fromState": "chest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:65",
+          "targetState": "awake",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "dist": 5,
+            "inGrace": false,
+            "targetState": "stand"
+          },
+          "fromState": "chase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:69",
+          "targetState": "stand",
+          "type": "NoPlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "dist": 5,
+            "inGrace": false,
+            "targetState": "chase"
+          },
+          "fromState": "stand",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:75",
+          "targetState": "chase",
+          "type": "PlayerWithinTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "periodMs": 3000
+          },
+          "behavior": "FlameCycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:33"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "periodMs": 3000
+          },
+          "behavior": "FlameCycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:33"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Treasure Flame Trap",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:33"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "FlameCycle",
+          "cycle": {
+            "periodMs": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:33"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:33"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "periodMs": 2400
+          },
+          "behavior": "FlameCycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:34"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "periodMs": 2400
+          },
+          "behavior": "FlameCycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:34"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Treasure Flame Trap Fast",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:34"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "FlameCycle",
+          "cycle": {
+            "periodMs": 2400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:34"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:34"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2726,
+            "coolDownOffset": 0,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": 427.5,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 1,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:192"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 30,
+            "radius": 3,
+            "radiusVariance": 0,
+            "reverse": true,
+            "speed": 0.32,
+            "speedVariance": 0,
+            "target": "Golden Oryx Effigy"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:191"
+        }
+      ],
+      "objectId": "Treasure Oryx Defender",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:189"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2726,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:192"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:189",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:191",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:192"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "armorPiercing": null,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "damage": 75,
+            "effect": "ConditionEffectIndex.Dead",
+            "effectMs": 0,
+            "fixedAngle": null,
+            "flightMs": 1600,
+            "radius": 3,
+            "range": 10,
+            "spread": 0,
+            "thrown": null
+          },
+          "behavior": "Grenade",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:88"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "HealRobbers",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:89"
+        }
+      ],
+      "heals": [
+        {
+          "arguments": {},
+          "behavior": "HealRobbers",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:89"
+        }
+      ],
+      "movements": [
+        {
+          "arguments": {
+            "distance": 6,
+            "speed": 0.32
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:85"
+        },
+        {
+          "arguments": {
+            "speed": 0.32,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:86"
+        }
+      ],
+      "objectId": "Treasure Plunderer",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 3,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:82"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Grenade",
+          "cycle": {
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "effectMs": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:88"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:82",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:85",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:86",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:88",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:89"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Treasure Pot",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 21,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:126"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:126"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1216,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:55"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:52"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.14,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:41"
+        },
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.4
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:52"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:53"
+        }
+      ],
+      "objectId": "Treasure Rat",
+      "phases": [
+        {
+          "name": "small",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:38"
+        },
+        {
+          "name": "grow",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:45"
+        },
+        {
+          "name": "angry",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:50"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:36"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1216,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:55"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:36",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:38",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:40",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:41",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:45",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:48",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:50",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:52",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:53",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:55"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 2,
+            "speed": 0.14
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:40"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "targetState": "grow"
+          },
+          "fromState": "small",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:43",
+          "targetState": "grow",
+          "type": "AnyHitTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "angry",
+            "time": 800
+          },
+          "fromState": "grow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:48",
+          "targetState": "angry",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1013,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 6,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:101"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:98"
+        },
+        {
+          "arguments": {},
+          "behavior": "RobberVanish",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:102"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.5
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:98"
+        },
+        {
+          "arguments": {
+            "speed": 0.4,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:99"
+        }
+      ],
+      "objectId": "Treasure Robber",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 3,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:95"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1013,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:101"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:101",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:102",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:95",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:98",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:99"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ThiefDrops",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:114"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "distance": 6,
+            "speed": 0.59
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:111"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:112"
+        }
+      ],
+      "objectId": "Treasure Thief",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 3,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:108"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:108",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:111",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:112",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:114"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    }
+  ],
+  "schema": "exalted-sanctum-behavior-v1",
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:101",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:102",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:108",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:111",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:112",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:114",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:120",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:122",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:123",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:126",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:151",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:153",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:173",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:175",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:176",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:177",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:178",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:180",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:181",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:189",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:191",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:192",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:21",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:23",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:24",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:27",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:29",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:30",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:33",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:34",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:36",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:38",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:40",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:41",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:43",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:45",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:48",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:50",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:52",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:53",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:55",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:61",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:63",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:65",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:67",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:68",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:69",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:70",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:71",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:72",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:74",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:75",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:76",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:82",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:85",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:86",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:88",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:89",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:95",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:98",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt:99"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
+  "world": "cave-of-a-thousand-treasures"
+}

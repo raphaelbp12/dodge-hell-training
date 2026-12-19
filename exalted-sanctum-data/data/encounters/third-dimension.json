@@ -1,0 +1,99 @@
+{
+  "behaviorFile": "behaviors/third-dimension.json",
+  "bosses": [
+    "3D Boss Defender",
+    "3D Boss Head",
+    "3D Tesseract Goddess"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/ThirdDimensionMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [
+    "3D Tree"
+  ],
+  "minions": [],
+  "primaryEnemies": [
+    "3D Archer 2",
+    "3D Artificial 2",
+    "3D Blaster 2",
+    "3D Boss Grenade",
+    "3D Boss Segment",
+    "3D Boss Segment Bomb",
+    "3D Boss Tail",
+    "3D Brain",
+    "3D Cube God 2",
+    "3D Cube Sprite 2",
+    "3D Cubic Core",
+    "3D Cubyte Overseer",
+    "3D Cubyte Pattern",
+    "3D Decoy 2",
+    "3D Decoy Pattern",
+    "3D Defender 2",
+    "3D Dice",
+    "3D Dice Mini",
+    "3D Drake Ghost",
+    "3D Elemental",
+    "3D Fragment",
+    "3D Frame",
+    "3D Golem Ghost",
+    "3D Golem Pattern",
+    "3D Inherited Blaster",
+    "3D Inherited Cubyte",
+    "3D Inherited Decoy",
+    "3D Inherited Decoy Pattern",
+    "3D Inherited Laser",
+    "3D King Ghost",
+    "3D King Pattern Left",
+    "3D King Pattern Right",
+    "3D Laser Pattern",
+    "3D Matriarch 2",
+    "3D Mimic",
+    "3D Mimic Spawner",
+    "3D Overseer 2",
+    "3D Paladin 2",
+    "3D Puzzle Cube",
+    "3D Puzzle Mini",
+    "3D Pythagorean",
+    "3D Queen Ghost",
+    "3D Queen Pattern",
+    "3D Rage Blaster",
+    "3D Rage Decoy",
+    "3D Rage Defender",
+    "3D Rage Laser",
+    "3D Rage Overseer",
+    "3D Rectangular Prism",
+    "3D Rogue 2",
+    "3D Root",
+    "3D Shaman Ghost",
+    "3D Sprite 2",
+    "3D Sprite Ghost",
+    "3D Square",
+    "3D Swarm Ghost",
+    "3D Trickster 2"
+  ],
+  "projectiles": [],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/ThirdDimension.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ThirdDimension.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/ThirdDimension.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/ThirdDimensionMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/ThirdDimensionPrefabs.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
+  "world": "third-dimension",
+  "worldClass": "ThirdDimension",
+  "worldClasses": [
+    "ThirdDimension",
+    "ThirdDimensionMapGenerator",
+    "ThirdDimensionPrefabs"
+  ]
+}

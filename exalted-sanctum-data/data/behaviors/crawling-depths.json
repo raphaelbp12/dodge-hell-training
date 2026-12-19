@@ -1,0 +1,3878 @@
+{
+  "behaviors": [
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Blue Son of Arachna Giant Egg Sac",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:198"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:198",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:254",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:255"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Blue Egg Summoner",
+            "probability": 1
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:254"
+        },
+        {
+          "arguments": {
+            "amount": 5,
+            "obj": "Crawling Spider Hatchling",
+            "probability": 1
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:255"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 7,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:237"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 7,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:237"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 7,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:237"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:236"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.32
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:236"
+        },
+        {
+          "arguments": {
+            "speed": 0.2,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:236"
+        }
+      ],
+      "objectId": "Crawling Creeper Spider",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:235"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:237"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:237"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:237"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:235",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:236",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:237"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "CrawlingEggBreak",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:208"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Crawling Depths Egg Sac",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:208"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:208"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 3,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:241"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 3,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:241"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 3,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:241"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:240"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 14,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 2.0
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:240"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:240"
+        }
+      ],
+      "objectId": "Crawling Goliath Spider",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:239"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:241"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:241"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:241"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:239",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:240",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:241"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 9,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:215"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:215"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.59
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:215"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:215"
+        }
+      ],
+      "objectId": "Crawling Green Spider",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:214"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:215"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:214",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:215"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 6,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:218"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:218"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.62
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:218"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:218"
+        }
+      ],
+      "objectId": "Crawling Grey Spider",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:217"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:218"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:217",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:218"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 72
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:221"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:221"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.41
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:221"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:221"
+        }
+      ],
+      "objectId": "Crawling Grey Spotted Spider",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:220"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:221"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:220",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:221"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 5,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:229"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:229"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.6
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:229"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:229"
+        }
+      ],
+      "objectId": "Crawling Hunter Spider",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:228"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:229"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:228",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:229"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:224"
+        },
+        {
+          "arguments": {
+            "coolDown": 1800,
+            "count": 6,
+            "firstMs": 0,
+            "gap": 60,
+            "id": 2,
+            "opposite": false
+          },
+          "behavior": "ArachnaScatter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:225"
+        },
+        {
+          "arguments": {
+            "coolDown": 1800,
+            "count": 6,
+            "firstMs": 600,
+            "gap": 60,
+            "id": 0,
+            "opposite": false
+          },
+          "behavior": "ArachnaScatter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:225"
+        },
+        {
+          "arguments": {
+            "coolDown": 1800,
+            "count": 6,
+            "firstMs": 1200,
+            "gap": 60,
+            "id": 1,
+            "opposite": false
+          },
+          "behavior": "ArachnaScatter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:226"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 11,
+            "duration": 0,
+            "land": false,
+            "range": 5,
+            "skip": 0,
+            "speed": 0.37
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:224"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:224"
+        }
+      ],
+      "objectId": "Crawling Red Spotted Spider",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:223"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ArachnaScatter",
+          "cycle": {
+            "coolDown": 1800,
+            "firstMs": 0,
+            "gap": 60
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:225"
+        },
+        {
+          "behavior": "ArachnaScatter",
+          "cycle": {
+            "coolDown": 1800,
+            "firstMs": 600,
+            "gap": 60
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:225"
+        },
+        {
+          "behavior": "ArachnaScatter",
+          "cycle": {
+            "coolDown": 1800,
+            "firstMs": 1200,
+            "gap": 60
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:226"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:223",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:224",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:225",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:226"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:247"
+        }
+      ],
+      "objectId": "Crawling Skitter Spider",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:247"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:247"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 9,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:213"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:213"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.37
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:213"
+        },
+        {
+          "arguments": {
+            "speed": 0.2,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:213"
+        }
+      ],
+      "objectId": "Crawling Spider Hatchling",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:212"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:213"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:212",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:213"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 7,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:245"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 400,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 7,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:245"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:244"
+        },
+        {
+          "arguments": {},
+          "behavior": "StalkerTrail",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:244"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.26
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:244"
+        },
+        {
+          "arguments": {
+            "speed": 0.2,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:244"
+        }
+      ],
+      "objectId": "Crawling Stalker Spider",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:243"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:245"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:245"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:243",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:244",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:245"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 11,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:233"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 300,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 11,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:233"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:232"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 11,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.32
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:232"
+        },
+        {
+          "arguments": {
+            "speed": 0.2,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:232"
+        }
+      ],
+      "objectId": "Crawling Weaver Spider",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:231"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:233"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 300,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:233"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:231",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:232",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:233"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ArachnaSpoke",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:199"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Epic Arachna Web Spoke 1",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:199"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:199"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ArachnaSpoke",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:200"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Epic Arachna Web Spoke 2",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:200"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:200"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ArachnaSpoke",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:201"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Epic Arachna Web Spoke 3",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:201"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:201"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ArachnaSpoke",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:202"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Epic Arachna Web Spoke 4",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:202"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:202"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ArachnaSpoke",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:203"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Epic Arachna Web Spoke 5",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:203"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:203"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ArachnaSpoke",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:204"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Epic Arachna Web Spoke 6",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:204"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:204"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ArachnaSpoke",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:205"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Epic Arachna Web Spoke 7",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:205"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:205"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ArachnaSpoke",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:206"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Epic Arachna Web Spoke 8",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:206"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:206"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ArachnaSpoke",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:207"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Epic Arachna Web Spoke 9",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:207"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:207"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "GlowingEggBreak",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:209"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Glowing Egg",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:209"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:209"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "GlowingEggBreak",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:210"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Glowing Egg 2",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:210"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:210"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "GlowingEggBreak",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:211"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Glowing Egg 3",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:211"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:211"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Green Son of Arachna Giant Egg Sac",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:195"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:195",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:254",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:255"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Green Egg Summoner",
+            "probability": 1
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:254"
+        },
+        {
+          "arguments": {
+            "amount": 2,
+            "obj": "Crawling Green Spider",
+            "probability": 1
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:255"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Red Son of Arachna Giant Egg Sac",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:196"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:196",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:254",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:255"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Red Egg Summoner",
+            "probability": 1
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:254"
+        },
+        {
+          "arguments": {
+            "amount": 2,
+            "obj": "Crawling Red Spotted Spider",
+            "probability": 1
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:255"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Silver Son of Arachna Giant Egg Sac",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:197"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:197",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:254",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:255"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Silver Egg Summoner",
+            "probability": 1
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:254"
+        },
+        {
+          "arguments": {
+            "amount": 3,
+            "obj": "Crawling Grey Spider",
+            "probability": 1
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:255"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "firstMs": 1600,
+            "loop": true,
+            "loopMs": 2000,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 12,
+            "first": 270,
+            "gap": 30,
+            "id": 6
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "firstMs": 2400,
+            "loop": true,
+            "loopMs": 3000,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 8
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "firstMs": 6400,
+            "loop": true,
+            "loopMs": 6400,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:138"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 12,
+            "first": 270,
+            "gap": 30,
+            "id": 9
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:140"
+        },
+        {
+          "arguments": {
+            "afterMs": 600,
+            "aimOffset": 0,
+            "count": 12,
+            "first": 270,
+            "gap": 30,
+            "id": 9
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:140"
+        },
+        {
+          "arguments": {
+            "afterMs": 600,
+            "aimOffset": 0,
+            "count": 12,
+            "first": 270,
+            "gap": 30,
+            "id": 9
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:140"
+        },
+        {
+          "arguments": {
+            "afterMs": 600,
+            "aimOffset": 0,
+            "count": 12,
+            "first": 270,
+            "gap": 30,
+            "id": 9
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:141"
+        },
+        {
+          "arguments": {
+            "firstMs": 800,
+            "loop": true,
+            "loopMs": 2000,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 12,
+            "first": 270,
+            "gap": 30,
+            "id": 0
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "firstMs": 2400,
+            "loop": true,
+            "loopMs": 3000,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 2
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "firstMs": 200,
+            "loop": false,
+            "loopMs": 0,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:150"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 12,
+            "first": 270,
+            "gap": 30,
+            "id": 4
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:150"
+        },
+        {
+          "arguments": {
+            "firstMs": 200,
+            "loop": true,
+            "loopMs": 1600,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 1
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "firstMs": 1000,
+            "loop": true,
+            "loopMs": 1600,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 2,
+            "first": null,
+            "gap": 45,
+            "id": 1
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "firstMs": 400,
+            "loop": false,
+            "loopMs": 0,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 2
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "arguments": {
+            "afterMs": 200,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 2
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "arguments": {
+            "afterMs": 200,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 2
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "arguments": {
+            "firstMs": 1000,
+            "loop": true,
+            "loopMs": 1000,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 12,
+            "first": 270,
+            "gap": 30,
+            "id": 4
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "firstMs": 200,
+            "loop": true,
+            "loopMs": 1600,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 1
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "firstMs": 1000,
+            "loop": true,
+            "loopMs": 1600,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 2,
+            "first": null,
+            "gap": 45,
+            "id": 1
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "firstMs": 400,
+            "loop": false,
+            "loopMs": 0,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 2
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "arguments": {
+            "afterMs": 200,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 2
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "arguments": {
+            "afterMs": 200,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 2
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "arguments": {
+            "firstMs": 1000,
+            "loop": true,
+            "loopMs": 1000,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 12,
+            "first": 270,
+            "gap": 30,
+            "id": 4
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "firstMs": 800,
+            "loop": true,
+            "loopMs": 2800,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 12,
+            "first": 270,
+            "gap": 30,
+            "id": 0
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "firstMs": 2000,
+            "loop": true,
+            "loopMs": 2200,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 1
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "positional": [
+              0,
+              6,
+              12,
+              30,
+              270
+            ]
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:65"
+        },
+        {
+          "arguments": {
+            "positional": [
+              1000,
+              6,
+              12,
+              30,
+              270
+            ]
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:65"
+        },
+        {
+          "arguments": {
+            "positional": [
+              1000,
+              6,
+              12,
+              30,
+              270
+            ]
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:65"
+        },
+        {
+          "arguments": {
+            "positional": [
+              7,
+              3,
+              120
+            ]
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:69"
+        },
+        {
+          "arguments": {
+            "positional": [
+              0,
+              4,
+              12,
+              30,
+              270
+            ]
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:70"
+        },
+        {
+          "arguments": {
+            "firstMs": 600,
+            "loopMs": 2800
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:72"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ArachnaDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:116"
+        },
+        {
+          "arguments": {
+            "ms": 1400
+          },
+          "behavior": "ArachnaSpokes",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:123"
+        },
+        {
+          "arguments": {},
+          "behavior": "ArachnaBuffs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:127"
+        },
+        {
+          "arguments": {
+            "open": true
+          },
+          "behavior": "ArachnaSacs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:132"
+        },
+        {
+          "arguments": {
+            "mode": 2
+          },
+          "behavior": "ArachnaMode",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:132"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "ms": 4800,
+            "name": "Crawling Goliath Spider",
+            "x": 26.6,
+            "y": 45.6
+          },
+          "behavior": "ArachnaJoin",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:133"
+        },
+        {
+          "arguments": {
+            "firstMs": 1600,
+            "loop": true,
+            "loopMs": 2000,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 12,
+            "first": 270,
+            "gap": 30,
+            "id": 6
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "coolDown": 1600,
+            "count": 2,
+            "firstMs": 600,
+            "gap": 180,
+            "id": 7,
+            "opposite": false
+          },
+          "behavior": "ArachnaScatter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:135"
+        },
+        {
+          "arguments": {
+            "firstMs": 2400,
+            "loop": true,
+            "loopMs": 3000,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 8
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "coolDown": 1600,
+            "count": 5,
+            "firstMs": 2400,
+            "gap": 9,
+            "id": 3,
+            "opposite": false
+          },
+          "behavior": "ArachnaScatter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:137"
+        },
+        {
+          "arguments": {
+            "firstMs": 6400,
+            "loop": true,
+            "loopMs": 6400,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:138"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 12,
+            "first": 270,
+            "gap": 30,
+            "id": 9
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:140"
+        },
+        {
+          "arguments": {
+            "afterMs": 600,
+            "aimOffset": 0,
+            "count": 12,
+            "first": 270,
+            "gap": 30,
+            "id": 9
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:140"
+        },
+        {
+          "arguments": {
+            "afterMs": 600,
+            "aimOffset": 0,
+            "count": 12,
+            "first": 270,
+            "gap": 30,
+            "id": 9
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:140"
+        },
+        {
+          "arguments": {
+            "afterMs": 600,
+            "aimOffset": 0,
+            "count": 12,
+            "first": 270,
+            "gap": 30,
+            "id": 9
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:141"
+        },
+        {
+          "arguments": {
+            "targetState": "Boss2"
+          },
+          "behavior": "ArachnaSacGone",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:143"
+        },
+        {
+          "arguments": {
+            "open": false
+          },
+          "behavior": "ArachnaSacs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:146"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "firstMs": 800,
+            "loop": true,
+            "loopMs": 2000,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 12,
+            "first": 270,
+            "gap": 30,
+            "id": 0
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "coolDown": 1600,
+            "count": 2,
+            "firstMs": 800,
+            "gap": 180,
+            "id": 1,
+            "opposite": false
+          },
+          "behavior": "ArachnaScatter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:148"
+        },
+        {
+          "arguments": {
+            "firstMs": 2400,
+            "loop": true,
+            "loopMs": 3000,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 2
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "firstMs": 200,
+            "loop": false,
+            "loopMs": 0,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:150"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 12,
+            "first": 270,
+            "gap": 30,
+            "id": 4
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:150"
+        },
+        {
+          "arguments": {
+            "share": 0.5
+          },
+          "behavior": "PhaseFloor",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:151"
+        },
+        {
+          "arguments": {
+            "open": true
+          },
+          "behavior": "ArachnaSacs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:154"
+        },
+        {
+          "arguments": {
+            "mode": 3
+          },
+          "behavior": "ArachnaMode",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:154"
+        },
+        {
+          "arguments": {
+            "targetState": "Boss3"
+          },
+          "behavior": "ArachnaSacGone",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:155"
+        },
+        {
+          "arguments": {},
+          "behavior": "ArachnaStarRun",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:49"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "firstMs": 200,
+            "loop": true,
+            "loopMs": 1600,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 1
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "firstMs": 1000,
+            "loop": true,
+            "loopMs": 1600,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 2,
+            "first": null,
+            "gap": 45,
+            "id": 1
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "firstMs": 400,
+            "loop": false,
+            "loopMs": 0,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 2
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "arguments": {
+            "afterMs": 200,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 2
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "arguments": {
+            "afterMs": 200,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 2
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "arguments": {
+            "firstMs": 1000,
+            "loop": true,
+            "loopMs": 1000,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 12,
+            "first": 270,
+            "gap": 30,
+            "id": 4
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "open": false
+          },
+          "behavior": "ArachnaSacs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:159"
+        },
+        {
+          "arguments": {
+            "ms": 3400,
+            "name": "Crawling Stalker Spider",
+            "x": 17.3,
+            "y": 64.8
+          },
+          "behavior": "ArachnaJoin",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:160"
+        },
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "PhaseFloor",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:161"
+        },
+        {
+          "arguments": {},
+          "behavior": "ArachnaStarRun",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:49"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "firstMs": 200,
+            "loop": true,
+            "loopMs": 1600,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 1
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "firstMs": 1000,
+            "loop": true,
+            "loopMs": 1600,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 2,
+            "first": null,
+            "gap": 45,
+            "id": 1
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "firstMs": 400,
+            "loop": false,
+            "loopMs": 0,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 2
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "arguments": {
+            "afterMs": 200,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 2
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "arguments": {
+            "afterMs": 200,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 2
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "arguments": {
+            "firstMs": 1000,
+            "loop": true,
+            "loopMs": 1000,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 12,
+            "first": 270,
+            "gap": 30,
+            "id": 4
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "open": true
+          },
+          "behavior": "ArachnaSacs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:165"
+        },
+        {
+          "arguments": {
+            "mode": 4
+          },
+          "behavior": "ArachnaMode",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:165"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "ms": 4800,
+            "name": "Crawling Creeper Spider",
+            "x": 20.9,
+            "y": 62.0
+          },
+          "behavior": "ArachnaJoin",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:166"
+        },
+        {
+          "arguments": {
+            "targetState": "Boss4"
+          },
+          "behavior": "ArachnaSacGone",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:168"
+        },
+        {
+          "arguments": {
+            "open": false
+          },
+          "behavior": "ArachnaSacs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:171"
+        },
+        {
+          "arguments": {
+            "mode": 5
+          },
+          "behavior": "ArachnaMode",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:171"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "firstMs": 800,
+            "loop": true,
+            "loopMs": 2800,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 12,
+            "first": 270,
+            "gap": 30,
+            "id": 0
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "firstMs": 2000,
+            "loop": true,
+            "loopMs": 2200,
+            "loopTurn": 0
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 1,
+            "first": null,
+            "gap": 0,
+            "id": 1
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "positional": [
+              true
+            ]
+          },
+          "behavior": "ArachnaSacs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:128"
+        },
+        {
+          "arguments": {
+            "positional": [
+              true
+            ]
+          },
+          "behavior": "ArachnaSacs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:128"
+        },
+        {
+          "arguments": {
+            "positional": [
+              1
+            ]
+          },
+          "behavior": "ArachnaMode",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:128"
+        },
+        {
+          "arguments": {
+            "positional": [
+              1
+            ]
+          },
+          "behavior": "ArachnaMode",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:128"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "Boss1"
+            ]
+          },
+          "behavior": "ArachnaSacGone",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:129"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "Boss1"
+            ]
+          },
+          "behavior": "ArachnaSacGone",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:129"
+        },
+        {
+          "arguments": {
+            "positional": [
+              false
+            ]
+          },
+          "behavior": "ArachnaSacs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:130"
+        },
+        {
+          "arguments": {
+            "positional": [
+              false
+            ]
+          },
+          "behavior": "ArachnaSacs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:130"
+        },
+        {
+          "arguments": {
+            "positional": [
+              0.75
+            ]
+          },
+          "behavior": "PhaseFloor",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:130"
+        },
+        {
+          "arguments": {
+            "positional": [
+              0.75
+            ]
+          },
+          "behavior": "PhaseFloor",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:130"
+        },
+        {
+          "arguments": {
+            "positional": [
+              0,
+              6,
+              12,
+              30,
+              270
+            ]
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:65"
+        },
+        {
+          "arguments": {
+            "positional": [
+              1000,
+              6,
+              12,
+              30,
+              270
+            ]
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:65"
+        },
+        {
+          "arguments": {
+            "positional": [
+              1000,
+              6,
+              12,
+              30,
+              270
+            ]
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:65"
+        },
+        {
+          "arguments": {
+            "positional": [
+              7,
+              3,
+              120
+            ]
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:69"
+        },
+        {
+          "arguments": {
+            "positional": [
+              0,
+              4,
+              12,
+              30,
+              270
+            ]
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:70"
+        },
+        {
+          "arguments": {
+            "firstMs": 600,
+            "loopMs": 2800
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:72"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 14,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.95
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "speed": 0.5,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "acquireRange": 14,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.95
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "speed": 0.5,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "acquireRange": 14,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.95
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "speed": 0.5,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "acquireRange": 14,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.95
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "speed": 0.5,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "acquireRange": 14,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.95
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "speed": 0.5,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "acquireRange": 14,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.95
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "speed": 0.5,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        }
+      ],
+      "objectId": "Son of Arachna",
+      "phases": [
+        {
+          "name": "Sleep",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:117"
+        },
+        {
+          "name": "Wake",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:121"
+        },
+        {
+          "name": "Fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:126"
+        },
+        {
+          "name": "Eggs1",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:128"
+        },
+        {
+          "name": "Boss1",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:130"
+        },
+        {
+          "name": "Eggs2",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:131"
+        },
+        {
+          "name": "Boss2",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:145"
+        },
+        {
+          "name": "Eggs3",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:153"
+        },
+        {
+          "name": "Boss3",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:158"
+        },
+        {
+          "name": "Eggs4",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:164"
+        },
+        {
+          "name": "Boss4",
+          "parentState": "Fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:170"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:114"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ArachnaSpokes",
+          "cycle": {
+            "ms": 1400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:123"
+        },
+        {
+          "behavior": "ArachnaJoin",
+          "cycle": {
+            "ms": 4800
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:133"
+        },
+        {
+          "behavior": "EncoreVolleys",
+          "cycle": {
+            "firstMs": 1600,
+            "loopMs": 2000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "gap": 30
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "behavior": "ArachnaScatter",
+          "cycle": {
+            "coolDown": 1600,
+            "firstMs": 600,
+            "gap": 180
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:135"
+        },
+        {
+          "behavior": "EncoreVolleys",
+          "cycle": {
+            "firstMs": 2400,
+            "loopMs": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "behavior": "ArachnaScatter",
+          "cycle": {
+            "coolDown": 1600,
+            "firstMs": 2400,
+            "gap": 9
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:137"
+        },
+        {
+          "behavior": "EncoreVolleys",
+          "cycle": {
+            "firstMs": 6400,
+            "loopMs": 6400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:138"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "gap": 30
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:140"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 600,
+            "aimOffset": 0,
+            "gap": 30
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:140"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 600,
+            "aimOffset": 0,
+            "gap": 30
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:140"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 600,
+            "aimOffset": 0,
+            "gap": 30
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:141"
+        },
+        {
+          "behavior": "EncoreVolleys",
+          "cycle": {
+            "firstMs": 800,
+            "loopMs": 2000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "gap": 30
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "behavior": "ArachnaScatter",
+          "cycle": {
+            "coolDown": 1600,
+            "firstMs": 800,
+            "gap": 180
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:148"
+        },
+        {
+          "behavior": "EncoreVolleys",
+          "cycle": {
+            "firstMs": 2400,
+            "loopMs": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "behavior": "EncoreVolleys",
+          "cycle": {
+            "firstMs": 200,
+            "loopMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:150"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "gap": 30
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:150"
+        },
+        {
+          "behavior": "EncoreVolleys",
+          "cycle": {
+            "firstMs": 200,
+            "loopMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "behavior": "EncoreVolleys",
+          "cycle": {
+            "firstMs": 1000,
+            "loopMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "gap": 45
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "behavior": "EncoreVolleys",
+          "cycle": {
+            "firstMs": 400,
+            "loopMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 200,
+            "aimOffset": 0,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 200,
+            "aimOffset": 0,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "behavior": "EncoreVolleys",
+          "cycle": {
+            "firstMs": 1000,
+            "loopMs": 1000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "gap": 30
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "behavior": "ArachnaJoin",
+          "cycle": {
+            "ms": 3400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:160"
+        },
+        {
+          "behavior": "EncoreVolleys",
+          "cycle": {
+            "firstMs": 200,
+            "loopMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "behavior": "EncoreVolleys",
+          "cycle": {
+            "firstMs": 1000,
+            "loopMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "gap": 45
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "behavior": "EncoreVolleys",
+          "cycle": {
+            "firstMs": 400,
+            "loopMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 200,
+            "aimOffset": 0,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 200,
+            "aimOffset": 0,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54"
+        },
+        {
+          "behavior": "EncoreVolleys",
+          "cycle": {
+            "firstMs": 1000,
+            "loopMs": 1000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "gap": 30
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "behavior": "ArachnaJoin",
+          "cycle": {
+            "ms": 4800
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:166"
+        },
+        {
+          "behavior": "EncoreVolleys",
+          "cycle": {
+            "firstMs": 800,
+            "loopMs": 2800
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "gap": 30
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15"
+        },
+        {
+          "behavior": "EncoreVolleys",
+          "cycle": {
+            "firstMs": 2000,
+            "loopMs": 2200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20"
+        },
+        {
+          "behavior": "EncoreVolleys",
+          "cycle": {
+            "firstMs": 600,
+            "loopMs": 2800
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:72"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:114",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:116",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:117",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:119",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:121",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:123",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:124",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:126",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:127",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:128",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:129",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:130",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:131",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:132",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:133",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:135",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:137",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:138",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:140",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:141",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:143",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:145",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:146",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:148",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:150",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:151",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:153",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:154",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:155",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:158",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:159",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:160",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:161",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:164",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:165",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:166",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:168",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:170",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:171",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:48",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:49",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:57",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:62",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:65",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:69",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:72"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": true,
+            "range": 11,
+            "speed": 0.95
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "fromSpawn": true,
+            "range": 11,
+            "speed": 0.95
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "fromSpawn": true,
+            "range": 11,
+            "speed": 0.95
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "fromSpawn": true,
+            "range": 11,
+            "speed": 0.95
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "fromSpawn": true,
+            "range": 11,
+            "speed": 0.95
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "fromSpawn": true,
+            "range": 11,
+            "speed": 0.95
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 12.4,
+            "inGrace": false,
+            "targetState": "Wake"
+          },
+          "fromState": "Sleep",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:119",
+          "targetState": "Wake",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Eggs1",
+            "time": 2800
+          },
+          "fromState": "Wake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:124",
+          "targetState": "Eggs1",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "Eggs3",
+            "threshold": 0.5
+          },
+          "fromState": "Boss2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:151",
+          "targetState": "Eggs3",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "E3Run",
+            "time": 600
+          },
+          "fromState": "Eggs3",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:48",
+          "targetState": "E3Run",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "E3Spit",
+            "time": 3200
+          },
+          "fromState": "Eggs3",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:49",
+          "targetState": "E3Spit",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "E3Run",
+            "time": 4400
+          },
+          "fromState": "Eggs3",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:57",
+          "targetState": "E3Run",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "Eggs4",
+            "threshold": 0.25
+          },
+          "fromState": "Boss3",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:161",
+          "targetState": "Eggs4",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "B3Run",
+            "time": 600
+          },
+          "fromState": "Boss3",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:48",
+          "targetState": "B3Run",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "B3Spit",
+            "time": 3200
+          },
+          "fromState": "Boss3",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:49",
+          "targetState": "B3Spit",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "B3Run",
+            "time": 4400
+          },
+          "fromState": "Boss3",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:57",
+          "targetState": "B3Run",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              0.75,
+              "Eggs2"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:130",
+          "targetState": null,
+          "type": "HpLessTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0008",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:128"
+        },
+        {
+          "ref": "U0009",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:130"
+        },
+        {
+          "ref": "U0010",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:62"
+        }
+      ]
+    }
+  ],
+  "schema": "exalted-sanctum-behavior-v1",
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:114",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:116",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:117",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:119",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:121",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:123",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:124",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:126",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:127",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:128",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:129",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:130",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:131",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:132",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:133",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:135",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:137",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:138",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:140",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:143",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:145",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:146",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:148",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:15",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:150",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:151",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:153",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:154",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:155",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:158",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:159",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:160",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:161",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:164",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:165",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:166",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:168",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:170",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:171",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:195",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:196",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:197",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:198",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:199",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:20",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:200",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:201",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:202",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:203",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:204",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:205",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:206",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:207",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:208",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:209",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:210",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:211",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:212",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:213",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:214",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:215",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:217",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:218",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:220",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:221",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:223",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:224",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:225",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:226",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:228",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:229",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:231",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:232",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:233",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:235",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:236",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:237",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:239",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:240",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:241",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:243",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:244",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:245",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:247",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:254",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:255",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:30",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:48",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:49",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:54",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:57",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:62",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:65",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:69",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:70",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt:72"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
+  "world": "crawling-depths"
+}

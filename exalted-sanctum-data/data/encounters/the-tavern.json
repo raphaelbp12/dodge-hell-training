@@ -1,0 +1,3426 @@
+{
+  "behaviorFile": "behaviors/the-tavern.json",
+  "bosses": [
+    "Tavern Barkeep Boss"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "arena": {
+        "height": 64,
+        "shape": "rect",
+        "tiles": [
+          [
+            0,
+            0
+          ],
+          [
+            63,
+            63
+          ]
+        ],
+        "unit": "tiles",
+        "width": 64
+      },
+      "dimensions": {
+        "height": 64,
+        "unit": "tiles",
+        "width": 64
+      },
+      "groundRegions": [
+        {
+          "ground": "Tavern CH",
+          "tiles": 159
+        },
+        {
+          "ground": "Tavern CV",
+          "tiles": 132
+        },
+        {
+          "ground": "Tavern Center 0",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 1",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 10",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 11",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 12",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 13",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 14",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 15",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 16",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 17",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 18",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 19",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 2",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 20",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 21",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 22",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 23",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 24",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 25",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 26",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 27",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 28",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 29",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 3",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 30",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 31",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 32",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 33",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 34",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 35",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 36",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 37",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 38",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 39",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 4",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 40",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 41",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 42",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 43",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 44",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 45",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 46",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 47",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 48",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 5",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 6",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 7",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 8",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Center 9",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Checker Dark",
+          "tiles": 142
+        },
+        {
+          "ground": "Tavern Checker Light",
+          "tiles": 142
+        },
+        {
+          "ground": "Tavern Corner 1 BL",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Corner 1 BR",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Corner 1 TL",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Corner 1 TR",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Corner 2 BL",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Corner 2 BR",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Corner 2 TL",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Corner 2 TR",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern EBL",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern EBR",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern EHB",
+          "tiles": 29
+        },
+        {
+          "ground": "Tavern EHT",
+          "tiles": 29
+        },
+        {
+          "ground": "Tavern ETL",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern ETR",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern EVL",
+          "tiles": 25
+        },
+        {
+          "ground": "Tavern EVR",
+          "tiles": 25
+        },
+        {
+          "ground": "Tavern Edge",
+          "tiles": 40
+        },
+        {
+          "ground": "Tavern Grass Bright",
+          "tiles": 68
+        },
+        {
+          "ground": "Tavern Grass Dark",
+          "tiles": 38
+        },
+        {
+          "ground": "Tavern Grass Faded",
+          "tiles": 37
+        },
+        {
+          "ground": "Tavern Path 0",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Path 1",
+          "tiles": 3
+        },
+        {
+          "ground": "Tavern Path 10",
+          "tiles": 3
+        },
+        {
+          "ground": "Tavern Path 11",
+          "tiles": 3
+        },
+        {
+          "ground": "Tavern Path 2",
+          "tiles": 3
+        },
+        {
+          "ground": "Tavern Path 3",
+          "tiles": 6
+        },
+        {
+          "ground": "Tavern Path 4",
+          "tiles": 3
+        },
+        {
+          "ground": "Tavern Path 5",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Path 6",
+          "tiles": 5
+        },
+        {
+          "ground": "Tavern Path 7",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Path 8",
+          "tiles": 3
+        },
+        {
+          "ground": "Tavern Path 9",
+          "tiles": 5
+        },
+        {
+          "ground": "Tavern Rug BL 0",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 1",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 10",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 11",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 12",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 13",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 14",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 15",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 16",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 17",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 18",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 19",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 2",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 20",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 21",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 22",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 23",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 24",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 3",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 4",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 5",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 6",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 7",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 8",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BL 9",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 0",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 1",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 10",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 11",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 12",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 13",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 14",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 15",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 16",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 17",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 18",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 19",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 2",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 20",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 21",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 22",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 23",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 24",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 3",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 4",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 5",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 6",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 7",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 8",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug BR 9",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 0",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 1",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 10",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 11",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 12",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 13",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 14",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 15",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 16",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 17",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 18",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 19",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 2",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 20",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 21",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 22",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 23",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 24",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 3",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 4",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 5",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 6",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 7",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 8",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TL 9",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 0",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 1",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 10",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 11",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 12",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 13",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 14",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 15",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 16",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 17",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 18",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 19",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 2",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 20",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 21",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 22",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 23",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 24",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 3",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 4",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 5",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 6",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 7",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 8",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Rug TR 9",
+          "tiles": 1
+        },
+        {
+          "ground": "Tavern Wood NW 0",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood NW 1",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood NW 10",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood NW 11",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood NW 12",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood NW 13",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood NW 14",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood NW 15",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood NW 16",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood NW 17",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood NW 18",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood NW 19",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood NW 2",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood NW 27",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood NW 28",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood NW 29",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood NW 3",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood NW 30",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood NW 31",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood NW 32",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood NW 33",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood NW 4",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood NW 47",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood NW 48",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood W 15",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood W 16",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood W 17",
+          "tiles": 6
+        },
+        {
+          "ground": "Tavern Wood W 18",
+          "tiles": 6
+        },
+        {
+          "ground": "Tavern Wood W 19",
+          "tiles": 6
+        },
+        {
+          "ground": "Tavern Wood W 20",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood W 21",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood W 22",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood W 23",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood W 24",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood W 25",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood W 26",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood W 27",
+          "tiles": 6
+        },
+        {
+          "ground": "Tavern Wood W 28",
+          "tiles": 6
+        },
+        {
+          "ground": "Tavern Wood W 29",
+          "tiles": 6
+        },
+        {
+          "ground": "Tavern Wood W 30",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood W 31",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood W 32",
+          "tiles": 3
+        },
+        {
+          "ground": "Tavern Wood W 33",
+          "tiles": 5
+        },
+        {
+          "ground": "Tavern Wood W 34",
+          "tiles": 7
+        },
+        {
+          "ground": "Tavern Wood W 35",
+          "tiles": 7
+        },
+        {
+          "ground": "Tavern Wood W 36",
+          "tiles": 7
+        },
+        {
+          "ground": "Tavern Wood W 37",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood W 38",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood W 39",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood W 40",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood W 41",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood W 42",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood W 43",
+          "tiles": 4
+        },
+        {
+          "ground": "Tavern Wood W 44",
+          "tiles": 7
+        },
+        {
+          "ground": "Tavern Wood W 45",
+          "tiles": 7
+        },
+        {
+          "ground": "Tavern Wood W 46",
+          "tiles": 7
+        },
+        {
+          "ground": "Tavern Wood W 47",
+          "tiles": 5
+        },
+        {
+          "ground": "Tavern Wood W 48",
+          "tiles": 3
+        },
+        {
+          "ground": "Tavern Wood W 5",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood W 6",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood W 7",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood W 8",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern Wood W 9",
+          "tiles": 2
+        },
+        {
+          "ground": "Tavern dark tile",
+          "tiles": 78
+        }
+      ],
+      "hazards": [],
+      "kind": "boss",
+      "layoutKind": "fixed",
+      "mapFile": "extract/maps/server/wServer/realm/worlds/thetavern.jm.json",
+      "objectPlacements": [
+        {
+          "count": 155,
+          "objectId": "Tavern Blank Wall",
+          "tiles": [
+            [
+              18,
+              1
+            ],
+            [
+              21,
+              1
+            ],
+            [
+              22,
+              1
+            ],
+            [
+              23,
+              1
+            ],
+            [
+              24,
+              1
+            ],
+            [
+              25,
+              1
+            ],
+            [
+              44,
+              1
+            ],
+            [
+              45,
+              1
+            ],
+            [
+              46,
+              1
+            ],
+            [
+              47,
+              1
+            ],
+            [
+              50,
+              1
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              18,
+              2
+            ],
+            [
+              21,
+              2
+            ],
+            [
+              22,
+              2
+            ],
+            [
+              23,
+              2
+            ],
+            [
+              24,
+              2
+            ],
+            [
+              25,
+              2
+            ],
+            [
+              28,
+              2
+            ],
+            [
+              29,
+              2
+            ],
+            [
+              30,
+              2
+            ],
+            [
+              31,
+              2
+            ],
+            [
+              32,
+              2
+            ],
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              35,
+              2
+            ],
+            [
+              36,
+              2
+            ],
+            [
+              37,
+              2
+            ],
+            [
+              38,
+              2
+            ],
+            [
+              39,
+              2
+            ],
+            [
+              40,
+              2
+            ],
+            [
+              41,
+              2
+            ],
+            [
+              44,
+              2
+            ],
+            [
+              45,
+              2
+            ],
+            [
+              46,
+              2
+            ],
+            [
+              47,
+              2
+            ],
+            [
+              50,
+              2
+            ],
+            [
+              51,
+              2
+            ],
+            [
+              16,
+              3
+            ],
+            [
+              17,
+              3
+            ],
+            [
+              18,
+              3
+            ],
+            [
+              25,
+              3
+            ],
+            [
+              28,
+              3
+            ],
+            [
+              29,
+              3
+            ],
+            [
+              31,
+              3
+            ],
+            [
+              32,
+              3
+            ],
+            [
+              36,
+              3
+            ],
+            [
+              37,
+              3
+            ],
+            [
+              40,
+              3
+            ],
+            [
+              41,
+              3
+            ],
+            [
+              44,
+              3
+            ],
+            [
+              50,
+              3
+            ],
+            [
+              51,
+              3
+            ],
+            [
+              52,
+              3
+            ],
+            [
+              16,
+              6
+            ],
+            [
+              17,
+              6
+            ],
+            [
+              51,
+              6
+            ],
+            [
+              52,
+              6
+            ],
+            [
+              16,
+              7
+            ],
+            [
+              17,
+              7
+            ],
+            [
+              51,
+              7
+            ],
+            [
+              52,
+              7
+            ],
+            [
+              16,
+              10
+            ],
+            [
+              17,
+              10
+            ],
+            [
+              18,
+              10
+            ],
+            [
+              50,
+              10
+            ],
+            [
+              51,
+              10
+            ],
+            [
+              52,
+              10
+            ],
+            [
+              17,
+              13
+            ],
+            [
+              18,
+              13
+            ],
+            [
+              50,
+              13
+            ],
+            [
+              51,
+              13
+            ],
+            [
+              17,
+              14
+            ],
+            [
+              18,
+              14
+            ],
+            [
+              50,
+              14
+            ],
+            [
+              51,
+              14
+            ],
+            [
+              17,
+              15
+            ],
+            [
+              18,
+              15
+            ],
+            [
+              51,
+              15
+            ],
+            [
+              17,
+              16
+            ],
+            [
+              50,
+              16
+            ],
+            [
+              51,
+              16
+            ],
+            [
+              17,
+              17
+            ],
+            [
+              50,
+              17
+            ],
+            [
+              51,
+              17
+            ],
+            [
+              17,
+              18
+            ],
+            [
+              18,
+              18
+            ],
+            [
+              50,
+              18
+            ],
+            [
+              51,
+              18
+            ],
+            [
+              17,
+              19
+            ],
+            [
+              18,
+              19
+            ],
+            [
+              50,
+              19
+            ],
+            [
+              51,
+              19
+            ],
+            [
+              17,
+              22
+            ],
+            [
+              18,
+              22
+            ],
+            [
+              50,
+              22
+            ],
+            [
+              51,
+              22
+            ],
+            [
+              17,
+              23
+            ],
+            [
+              18,
+              23
+            ],
+            [
+              50,
+              23
+            ],
+            [
+              51,
+              23
+            ],
+            [
+              17,
+              24
+            ],
+            [
+              18,
+              24
+            ],
+            [
+              50,
+              24
+            ],
+            [
+              51,
+              24
+            ],
+            [
+              17,
+              25
+            ],
+            [
+              18,
+              25
+            ],
+            [
+              50,
+              25
+            ],
+            [
+              51,
+              25
+            ],
+            [
+              17,
+              26
+            ],
+            [
+              18,
+              26
+            ],
+            [
+              50,
+              26
+            ],
+            [
+              51,
+              26
+            ],
+            [
+              17,
+              27
+            ],
+            [
+              18,
+              27
+            ],
+            [
+              50,
+              27
+            ],
+            [
+              51,
+              27
+            ],
+            [
+              17,
+              30
+            ],
+            [
+              18,
+              30
+            ],
+            [
+              50,
+              30
+            ],
+            [
+              51,
+              30
+            ],
+            [
+              17,
+              31
+            ],
+            [
+              18,
+              31
+            ],
+            [
+              19,
+              31
+            ],
+            [
+              25,
+              31
+            ],
+            [
+              28,
+              31
+            ],
+            [
+              31,
+              31
+            ],
+            [
+              32,
+              31
+            ],
+            [
+              36,
+              31
+            ],
+            [
+              37,
+              31
+            ],
+            [
+              40,
+              31
+            ],
+            [
+              43,
+              31
+            ],
+            [
+              49,
+              31
+            ],
+            [
+              50,
+              31
+            ],
+            [
+              51,
+              31
+            ],
+            [
+              18,
+              32
+            ],
+            [
+              19,
+              32
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              25,
+              32
+            ],
+            [
+              28,
+              32
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              32,
+              32
+            ],
+            [
+              36,
+              32
+            ],
+            [
+              37,
+              32
+            ],
+            [
+              40,
+              32
+            ],
+            [
+              43,
+              32
+            ],
+            [
+              46,
+              32
+            ],
+            [
+              49,
+              32
+            ],
+            [
+              50,
+              32
+            ],
+            [
+              19,
+              33
+            ],
+            [
+              22,
+              33
+            ],
+            [
+              25,
+              33
+            ],
+            [
+              43,
+              33
+            ],
+            [
+              46,
+              33
+            ],
+            [
+              49,
+              33
+            ]
+          ]
+        },
+        {
+          "count": 3,
+          "objectId": "Tavern Bookshelf",
+          "tiles": [
+            [
+              45,
+              3
+            ],
+            [
+              46,
+              3
+            ],
+            [
+              40,
+              4
+            ]
+          ]
+        },
+        {
+          "count": 11,
+          "objectId": "Tavern DG Path 0",
+          "tiles": [
+            [
+              31,
+              33
+            ],
+            [
+              33,
+              36
+            ],
+            [
+              33,
+              37
+            ],
+            [
+              31,
+              38
+            ],
+            [
+              33,
+              42
+            ],
+            [
+              33,
+              43
+            ],
+            [
+              33,
+              44
+            ],
+            [
+              33,
+              45
+            ],
+            [
+              33,
+              46
+            ],
+            [
+              33,
+              47
+            ],
+            [
+              33,
+              48
+            ]
+          ]
+        },
+        {
+          "count": 3,
+          "objectId": "Tavern DG Path 1",
+          "tiles": [
+            [
+              31,
+              34
+            ],
+            [
+              31,
+              39
+            ],
+            [
+              33,
+              49
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern DG Path 10",
+          "tiles": [
+            [
+              35,
+              49
+            ]
+          ]
+        },
+        {
+          "count": 15,
+          "objectId": "Tavern DG Path 12",
+          "tiles": [
+            [
+              38,
+              33
+            ],
+            [
+              38,
+              34
+            ],
+            [
+              36,
+              36
+            ],
+            [
+              36,
+              37
+            ],
+            [
+              36,
+              38
+            ],
+            [
+              36,
+              39
+            ],
+            [
+              36,
+              40
+            ],
+            [
+              36,
+              41
+            ],
+            [
+              36,
+              42
+            ],
+            [
+              36,
+              43
+            ],
+            [
+              36,
+              44
+            ],
+            [
+              36,
+              45
+            ],
+            [
+              36,
+              46
+            ],
+            [
+              36,
+              47
+            ],
+            [
+              36,
+              48
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern DG Path 13",
+          "tiles": [
+            [
+              36,
+              35
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern DG Path 14",
+          "tiles": [
+            [
+              37,
+              35
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "objectId": "Tavern DG Path 15",
+          "tiles": [
+            [
+              37,
+              34
+            ],
+            [
+              35,
+              48
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern DG Path 2",
+          "tiles": [
+            [
+              32,
+              35
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern DG Path 4",
+          "tiles": [
+            [
+              33,
+              38
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern DG Path 5",
+          "tiles": [
+            [
+              32,
+              38
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern DG Path 6",
+          "tiles": [
+            [
+              31,
+              37
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern DG Path 7",
+          "tiles": [
+            [
+              32,
+              40
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "objectId": "Tavern DG Path 8",
+          "tiles": [
+            [
+              33,
+              35
+            ],
+            [
+              33,
+              41
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern DG Path 9",
+          "tiles": [
+            [
+              34,
+              49
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Demon 1",
+          "tiles": [
+            [
+              48,
+              19
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Demon 2",
+          "tiles": [
+            [
+              48,
+              15
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Keg",
+          "tiles": [
+            [
+              29,
+              4
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "objectId": "Tavern Lamp Left",
+          "tiles": [
+            [
+              38,
+              38
+            ],
+            [
+              37,
+              43
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "objectId": "Tavern Lamp Right",
+          "tiles": [
+            [
+              30,
+              38
+            ],
+            [
+              31,
+              43
+            ]
+          ]
+        },
+        {
+          "count": 4,
+          "objectId": "Tavern Lamp Standing",
+          "tiles": [
+            [
+              25,
+              8
+            ],
+            [
+              43,
+              8
+            ],
+            [
+              25,
+              26
+            ],
+            [
+              43,
+              26
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "objectId": "Tavern Large Barrels",
+          "tiles": [
+            [
+              23,
+              3
+            ],
+            [
+              24,
+              3
+            ]
+          ]
+        },
+        {
+          "count": 3,
+          "objectId": "Tavern Large Crates",
+          "tiles": [
+            [
+              18,
+              4
+            ],
+            [
+              27,
+              4
+            ],
+            [
+              18,
+              5
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Menu Wall 1",
+          "tiles": [
+            [
+              33,
+              3
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Menu Wall 2",
+          "tiles": [
+            [
+              34,
+              3
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Menu Wall 3",
+          "tiles": [
+            [
+              35,
+              3
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "objectId": "Tavern Notes Wall",
+          "tiles": [
+            [
+              30,
+              3
+            ],
+            [
+              50,
+              15
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Orc 1",
+          "tiles": [
+            [
+              27,
+              7
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Orc 2",
+          "tiles": [
+            [
+              40,
+              28
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Oven",
+          "tiles": [
+            [
+              31,
+              4
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Pirate 1",
+          "tiles": [
+            [
+              21,
+              25
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Pirate 2",
+          "tiles": [
+            [
+              24,
+              25
+            ]
+          ]
+        },
+        {
+          "count": 6,
+          "objectId": "Tavern Plant Pots",
+          "tiles": [
+            [
+              26,
+              4
+            ],
+            [
+              43,
+              4
+            ],
+            [
+              31,
+              30
+            ],
+            [
+              37,
+              30
+            ],
+            [
+              24,
+              31
+            ],
+            [
+              44,
+              31
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "objectId": "Tavern Poster Wall 1",
+          "tiles": [
+            [
+              38,
+              3
+            ],
+            [
+              18,
+              17
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "objectId": "Tavern Poster Wall 2",
+          "tiles": [
+            [
+              39,
+              3
+            ],
+            [
+              18,
+              16
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Pot",
+          "tiles": [
+            [
+              19,
+              27
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Robot 1",
+          "tiles": [
+            [
+              47,
+              25
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Robot2",
+          "tiles": [
+            [
+              44,
+              25
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Shelf",
+          "tiles": [
+            [
+              37,
+              4
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Skele 1",
+          "tiles": [
+            [
+              20,
+              15
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Skele 2",
+          "tiles": [
+            [
+              20,
+              19
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "objectId": "Tavern Small Barrel",
+          "tiles": [
+            [
+              19,
+              23
+            ],
+            [
+              49,
+              27
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "objectId": "Tavern Small Barrel Fallen",
+          "tiles": [
+            [
+              49,
+              13
+            ],
+            [
+              19,
+              14
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "objectId": "Tavern Small Crate Pile",
+          "tiles": [
+            [
+              42,
+              4
+            ],
+            [
+              50,
+              4
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "objectId": "Tavern Small Plant",
+          "tiles": [
+            [
+              23,
+              31
+            ],
+            [
+              45,
+              31
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Snake 1",
+          "tiles": [
+            [
+              47,
+              12
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Snake 2",
+          "tiles": [
+            [
+              47,
+              9
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Snake 3",
+          "tiles": [
+            [
+              44,
+              9
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Sprite 1",
+          "tiles": [
+            [
+              21,
+              9
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Sprite 2",
+          "tiles": [
+            [
+              24,
+              9
+            ]
+          ]
+        },
+        {
+          "count": 13,
+          "objectId": "Tavern Stool",
+          "tiles": [
+            [
+              23,
+              9
+            ],
+            [
+              45,
+              9
+            ],
+            [
+              22,
+              12
+            ],
+            [
+              20,
+              16
+            ],
+            [
+              48,
+              16
+            ],
+            [
+              45,
+              17
+            ],
+            [
+              20,
+              18
+            ],
+            [
+              23,
+              18
+            ],
+            [
+              48,
+              18
+            ],
+            [
+              21,
+              22
+            ],
+            [
+              46,
+              22
+            ],
+            [
+              23,
+              25
+            ],
+            [
+              45,
+              25
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "objectId": "Tavern Stool Fallen",
+          "tiles": [
+            [
+              46,
+              12
+            ],
+            [
+              23,
+              16
+            ]
+          ]
+        },
+        {
+          "count": 24,
+          "objectId": "Tavern Support Wall 1",
+          "tiles": [
+            [
+              27,
+              2
+            ],
+            [
+              43,
+              2
+            ],
+            [
+              26,
+              3
+            ],
+            [
+              42,
+              3
+            ],
+            [
+              16,
+              4
+            ],
+            [
+              51,
+              4
+            ],
+            [
+              17,
+              5
+            ],
+            [
+              52,
+              5
+            ],
+            [
+              17,
+              11
+            ],
+            [
+              50,
+              11
+            ],
+            [
+              18,
+              12
+            ],
+            [
+              51,
+              12
+            ],
+            [
+              17,
+              28
+            ],
+            [
+              50,
+              28
+            ],
+            [
+              18,
+              29
+            ],
+            [
+              51,
+              29
+            ],
+            [
+              27,
+              31
+            ],
+            [
+              42,
+              31
+            ],
+            [
+              24,
+              32
+            ],
+            [
+              26,
+              32
+            ],
+            [
+              41,
+              32
+            ],
+            [
+              45,
+              32
+            ],
+            [
+              23,
+              33
+            ],
+            [
+              44,
+              33
+            ]
+          ]
+        },
+        {
+          "count": 24,
+          "objectId": "Tavern Support Wall 2",
+          "tiles": [
+            [
+              26,
+              2
+            ],
+            [
+              42,
+              2
+            ],
+            [
+              27,
+              3
+            ],
+            [
+              43,
+              3
+            ],
+            [
+              17,
+              4
+            ],
+            [
+              52,
+              4
+            ],
+            [
+              16,
+              5
+            ],
+            [
+              51,
+              5
+            ],
+            [
+              18,
+              11
+            ],
+            [
+              51,
+              11
+            ],
+            [
+              17,
+              12
+            ],
+            [
+              50,
+              12
+            ],
+            [
+              18,
+              28
+            ],
+            [
+              51,
+              28
+            ],
+            [
+              17,
+              29
+            ],
+            [
+              50,
+              29
+            ],
+            [
+              26,
+              31
+            ],
+            [
+              41,
+              31
+            ],
+            [
+              23,
+              32
+            ],
+            [
+              27,
+              32
+            ],
+            [
+              42,
+              32
+            ],
+            [
+              44,
+              32
+            ],
+            [
+              24,
+              33
+            ],
+            [
+              45,
+              33
+            ]
+          ]
+        },
+        {
+          "count": 37,
+          "objectId": "Tavern Table Outer",
+          "tiles": [
+            [
+              30,
+              6
+            ],
+            [
+              31,
+              6
+            ],
+            [
+              32,
+              6
+            ],
+            [
+              33,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              35,
+              6
+            ],
+            [
+              36,
+              6
+            ],
+            [
+              37,
+              6
+            ],
+            [
+              38,
+              6
+            ],
+            [
+              22,
+              10
+            ],
+            [
+              23,
+              10
+            ],
+            [
+              45,
+              10
+            ],
+            [
+              46,
+              10
+            ],
+            [
+              22,
+              11
+            ],
+            [
+              23,
+              11
+            ],
+            [
+              45,
+              11
+            ],
+            [
+              46,
+              11
+            ],
+            [
+              21,
+              16
+            ],
+            [
+              22,
+              16
+            ],
+            [
+              46,
+              16
+            ],
+            [
+              47,
+              16
+            ],
+            [
+              21,
+              17
+            ],
+            [
+              22,
+              17
+            ],
+            [
+              46,
+              17
+            ],
+            [
+              47,
+              17
+            ],
+            [
+              21,
+              18
+            ],
+            [
+              22,
+              18
+            ],
+            [
+              46,
+              18
+            ],
+            [
+              47,
+              18
+            ],
+            [
+              22,
+              23
+            ],
+            [
+              23,
+              23
+            ],
+            [
+              45,
+              23
+            ],
+            [
+              46,
+              23
+            ],
+            [
+              22,
+              24
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              45,
+              24
+            ],
+            [
+              46,
+              24
+            ]
+          ]
+        },
+        {
+          "count": 7,
+          "objectId": "Tavern Table Outer LL",
+          "tiles": [
+            [
+              29,
+              6
+            ],
+            [
+              21,
+              11
+            ],
+            [
+              44,
+              11
+            ],
+            [
+              21,
+              19
+            ],
+            [
+              46,
+              19
+            ],
+            [
+              21,
+              24
+            ],
+            [
+              44,
+              24
+            ]
+          ]
+        },
+        {
+          "count": 7,
+          "objectId": "Tavern Table Outer LR",
+          "tiles": [
+            [
+              39,
+              6
+            ],
+            [
+              24,
+              11
+            ],
+            [
+              47,
+              11
+            ],
+            [
+              22,
+              19
+            ],
+            [
+              47,
+              19
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              47,
+              24
+            ]
+          ]
+        },
+        {
+          "count": 6,
+          "objectId": "Tavern Table Outer UL",
+          "tiles": [
+            [
+              21,
+              10
+            ],
+            [
+              44,
+              10
+            ],
+            [
+              21,
+              15
+            ],
+            [
+              46,
+              15
+            ],
+            [
+              21,
+              23
+            ],
+            [
+              44,
+              23
+            ]
+          ]
+        },
+        {
+          "count": 6,
+          "objectId": "Tavern Table Outer UR",
+          "tiles": [
+            [
+              24,
+              10
+            ],
+            [
+              47,
+              10
+            ],
+            [
+              22,
+              15
+            ],
+            [
+              47,
+              15
+            ],
+            [
+              24,
+              23
+            ],
+            [
+              47,
+              23
+            ]
+          ]
+        },
+        {
+          "count": 20,
+          "objectId": "Tavern Window Wall 1",
+          "tiles": [
+            [
+              20,
+              1
+            ],
+            [
+              49,
+              1
+            ],
+            [
+              19,
+              2
+            ],
+            [
+              48,
+              2
+            ],
+            [
+              16,
+              8
+            ],
+            [
+              51,
+              8
+            ],
+            [
+              17,
+              9
+            ],
+            [
+              52,
+              9
+            ],
+            [
+              17,
+              20
+            ],
+            [
+              50,
+              20
+            ],
+            [
+              18,
+              21
+            ],
+            [
+              51,
+              21
+            ],
+            [
+              30,
+              31
+            ],
+            [
+              39,
+              31
+            ],
+            [
+              21,
+              32
+            ],
+            [
+              29,
+              32
+            ],
+            [
+              38,
+              32
+            ],
+            [
+              48,
+              32
+            ],
+            [
+              20,
+              33
+            ],
+            [
+              47,
+              33
+            ]
+          ]
+        },
+        {
+          "count": 20,
+          "objectId": "Tavern Window Wall 2",
+          "tiles": [
+            [
+              19,
+              1
+            ],
+            [
+              48,
+              1
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              49,
+              2
+            ],
+            [
+              17,
+              8
+            ],
+            [
+              52,
+              8
+            ],
+            [
+              16,
+              9
+            ],
+            [
+              51,
+              9
+            ],
+            [
+              18,
+              20
+            ],
+            [
+              51,
+              20
+            ],
+            [
+              17,
+              21
+            ],
+            [
+              50,
+              21
+            ],
+            [
+              29,
+              31
+            ],
+            [
+              38,
+              31
+            ],
+            [
+              20,
+              32
+            ],
+            [
+              30,
+              32
+            ],
+            [
+              39,
+              32
+            ],
+            [
+              47,
+              32
+            ],
+            [
+              21,
+              33
+            ],
+            [
+              48,
+              33
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "Tavern Wood",
+          "tiles": [
+            [
+              32,
+              4
+            ]
+          ]
+        }
+      ],
+      "portalPlacements": [],
+      "regions": [
+        {
+          "id": "Spawn",
+          "tiles": [
+            [
+              33,
+              49
+            ]
+          ]
+        }
+      ],
+      "sourceFiles": [
+        "extract/maps/server/wServer/realm/worlds/thetavern.jm.json"
+      ],
+      "spawnTiles": [
+        [
+          33,
+          49
+        ]
+      ],
+      "units": {
+        "angles": "degrees",
+        "positions": "tiles"
+      },
+      "worldClass": "TheTavern"
+    }
+  ],
+  "helpers": [
+    "Tavern Demon Brute Idle",
+    "Tavern Demon Mage Idle",
+    "Tavern Pirate Idle",
+    "Tavern Robot Idle",
+    "Tavern Skeleton Idle",
+    "Tavern Snake Idle",
+    "Tavern Sprite Idle"
+  ],
+  "minions": [],
+  "primaryEnemies": [
+    "Tavern Beer Barrel C",
+    "Tavern Beer Barrel E",
+    "Tavern Beer Barrel N",
+    "Tavern Beer Barrel S",
+    "Tavern Beer Barrel W",
+    "Tavern Bone Spike 1s",
+    "Tavern Bone Spike 2s",
+    "Tavern Bone Spike 3s",
+    "Tavern Demon Brawler Brute",
+    "Tavern Demon Brawler Mage",
+    "Tavern Lightning Spike",
+    "Tavern Pirate Brawler",
+    "Tavern Pirate Cook",
+    "Tavern Pirate Sharpshooter",
+    "Tavern Robot Brawler",
+    "Tavern Skeleton Brawler",
+    "Tavern Snake Brawler",
+    "Tavern Snake Orbiter",
+    "Tavern Sprite Brawler"
+  ],
+  "projectiles": [],
+  "scriptedPlacements": [
+    {
+      "objectId": "Realm Portal",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:242",
+      "table": "add",
+      "units": "world-units",
+      "x": 34.5,
+      "y": 17.5
+    },
+    {
+      "objectId": "Tavern Barkeep",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:117",
+      "table": "add",
+      "units": "world-units",
+      "x": 34.5,
+      "y": 5.5
+    },
+    {
+      "objectId": "Tavern Barkeep Boss",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:174",
+      "table": "add",
+      "units": "world-units",
+      "x": 34.5,
+      "y": 17.5
+    },
+    {
+      "objectId": "Tavern Candle",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:57",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 23.5,
+      "y": 11.5
+    },
+    {
+      "objectId": "Tavern Candle",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:55",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 30.5,
+      "y": 6.5
+    },
+    {
+      "objectId": "Tavern Candle",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:61",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 46.5,
+      "y": 24.5
+    },
+    {
+      "objectId": "Tavern Controller",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:118",
+      "table": "add",
+      "units": "world-units",
+      "x": 34.5,
+      "y": 17.5
+    },
+    {
+      "objectId": "Tavern Cup",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:59",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 21.5,
+      "y": 18.5
+    },
+    {
+      "objectId": "Tavern Cup",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:56",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 38.5,
+      "y": 6.5
+    },
+    {
+      "objectId": "Tavern Cup",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:60",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 47.5,
+      "y": 18.5
+    },
+    {
+      "objectId": "Tavern Door Wall 1",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:67",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 33.5,
+      "y": 32.5
+    },
+    {
+      "objectId": "Tavern Door Wall 1",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:66",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 35.5,
+      "y": 31.5
+    },
+    {
+      "objectId": "Tavern Door Wall 2",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:66",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 34.5,
+      "y": 31.5
+    },
+    {
+      "objectId": "Tavern Door Wall 2",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:67",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 34.5,
+      "y": 32.5
+    },
+    {
+      "objectId": "Tavern Door Wall 3",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:66",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 33.5,
+      "y": 31.5
+    },
+    {
+      "objectId": "Tavern Door Wall 3",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:67",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 35.5,
+      "y": 32.5
+    },
+    {
+      "objectId": "Tavern Food",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:60",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 22.5,
+      "y": 24.5
+    },
+    {
+      "objectId": "Tavern Food",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:55",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 32.5,
+      "y": 6.5
+    },
+    {
+      "objectId": "Tavern Food",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:61",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 45.5,
+      "y": 24.5
+    },
+    {
+      "objectId": "Tavern Food",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:57",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 46.5,
+      "y": 10.5
+    },
+    {
+      "objectId": "Tavern Food",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:59",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 46.5,
+      "y": 17.5
+    },
+    {
+      "objectId": "Tavern Mug",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:59",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 22.5,
+      "y": 17.5
+    },
+    {
+      "objectId": "Tavern Mug",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:60",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 23.5,
+      "y": 23.5
+    },
+    {
+      "objectId": "Tavern Mug",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:55",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 33.5,
+      "y": 6.5
+    },
+    {
+      "objectId": "Tavern Mug",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:58",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 45.5,
+      "y": 11.5
+    },
+    {
+      "objectId": "Tavern Mug",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:58",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 47.5,
+      "y": 16.5
+    },
+    {
+      "objectId": "Tavern Plates",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:58",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 21.5,
+      "y": 16.5
+    },
+    {
+      "objectId": "Tavern Plates",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:56",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 23.5,
+      "y": 10.5
+    },
+    {
+      "objectId": "Tavern Plates",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:61",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 23.5,
+      "y": 24.5
+    },
+    {
+      "objectId": "Tavern Plates",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:56",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 36.5,
+      "y": 6.5
+    },
+    {
+      "objectId": "Tavern Plates",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt:57",
+      "table": "tuple",
+      "units": "world-units",
+      "x": 45.5,
+      "y": 10.5
+    }
+  ],
+  "sourceFiles": [
+    "extract/maps/server/wServer/realm/worlds/thetavern.jm.json",
+    "extract/source-text/server/wServer/logic/behaviors/TheTavern.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
+  "world": "the-tavern",
+  "worldClass": "TheTavern",
+  "worldClasses": [
+    "TheTavern"
+  ]
+}

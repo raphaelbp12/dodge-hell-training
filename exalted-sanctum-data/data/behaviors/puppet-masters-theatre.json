@@ -1,0 +1,5289 @@
+{
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 9,
+            "shootAngle": 14
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:343"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 24000,
+            "coolDownOffset": 12000,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 15,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:344"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              9,
+              3
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34"
+        }
+      ],
+      "objectId": "Archer Puppet",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:340"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:343"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 24000,
+            "coolDownOffset": 12000,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:344"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:340",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:343",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:344"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0298",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:349"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "color": 4294901760,
+            "condition": "ConditionEffectIndex.Dead",
+            "conditionMs": 0,
+            "coolDown": 3600,
+            "coolDownOffset": 0,
+            "damage": 140,
+            "flightMs": 1600,
+            "radius": 2.7,
+            "range": 8
+          },
+          "behavior": "PuppetThrow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:350"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              9,
+              3
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34"
+        }
+      ],
+      "objectId": "Assassin Puppet",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:346"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:349"
+        },
+        {
+          "behavior": "PuppetThrow",
+          "cycle": {
+            "conditionMs": 0,
+            "coolDown": 3600,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:350"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:346",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:349",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:350"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0298",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:356"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 12,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:362"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              9,
+              3
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34"
+        }
+      ],
+      "objectId": "Bard Puppet",
+      "phases": [
+        {
+          "name": "plain",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:355"
+        },
+        {
+          "name": "buffed",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:359"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:352"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:356"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:362"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 1.4
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:363"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:352",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:355",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:356",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:357",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:359",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:362",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:363",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:364"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "buffed",
+            "time": 6000
+          },
+          "fromState": "plain",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:357",
+          "targetState": "buffed",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "plain",
+            "time": 6000
+          },
+          "fromState": "buffed",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:364",
+          "targetState": "plain",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0298",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:371"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 8,
+            "shootAngle": 12
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:383"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              3
+            ]
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:42"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              9,
+              4
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:42"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:42"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              3
+            ]
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:43"
+        }
+      ],
+      "objectId": "Druid Puppet",
+      "phases": [
+        {
+          "name": "human",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:369"
+        },
+        {
+          "name": "change",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:374"
+        },
+        {
+          "name": "beast",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:379"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:367"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:371"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:376"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:383"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:367",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:369",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:371",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:372",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:374",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:376",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:377",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:379",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:383",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:39",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:42",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:43"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "targetState": "change",
+            "threshold": 0.5
+          },
+          "fromState": "human",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:372",
+          "targetState": "change",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "beast",
+            "time": 800
+          },
+          "fromState": "change",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:377",
+          "targetState": "beast",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0300",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:39"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 3000,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": 270,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 15,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:200"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 6000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 12,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:201"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "count": 10,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 30,
+            "shootAngle": 36
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:211"
+        },
+        {
+          "arguments": {},
+          "behavior": "PuppetBurst",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:214"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "PuppetBurst",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:214"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.5,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:199"
+        }
+      ],
+      "objectId": "False Puppet Master",
+      "phases": [
+        {
+          "name": "fooling",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:198"
+        },
+        {
+          "name": "found",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:204"
+        },
+        {
+          "name": "ring",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:210"
+        },
+        {
+          "name": "burst",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:214"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:196"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 3000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:200"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 6000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:201"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.5
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:206"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:211"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:196",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:198",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:199",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:200",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:201",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:202",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:204",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:206",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:208",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:210",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:211",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:212",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:214"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "targetState": "found",
+            "threshold": 0.75
+          },
+          "fromState": "fooling",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:202",
+          "targetState": "found",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "ring",
+            "time": 3000
+          },
+          "fromState": "found",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:208",
+          "targetState": "ring",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "burst",
+            "time": 1
+          },
+          "fromState": "ring",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:212",
+          "targetState": "burst",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 9,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:389"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [
+        {
+          "arguments": {
+            "amount": 100,
+            "chain": false,
+            "coolDown": 4030,
+            "group": "Healers",
+            "kind": null,
+            "range": 4.8
+          },
+          "behavior": "Heal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:390"
+        }
+      ],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              9,
+              3
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34"
+        }
+      ],
+      "objectId": "Healer Puppet",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:386"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:389"
+        },
+        {
+          "behavior": "Heal",
+          "cycle": {
+            "coolDown": 4030
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:390"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:386",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:389",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:390"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0298",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1300,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:395"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "color": 4294901760,
+            "condition": "ConditionEffectIndex.Slowed",
+            "conditionMs": 1500,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "damage": 0,
+            "flightMs": 1600,
+            "radius": 2.7,
+            "range": 5
+          },
+          "behavior": "PuppetThrow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:396"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              9,
+              3
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34"
+        }
+      ],
+      "objectId": "Huntress Puppet",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:392"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1300,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:395"
+        },
+        {
+          "behavior": "PuppetThrow",
+          "cycle": {
+            "conditionMs": 1500,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:396"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:392",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:395",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:396"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0298",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:401"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:402"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "coolDown": 2200,
+            "damage": 60,
+            "radius": 3.0
+          },
+          "behavior": "PuppetSelfBlast",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:403"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              3
+            ]
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:42"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              9,
+              4
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:42"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:42"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              3
+            ]
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:43"
+        }
+      ],
+      "objectId": "Kensei Puppet",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:398"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:401"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:402"
+        },
+        {
+          "behavior": "PuppetSelfBlast",
+          "cycle": {
+            "coolDown": 2200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:403"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:39",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:398",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:401",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:402",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:403",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:42",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:43"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0300",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:39"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 16
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:337"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "radius": 2,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 2.2,
+            "speedVariance": null,
+            "target": "Oryx Puppet"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:336"
+        }
+      ],
+      "objectId": "Mini Guardian Element",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:334"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:337"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:334",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:336",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:337"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:331"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2200,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 8,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:332"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              9,
+              3
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34"
+        }
+      ],
+      "objectId": "Minion Puppet",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:328"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:331"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:332"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:328",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:331",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:332",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0298",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:408"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:409"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              3
+            ]
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:42"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              9,
+              4
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:42"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:42"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              3
+            ]
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:43"
+        }
+      ],
+      "objectId": "Mystic Puppet",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:405"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:408"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:409"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:39",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:405",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:408",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:409",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:42",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:43"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0300",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:39"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:414"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              3
+            ]
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:42"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              9,
+              4
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:42"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:42"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              3
+            ]
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:43"
+        }
+      ],
+      "objectId": "Necromancer Puppet",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:411"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:414"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:39",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:411",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:414",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:42",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:43"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0300",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:39"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:419"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              9,
+              3
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34"
+        }
+      ],
+      "objectId": "Ninja Puppet",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:416"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:419"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:416",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:419"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0298",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": 20
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:249"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 6400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 24,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:263"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 6400,
+            "coolDownOffset": 1600,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 153,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:264"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 6400,
+            "coolDownOffset": 3200,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 72,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:265"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 6400,
+            "coolDownOffset": 4800,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 215,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:266"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 4800,
+            "coolDownOffset": 1400,
+            "count": 20,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 12,
+            "shootAngle": 18
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:545"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 4800,
+            "coolDownOffset": 3000,
+            "count": 18,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 12,
+            "shootAngle": 20
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:546"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 4800,
+            "coolDownOffset": 4600,
+            "count": 15,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 12,
+            "shootAngle": 24
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:547"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 4800,
+            "coolDownOffset": 0,
+            "count": 20,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 12,
+            "shootAngle": 18
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:545"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 4800,
+            "coolDownOffset": 1600,
+            "count": 18,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 12,
+            "shootAngle": 20
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:546"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 4800,
+            "coolDownOffset": 3200,
+            "count": 15,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 12,
+            "shootAngle": 24
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:547"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "TheatreDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:232"
+        },
+        {
+          "arguments": {
+            "coolDown": 1010,
+            "first": true,
+            "kinds": [
+              "Minion Puppet"
+            ],
+            "maxAlive": 3
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:256"
+        },
+        {
+          "arguments": {
+            "color": 4294901760,
+            "condition": "ConditionEffectIndex.Dead",
+            "conditionMs": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "damage": 140,
+            "flightMs": 1600,
+            "radius": 2.7,
+            "range": 8
+          },
+          "behavior": "PuppetThrow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:262"
+        },
+        {
+          "arguments": {
+            "share": 0.4
+          },
+          "behavior": "PuppetHold",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:269"
+        },
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "PuppetHold",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:290"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "X": 0,
+            "Y": -1,
+            "instant": false,
+            "isMapPosition": false,
+            "once": true,
+            "speed": 0.5
+          },
+          "behavior": "MoveTo",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:255"
+        },
+        {
+          "arguments": {
+            "speed": 0.95,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:261"
+        },
+        {
+          "arguments": {
+            "X": 0,
+            "Y": 7,
+            "instant": false,
+            "isMapPosition": false,
+            "once": true,
+            "speed": 1.0
+          },
+          "behavior": "MoveTo",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:276"
+        }
+      ],
+      "objectId": "Oryx Puppet",
+      "phases": [
+        {
+          "name": "asleep",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:233"
+        },
+        {
+          "name": "likeness",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:237"
+        },
+        {
+          "name": "show",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:242"
+        },
+        {
+          "name": "superblasts",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:248"
+        },
+        {
+          "name": "open",
+          "parentState": "superblasts",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:250"
+        },
+        {
+          "name": "braced",
+          "parentState": "superblasts",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:251"
+        },
+        {
+          "name": "minions",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:253"
+        },
+        {
+          "name": "grenades",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:259"
+        },
+        {
+          "name": "held40",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:268"
+        },
+        {
+          "name": "south",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:274"
+        },
+        {
+          "name": "guardians",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:279"
+        },
+        {
+          "name": "held25",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:289"
+        },
+        {
+          "name": "rings",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:294"
+        },
+        {
+          "name": "nooo",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:298"
+        },
+        {
+          "name": "gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:303"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:230"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:245"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:249"
+        },
+        {
+          "behavior": "PuppetSummon",
+          "cycle": {
+            "coolDown": 1010
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:256"
+        },
+        {
+          "behavior": "PuppetThrow",
+          "cycle": {
+            "conditionMs": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:262"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 6400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:263"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 6400,
+            "coolDownOffset": 1600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:264"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 6400,
+            "coolDownOffset": 3200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:265"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 6400,
+            "coolDownOffset": 4800,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:266"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:283"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:284"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:285"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:286"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 4800,
+            "coolDownOffset": 1400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:545"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 4800,
+            "coolDownOffset": 3000,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:546"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 4800,
+            "coolDownOffset": 4600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:547"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 4800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:545"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 4800,
+            "coolDownOffset": 1600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:546"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 4800,
+            "coolDownOffset": 3200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:547"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:230",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:232",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:233",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:235",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:237",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:240",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:242",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:245",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:246",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:248",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:249",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:250",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:251",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:253",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:255",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:256",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:257",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:259",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:260",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:261",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:262",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:263",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:264",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:265",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:266",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:268",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:269",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:271",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:272",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:274",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:276",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:277",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:279",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:280",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:283",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:284",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:285",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:286",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:289",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:290",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:292",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:294",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:295",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:298",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:301",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:303",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:545",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:546",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:547"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "coolDown": 1010,
+            "first": true,
+            "kinds": [
+              "Minion Puppet"
+            ],
+            "maxAlive": 3
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:256"
+        },
+        {
+          "arguments": {
+            "once": true,
+            "speed": 1.0
+          },
+          "behavior": "ReturnToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:271"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 0,
+            "child": "Mini Guardian Element",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 2
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:283"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 90,
+            "child": "Mini Guardian Element",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 2
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:284"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 180,
+            "child": "Mini Guardian Element",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 2
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:285"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 270,
+            "child": "Mini Guardian Element",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 2
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:286"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 6.5,
+            "inGrace": false,
+            "targetState": "likeness"
+          },
+          "fromState": "asleep",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:235",
+          "targetState": "likeness",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "show",
+            "time": 3000
+          },
+          "fromState": "likeness",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:240",
+          "targetState": "show",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "superblasts",
+            "time": 3000
+          },
+          "fromState": "show",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:246",
+          "targetState": "superblasts",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "braced",
+            "time": 1000
+          },
+          "fromState": "open",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:250",
+          "targetState": "braced",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "minions",
+            "time": 7000
+          },
+          "fromState": "braced",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:251",
+          "targetState": "minions",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "grenades",
+            "time": 6050
+          },
+          "fromState": "minions",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:257",
+          "targetState": "grenades",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "held40",
+            "threshold": 0.4
+          },
+          "fromState": "grenades",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:260",
+          "targetState": "held40",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "south",
+            "time": 1000
+          },
+          "fromState": "held40",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:272",
+          "targetState": "south",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "guardians",
+            "time": 1200
+          },
+          "fromState": "south",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:277",
+          "targetState": "guardians",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "held25",
+            "threshold": 0.25
+          },
+          "fromState": "guardians",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:280",
+          "targetState": "held25",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rings",
+            "time": 2000
+          },
+          "fromState": "held25",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:292",
+          "targetState": "rings",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "nooo",
+            "threshold": 0.16
+          },
+          "fromState": "rings",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:295",
+          "targetState": "nooo",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "gone",
+            "time": 3000
+          },
+          "fromState": "nooo",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:301",
+          "targetState": "gone",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0299",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:232"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:424"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [
+        {
+          "arguments": {
+            "amount": 175,
+            "chain": false,
+            "coolDown": 600,
+            "group": "Self",
+            "kind": null,
+            "range": 0
+          },
+          "behavior": "Heal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:425"
+        }
+      ],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              9,
+              3
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34"
+        }
+      ],
+      "objectId": "Paladin Puppet",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:421"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:424"
+        },
+        {
+          "behavior": "Heal",
+          "cycle": {
+            "coolDown": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:425"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:421",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:424",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:425"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0298",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "count": 10,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 30,
+            "shootAngle": 36
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:462"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "coolDown": 0,
+            "first": true,
+            "kinds": [
+              "Sorc Bomb Thrower"
+            ],
+            "maxAlive": 1
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:463"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Puppet Bomb",
+      "phases": [
+        {
+          "name": "lit",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:460"
+        },
+        {
+          "name": "blow",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:461"
+        },
+        {
+          "name": "spent",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:466"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:457"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:459"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:462"
+        },
+        {
+          "behavior": "PuppetSummon",
+          "cycle": {
+            "coolDown": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:463"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:457",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:459",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:460",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:461",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:462",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:463",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:464",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:466"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "coolDown": 0,
+            "first": true,
+            "kinds": [
+              "Sorc Bomb Thrower"
+            ],
+            "maxAlive": 1
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:463"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "blow",
+            "time": 1600
+          },
+          "fromState": "lit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:460",
+          "targetState": "blow",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "spent",
+            "time": 100
+          },
+          "fromState": "blow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:464",
+          "targetState": "spent",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "count": 10,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 30,
+            "shootAngle": 36
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:479"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Puppet Bomb 2",
+      "phases": [
+        {
+          "name": "lit",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:477"
+        },
+        {
+          "name": "blow",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:478"
+        },
+        {
+          "name": "spent",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:482"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:474"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:476"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:479"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:474",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:476",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:477",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:478",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:479",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:480",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:482"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "blow",
+            "time": 1600
+          },
+          "fromState": "lit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:477",
+          "targetState": "blow",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "spent",
+            "time": 100
+          },
+          "fromState": "blow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:480",
+          "targetState": "spent",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:530"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 3400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:531"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              9,
+              3
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34"
+        }
+      ],
+      "objectId": "Puppet Knight",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:527"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:530"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 3400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:531"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:527",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:530",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:531"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0298",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:224"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 3600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:225"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              9,
+              3
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34"
+        }
+      ],
+      "objectId": "Puppet Knight 2",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 3,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:221"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:224"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 3600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:225"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:221",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:224",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:225",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0298",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [
+        {
+          "arguments": {
+            "amount": 75,
+            "chain": false,
+            "coolDown": 5030,
+            "group": "Master",
+            "kind": null,
+            "range": 10
+          },
+          "behavior": "Heal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:538"
+        }
+      ],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "radius": 3,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.6,
+            "speedVariance": null,
+            "target": "The Puppet Master"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:537"
+        }
+      ],
+      "objectId": "Puppet Priest",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:227"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Heal",
+          "cycle": {
+            "coolDown": 5030
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:538"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:227",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:537",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:538"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [
+        {
+          "arguments": {
+            "amount": 75,
+            "chain": false,
+            "coolDown": 5030,
+            "group": "Master",
+            "kind": null,
+            "range": 10
+          },
+          "behavior": "Heal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:538"
+        }
+      ],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "radius": 3,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.6,
+            "speedVariance": null,
+            "target": "The Puppet Master"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:537"
+        }
+      ],
+      "objectId": "Puppet Priest 2",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:228"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Heal",
+          "cycle": {
+            "coolDown": 5030
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:538"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:228",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:537",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:538"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 15,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 32,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 24,
+            "startAngle": 282,
+            "turn": 0,
+            "unseen": true
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:525"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              9,
+              3
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34"
+        }
+      ],
+      "objectId": "Puppet Wizard",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:522"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 2000,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:525"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:522",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:525"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0298",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 3000,
+            "coolDownOffset": 0,
+            "count": 15,
+            "defaultAngle": null,
+            "fixedAngle": 282,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 30,
+            "shootAngle": 24
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:219"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              9,
+              3
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34"
+        }
+      ],
+      "objectId": "Puppet Wizard 2",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:216"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 3000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:219"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:216",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:219",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0298",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 9,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:429"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.7,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:441"
+        }
+      ],
+      "objectId": "Rogue Puppet",
+      "phases": [
+        {
+          "name": "waiting",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:430"
+        },
+        {
+          "name": "seen",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:434"
+        },
+        {
+          "name": "unseen",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:439"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:427"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:429"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:427",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:429",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:430",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:432",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:434",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:436",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:437",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:439",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:441",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:442"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 15,
+            "inGrace": false,
+            "targetState": "seen"
+          },
+          "fromState": "waiting",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:432",
+          "targetState": "seen",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "dist": 15,
+            "inGrace": false,
+            "targetState": "waiting"
+          },
+          "fromState": "seen",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:436",
+          "targetState": "waiting",
+          "type": "NoPlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "unseen",
+            "time": 3000
+          },
+          "fromState": "seen",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:437",
+          "targetState": "unseen",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "seen",
+            "time": 3000
+          },
+          "fromState": "unseen",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:442",
+          "targetState": "seen",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:448"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "coolDown": 2200,
+            "projectileId": 1,
+            "range": 8
+          },
+          "behavior": "PuppetWall",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:449"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              9,
+              3
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34"
+        }
+      ],
+      "objectId": "Samurai Puppet",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:445"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:448"
+        },
+        {
+          "behavior": "PuppetWall",
+          "cycle": {
+            "coolDown": 2200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:449"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:445",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:448",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:449"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0298",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Sorc Bomb Thrower",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:468"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:470"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:471"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:468",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:470",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:471"
+      ],
+      "spawns": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": null,
+            "child": "Puppet Bomb 2",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": true,
+            "range": 4
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:470"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": null,
+            "child": "Puppet Bomb 2",
+            "coolDown": 999999,
+            "coolDownOffset": 200,
+            "picture": null,
+            "randomToss": true,
+            "range": 3
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:471"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 9,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:454"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              9,
+              3
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34"
+        }
+      ],
+      "objectId": "Sorcerer Puppet",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:451"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:454"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 9000,
+            "coolDownOffset": 2000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:455"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:451",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:454",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:455"
+      ],
+      "spawns": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": null,
+            "child": "Puppet Bomb",
+            "coolDown": 9000,
+            "coolDownOffset": 2000,
+            "picture": null,
+            "randomToss": false,
+            "range": 4
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:455"
+        }
+      ],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0298",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 9,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:487"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 800,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 9,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:488"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "first": true,
+            "kinds": [
+              "Warrior Puppet",
+              "Mystic Puppet",
+              "Huntress Puppet",
+              "Necromancer Puppet",
+              "Ninja Puppet",
+              "Healer Puppet",
+              "Trickster Puppet",
+              "Assassin Puppet",
+              "Rogue Puppet"
+            ],
+            "maxAlive": 2
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:489"
+        },
+        {
+          "arguments": {
+            "cooldown": 5500,
+            "variance": 2500
+          },
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:490"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              3
+            ]
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:42"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              9,
+              4
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:42"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:42"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              3
+            ]
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:43"
+        }
+      ],
+      "objectId": "Summoner Puppet",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:484"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:487"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 800,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:488"
+        },
+        {
+          "behavior": "Cooldown",
+          "cycle": {
+            "cooldown": 5500
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:490"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:39",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:42",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:484",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:487",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:488",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:489",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:490"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "first": true,
+            "kinds": [
+              "Warrior Puppet",
+              "Mystic Puppet",
+              "Huntress Puppet",
+              "Necromancer Puppet",
+              "Ninja Puppet",
+              "Healer Puppet",
+              "Trickster Puppet",
+              "Assassin Puppet",
+              "Rogue Puppet"
+            ],
+            "maxAlive": 2
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:489"
+        }
+      ],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0300",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:39"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2500,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": 270,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 15,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:122"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 12,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:123"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 4,
+            "lanes": null,
+            "projectileIndex": 3,
+            "radius": 30,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 90,
+            "startAngle": 180,
+            "turn": 10,
+            "unseen": true
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:149"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 4,
+            "lanes": null,
+            "projectileIndex": 3,
+            "radius": 30,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 90,
+            "startAngle": 275,
+            "turn": -10,
+            "unseen": true
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:150"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "count": 10,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 30,
+            "shootAngle": 36
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:162"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 400,
+            "positional": [
+              30,
+              4,
+              90,
+              3
+            ],
+            "startAngle": 180,
+            "turn": 10,
+            "unseen": true
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:61"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 400,
+            "positional": [
+              30,
+              4,
+              90,
+              3
+            ],
+            "startAngle": 275,
+            "turn": -10,
+            "unseen": true
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:62"
+        },
+        {
+          "arguments": {
+            "coolDown": 450,
+            "positional": [
+              15,
+              1
+            ],
+            "projectileIndex": 2
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:68"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "TheatreDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:90"
+        },
+        {
+          "arguments": {
+            "coolDown": 200,
+            "first": true,
+            "kinds": [
+              "False Puppet Master"
+            ],
+            "maxAlive": 5
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:116"
+        },
+        {
+          "arguments": {
+            "coolDown": 0,
+            "first": true,
+            "kinds": [
+              "Puppet Wizard 2"
+            ],
+            "maxAlive": 9
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:141"
+        },
+        {
+          "arguments": {
+            "coolDown": 0,
+            "first": true,
+            "kinds": [
+              "Puppet Knight 2"
+            ],
+            "maxAlive": 9
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:142"
+        },
+        {
+          "arguments": {
+            "coolDown": 0,
+            "first": true,
+            "kinds": [
+              "Puppet Priest"
+            ],
+            "maxAlive": 9
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:143"
+        },
+        {
+          "arguments": {
+            "coolDown": 5030,
+            "first": false,
+            "kinds": [
+              "Puppet Wizard 2"
+            ],
+            "maxAlive": 9
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:151"
+        },
+        {
+          "arguments": {
+            "coolDown": 5030,
+            "first": false,
+            "kinds": [
+              "Puppet Knight 2"
+            ],
+            "maxAlive": 9
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:152"
+        },
+        {
+          "arguments": {
+            "coolDown": 5030,
+            "first": false,
+            "kinds": [
+              "Puppet Priest 2"
+            ],
+            "maxAlive": 9
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:153"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.6,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:121"
+        },
+        {
+          "arguments": {
+            "X": 0,
+            "Y": 1.4,
+            "instant": false,
+            "isMapPosition": false,
+            "once": true,
+            "speed": 0.5
+          },
+          "behavior": "MoveTo",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:148"
+        },
+        {
+          "arguments": {
+            "once": true,
+            "positional": [
+              0,
+              5,
+              0.5
+            ]
+          },
+          "behavior": "MoveTo",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:63"
+        },
+        {
+          "arguments": {
+            "positional": [
+              0.77,
+              20,
+              2
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:67"
+        }
+      ],
+      "objectId": "The Puppet Master",
+      "phases": [
+        {
+          "name": "asleep",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:91"
+        },
+        {
+          "name": "welcome",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:95"
+        },
+        {
+          "name": "essence",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:100"
+        },
+        {
+          "name": "clones",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:109"
+        },
+        {
+          "name": "vanish",
+          "parentState": "clones",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:112"
+        },
+        {
+          "name": "disguised",
+          "parentState": "clones",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:119"
+        },
+        {
+          "name": "guarded",
+          "parentState": "disguised",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:124"
+        },
+        {
+          "name": "armored",
+          "parentState": "disguised",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:128"
+        },
+        {
+          "name": "final",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:134"
+        },
+        {
+          "name": "brace",
+          "parentState": "final",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:139"
+        },
+        {
+          "name": "act",
+          "parentState": "final",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:146"
+        },
+        {
+          "name": "dying",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:156"
+        },
+        {
+          "name": "curtain",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:161"
+        },
+        {
+          "name": "gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:165"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:88"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:102"
+        },
+        {
+          "behavior": "PuppetSummon",
+          "cycle": {
+            "coolDown": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:116"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2500,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:122"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:123"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:138"
+        },
+        {
+          "behavior": "PuppetSummon",
+          "cycle": {
+            "coolDown": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:141"
+        },
+        {
+          "behavior": "PuppetSummon",
+          "cycle": {
+            "coolDown": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:142"
+        },
+        {
+          "behavior": "PuppetSummon",
+          "cycle": {
+            "coolDown": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:143"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 400,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:149"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 400,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:150"
+        },
+        {
+          "behavior": "PuppetSummon",
+          "cycle": {
+            "coolDown": 5030
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:151"
+        },
+        {
+          "behavior": "PuppetSummon",
+          "cycle": {
+            "coolDown": 5030
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:152"
+        },
+        {
+          "behavior": "PuppetSummon",
+          "cycle": {
+            "coolDown": 5030
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:153"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:162"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:61"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:62"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 450
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:68"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:100",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:102",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:104",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:109",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:110",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:111",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:112",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:116",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:117",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:119",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:121",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:122",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:123",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:124",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:126",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:128",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:130",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:134",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:135",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:136",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:138",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:139",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:141",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:142",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:143",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:144",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:146",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:148",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:149",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:150",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:151",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:152",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:153",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:156",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:159",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:161",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:162",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:163",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:165",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:55",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:56",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:57",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:61",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:62",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:63",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:64",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:67",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:68",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:69",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:88",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:90",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:91",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:93",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:95",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:98"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "coolDown": 200,
+            "first": true,
+            "kinds": [
+              "False Puppet Master"
+            ],
+            "maxAlive": 5
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:116"
+        },
+        {
+          "arguments": {
+            "once": true,
+            "speed": 0.7
+          },
+          "behavior": "ReturnToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:136"
+        },
+        {
+          "arguments": {
+            "coolDown": 0,
+            "first": true,
+            "kinds": [
+              "Puppet Wizard 2"
+            ],
+            "maxAlive": 9
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:141"
+        },
+        {
+          "arguments": {
+            "coolDown": 0,
+            "first": true,
+            "kinds": [
+              "Puppet Knight 2"
+            ],
+            "maxAlive": 9
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:142"
+        },
+        {
+          "arguments": {
+            "coolDown": 0,
+            "first": true,
+            "kinds": [
+              "Puppet Priest"
+            ],
+            "maxAlive": 9
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:143"
+        },
+        {
+          "arguments": {
+            "coolDown": 5030,
+            "first": false,
+            "kinds": [
+              "Puppet Wizard 2"
+            ],
+            "maxAlive": 9
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:151"
+        },
+        {
+          "arguments": {
+            "coolDown": 5030,
+            "first": false,
+            "kinds": [
+              "Puppet Knight 2"
+            ],
+            "maxAlive": 9
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:152"
+        },
+        {
+          "arguments": {
+            "coolDown": 5030,
+            "first": false,
+            "kinds": [
+              "Puppet Priest 2"
+            ],
+            "maxAlive": 9
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:153"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 6,
+            "inGrace": false,
+            "targetState": "welcome"
+          },
+          "fromState": "asleep",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:93",
+          "targetState": "welcome",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "essence",
+            "time": 4030
+          },
+          "fromState": "welcome",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:98",
+          "targetState": "essence",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "Aspiral",
+            "time": 2000
+          },
+          "fromState": "essence",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:104",
+          "targetState": "Aspiral",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "final",
+            "threshold": 0.25
+          },
+          "fromState": "clones",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:110",
+          "targetState": "final",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "childrens": [
+              "False Puppet Master"
+            ],
+            "dist": 30,
+            "targetState": "final"
+          },
+          "fromState": "clones",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:111",
+          "targetState": "final",
+          "type": "EntitiesNotExistsTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "guarded",
+            "time": 3000
+          },
+          "fromState": "vanish",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:117",
+          "targetState": "guarded",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "armored",
+            "time": 2000
+          },
+          "fromState": "guarded",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:126",
+          "targetState": "armored",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "guarded",
+            "time": 3000
+          },
+          "fromState": "armored",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:130",
+          "targetState": "guarded",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "dying",
+            "threshold": 0.16
+          },
+          "fromState": "final",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:135",
+          "targetState": "dying",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "act",
+            "time": 3000
+          },
+          "fromState": "brace",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:144",
+          "targetState": "act",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "curtain",
+            "time": 4000
+          },
+          "fromState": "dying",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:159",
+          "targetState": "curtain",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "gone",
+            "time": 1
+          },
+          "fromState": "curtain",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:163",
+          "targetState": "gone",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              0.55,
+              "clones"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:56",
+          "targetState": null,
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "cutTo"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:57",
+          "targetState": null,
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              8000
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:64",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              5000
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:69",
+          "targetState": null,
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0296",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:90"
+        },
+        {
+          "ref": "U0297",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:55"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:507"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 9,
+            "radius": 3,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.40720720720720716,
+            "speedVariance": null,
+            "target": null
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:50"
+        },
+        {
+          "arguments": {
+            "speed": 0.2,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:51"
+        }
+      ],
+      "objectId": "Trickster Decoys",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:504"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:507"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:50",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:504",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:507",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:51"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:495"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "coolDown": 0,
+            "first": true,
+            "kinds": [
+              "Trickster Decoys"
+            ],
+            "maxAlive": 1
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:497"
+        },
+        {
+          "arguments": {
+            "coolDown": 0,
+            "first": true,
+            "kinds": [
+              "Trickster Decoys"
+            ],
+            "maxAlive": 1
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:501"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 9,
+            "radius": 3,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.40720720720720716,
+            "speedVariance": null,
+            "target": null
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:50"
+        },
+        {
+          "arguments": {
+            "speed": 0.2,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:51"
+        }
+      ],
+      "objectId": "Trickster Puppet",
+      "phases": [
+        {
+          "name": "one",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:496"
+        },
+        {
+          "name": "two",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:500"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:492"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:495"
+        },
+        {
+          "behavior": "PuppetSummon",
+          "cycle": {
+            "coolDown": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:497"
+        },
+        {
+          "behavior": "PuppetSummon",
+          "cycle": {
+            "coolDown": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:501"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:492",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:495",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:496",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:497",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:498",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:50",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:500",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:501",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:51"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "coolDown": 0,
+            "first": true,
+            "kinds": [
+              "Trickster Decoys"
+            ],
+            "maxAlive": 1
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:497"
+        },
+        {
+          "arguments": {
+            "coolDown": 0,
+            "first": true,
+            "kinds": [
+              "Trickster Decoys"
+            ],
+            "maxAlive": 1
+          },
+          "behavior": "PuppetSummon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:501"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "targetState": "two",
+            "threshold": 0.8
+          },
+          "fromState": "one",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:498",
+          "targetState": "two",
+          "type": "HpLessTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:513"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:518"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "s",
+              9,
+              3
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34"
+        }
+      ],
+      "objectId": "Warrior Puppet",
+      "phases": [
+        {
+          "name": "calm",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:511"
+        },
+        {
+          "name": "berserk",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:516"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:509"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:513"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:518"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:509",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:511",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:513",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:514",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:516",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:518",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:519"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "berserk",
+            "time": 4030
+          },
+          "fromState": "calm",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:514",
+          "targetState": "berserk",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "calm",
+            "time": 4030
+          },
+          "fromState": "berserk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:519",
+          "targetState": "calm",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0298",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30"
+        }
+      ]
+    }
+  ],
+  "schema": "exalted-sanctum-behavior-v1",
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:100",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:102",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:104",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:109",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:110",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:111",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:112",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:116",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:117",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:119",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:121",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:122",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:123",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:124",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:126",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:128",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:130",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:134",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:135",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:136",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:138",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:139",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:142",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:143",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:144",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:146",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:148",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:149",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:150",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:151",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:152",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:153",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:156",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:159",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:161",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:162",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:163",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:165",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:196",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:198",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:199",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:200",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:201",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:202",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:204",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:206",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:208",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:210",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:211",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:212",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:214",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:216",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:219",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:221",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:224",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:225",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:227",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:228",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:230",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:232",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:233",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:235",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:237",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:240",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:242",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:245",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:246",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:248",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:249",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:250",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:251",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:253",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:255",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:256",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:257",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:259",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:260",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:261",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:262",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:263",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:264",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:265",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:266",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:268",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:269",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:271",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:272",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:274",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:276",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:277",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:279",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:280",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:283",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:284",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:285",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:286",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:289",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:290",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:292",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:294",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:295",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:298",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:30",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:301",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:303",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:328",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:33",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:331",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:332",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:334",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:336",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:337",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:34",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:340",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:343",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:344",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:346",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:349",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:350",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:352",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:355",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:356",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:357",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:359",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:362",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:363",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:364",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:367",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:369",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:371",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:372",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:374",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:376",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:377",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:379",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:383",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:386",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:389",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:39",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:390",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:392",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:395",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:396",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:398",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:401",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:402",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:403",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:405",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:408",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:409",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:411",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:414",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:416",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:419",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:42",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:421",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:424",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:425",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:427",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:429",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:43",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:430",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:432",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:434",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:436",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:437",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:439",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:441",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:442",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:445",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:448",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:449",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:451",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:454",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:455",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:457",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:459",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:460",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:461",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:462",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:463",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:464",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:466",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:468",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:470",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:471",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:474",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:476",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:477",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:478",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:479",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:480",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:482",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:484",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:487",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:488",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:489",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:490",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:492",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:495",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:496",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:497",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:498",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:50",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:500",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:501",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:504",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:507",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:509",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:51",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:511",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:513",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:514",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:516",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:518",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:519",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:522",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:525",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:527",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:530",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:531",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:537",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:538",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:545",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:546",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:547",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:55",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:56",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:57",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:61",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:62",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:63",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:64",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:67",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:68",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:69",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:88",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:90",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:91",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:93",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:95",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt:98"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
+  "world": "puppet-masters-theatre"
+}

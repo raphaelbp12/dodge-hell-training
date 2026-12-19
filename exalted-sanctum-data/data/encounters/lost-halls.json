@@ -1,0 +1,103 @@
+{
+  "behaviorFile": "behaviors/lost-halls.json",
+  "bosses": [
+    "LH Agonized Titan",
+    "LH Champion of Oryx",
+    "LH Commander of the Crusade",
+    "LH Grotto Blob",
+    "LH Marble Colossus",
+    "LH Marble Defender",
+    "LH Tormented Golem"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/LostHallsMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [],
+  "minions": [],
+  "primaryEnemies": [
+    "LH Crusade Explorer",
+    "LH Crusade Shipwright",
+    "LH Crusade Soldier",
+    "LH Evil Spirit 1",
+    "LH Evil Spirit 3",
+    "LH Golem of Anger",
+    "LH Golem of Fear",
+    "LH Golem of Sorrow",
+    "LH Grenade Trap Homing",
+    "LH Grotto Bat",
+    "LH Grotto Rat",
+    "LH Grotto Slime",
+    "LH Marble Colossus Eye",
+    "LH Oryx Admiral",
+    "LH Oryx Armorbearer",
+    "LH Oryx Swordsman",
+    "LH Pot 1",
+    "LH Pot 2",
+    "LH Pot 3",
+    "LH Pot 4",
+    "LH Pot 5",
+    "LH Pot 6",
+    "LH Pot 7",
+    "LH Spawn Pillar",
+    "LH Spectral Sentry",
+    "LH Spectral Sentry Dying",
+    "LH Spectral Sentry2",
+    "LH Spectral Sentry3",
+    "LH Wall Trap E",
+    "LH Wall Trap N",
+    "LH Wall Trap S",
+    "LH Wall Trap W"
+  ],
+  "projectiles": [
+    "LH Champion of Oryx#0",
+    "LH Champion of Oryx#1",
+    "LH Commander of the Crusade#0",
+    "LH Crusade Explorer#0",
+    "LH Crusade Shipwright#0",
+    "LH Crusade Soldier#0",
+    "LH Evil Spirit 1#0",
+    "LH Golem of Anger#0",
+    "LH Golem of Anger#1",
+    "LH Golem of Fear#0",
+    "LH Golem of Fear#1",
+    "LH Golem of Sorrow#0",
+    "LH Golem of Sorrow#1",
+    "LH Grotto Bat#0",
+    "LH Grotto Blob#0",
+    "LH Grotto Rat#0",
+    "LH Grotto Slime#0",
+    "LH Oryx Admiral#0",
+    "LH Oryx Admiral#1",
+    "LH Oryx Armorbearer#0",
+    "LH Oryx Swordsman#0",
+    "LH Tormented Golem#0",
+    "LH Wall Trap E#0",
+    "LH Wall Trap N#0",
+    "LH Wall Trap S#0",
+    "LH Wall Trap W#0"
+  ],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/LostHalls.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/LostHalls.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/LostHallsMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/LostHallsPrefabs.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
+  "world": "lost-halls",
+  "worldClass": "LostHalls",
+  "worldClasses": [
+    "LostHalls",
+    "LostHallsMapGenerator",
+    "LostHallsPrefabs"
+  ]
+}

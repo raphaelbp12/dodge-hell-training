@@ -1,0 +1,297 @@
+{
+  "behaviors": [
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "MvDancerHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:40"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "MV Dancer Miko",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:40"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:40"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "MvDancerHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:41"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "MV Drummer Kaguya",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:41"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:41"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "MV Kitsune Umi",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:39"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:39"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "MvDance",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:38"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "MV Main Control System",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:38"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:38"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "MvIdle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:43"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "MV Regular Loot 1",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:43"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:43"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "MvIdle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:44"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "MV Regular Loot 2",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:44"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:44"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "MvIdle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:45"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "MV Regular Loot 3",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:45"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:45"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "MvIdle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:46"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "MV Regular Loot 4",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:46"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:46"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "MvDancerHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:42"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "MV Sage Genji",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:42"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:42"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "MvTutorial",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:37"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "MV Tutorial System",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:37"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:37"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    }
+  ],
+  "schema": "exalted-sanctum-behavior-v1",
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:37",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:38",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:39",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:40",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:41",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:42",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:43",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:44",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:45",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt:46"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
+  "world": "moonlight-village"
+}

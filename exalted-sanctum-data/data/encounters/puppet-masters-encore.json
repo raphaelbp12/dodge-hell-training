@@ -1,0 +1,649 @@
+{
+  "behaviorFile": "behaviors/puppet-masters-encore.json",
+  "bosses": [
+    "Puppet Master v2"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "arena": {
+        "height": 32,
+        "shape": "rect",
+        "tiles": [
+          [
+            0,
+            0
+          ],
+          [
+            31,
+            31
+          ]
+        ],
+        "unit": "tiles",
+        "width": 32
+      },
+      "dimensions": {
+        "height": 32,
+        "unit": "tiles",
+        "width": 32
+      },
+      "groundRegions": [
+        {
+          "ground": "Castle Stone Floor Tile",
+          "tiles": 168
+        },
+        {
+          "ground": "Castle Stone Floor Tile Dark",
+          "tiles": 168
+        },
+        {
+          "ground": "Puppet Wood Tile",
+          "tiles": 24
+        },
+        {
+          "ground": "Roman Rug",
+          "tiles": 184
+        },
+        {
+          "ground": "Space",
+          "tiles": 100
+        }
+      ],
+      "hazards": [
+        "Space"
+      ],
+      "kind": "boss",
+      "layoutKind": "fixed",
+      "mapFile": "extract/maps/server/wServer/realm/worlds/puppetencore.jm.json",
+      "objectPlacements": [
+        {
+          "count": 76,
+          "objectId": "Castle Brick Wall2",
+          "tiles": [
+            [
+              7,
+              3
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              9,
+              3
+            ],
+            [
+              11,
+              3
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              15,
+              3
+            ],
+            [
+              16,
+              3
+            ],
+            [
+              18,
+              3
+            ],
+            [
+              19,
+              3
+            ],
+            [
+              20,
+              3
+            ],
+            [
+              22,
+              3
+            ],
+            [
+              23,
+              3
+            ],
+            [
+              24,
+              3
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              24,
+              4
+            ],
+            [
+              26,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              26,
+              5
+            ],
+            [
+              27,
+              5
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              27,
+              7
+            ],
+            [
+              28,
+              7
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              28,
+              8
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              28,
+              9
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              28,
+              11
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              28,
+              12
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              28,
+              13
+            ],
+            [
+              3,
+              15
+            ],
+            [
+              28,
+              15
+            ],
+            [
+              3,
+              16
+            ],
+            [
+              28,
+              16
+            ],
+            [
+              3,
+              18
+            ],
+            [
+              28,
+              18
+            ],
+            [
+              3,
+              19
+            ],
+            [
+              28,
+              19
+            ],
+            [
+              3,
+              20
+            ],
+            [
+              28,
+              20
+            ],
+            [
+              3,
+              22
+            ],
+            [
+              28,
+              22
+            ],
+            [
+              3,
+              23
+            ],
+            [
+              28,
+              23
+            ],
+            [
+              3,
+              24
+            ],
+            [
+              4,
+              24
+            ],
+            [
+              27,
+              24
+            ],
+            [
+              28,
+              24
+            ],
+            [
+              4,
+              26
+            ],
+            [
+              5,
+              26
+            ],
+            [
+              26,
+              26
+            ],
+            [
+              27,
+              26
+            ],
+            [
+              5,
+              27
+            ],
+            [
+              7,
+              27
+            ],
+            [
+              24,
+              27
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              7,
+              28
+            ],
+            [
+              8,
+              28
+            ],
+            [
+              9,
+              28
+            ],
+            [
+              11,
+              28
+            ],
+            [
+              12,
+              28
+            ],
+            [
+              13,
+              28
+            ],
+            [
+              15,
+              28
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              18,
+              28
+            ],
+            [
+              19,
+              28
+            ],
+            [
+              20,
+              28
+            ],
+            [
+              22,
+              28
+            ],
+            [
+              23,
+              28
+            ],
+            [
+              24,
+              28
+            ]
+          ]
+        },
+        {
+          "count": 16,
+          "objectId": "CastleArch Wall",
+          "tiles": [
+            [
+              10,
+              3
+            ],
+            [
+              14,
+              3
+            ],
+            [
+              17,
+              3
+            ],
+            [
+              21,
+              3
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              28,
+              10
+            ],
+            [
+              3,
+              14
+            ],
+            [
+              28,
+              14
+            ],
+            [
+              3,
+              17
+            ],
+            [
+              28,
+              17
+            ],
+            [
+              3,
+              21
+            ],
+            [
+              28,
+              21
+            ],
+            [
+              10,
+              28
+            ],
+            [
+              14,
+              28
+            ],
+            [
+              17,
+              28
+            ],
+            [
+              21,
+              28
+            ]
+          ]
+        },
+        {
+          "count": 8,
+          "objectId": "CastleArch Wall Flame",
+          "tiles": [
+            [
+              6,
+              4
+            ],
+            [
+              25,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              27,
+              6
+            ],
+            [
+              4,
+              25
+            ],
+            [
+              27,
+              25
+            ],
+            [
+              6,
+              27
+            ],
+            [
+              25,
+              27
+            ]
+          ]
+        },
+        {
+          "count": 13,
+          "objectId": "Puppet Parts",
+          "tiles": [
+            [
+              11,
+              4
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              19,
+              4
+            ],
+            [
+              27,
+              10
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              27,
+              12
+            ],
+            [
+              4,
+              19
+            ],
+            [
+              27,
+              19
+            ],
+            [
+              4,
+              20
+            ],
+            [
+              10,
+              27
+            ],
+            [
+              12,
+              27
+            ],
+            [
+              19,
+              27
+            ],
+            [
+              20,
+              27
+            ]
+          ]
+        },
+        {
+          "count": 5,
+          "objectId": "Puppet Tools",
+          "tiles": [
+            [
+              10,
+              4
+            ],
+            [
+              20,
+              4
+            ],
+            [
+              4,
+              11
+            ],
+            [
+              27,
+              21
+            ],
+            [
+              21,
+              27
+            ]
+          ]
+        }
+      ],
+      "portalPlacements": [],
+      "regions": [
+        {
+          "id": "Spawn",
+          "tiles": [
+            [
+              7,
+              7
+            ]
+          ]
+        }
+      ],
+      "sourceFiles": [
+        "extract/maps/server/wServer/realm/worlds/puppetencore.jm.json"
+      ],
+      "spawnTiles": [
+        [
+          7,
+          7
+        ]
+      ],
+      "units": {
+        "angles": "degrees",
+        "positions": "tiles"
+      },
+      "worldClass": "PuppetEncore"
+    }
+  ],
+  "helpers": [
+    "Bleed Puppet Statue",
+    "Confuse Puppet Statue",
+    "Encore Huntress Statue",
+    "Encore Trickster Statue"
+  ],
+  "minions": [],
+  "primaryEnemies": [
+    "Bleed Puppet",
+    "Confuse Puppet",
+    "Encore Huntress",
+    "Encore Trickster",
+    "HomingFire",
+    "Huntress Trap",
+    "Puppet Clone"
+  ],
+  "projectiles": [
+    "Puppet Master v2#0",
+    "Puppet Master v2#1",
+    "Puppet Master v2#2",
+    "Puppet Master v2#3",
+    "Puppet Master v2#4"
+  ],
+  "scriptedPlacements": [
+    {
+      "objectId": "Puppet Master v2",
+      "source": "extract/source-text/server/wServer/realm/worlds/PuppetEncore.cs.txt:29",
+      "table": "add",
+      "units": "world-units",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "objectId": "Realm Portal",
+      "source": "extract/source-text/server/wServer/realm/worlds/PuppetEncore.cs.txt:47",
+      "table": "add",
+      "units": "world-units",
+      "x": 16,
+      "y": 18
+    }
+  ],
+  "sourceFiles": [
+    "extract/maps/server/wServer/realm/worlds/puppetencore.jm.json",
+    "extract/source-text/server/wServer/logic/behaviors/PuppetEncore.cs.txt",
+    "extract/source-text/server/wServer/logic/behaviors/PuppetTheatre.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Puppet.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/PuppetEncore.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
+  "world": "puppet-masters-encore",
+  "worldClass": "PuppetEncore",
+  "worldClasses": [
+    "PuppetEncore"
+  ]
+}
