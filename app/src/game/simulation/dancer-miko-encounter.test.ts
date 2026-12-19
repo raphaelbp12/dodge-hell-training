@@ -30,7 +30,7 @@ const polar = (radius: number, degrees: number): Vector2 => ({
 });
 
 function fight(input: (state: State) => SimulationInput, start?: Vector2): Run {
-  const state = createSimulation(CONFIG, SEED);
+  const state = createSimulation(CONFIG, SEED, { drill: { phaseIndices: [0], loop: false } });
   if (start) state.player.positionTiles = { ...start };
   const run: Run = { shots: [], lantern: [], tracks: new Map(), conditions: true, end: "", seconds: 0 };
   const seen = new Set<number>();

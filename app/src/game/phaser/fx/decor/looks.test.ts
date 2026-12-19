@@ -53,8 +53,9 @@ it("draws the boss of every fight as a sprite", () => {
   expect(new Set(sprites.map((sprite) => sprite.art)).size).toBe(12);
 });
 
-it("draws Dancer Miko as the sprite of her boss card, off-centre because she cannot be hit, and hides her lantern anchor", () => {
-  expect(lookOf("miko-dancer").sprite).toMatchObject({ art: "dancer-miko", positionShare: 0.86 });
+it("draws Dancer Miko as the sprite of her boss card, centred on her 2 x 2 hit area (offset 0.79 tiles up, MV-11), and hides her lantern anchor", () => {
+  expect(lookOf("miko-dancer").sprite).toMatchObject({ art: "dancer-miko", cellsPerTile: 7.27, positionShare: 0.5 });
+  expect(enemyFiles["../../../data/enemies/miko-dancer.json"]!.body).toMatchObject({ widthTiles: 2, heightTiles: 2, offsetYTiles: -0.79 });
   expect(enemyFiles["../../../data/enemies/miko-dancer.json"]!.health).toBeUndefined();
   expect(lookOf("miko-lantern").kind).toBe("none");
 });

@@ -325,7 +325,7 @@
       "arenaId": "moonlight-courtyard",
       "playerSpawnTiles": { "x": 0, "y": 4 },
       "maxConcurrentMinions": 1,
-      "surviveSeconds": 60,
+      "surviveSeconds": 106.4,
       "surviveZone": {
         "archetype": "miko-lantern",
         "radiusTiles": 1.75,
