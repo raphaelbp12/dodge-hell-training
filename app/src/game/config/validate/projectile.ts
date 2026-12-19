@@ -25,8 +25,6 @@ export type AuthoredProjectileMotion =
   | Readonly<{
       kind: "linear";
       rangeTiles: number;
-      /** Clockwise spin of the body from world angle 0; without it the body keeps its heading. */
-      spinDegreesPerSecond?: number;
     }>
   | Readonly<{
       kind: "turning";
@@ -47,7 +45,6 @@ export type AuthoredProjectileMotion =
       accelerationTilesPerSecondSquared: number;
       /** Positive and different from the bullet's initial `speedTilesPerSecond`. */
       finalSpeedTilesPerSecond: number;
-      spinDegreesPerSecond?: number;
     }>
   | Readonly<{
       kind: "step";
@@ -330,7 +327,6 @@ function validateProjectileMotion(
       return Object.freeze({
         kind: "linear",
         rangeTiles,
-        ...optionalField(motion, "spinDegreesPerSecond", path, finiteNumber),
       });
     if (kindLabel === "turning") {
       const turnRateDegreesPerSecond = finiteNumber(
@@ -377,7 +373,6 @@ function validateProjectileMotion(
         motion.finalSpeedTilesPerSecond,
         `${path}.finalSpeedTilesPerSecond`,
       ),
-      ...optionalField(motion, "spinDegreesPerSecond", path, finiteNumber),
     });
   }
   reject(

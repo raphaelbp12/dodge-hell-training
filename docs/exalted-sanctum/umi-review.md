@@ -95,8 +95,8 @@ The rows have new numbers. Documents written before this version use the old one
 | 30 | Her size | 2.53 x 2.27 tiles | idle 2.04 tiles tall (X); 2.2 x 1.95 (R) | **wrong** | 1 |
 | 31 | Her poses | one still drawing | a side view while she walks; 2.45 x 2.75 tiles with ribbons in the Finale; a cauldron beside her in Remembrance (R) | **wrong** | left out: a drawing, the owner's open choice (owner-decisions 9) |
 | 32 | Her shots leave her middle | the sprite is centred on the shots' origin | they leave her feet (R, UP) | **wrong** | 1 |
-| 33 | Spinning shots | wall, mine and stars 60 deg/s counter-clockwise | clockwise: wall 239 deg/s, mine and stars 159 (X `Rotation` 240 and 360, in milliseconds a radian) | **wrong** | 5 |
-| 34 | The scythe does not spin | 0 | 239 deg/s clockwise (X); about 240 (R, which confirms the reading of `Rotation`) | **wrong** | built in D (MV-14, the scythe `Rotation` 240) |
+| 33 | Spinning shots | wall, mine and stars 60 deg/s counter-clockwise | clockwise: wall 239 deg/s, mine and stars 159 (X `Rotation` 240 and 360, in milliseconds a radian; the turn is the drawing's, so it applies to every shot with that object) | **wrong** | built in D (MV-14) |
+| 34 | The scythe does not spin | 0 | 239 deg/s clockwise (X); about 240 (R, which fits both readings of `Rotation`: it proves nothing about the unit) | **wrong** | built in D (MV-14, the scythe `Rotation` 240, on the drawing) |
 | 35 | The two flames of Remembrance are invisible | not drawn | a green one 2 tiles out, an orange one 5 tiles out (W, R) | **wrong** | left out: a drawing, the owner's open choice (owner-decisions 9) |
 | 36 | The lantern is invisible | a disc on the floor | a lantern, grey when off and yellow when lit (R) | **wrong** | left out: a drawing, the owner's open choice (owner-decisions 9) |
 | 37 | The nova's harmless flames | 0.5 x 0.75 tiles | about 0.4 tiles wide (R) | **wrong** | 4 |

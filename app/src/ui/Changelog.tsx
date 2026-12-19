@@ -18,6 +18,7 @@ const ENTRIES: readonly ChangelogEntry[] = [
       "Kitsune Umi now follows the real fight: a smaller room, three cage rings instead of seven, smaller shots that hit only close to you, walls of flames in the Finale, and Rage as the third phase. Her best runs start again from zero.",
       "In Dancer Miko and Kitsune Umi a shot hits only when its centre comes within half a tile of you on each axis. A thin square around your character shows that area.",
       "Every boss has new art, drawn for this game, on its card and in its fight. Before a new phase, the boss glows in the warning colour.",
+      "Spinning shots now turn at the speed and in the direction of the real fight, and every shot of a spinning kind spins, not only the straight ones.",
     ],
   },
   {

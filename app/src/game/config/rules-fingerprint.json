@@ -29,7 +29,7 @@
   },
   "kitsune-umi": {
     "rulesVersion": "kitsune-umi-paladin-v7",
-    "sha256": "4d4a680b29c27c0eaa4e7ed2b93be3b1c72be5492e55ebdef31194f4a456c5c0"
+    "sha256": "9a8a86fc7a8b1fa6a0a8923f4c3260e825bb2f6a6dd21866a096b44443fa8cf2"
   },
   "orrery": {
     "rulesVersion": "orrery-paladin-v5",
@@ -45,6 +45,6 @@
   },
   "dancer-miko": {
     "rulesVersion": "dancer-miko-paladin-v2",
-    "sha256": "1495dd62c0efc307a0d385e89ecf7da5f0cd093351ce97f80f03b7d420a51713"
+    "sha256": "279463beced105e219deed3e966e3f66fa36adc70cfc1fdc7748de7f6695f8d5"
   }
 }

@@ -1082,7 +1082,7 @@
       "appearance": "umi-mine",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 2.5, "spinDegreesPerSecond": 159 },
+      "motion": { "kind": "linear", "rangeTiles": 2.5 },
       "hitSquareHalfTiles": 0.5
     },
     "umi-fourway": {
@@ -1136,7 +1136,7 @@
       "appearance": "umi-wall",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 20, "spinDegreesPerSecond": 239 },
+      "motion": { "kind": "linear", "rangeTiles": 20 },
       "hitSquareHalfTiles": 0.5
     },
     "umi-rain-slow": {
@@ -1262,7 +1262,7 @@
       "appearance": "umi-star",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 24, "spinDegreesPerSecond": 159 },
+      "motion": { "kind": "linear", "rangeTiles": 24 },
       "hitSquareHalfTiles": 0.5
     },
     "umi-star-middle": {
@@ -1274,7 +1274,7 @@
       "appearance": "umi-star",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 24, "spinDegreesPerSecond": 159 },
+      "motion": { "kind": "linear", "rangeTiles": 24 },
       "hitSquareHalfTiles": 0.5
     },
     "umi-star-slow": {
@@ -1286,7 +1286,7 @@
       "appearance": "umi-star",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 24.1, "spinDegreesPerSecond": 159 },
+      "motion": { "kind": "linear", "rangeTiles": 24.1 },
       "hitSquareHalfTiles": 0.5
     },
     "umi-star-spiral": {
@@ -1298,7 +1298,7 @@
       "appearance": "umi-star-125",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 12, "spinDegreesPerSecond": 159 },
+      "motion": { "kind": "linear", "rangeTiles": 12 },
       "hitSquareHalfTiles": 0.5
     },
     "umi-wave": {
@@ -1346,7 +1346,7 @@
       "appearance": "umi-scythe",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "accelerating", "rangeTiles": 3.6, "delaySeconds": 0, "accelerationTilesPerSecondSquared": 1, "finalSpeedTilesPerSecond": 0.05, "spinDegreesPerSecond": 239 },
+      "motion": { "kind": "accelerating", "rangeTiles": 3.6, "delaySeconds": 0, "accelerationTilesPerSecondSquared": 1, "finalSpeedTilesPerSecond": 0.05 },
       "hitSquareHalfTiles": 0.5
     },
     "umi-spirit-13": {
@@ -1863,7 +1863,7 @@
       "appearance": "miko-leaf",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 6, "spinDegreesPerSecond": 240 }
+      "motion": { "kind": "linear", "rangeTiles": 6 }
     },
     "miko-fan-6-5": {
       "source": "Exalted Sanctum extract, MV Dancer Miko 7 (path fitted within 0.0003 tiles by tools/exalted-sanctum/convert_shot.py)",
@@ -2118,7 +2118,7 @@
       "appearance": "miko-petal-scythe-80",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 1.5, "spinDegreesPerSecond": 240 }
+      "motion": { "kind": "linear", "rangeTiles": 1.5 }
     },
     "miko-mine-sick": {
       "source": "Exalted Sanctum extract, MV Dancer Miko 22",
@@ -2189,7 +2189,7 @@
       "appearance": "miko-petal-scythe-85",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 15, "spinDegreesPerSecond": 240 }
+      "motion": { "kind": "linear", "rangeTiles": 15 }
     },
     "miko-mine-curse": {
       "source": "Exalted Sanctum extract, MV Dancer Miko 26",
@@ -2265,7 +2265,7 @@
       "appearance": "miko-petal-small-75",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 0.0012, "spinDegreesPerSecond": 720 }
+      "motion": { "kind": "linear", "rangeTiles": 0.0012 }
     },
     "miko-scythe-stop": {
       "source": "Exalted Sanctum extract, MV Pattern Helper 1 16",
@@ -3166,7 +3166,7 @@
       "appearance": "kaguya-static-ball-100",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 21, "spinDegreesPerSecond": 360 }
+      "motion": { "kind": "linear", "rangeTiles": 21 }
     },
     "kaguya-h2-13": {
       "source": "Exalted Sanctum extract, MV Pattern Helper 2 13 (path fitted within 0.0396 tiles by tools/exalted-sanctum/convert_shot.py)",
@@ -3225,7 +3225,7 @@
       "appearance": "kaguya-static-ball-110",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 21, "spinDegreesPerSecond": 360 }
+      "motion": { "kind": "linear", "rangeTiles": 21 }
     },
     "kaguya-h3-4": {
       "source": "Exalted Sanctum extract, MV Pattern Helper 3 4 (path fitted within 0.0448 tiles by tools/exalted-sanctum/convert_shot.py)",
@@ -3443,7 +3443,7 @@
       "appearance": "kaguya-static-ball-85",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 24, "spinDegreesPerSecond": 360 }
+      "motion": { "kind": "linear", "rangeTiles": 24 }
     },
     "kaguya-ha-4": {
       "source": "Exalted Sanctum extract, MV Pattern Helper A 4 (path fitted within 0.0115 tiles by tools/exalted-sanctum/convert_shot.py)",
@@ -4335,7 +4335,7 @@
       "appearance": "kaguya-small-static-ball-100",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 20, "spinDegreesPerSecond": 240 }
+      "motion": { "kind": "linear", "rangeTiles": 20 }
     },
     "kaguya-ha-29": {
       "source": "Exalted Sanctum extract, MV Pattern Helper A 29",
@@ -4347,7 +4347,7 @@
       "appearance": "kaguya-static-ball-90",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 21, "spinDegreesPerSecond": 360 }
+      "motion": { "kind": "linear", "rangeTiles": 21 }
     },
     "kaguya-ha-30": {
       "source": "Exalted Sanctum extract, MV Pattern Helper A 30",
@@ -4359,7 +4359,7 @@
       "appearance": "kaguya-static-ball-90",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 22.5, "spinDegreesPerSecond": 360 }
+      "motion": { "kind": "linear", "rangeTiles": 22.5 }
     },
     "kaguya-ha-31": {
       "source": "Exalted Sanctum extract, MV Pattern Helper A 31",
@@ -4437,7 +4437,7 @@
       "appearance": "kaguya-static-ball-140",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 24.19, "spinDegreesPerSecond": 360 }
+      "motion": { "kind": "linear", "rangeTiles": 24.19 }
     },
     "kaguya-hb-4": {
       "source": "Exalted Sanctum extract, MV Pattern Helper B 4 (stands still: 0.001 tiles/s so that it can spin)",
@@ -4449,7 +4449,7 @@
       "appearance": "kaguya-small-static-ball-100",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 0.002, "spinDegreesPerSecond": 240 }
+      "motion": { "kind": "linear", "rangeTiles": 0.002 }
     },
     "kaguya-hb-10": {
       "source": "Exalted Sanctum extract, MV Pattern Helper B 10",
@@ -4611,7 +4611,7 @@
       "appearance": "genji-water-twirl-110",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 18, "spinDegreesPerSecond": 150 }
+      "motion": { "kind": "linear", "rangeTiles": 18 }
     },
     "genji-g-8": {
       "source": "Exalted Sanctum extract, MV Sage Genji 8 (stands still: 0.001 tiles/s so that it can spin)",
@@ -4623,7 +4623,7 @@
       "appearance": "genji-water-spinner-100",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 0.011, "spinDegreesPerSecond": 180 }
+      "motion": { "kind": "linear", "rangeTiles": 0.011 }
     },
     "genji-g-9": {
       "source": "Exalted Sanctum extract, MV Sage Genji 9",
@@ -4647,7 +4647,7 @@
       "appearance": "genji-bubble-80",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 18.4, "spinDegreesPerSecond": 360 }
+      "motion": { "kind": "linear", "rangeTiles": 18.4 }
     },
     "genji-h1-0": {
       "source": "Exalted Sanctum extract, MV Pattern Helper 1 0",
@@ -4671,7 +4671,7 @@
       "appearance": "genji-water-twirl-100",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 19.8, "spinDegreesPerSecond": 150 }
+      "motion": { "kind": "linear", "rangeTiles": 19.8 }
     },
     "genji-h1-5": {
       "source": "Exalted Sanctum extract, MV Pattern Helper 1 5",
@@ -4683,7 +4683,7 @@
       "appearance": "genji-water-twirl-110",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 17.5, "spinDegreesPerSecond": 150 }
+      "motion": { "kind": "linear", "rangeTiles": 17.5 }
     },
     "genji-h1-19": {
       "source": "Exalted Sanctum extract, MV Pattern Helper 1 19 (circle written as two legs (straight, then circling the launch point), within 0.0013 tiles of the polar formula)",
@@ -4824,7 +4824,7 @@
       "appearance": "genji-water-twirl-100",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 20.14, "spinDegreesPerSecond": 150 }
+      "motion": { "kind": "linear", "rangeTiles": 20.14 }
     },
     "genji-h2-6": {
       "source": "Exalted Sanctum extract, MV Pattern Helper 2 6 (path fitted within 0.0294 tiles by tools/exalted-sanctum/convert_shot.py)",
@@ -5056,7 +5056,7 @@
       "appearance": "genji-water-twirl-100",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 19.8, "spinDegreesPerSecond": 150 }
+      "motion": { "kind": "linear", "rangeTiles": 19.8 }
     },
     "genji-h3-2": {
       "source": "Exalted Sanctum extract, MV Pattern Helper 3 2 (path fitted within 0.0459 tiles by tools/exalted-sanctum/convert_shot.py)",
@@ -5088,7 +5088,7 @@
       "appearance": "genji-bubble-70",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 24.5, "spinDegreesPerSecond": 360 }
+      "motion": { "kind": "linear", "rangeTiles": 24.5 }
     },
     "genji-h3-7": {
       "source": "Exalted Sanctum extract, MV Pattern Helper 3 7",
@@ -5100,7 +5100,7 @@
       "appearance": "genji-bubble-70",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 25, "spinDegreesPerSecond": 360 }
+      "motion": { "kind": "linear", "rangeTiles": 25 }
     },
     "genji-h3-8": {
       "source": "Exalted Sanctum extract, MV Pattern Helper 3 8",
@@ -5112,7 +5112,7 @@
       "appearance": "genji-bubble-70",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 24.75, "spinDegreesPerSecond": 360 }
+      "motion": { "kind": "linear", "rangeTiles": 24.75 }
     },
     "genji-h3-14": {
       "source": "Exalted Sanctum extract, MV Pattern Helper 3 14",
@@ -5124,7 +5124,7 @@
       "appearance": "genji-water-twirl-90",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 17.48, "spinDegreesPerSecond": 150 }
+      "motion": { "kind": "linear", "rangeTiles": 17.48 }
     },
     "genji-h3-15": {
       "source": "Exalted Sanctum extract, MV Pattern Helper 3 15",
@@ -5136,7 +5136,7 @@
       "appearance": "genji-bubble-87",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 10, "spinDegreesPerSecond": 360 }
+      "motion": { "kind": "linear", "rangeTiles": 10 }
     },
     "genji-h3-16": {
       "source": "Exalted Sanctum extract, MV Pattern Helper 3 16",
@@ -5148,7 +5148,7 @@
       "appearance": "genji-bubble-94",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 12.5, "spinDegreesPerSecond": 360 }
+      "motion": { "kind": "linear", "rangeTiles": 12.5 }
     },
     "genji-h3-17": {
       "source": "Exalted Sanctum extract, MV Pattern Helper 3 17",
@@ -5172,7 +5172,7 @@
       "appearance": "genji-water-spinner-110",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 12, "spinDegreesPerSecond": 180 }
+      "motion": { "kind": "linear", "rangeTiles": 12 }
     },
     "genji-h4-1": {
       "source": "Exalted Sanctum extract, MV Pattern Helper 4 1",
@@ -5184,7 +5184,7 @@
       "appearance": "genji-water-twirl-100",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 20.14, "spinDegreesPerSecond": 150 }
+      "motion": { "kind": "linear", "rangeTiles": 20.14 }
     },
     "genji-h4-2": {
       "source": "Exalted Sanctum extract, MV Pattern Helper 4 2",
@@ -5196,7 +5196,7 @@
       "appearance": "genji-water-scythe-110",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 19.8, "spinDegreesPerSecond": 240 }
+      "motion": { "kind": "linear", "rangeTiles": 19.8 }
     },
     "genji-h4-5": {
       "source": "Exalted Sanctum extract, MV Pattern Helper 4 5",
@@ -5274,7 +5274,7 @@
       "appearance": "genji-water-scythe-105",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 16.5, "spinDegreesPerSecond": 240 }
+      "motion": { "kind": "linear", "rangeTiles": 16.5 }
     },
     "genji-ha-3": {
       "source": "Exalted Sanctum extract, MV Pattern Helper A 3",
@@ -5325,7 +5325,7 @@
       "appearance": "genji-water-scythe-105",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 16.5, "spinDegreesPerSecond": 240 }
+      "motion": { "kind": "linear", "rangeTiles": 16.5 }
     },
     "genji-hb-1": {
       "source": "Exalted Sanctum extract, MV Pattern Helper B 1",
@@ -5654,7 +5654,7 @@
       "appearance": "umi-wall-110",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 21, "spinDegreesPerSecond": 239 },
+      "motion": { "kind": "linear", "rangeTiles": 21 },
       "hitSquareHalfTiles": 0.5
     }
   }

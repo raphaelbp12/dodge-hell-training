@@ -269,15 +269,6 @@ test.each([
   ).toThrow(message);
 });
 
-test.each(["fast", Number.NaN, null])("validateProjectile keeps a finite spin on a linear or accelerating shot and rejects %s", (bad) => {
-  const build = (entry: { motion: object }, spin: unknown) => () =>
-    validateProjectile({ ...entry, motion: { ...entry.motion, spinDegreesPerSecond: spin } }, "spin", TEST_STEP_SECONDS);
-  for (const entry of [{ ...VALID_PROJECTILE, motion: { kind: "linear", rangeTiles: 6 } }, VALID_ACCELERATING_PROJECTILE]) {
-    expect((build(entry, 240)() as { motion: { spinDegreesPerSecond: number } }).motion.spinDegreesPerSecond).toBe(240);
-    expect(build(entry, bad)).toThrow(/motion\.spinDegreesPerSecond/);
-  }
-});
-
 const TURNTABLE_LEGS = [
   { seconds: 0.5 },
   { seconds: 6, turnDegrees: 90, speedTilesPerSecond: 2.0944, turnRateDegreesPerSecond: 40 },

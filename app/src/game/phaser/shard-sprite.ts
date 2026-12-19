@@ -4,21 +4,24 @@ import { uprightOrientation } from "./camera-upright";
 /**
  * Drawn rotation of one projectile sprite: counter-rotated upright under the
  * camera, then turned by the shard heading unless the appearance opts out
- * (`rotatesWithHeading: false`), plus its authored clockwise offset.
+ * (`rotatesWithHeading: false`), plus its authored clockwise offset and its
+ * spin over the shard's age (the extract object's `Rotation`; drawing only).
  */
 export function shardSpriteRotation(
   appearance: Pick<
     ProjectileAppearanceSpec,
-    "rotatesWithHeading" | "rotationOffsetDegrees"
+    "rotatesWithHeading" | "rotationOffsetDegrees" | "spinDegreesPerSecond"
   >,
   headingRadians: number,
   cameraRotation: number,
+  ageSeconds = 0,
 ): number {
   const heading =
     appearance.rotatesWithHeading === false ? undefined : headingRadians;
   const offsetRadians =
     ((appearance.rotationOffsetDegrees ?? 0) * Math.PI) / 180;
-  return uprightOrientation(cameraRotation, heading) + offsetRadians;
+  const spinRadians = (((appearance.spinDegreesPerSecond ?? 0) * ageSeconds) * Math.PI) / 180;
+  return uprightOrientation(cameraRotation, heading) + offsetRadians + spinRadians;
 }
 
 /** The colour a shard's sprite is multiplied by at `ageSeconds`; white, which changes nothing, without a `tintCycle` or `tintChoices`. */

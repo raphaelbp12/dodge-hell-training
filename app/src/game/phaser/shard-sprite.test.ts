@@ -113,3 +113,11 @@ test.each([
     );
   }
 });
+
+// The extract's Rotation is on the drawing object: the sprite turns clockwise from its heading, drawing only.
+test("a spinning sprite turns by its spin times the shard's age on top of heading and offset", () => {
+  const appearance = { rotationOffsetDegrees: 45, spinDegreesPerSecond: 90 };
+  expect(shardSpriteRotation(appearance, 1.1, 0, 2)).toBeCloseTo(1.1 + Math.PI / 4 + Math.PI, 12);
+  expect(shardSpriteRotation(appearance, 1.1, 0)).toBeCloseTo(1.1 + Math.PI / 4, 12);
+  expect(shardSpriteRotation({ rotationOffsetDegrees: 45 }, 1.1, 0, 2)).toBeCloseTo(1.1 + Math.PI / 4, 12);
+});

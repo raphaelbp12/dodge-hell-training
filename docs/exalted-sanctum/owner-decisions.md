@@ -22,7 +22,7 @@ No point must be answered for the run to go on. Numbers 1 (MV-16), 4 (MV-19), 10
 | 14 | Previous dancer joins damage phases (MV-4) | no | no |
 | 15 | Random start angle, shared angles (E10, E11) | data-only | data-only |
 | 16 | Harmless warnings (E12) | data-only | data-only |
-| 17 | Spin, animation, transparency (E16) | data-only; now partly built (spin on accelerating shots, tintChoices) | data-only; now partly built |
+| 17 | Spin, animation, transparency (E16) | data-only; now partly built (spin on every drawing, tintChoices) | data-only; now partly built |
 | 20 | Umi rows with no source (start, health) | keep shipped | your call |
 | 24 | Umi's 288 s and Rage third, in the Challenge too | A: keep | A |
 | 25 | The lantern's radius 2.4 (Umi Practice alone) | A: 2.4 | A |
@@ -224,7 +224,7 @@ Each lets data follow the script more closely. Default for all: the data-only wa
 
 ### 17. Spin on curving shots, animated and half-transparent sprites (E16)
 
-- Today: spin on `linear` and `accelerating` shots and `tintChoices` are built (Umi); no spin on other motions, no transparency. Looks only.
+- Today: spin on every drawing (`spinDegreesPerSecond` on the appearance, whatever the shot's motion) and `tintChoices` are built; no transparency, and Autumn Leaves draws one of its six pictures. Looks only.
 - Options: A. Data-only (default). B. Engine: spin on every motion, frames in an appearance.
 - Recommended: A. Default: A.
 

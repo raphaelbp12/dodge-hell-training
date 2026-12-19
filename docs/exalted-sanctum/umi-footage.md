@@ -153,7 +153,7 @@ A from 150.8 s to 191 s, B from 41.3 s to 83 s.
 | --- | --- | --- | --- | --- | --- |
 | Start | cage at once, waves at +1.3 s, stars and scythes at +8.1 s, spirits at about +11 s | all together after 3 s | a build-up is missing | two; spirits rough | `initialDelaySeconds` of each attack: 0, 1.3, 8.1, about 11 |
 | Cage | the 3 rings of Rage, 0.408 s | 7 rings, 0.4 s | 4 too many | two | as in Rage |
-| Scythe spin | about 240°/s clockwise (236 to 244, 7 tracks) | none | visible at once | two, few | `projectiles.json`, `umi-scythe`: add `spinDegreesPerSecond` 240 |
+| Scythe spin | about 240°/s clockwise (236 to 244, 7 tracks) | none | visible at once | two, few | `projectiles.json`, `umi-scythe`: built: `spinDegreesPerSecond` 239 on the appearance (the drawing's) |
 | Orange flame | a red and orange flame, opposite the lantern, 5 tiles out | not drawn | the source of the scythes cannot be seen | two | new sprite on the path |
 | Green flame | a green flame circling 2 tiles out | not drawn | same | two | new sprite on the path |
 | Boss | beside a cauldron with coloured fireworks | alone | decoration | two | new sprite |

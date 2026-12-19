@@ -97,6 +97,7 @@ The bolts are named by their launch speed. All shot values match the wiki's Beau
 | No Healing and no Energized for 3 s after a lantern phase | the script gives both when a lantern phase ends; the Healing is worth at most 60 HP | the game has no Energized, and the 60 HP are left out (owner-decisions.md, point 12) |
 | The lantern itself is not drawn, only its circles | a lantern stands beside her | a hidden zone anchor, like Umi's (`miko-lantern` has the look `none`) |
 | The floor outside is a wall, and the four corner tiles are inside the free floor | Ethereal Fog outside the floor hurts (25 damage, Sick, Silenced) | a new kind of arena edge (owner-decisions.md, point 11) |
+| Autumn Leaves is always the picture 0xF2 | the extract picks one of six pictures (0xF2 to 0xF7) at random | looks only (E16); not built |
 | The eight phases come in the fixed order of the plan's table | the script draws the order of each dancer's phases at random, and the previous dancer circles the arena and shoots in damage phases | MV-2, MV-4 and MV-5 |
 
 ### Phases 2 To 5 (Lane C1)
@@ -126,7 +127,7 @@ The owner asked on 2026-12-19 for the wiki's projectile sprites. Each was read f
 | ------ | ---------- | -------------- | ---- | ------- |
 | MV Large Cherry Petal | `VN35q0D.png` | 11 x 11 | 140 | points where it flies |
 | MV Flower Bolt | `1cvkfdD.png` | 8 x 8 | 100, 90 or 80 | points where it flies |
-| MV Leaf Scythe | `7VWsCHB.png` | 8 x 8 | 90 | spins at 240 degrees per second |
+| MV Leaf Scythe | `7VWsCHB.png` | 8 x 8 | 90 | spins 239 degrees a second (Rotation 240) |
 
 **Size.** The first reading from a screenshot (a petal 14.85, a leaf 11.75 cells a tile) is superseded by MV-19: `pixelsPerTile` is `1000 / Size` for an 8x8 sheet and `2000 / Size` for a 16x16 sheet, from the recreation's client. D measured what the game now draws (step D, 2026-12-19; `app/moonlight-shots.local/compare.mjs` draws each sprite at 60 pixels a tile and measures its coloured box; `comparison-miko.png` and `comparison-umi.png` hold the pictures). The difference row is the data's `pixelsPerTile` against the rule's value, as `compare.mjs` computes it: `(ppt - exp) / exp * 100`, a percentage.
 
@@ -155,7 +156,7 @@ Sheet section 6 (damage, 46.4 s on the clock, `strikeClockMultiplier` 2, 5.2 s o
 | P9 to P16 | The eight leaf fires, copied from Beauty is Solitary | A fan takes one of 15 bearings 2.5 degrees apart instead of any within 17.5 |
 | P17, P18 | Two attacks each, `FROM-LIST` of the 12 places of the two helpers on a turning circle | None |
 
-Gap G6: the warning is a harmless moving shot; `staged` makes it harmless while it flies. The spin of the drawings (gap G7) and the hit area (the point rule of `projectiles.json`) are as in every phase.
+Gap G6: the warning is a harmless moving shot; `staged` makes it harmless while it flies. The Autumn Leaves picture (gap G7) and the hit area (the point rule of `projectiles.json`) are as in every phase.
 
 ### Youthful Spring
 

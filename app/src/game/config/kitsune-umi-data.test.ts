@@ -31,7 +31,7 @@ const SHEET = {
     damage: 40,
     speed: 0.5,
     conditions: [{ key: "exposed", seconds: 5 }],
-    motion: { kind: "linear", rangeTiles: 2.5, spinDegreesPerSecond: 159 },
+    motion: { kind: "linear", rangeTiles: 2.5 },
     appearance: "umi-mine",
   },
   "umi-fourway": {
@@ -75,7 +75,7 @@ const SHEET = {
     damage: 80,
     speed: 3.5,
     conditions: [],
-    motion: { kind: "linear", rangeTiles: 21, spinDegreesPerSecond: 239 },
+    motion: { kind: "linear", rangeTiles: 21 },
     appearance: "umi-wall-110",
     rotationOffset: 45,
   },
@@ -84,7 +84,7 @@ const SHEET = {
     damage: 80,
     speed: 4,
     conditions: [],
-    motion: { kind: "linear", rangeTiles: 20, spinDegreesPerSecond: 239 },
+    motion: { kind: "linear", rangeTiles: 20 },
     appearance: "umi-wall",
     rotationOffset: 45,
   },
@@ -163,7 +163,7 @@ const SHEET = {
     damage: 30,
     speed: 2.3,
     conditions: [{ key: "exposed", seconds: 3 }],
-    motion: { kind: "linear", rangeTiles: 24, spinDegreesPerSecond: 159 },
+    motion: { kind: "linear", rangeTiles: 24 },
     appearance: "umi-star",
   },
   "umi-star-middle": {
@@ -171,7 +171,7 @@ const SHEET = {
     damage: 30,
     speed: 2,
     conditions: [{ key: "exposed", seconds: 3 }],
-    motion: { kind: "linear", rangeTiles: 24, spinDegreesPerSecond: 159 },
+    motion: { kind: "linear", rangeTiles: 24 },
     appearance: "umi-star",
   },
   "umi-star-slow": {
@@ -179,7 +179,7 @@ const SHEET = {
     damage: 30,
     speed: 1.7,
     conditions: [{ key: "exposed", seconds: 3 }],
-    motion: { kind: "linear", rangeTiles: 24.1, spinDegreesPerSecond: 159 },
+    motion: { kind: "linear", rangeTiles: 24.1 },
     appearance: "umi-star",
   },
   "umi-star-spiral": {
@@ -187,7 +187,7 @@ const SHEET = {
     damage: 40,
     speed: 2.7,
     conditions: [{ key: "exposed", seconds: 4 }],
-    motion: { kind: "linear", rangeTiles: 12, spinDegreesPerSecond: 159 },
+    motion: { kind: "linear", rangeTiles: 12 },
     appearance: "umi-star-125",
   },
   "umi-wave": {
@@ -222,8 +222,7 @@ const SHEET = {
     damage: 80,
     speed: 3,
     conditions: [],
-    // MV Flame Scythe: <Rotation>240</Rotation>, in milliseconds a radian: 239 degrees a second clockwise.
-    motion: { kind: "accelerating", rangeTiles: 3.6, delaySeconds: 0, accelerationTilesPerSecondSquared: 1, finalSpeedTilesPerSecond: 0.05, spinDegreesPerSecond: 239 },
+    motion: { kind: "accelerating", rangeTiles: 3.6, delaySeconds: 0, accelerationTilesPerSecondSquared: 1, finalSpeedTilesPerSecond: 0.05 },
     appearance: "umi-scythe",
     rotationOffset: 45,
   },

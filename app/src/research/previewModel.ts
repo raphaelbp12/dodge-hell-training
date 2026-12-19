@@ -14,7 +14,6 @@ import {
   curvedShardOrientationAtAge,
   curvedShardPositionAtAge,
   resolveShardLifetime,
-  spinOrientationAtAge,
   stepDistanceAtAge,
 } from "../game/simulation/projectiles";
 import { pathPoseAtAge } from "../game/simulation/path-motion";
@@ -24,6 +23,8 @@ export type PreviewProjectile = Readonly<{
   /** The index of the drawn track in the study, for the highlight (step 86.4). */
   tagIndex: number;
   appearance: ProjectileAppearanceSpec;
+  /** Seconds since the shard was fired: the drawing's spin runs on it. */
+  ageSeconds: number;
   positionTiles: Vector2;
   orientationRadians: number;
 }>;
@@ -131,7 +132,7 @@ export function poseAtAge(
       x: spawnTiles.x + Math.cos(bearingRadians) * travelledTiles,
       y: spawnTiles.y + Math.sin(bearingRadians) * travelledTiles,
     },
-    orientationRadians: spinOrientationAtAge(motion, ageSeconds) ?? bearingRadians,
+    orientationRadians: bearingRadians,
   };
 }
 

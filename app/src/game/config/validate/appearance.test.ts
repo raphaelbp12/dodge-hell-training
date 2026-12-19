@@ -237,3 +237,16 @@ test("validateAppearances rejects a grid that uses an undeclared palette letter"
   };
   expect(() => validateAppearances(bad)).toThrow(/missing colour B/);
 });
+
+test("validateAppearances keeps a finite nonzero spin and rejects anything else", () => {
+  const withSpin = (value: unknown) => {
+    const copy = JSON.parse(JSON.stringify(appearancesData)) as {
+      appearances: Record<string, Record<string, unknown>>;
+    };
+    copy.appearances["umi-curse"]!.spinDegreesPerSecond = value;
+    return () => validateAppearances(copy);
+  };
+  expect(withSpin(239)()).toMatchObject({ appearances: { "umi-curse": { spinDegreesPerSecond: 239 } } });
+  expect(withSpin(-90)()).toMatchObject({ appearances: { "umi-curse": { spinDegreesPerSecond: -90 } } });
+  for (const bad of [0, Number.NaN, Infinity, "fast", null]) expect(withSpin(bad), String(bad)).toThrow(/spinDegreesPerSecond/);
+});

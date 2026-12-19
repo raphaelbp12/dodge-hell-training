@@ -530,7 +530,7 @@ export class ArenaRenderer {
         shard.positionTiles.x * pixelsPerTile,
         shard.positionTiles.y * pixelsPerTile,
       )
-      .setRotation(shardSpriteRotation(appearance, shard.orientationRadians, this.cameraRotation))
+      .setRotation(shardSpriteRotation(appearance, shard.orientationRadians, this.cameraRotation, shard.ageSeconds))
       .setTint(shardSpriteTint(appearance, shard.ageSeconds, shard.id))
       .setScale(pixelsPerTile / appearance.pixelsPerTile)
       .setVisible(true);

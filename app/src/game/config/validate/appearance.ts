@@ -38,6 +38,7 @@ export type AuthoredAppearance = Readonly<{
   tintCycle?: Readonly<{ secondsPerColor: number; colors: readonly string[] }>;
   /** One colour the sprite is multiplied by, chosen once per shard; drawing only. */
   tintChoices?: readonly string[];
+  spinDegreesPerSecond?: number;
 }>;
 
 export type AuthoredAppearances = Readonly<{
@@ -79,6 +80,12 @@ function validateTintCycle(value: unknown, path: string): NonNullable<AuthoredAp
     secondsPerColor: positiveNumber(cycle.secondsPerColor, `${path}.secondsPerColor`),
     colors: frozenList(cycle.colors, `${path}.colors`, reason, reason, colour),
   });
+}
+
+function validateSpin(value: unknown, path: string): number {
+  const spin = finiteNumber(value, path);
+  if (spin === 0) reject(path, "must not be 0: leave the field out for a still drawing");
+  return spin;
 }
 
 function validateTintChoices(value: unknown, path: string): readonly string[] {
@@ -224,6 +231,7 @@ export function validateAppearances(value: unknown): AuthoredAppearances {
             : { rotatesWithHeading: appearance.rotatesWithHeading }),
           ...optionalField(appearance, "tintCycle", path, validateTintCycle),
           ...optionalField(appearance, "tintChoices", path, validateTintChoices),
+          ...optionalField(appearance, "spinDegreesPerSecond", path, validateSpin),
         };
         if (template.kind === "pixels") {
           for (const [rowIndex, row] of template.rows.entries()) {

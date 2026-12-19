@@ -21,8 +21,6 @@ export type ProjectileMotion =
   | Readonly<{
       kind: "linear";
       rangeTiles: number;
-      /** Clockwise spin of the body from world angle 0; without it the body keeps its heading. */
-      spinDegreesPerSecond?: number;
     }>
   | Readonly<{
       kind: "turning";
@@ -43,8 +41,6 @@ export type ProjectileMotion =
       accelerationTilesPerSecondSquared: number;
       /** Positive and different from the bullet's initial `speedTilesPerSecond`. */
       finalSpeedTilesPerSecond: number;
-      /** Clockwise spin of the body from world angle 0, drawing only (as on `linear`). */
-      spinDegreesPerSecond?: number;
     }>
   | Readonly<{
       kind: "step";
@@ -106,6 +102,8 @@ export type ProjectileAppearanceSpec = Readonly<{
   tintCycle?: Readonly<{ secondsPerColor: number; colors: readonly string[] }>;
   /** Colours the drawn sprite may be multiplied by; each shard keeps the one its id picks. Drawing only. */
   tintChoices?: readonly string[];
+  /** Clockwise turn of the drawing from its heading, degrees a second of the shard's age: the extract object's `Rotation` (ms a radian). Drawing only. */
+  spinDegreesPerSecond?: number;
   bomb?: ProjectileBombSpec;
 }>;
 
