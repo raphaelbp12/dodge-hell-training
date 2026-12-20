@@ -91,12 +91,10 @@ export type ProjectileAppearanceSpec = Readonly<{
   pixelsPerTile: number;
   visualWidthTiles: number;
   visualHeightTiles: number;
-  /** Compound collision rectangles derived from the opaque pixel runs. */
-  partsTiles: readonly (readonly Vector2[])[];
   source: string;
-  /** Clockwise turn from the shard heading to the sprite and to the hitbox taken from it, degrees. */
+  /** Clockwise turn from the shard heading to the sprite, degrees. */
   rotationOffsetDegrees?: number;
-  /** False keeps the sprite upright on screen; only a harmless `staged` shot may use it. Default true. */
+  /** False keeps the sprite upright on screen. Default true. */
   rotatesWithHeading?: boolean;
   /** Colours the drawn sprite is multiplied by in turn, from the shard's birth. Drawing only. */
   tintCycle?: Readonly<{ secondsPerColor: number; colors: readonly string[] }>;
@@ -113,7 +111,6 @@ type ProjectileCommonSpec = Readonly<{
   armorPiercing: boolean;
   conditions: readonly ConditionApplication[];
   verticesTiles: readonly Vector2[];
-  collisionPartsTiles: readonly (readonly Vector2[])[];
   appearance: ProjectileAppearanceSpec | null;
   expiration: string;
   hitPolicy: string;
@@ -124,9 +121,7 @@ export type BulletSpec = ProjectileCommonSpec &
     type: "bullet";
     speedTilesPerSecond: number;
     motion: ProjectileMotion;
-    /** The shot is a point: it hits while its position is at most this far from the player's position on each arena axis. Replaces body and player outline. */
-    hitSquareHalfTiles?: number;
-    /** The same, for a round area: at most this far from the player's position in a straight line. */
+    /** A round hit area instead of the player's square: the shot hits while its position is less than this far from the player's position in a straight line. */
     hitCircleRadiusTiles?: number;
   }>;
 
@@ -536,7 +531,10 @@ export type EncounterConfig = Readonly<{
   arena: Arena;
   player: Readonly<{
     spawnTiles: Vector2;
+    /** What the arena walls, blocking enemies and enemy contact touch. Shots use `hitSquareHalfTiles`. */
     verticesTiles: readonly Vector2[];
+    /** A shot hits while its centre is less than this far from the player's position on both arena axes. */
+    hitSquareHalfTiles: number;
     weapon: AuthoredWeapon;
   }>;
   primaryArchetypeId: string;

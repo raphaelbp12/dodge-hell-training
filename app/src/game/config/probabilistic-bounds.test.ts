@@ -5,7 +5,6 @@ import {
   ENCOUNTER_CONFIG,
   attackShardBound,
   encounterConfigOf,
-  liveCollisionPartBoundForEncounter,
   liveShardBoundForEncounter,
 } from "./encounter";
 import type { AttackSpec, EncounterConfig } from "./encounter";
@@ -96,8 +95,8 @@ describe("probabilistic attack bound", () => {
 });
 
 describe("existing encounter bounds", () => {
-  const recorded: Record<string, readonly [number, number]> = {
-    "crystal-worm": [66, 66],
+  const recorded: Record<string, number> = {
+    "crystal-worm": 66,
     // Phase 144: the bound conservatively sums the whole shared catalog, so adding a catalog entry
     // (the Patience turret and Shade) changes it; the 2026-12-10 Patience range of 36 tiles lowered it. No existing encounter's data or behaviour changed.
     // Phase 150: the four Celestial projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
@@ -115,27 +114,27 @@ describe("existing encounter bounds", () => {
     // Dancer Miko: the eight Miko projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Kitsune Umi takes the real fight's shots (rules version v7), which changed every figure below; no other encounter's data or behaviour changed.
     // Sage Genji (phases 1 to 8) and Drummer Kaguya (phases 1 to 7): its helpers and the shots of the dome join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
-    loom: [662990, 38453420],
-    miasma: [1723796, 99980168],
-    patience: [3983640, 231051120],
-    "killer-bee-queen": [367938, 21340404],
-    celestial: [1188372, 68925576],
-    orrery: [1445790, 83855820],
-    "kitsune-umi": [66090, 3833220],
-    leucoryx: [14905453, 864516274],
+    loom: 662990,
+    miasma: 1723796,
+    patience: 3983640,
+    "killer-bee-queen": 367938,
+    celestial: 1188372,
+    orrery: 1445790,
+    "kitsune-umi": 66090,
+    leucoryx: 14905453,
     // Plan V60 phase 169: Foundry's own figures. Its wheels fire every 0.25 s and its longest shot lives 2.75 s.
-    foundry: [99477, 5769666],
+    foundry: 99477,
     // Plan V61 phase 177: Switchyard's own figures. Its fastest source is a rail every 0.1 s, and its longest shot lives 22 tiles at 6 tiles/s.
-    switchyard: [99395, 5764910],
+    switchyard: 99395,
     // Dancer Miko's own figures. Its two petal fans fire five shots every 0.6 s.
-    "dancer-miko": [131459, 7624622],
+    "dancer-miko": 131459,
     // Drummer Kaguya's own figures: the strike lists of Rhythm of an Empty Heart and its walls.
-    "drummer-kaguya": [158785, 9209530],
+    "drummer-kaguya": 158785,
     // Sage Genji's own figures; each phase of his raises them.
-    "sage-genji": [124628, 7228424],
+    "sage-genji": 124628,
   };
-  test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
+  test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard bound", (id) => {
     const encounter = encounterConfigOf(id as never);
-    expect([liveShardBoundForEncounter(encounter), liveCollisionPartBoundForEncounter(encounter)]).toEqual(recorded[id]);
+    expect(liveShardBoundForEncounter(encounter)).toBe(recorded[id]);
   });
 });

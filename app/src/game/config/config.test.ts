@@ -20,7 +20,6 @@ import {
   bodyExtentTiles,
   buildEncounterConfig,
   ENCOUNTER_CONFIG,
-  liveCollisionPartBoundForEncounter,
   liveShardBoundForEncounter,
   liveShardBoundPerEnemy,
   primaryArchetype,
@@ -228,7 +227,7 @@ test("the player body is the 5 x 7 body core at 60% of its height", () => {
 });
 
 test("selected values are the normal scoring-eligible defaults", () => {
-  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v4");
+  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v5");
   expect(DEFAULT_DEBUG_SETTINGS).toMatchObject(SELECTED_DEBUG_VALUES);
   expect(DEFAULT_DEBUG_SETTINGS.matchPlayerToHead).toBe(true);
   expect(
@@ -543,7 +542,7 @@ test.each([-1, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY])(
 );
 
 test("encodes approved tuning and independent reversal/lifetime values with explicit units", () => {
-  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v4");
+  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v5");
   expect(ENCOUNTER_CONFIG.rulesVersion).toBe(RULES_VERSION);
   expect(ENCOUNTER_CONFIG.arena).toEqual({
     shape: {
@@ -556,6 +555,7 @@ test("encodes approved tuning and independent reversal/lifetime values with expl
   expect(ENCOUNTER_CONFIG.player).toEqual({
     spawnTiles: { x: 0, y: 0 },
     verticesTiles: SYMMETRIC_BODY_TILES,
+    hitSquareHalfTiles: 0.5,
     weapon: { type: "sword", lengthTiles: 3.778, dpsHpPerSecond: 375 },
   });
   expect(Object.keys(ENCOUNTER_CONFIG.archetypes)).toEqual([
@@ -620,7 +620,6 @@ test("encodes approved tuning and independent reversal/lifetime values with expl
       armorPiercing: false,
       conditions: [],
       verticesTiles: SHARD_BODY_TILES,
-      collisionPartsTiles: [SHARD_BODY_TILES],
       appearance: null,
       expiration: "lifetime-only",
       hitPolicy: "once-per-shard",
@@ -1023,7 +1022,7 @@ test("older Killer Bee Queen attempt records are retained but excluded from the 
 });
 
 test("an older Crystal Worm v7 attempt record is retained but excluded from the solo v1 best", () => {
-  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v4");
+  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v5");
   const records = [
     {
       id: "old",
@@ -2064,43 +2063,17 @@ test("the Killer Bee Queen's full fight never exceeds the derived live-shard bou
   state.debugSettings = { ...state.debugSettings, godMode: true };
   let peakShards = 0;
   let peakEnemies = 0;
-  let peakParts = 0;
   for (let tick = 0; tick < 28000 && state.phase === "playing"; tick++) {
     advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, drainPrimary(state));
     // Bombs count toward the live-projectile totals as before the split (N26).
     peakShards = Math.max(peakShards, state.shards.length + state.bombs.length);
     peakEnemies = Math.max(peakEnemies, state.enemies.length);
-    peakParts = Math.max(
-      peakParts,
-      [...state.shards, ...state.bombs].reduce(
-        (total, shard) =>
-          total +
-          projectileOf(queenConfig, shard.projectileId).collisionPartsTiles.length,
-        0,
-      ),
-    );
   }
   expect(state.phase).toBe("cleared");
   expect(peakShards).toBeLessThanOrEqual(bound);
   expect(peakShards).toBeGreaterThan(0);
-  expect(peakParts).toBeLessThanOrEqual(
-    liveCollisionPartBoundForEncounter(queenConfig),
-  );
   console.log(
-    `Queen full fight: peak shards ${peakShards} (bound ${bound}), peak parts ${peakParts}, peak enemies ${peakEnemies}, cleared at ${state.elapsedSeconds.toFixed(2)}s`,
-  );
-});
-
-test("the live collision-part bound is the shard bound times the largest compound body", () => {
-  const queenConfig = encounterConfigOf("killer-bee-queen");
-  const largestBody = Math.max(
-    ...Object.values(queenConfig.projectiles).map(
-      (projectile) => projectile.collisionPartsTiles.length,
-    ),
-  );
-  expect(largestBody).toBe(58);
-  expect(liveCollisionPartBoundForEncounter(queenConfig)).toBe(
-    liveShardBoundForEncounter(queenConfig) * largestBody,
+    `Queen full fight: peak shards ${peakShards} (bound ${bound}), peak enemies ${peakEnemies}, cleared at ${state.elapsedSeconds.toFixed(2)}s`,
   );
 });
 
@@ -2455,4 +2428,17 @@ test("every authored orbit/wander radius, plus the moving body's support, fits i
       }
     }
   }
+});
+
+// One hit rule for every fight (docs/mechanics.md, "A Shot That Is A Point"): a shot is a point that hits within half a tile of
+// the player on each axis. Only the two Kaguya strikes are our own round areas.
+test("every encounter keeps the 0.5-tile hit square and only the two Kaguya strikes set a hit circle", () => {
+  const circles: Record<string, number> = {};
+  for (const { id } of ENCOUNTER_LIST) {
+    const config = encounterConfigOf(id);
+    expect(config.player.hitSquareHalfTiles, id).toBe(0.5);
+    for (const shot of Object.values(config.projectiles))
+      if (shot.type === "bullet" && shot.hitCircleRadiusTiles !== undefined) circles[shot.id] = shot.hitCircleRadiusTiles;
+  }
+  expect(circles).toEqual({ "kaguya-strike-r-hit": 0.8, "kaguya-strike-s-hit": 0.9 });
 });

@@ -6,6 +6,7 @@ import { validateEncounterData } from "../data";
 function minimalEncounterData(
   placement: unknown,
   weapon: unknown = { type: "sword", lengthTiles: 1.5, dpsHpPerSecond: 375 },
+  hitSquareHalfTiles: unknown = 0.5,
 ) {
   return {
     maxConcurrentMinions: 12,
@@ -13,6 +14,7 @@ function minimalEncounterData(
     player: {
       spawnTiles: { x: 0, y: 0 },
       body: { shape: "beveled-octagon", widthTiles: 0.889, heightTiles: 0.889 },
+      hitSquareHalfTiles,
       ...(weapon === null ? {} : { weapon }),
     },
     camera: {
@@ -148,4 +150,8 @@ test("a survive zone accepts a max charge equal to its charge and rejects one be
   expect(() => validateEncounterData(withZone({ ...ZONE_DATA, maxChargeSeconds: 1.99 }))).toThrow(
     "maxChargeSeconds must be at least chargeSeconds",
   );
+});
+
+test.each([["zero", 0], ["negative", -0.5], ["missing", null]])("validateEncounterData rejects a %s player.hitSquareHalfTiles", (_name, half) => {
+  expect(() => validateEncounterData(minimalEncounterData(ANY_PLACEMENT, undefined, half))).toThrow(/hitSquareHalfTiles/);
 });

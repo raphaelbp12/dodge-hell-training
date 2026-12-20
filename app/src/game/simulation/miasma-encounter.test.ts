@@ -55,7 +55,7 @@ function newShards(state: Sim, count: number) {
 }
 
 test("the opening is one cube, 24 green and 28 red portals: 52 minions, no health, the sheet's rules identity", () => {
-  expect(CONFIG.rulesVersion).toBe("miasma-paladin-v3");
+  expect(CONFIG.rulesVersion).toBe("miasma-paladin-v4");
   const state = start();
   expect(state.player.positionTiles).toEqual(PLAYER);
   tick(state);

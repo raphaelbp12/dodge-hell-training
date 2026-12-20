@@ -115,149 +115,6 @@ function project(
   };
 }
 
-/**
- * Fixed validation ceiling for a compound projectile body. The largest
- * authored template currently produces 58 parts (the hive); a focused test
- * asserts the catalog never exceeds this value. It is not recomputed at
- * runtime, so changing the templates requires updating the ceiling and its
- * assertion together.
- */
-export const MAXIMUM_BODY_PART_COUNT = 58;
-
-export type ConvexPart = readonly Vector2[];
-
-export function validateConvexParts(parts: readonly ConvexPart[]): void {
-  if (parts.length === 0)
-    throw new RangeError("Compound bodies require at least one part");
-  if (parts.length > MAXIMUM_BODY_PART_COUNT)
-    throw new RangeError(
-      `Compound bodies may contain at most ${MAXIMUM_BODY_PART_COUNT} parts`,
-    );
-  for (const part of parts) validatedAxes(part);
-}
-
-/**
- * Fast rigid transform for already-validated rectangular parts. It performs
- * the same `translate(position) * rotate(orientation)` operation as
- * `transformBodyVertices` without re-validating every part on every step.
- */
-export function transformBodyParts(
-  parts: readonly ConvexPart[],
-  positionTiles: Vector2,
-  orientationRadians = 0,
-): readonly (readonly Vector2[])[] {
-  const cos = Math.cos(orientationRadians);
-  const sin = Math.sin(orientationRadians);
-  return Object.freeze(
-    parts.map((part) =>
-      Object.freeze(
-        part.map((vertex) => ({
-          x: vertex.x * cos - vertex.y * sin + positionTiles.x,
-          y: vertex.x * sin + vertex.y * cos + positionTiles.y,
-        })),
-      ),
-    ),
-  );
-}
-
-function uncheckedAxes(verticesTiles: readonly Vector2[]): Vector2[] {
-  return verticesTiles.map((start, index) => {
-    const end = verticesTiles[(index + 1) % verticesTiles.length];
-    const vertical = end.y - start.y;
-    const horizontal = end.x - start.x;
-    const lengthTiles = Math.hypot(horizontal, vertical);
-    return { x: -vertical / lengthTiles, y: horizontal / lengthTiles };
-  });
-}
-
-function sweptConvexOverlapPrepared(
-  firstStartVerticesTiles: readonly Vector2[],
-  firstAxes: readonly Vector2[],
-  secondStartVerticesTiles: readonly Vector2[],
-  secondAxes: readonly Vector2[],
-  firstDisplacementTiles: Vector2,
-  secondDisplacementTiles: Vector2,
-  toleranceTiles: number,
-): boolean {
-  const axes = [...firstAxes, ...secondAxes];
-  const relativeDisplacementTiles = {
-    x: firstDisplacementTiles.x - secondDisplacementTiles.x,
-    y: firstDisplacementTiles.y - secondDisplacementTiles.y,
-  };
-  const originTiles = firstStartVerticesTiles[0];
-  let entryFraction = 0;
-  let exitFraction = 1;
-  for (const axis of axes) {
-    const first = project(firstStartVerticesTiles, axis, originTiles);
-    const second = project(secondStartVerticesTiles, axis, originTiles);
-    const displacement =
-      relativeDisplacementTiles.x * axis.x +
-      relativeDisplacementTiles.y * axis.y;
-    if (displacement === 0) {
-      if (
-        second.minimum - first.maximum - toleranceTiles > 0 ||
-        second.maximum - first.minimum + toleranceTiles < 0
-      )
-        return false;
-      continue;
-    }
-    const firstFraction =
-      (second.minimum - first.maximum - toleranceTiles) / displacement;
-    const secondFraction =
-      (second.maximum - first.minimum + toleranceTiles) / displacement;
-    entryFraction = Math.max(
-      entryFraction,
-      Math.min(firstFraction, secondFraction),
-    );
-    exitFraction = Math.min(
-      exitFraction,
-      Math.max(firstFraction, secondFraction),
-    );
-    if (entryFraction > exitFraction) return false;
-  }
-  return true;
-}
-
-export function sweptConvexPartsOverlap(
-  firstStartPartsTiles: readonly ConvexPart[],
-  firstDisplacementTiles: Vector2,
-  secondStartVerticesTiles: readonly Vector2[],
-  secondDisplacementTiles: Vector2,
-): boolean {
-  assertFiniteVector(firstDisplacementTiles);
-  assertFiniteVector(secondDisplacementTiles);
-  const secondAxes = uncheckedAxes(secondStartVerticesTiles);
-  const toleranceTiles = coordinateTolerance([
-    ...firstStartPartsTiles.flatMap((part) => part),
-    ...secondStartVerticesTiles,
-  ]);
-  for (const part of firstStartPartsTiles) {
-    if (
-      sweptConvexOverlapPrepared(
-        part,
-        uncheckedAxes(part),
-        secondStartVerticesTiles,
-        secondAxes,
-        firstDisplacementTiles,
-        secondDisplacementTiles,
-        toleranceTiles,
-      )
-    )
-      return true;
-  }
-  return false;
-}
-
-export function convexPartsBoundingRadiusTiles(
-  parts: readonly ConvexPart[],
-): number {
-  return Math.max(
-    ...parts.flatMap((part) =>
-      part.map((vertex) => Math.hypot(vertex.x, vertex.y)),
-    ),
-  );
-}
-
 export function sweptConvexOverlap(
   firstStartVerticesTiles: readonly Vector2[],
   firstDisplacementTiles: Vector2,
@@ -605,75 +462,6 @@ function closestPointOnSegment(
   };
 }
 
-/**
- * Whether a point lies on the inner side of every edge of a convex polygon.
- * `axes[i]`, as `validatedAxes` derives it, is the left normal of the edge
- * starting at `vertices[i]`: inward for counter-clockwise bodies, outward for
- * clockwise ones. The winding sign flips it so the test holds for both.
- */
-function pointInsideConvexBody(
-  point: Vector2,
-  verticesTiles: readonly Vector2[],
-  axes: readonly Vector2[],
-  toleranceTiles: number,
-): boolean {
-  const interiorSide = windingSign(verticesTiles);
-  return verticesTiles.every((vertex, index) => {
-    const axis = axes[index];
-    const projection =
-      ((point.x - vertex.x) * axis.x + (point.y - vertex.y) * axis.y) *
-      interiorSide;
-    return projection >= -toleranceTiles;
-  });
-}
-
-/** +1 for counter-clockwise, -1 for clockwise (validated convex bodies only). */
-function windingSign(verticesTiles: readonly Vector2[]): number {
-  const [first, second, third] = verticesTiles;
-  return Math.sign(
-    (second.x - first.x) * (third.y - second.y) -
-      (second.y - first.y) * (third.x - second.x),
-  );
-}
-
-/**
- * Whether a circle overlaps a convex body - a bomb's detonation radius
- * touching the player, for example - as opposed to `convexBodyFitsCircle`,
- * which asks whether the body is entirely *inside* the circle.
- */
-export function convexBodyOverlapsCircle(
-  worldVerticesTiles: readonly Vector2[],
-  circleCenterTiles: Vector2,
-  radiusTiles: number,
-): boolean {
-  const axes = validatedAxes(worldVerticesTiles);
-  assertFiniteVector(circleCenterTiles);
-  if (!Number.isFinite(radiusTiles) || radiusTiles <= 0) {
-    throw new RangeError("Circle radius must be positive finite tiles");
-  }
-  const toleranceTiles = Math.max(
-    coordinateTolerance([...worldVerticesTiles, circleCenterTiles]),
-    numericalRoundoffBudget * radiusTiles,
-  );
-  if (
-    pointInsideConvexBody(circleCenterTiles, worldVerticesTiles, axes, toleranceTiles)
-  )
-    return true;
-  let minimumDistanceSquaredTiles = Infinity;
-  for (let index = 0; index < worldVerticesTiles.length; index++) {
-    const start = worldVerticesTiles[index];
-    const end = worldVerticesTiles[(index + 1) % worldVerticesTiles.length];
-    const closest = closestPointOnSegment(circleCenterTiles, start, end);
-    const deltaX = circleCenterTiles.x - closest.x;
-    const deltaY = circleCenterTiles.y - closest.y;
-    minimumDistanceSquaredTiles = Math.min(
-      minimumDistanceSquaredTiles,
-      deltaX * deltaX + deltaY * deltaY,
-    );
-  }
-  return Math.sqrt(minimumDistanceSquaredTiles) <= radiusTiles + toleranceTiles;
-}
-
 export function maximumBodyCenterDistance(
   orientedLocalVerticesTiles: readonly Vector2[],
   direction: Vector2,
@@ -709,6 +497,11 @@ export function maximumBodyCenterDistance(
 /** Straight-line distance between two points. */
 export function distanceBetween(a: Vector2, b: Vector2): number {
   return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+/** Whether a blast of `radiusTiles` around `center` hits a player at `position`: its edge misses. */
+export function blastTouchesPlayer(position: Vector2, center: Vector2, radiusTiles: number): boolean {
+  return distanceBetween(position, center) < radiusTiles;
 }
 
 /** The vector from `from` to `to`. */

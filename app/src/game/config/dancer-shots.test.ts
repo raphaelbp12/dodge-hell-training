@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { encounterConfigOf, type BulletSpec } from "../config/encounter";
-import { advanceShard, createShard, resolveShardLifetime, type ShardCollisionContext } from "../simulation/projectiles";
+import { advanceShard, createShard, resolveShardLifetime } from "../simulation/projectiles";
 
 // The dancers' shots against the object XML (exalt_moonlight_village_objects.xml of the extract). Each row is typed from
 // `<Object id=OBJECT><Projectile id=ID>`: Damage, ConditionEffect (seconds; Stasis on pets and In Combat have no
@@ -43,7 +43,6 @@ const STEP = 1 / 60;
 const FAR = { x: 1000, y: 1000 };
 // Any static encounter's config holds the whole catalog.
 const CONFIG = encounterConfigOf("dancer-miko");
-const CONTEXT: ShardCollisionContext = { config: CONFIG, collisionBoundingRadiusTiles: 0.001 };
 
 const ROWS: readonly Row[] = [
   ["miko-fan-6-5", "MV Dancer Miko", 7, 60, [["bleeding", 2]], true, 6.5, 7.2, 6.5, [-5.891, -2.747], 0],
@@ -212,7 +211,7 @@ const ROWS: readonly Row[] = [
 function flyToTheEnd(bullet: BulletSpec) {
   const shard = createShard(bullet, 1, { x: 0, y: 0 }, 0);
   for (let step = 0; step < 2000; step++) {
-    const { alive } = advanceShard(CONTEXT, shard, STEP, FAR, FAR);
+    const { alive } = advanceShard(CONFIG, shard, STEP, FAR, FAR);
     if (!alive || shard.projectileId !== bullet.id) break;
   }
   return shard.positionTiles;
@@ -249,23 +248,4 @@ describe("a dancer's shot equals its row of the object XML", () => {
     expect(Math.abs(rotated.x - end[0])).toBeLessThanOrEqual(tolerance);
     expect(Math.abs(rotated.y - end[1])).toBeLessThanOrEqual(tolerance);
   });
-});
-
-// The Exalted Sanctum extract's rule (docs/exalted-sanctum/hitbox-evidence.md): a shot is a point that hits within 0.5 tiles
-// of the player on each axis. The two strikes are our own areas, round, and the end stages are harmless.
-test("every damaging shot of the three dancers hits within half a tile on each axis, except the two strikes", () => {
-  const { projectiles } = encounterConfigOf("dancer-miko");
-  const strikes: Readonly<Record<string, number>> = { "kaguya-strike-r-hit": 0.8, "kaguya-strike-s-hit": 0.9 };
-  const damaging = Object.values(projectiles).filter(
-    (shot): shot is BulletSpec => /^(miko|kaguya|genji)-/.test(shot.id) && shot.type === "bullet" && shot.damageHp > 0 && shot.motion.kind !== "staged",
-  );
-  expect(damaging.length).toBeGreaterThan(150);
-  for (const shot of damaging)
-    if (shot.id in strikes) {
-      expect(shot.hitCircleRadiusTiles, shot.id).toBe(strikes[shot.id]);
-      expect(shot.hitSquareHalfTiles, shot.id).toBeUndefined();
-    } else {
-      expect(shot.hitSquareHalfTiles, shot.id).toBe(0.5);
-      expect(shot.hitCircleRadiusTiles, shot.id).toBeUndefined();
-    }
 });

@@ -58,7 +58,7 @@ const parked = (options?: Parameters<typeof createSimulation>[2]): State => {
 };
 
 test("Switchyard has the sheet's rules, player position, zone and one Shunter", () => {
-  expect(CONFIG.rulesVersion).toBe("switchyard-paladin-v1");
+  expect(CONFIG.rulesVersion).toBe("switchyard-paladin-v2");
   expect(CONFIG.maxConcurrentMinions).toBe(3);
   expect(CONFIG.surviveSeconds).toBe(240);
   expect(CONFIG.permanentConditions ?? []).toEqual([]);

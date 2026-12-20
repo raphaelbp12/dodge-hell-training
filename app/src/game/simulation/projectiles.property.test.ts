@@ -1,18 +1,15 @@
 import fc from "fast-check";
 import { expect, test } from "vitest";
-import type { BulletSpec } from "../config/encounter";
 import type { Vector2 } from "../models";
 import { propertyParameters } from "../../test/property";
 import { advanceSimulation, createSimulation } from "./simulation";
 import {
   advanceShard,
   createShard,
-  type ShardCollisionContext,
 } from "./projectiles";
 import {
   SHIPPED_BULLETS,
   shippedBullets,
-  type CatalogEntry,
 } from "./test-support";
 
 /**
@@ -23,16 +20,6 @@ const POSITION_EPSILON_TILES = 1e-9;
 
 const MOTION_KINDS = ["linear", "boomerang", "turning", "wavy"] as const;
 const FAR_AWAY: Vector2 = { x: 1e6, y: 1e6 };
-
-function contextOf(entry: CatalogEntry<BulletSpec>): ShardCollisionContext {
-  return {
-    config: entry.config,
-    collisionBoundingRadiusTiles: entry.config.player.verticesTiles.reduce(
-      (max, vertex) => Math.max(max, Math.hypot(vertex.x, vertex.y)),
-      0,
-    ),
-  };
-}
 
 // Generators carry indices into the catalog, not the entries: a failing
 // counterexample would otherwise print a whole encounter configuration.
@@ -112,7 +99,7 @@ test("only a boomerang reverses, once, and only when its age reaches the reversa
     fc.property(bulletIndex, orientation, weights, (index, bearing, parts) => {
       const entry = SHIPPED_BULLETS[index];
       const shard = createShard(entry.projectile, 1, { x: 0, y: 0 }, bearing);
-      const context = contextOf(entry);
+      const context = entry.config;
       const steps = partition(shard.lifetimeSeconds * 1.2, parts);
       let reversals = 0;
       for (const seconds of steps) {
@@ -140,7 +127,7 @@ test("a shard's age never passes its lifetime and it is alive exactly while youn
     fc.property(bulletIndex, orientation, weights, (index, bearing, parts) => {
       const entry = SHIPPED_BULLETS[index];
       const shard = createShard(entry.projectile, 1, { x: 0, y: 0 }, bearing);
-      const context = contextOf(entry);
+      const context = entry.config;
       for (const seconds of partition(shard.lifetimeSeconds * 1.5, parts)) {
         const result = advanceShard(context, shard, seconds, FAR_AWAY, FAR_AWAY);
         expect(shard.ageSeconds).toBeLessThanOrEqual(shard.lifetimeSeconds);
@@ -165,7 +152,7 @@ test("curved and boomerang positions do not depend on how the time is split into
       weights,
       (index, bearing, origin, fraction, parts) => {
         const entry = curved[index];
-        const context = contextOf(entry);
+        const context = entry.config;
         const single = createShard(entry.projectile, 1, origin, bearing);
         const split = createShard(entry.projectile, 1, origin, bearing);
         const total = single.lifetimeSeconds * fraction;

@@ -24,7 +24,7 @@ const spawnsOf = (id: string) => (CUBE.phases[0].spawns ?? []).filter((s) => s.a
 
 test("identity, arena, player and capacity match sheet section 2", () => {
   const entry = encounterData.encounters.miasma;
-  expect(entry.rulesVersion).toBe("miasma-paladin-v3");
+  expect(entry.rulesVersion).toBe("miasma-paladin-v4");
   expect(entry.displayName).toBe("Miasma");
   expect(entry.primaryArchetype).toBe("miasma-cube");
   expect(entry.playerSpawnTiles).toEqual({ x: -10.5, y: 8.5 });
@@ -161,12 +161,12 @@ test("the red portal stands still, spears inward at Dammah and blasts on itself"
   for (const attack of [spear, blast]) expect(attack.tuningSource).toBe("encounter-sheet");
 });
 
-// Damage, condition, speed and range are the RealmEye Chancellor Dammah rows (sheet section 8); bodies are screenshot estimates.
+// Damage, condition, speed and range are the RealmEye Chancellor Dammah rows (sheet section 8).
 const SHEET = {
-  "miasma-grey": { damage: 120, speed: 3, piercing: false, conditions: [{ key: "silenced", seconds: 5 }], shape: "beveled-octagon", w: 1, h: 1, motion: { kind: "linear", rangeTiles: 21 } },
-  "miasma-green": { damage: 180, speed: 3, piercing: false, conditions: [{ key: "sick", seconds: 4 }], shape: "rectangle", w: 0.8, h: 0.35, motion: { kind: "linear", rangeTiles: 45 } },
-  "miasma-blue": { damage: 150, speed: 2, piercing: false, conditions: [{ key: "petStasis", seconds: 5 }], shape: "beveled-octagon", w: 0.7, h: 0.7, motion: { kind: "boomerang", reversalAgeSeconds: 0.75, lifetimeSeconds: 1.5 } },
-  "miasma-orange": { damage: 100, speed: 2, piercing: false, conditions: [{ key: "armorBroken", seconds: 3 }], shape: "rectangle", w: 0.75, h: 0.35, motion: { kind: "linear", rangeTiles: 7 } },
+  "miasma-grey": { damage: 120, speed: 3, piercing: false, conditions: [{ key: "silenced", seconds: 5 }], motion: { kind: "linear", rangeTiles: 21 } },
+  "miasma-green": { damage: 180, speed: 3, piercing: false, conditions: [{ key: "sick", seconds: 4 }], motion: { kind: "linear", rangeTiles: 45 } },
+  "miasma-blue": { damage: 150, speed: 2, piercing: false, conditions: [{ key: "petStasis", seconds: 5 }], motion: { kind: "boomerang", reversalAgeSeconds: 0.75, lifetimeSeconds: 1.5 } },
+  "miasma-orange": { damage: 100, speed: 2, piercing: false, conditions: [{ key: "armorBroken", seconds: 3 }], motion: { kind: "linear", rangeTiles: 7 } },
 } as const;
 
 test.each(Object.entries(SHEET))("%s matches sheet section 8", (id, row) => {
@@ -180,7 +180,6 @@ test.each(Object.entries(SHEET))("%s matches sheet section 8", (id, row) => {
   expect(projectile.expiration).toBe("lifetime-only");
   expect(projectile.hitPolicy).toBe("once-per-shard");
   expect(projectile.motion).toEqual(row.motion);
-  expect(projectile.body).toEqual({ shape: row.shape, widthTiles: row.w, heightTiles: row.h });
   expect(projectile.source).toBe("docs/miasma-encounter.md v2");
   expect(projectileOf(CONFIG, id).appearance?.id).toBe(id);
   expect(AUTHORED_APPEARANCES.appearances[id]).toBeDefined();
@@ -208,8 +207,8 @@ test("the bodies are the sheet's placeholders", () => {
 });
 
 test("the rules fingerprint gains miasma and keeps the other encounters' versions", () => {
-  expect(fingerprint.miasma.rulesVersion).toBe("miasma-paladin-v3");
-  expect(fingerprint.loom.rulesVersion).toBe("loom-paladin-v2");
+  expect(fingerprint.miasma.rulesVersion).toBe("miasma-paladin-v4");
+  expect(fingerprint.loom.rulesVersion).toBe("loom-paladin-v3");
   expect(fingerprint["killer-bee-queen"].rulesVersion).toBe(encounterConfigOf("killer-bee-queen").rulesVersion);
-  expect(fingerprint["crystal-worm"].rulesVersion).toBe("crystal-worm-child-solo-paladin-v4");
+  expect(fingerprint["crystal-worm"].rulesVersion).toBe("crystal-worm-child-solo-paladin-v5");
 });

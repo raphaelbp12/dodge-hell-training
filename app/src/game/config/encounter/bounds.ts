@@ -196,19 +196,3 @@ export function liveShardBoundForEncounter(config: EncounterConfig): number {
     );
   return primaryBound + minionBound * config.maxConcurrentMinions;
 }
-
-/**
- * Conservative live collision-part bound: the shard bound times the largest
- * compound body in the catalog. The hive shot currently supplies the largest
- * body (58 rectangles), so this is a derived cap rather than a round number.
- */
-export function liveCollisionPartBoundForEncounter(
-  config: EncounterConfig,
-): number {
-  const largestBody = Math.max(
-    ...Object.values(config.projectiles).map(
-      (projectile) => projectile.collisionPartsTiles.length,
-    ),
-  );
-  return liveShardBoundForEncounter(config) * largestBody;
-}

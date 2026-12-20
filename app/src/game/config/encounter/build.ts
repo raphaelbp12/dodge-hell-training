@@ -319,7 +319,6 @@ export function buildEncounterConfig(
     armorPiercing: authoredProjectile.armorPiercing,
     conditions: authoredProjectile.conditions,
     verticesTiles: projectileVerticesTiles,
-    collisionPartsTiles: Object.freeze([projectileVerticesTiles]),
     appearance: null,
     expiration: authoredProjectile.expiration,
     hitPolicy: authoredProjectile.hitPolicy,
@@ -359,6 +358,7 @@ export function buildEncounterConfig(
     player: {
       spawnTiles: AUTHORED_ENCOUNTER.player.spawnTiles,
       weapon: AUTHORED_ENCOUNTER.player.weapon,
+      hitSquareHalfTiles: AUTHORED_ENCOUNTER.player.hitSquareHalfTiles,
       verticesTiles: options.matchPlayerToHead
         ? scaleBody(playerOutline, values.headWidth, values.headHeight)
         : scaleBody(playerOutline, values.playerWidth, values.playerHeight),

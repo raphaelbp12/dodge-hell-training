@@ -92,6 +92,6 @@ test("approved camera limits do not change rules identity or world scale", () =>
     zoomStep: 0.125,
   });
   expect(ENCOUNTER_CONFIG.rulesVersion).toBe(
-    "crystal-worm-child-solo-paladin-v4",
+    "crystal-worm-child-solo-paladin-v5",
   );
 });

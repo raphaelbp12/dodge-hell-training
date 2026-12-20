@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { advanceBomb, createBomb, resolveBombDestination, type BombCollisionContext } from "./bombs";
+import { advanceBomb, createBomb, resolveBombDestination } from "./bombs";
 import { ENCOUNTER_CONFIG, ENCOUNTER_CONFIGS, type BombSpec } from "../config/encounter";
 import { advanceSimulation, createSimulation } from "./simulation";
 
@@ -20,7 +20,6 @@ const BOMB: BombSpec = {
   armorPiercing: false,
   conditions: [],
   verticesTiles: SQUARE,
-  collisionPartsTiles: [SQUARE],
   appearance: null,
   expiration: "lifetime-only",
   hitPolicy: "once-per-shard",
@@ -29,11 +28,9 @@ const BOMB: BombSpec = {
   detonationRadiusTiles: 1.5,
 };
 
-const context: BombCollisionContext = {
-  config: {
-    ...ENCOUNTER_CONFIG,
-    projectiles: { ...ENCOUNTER_CONFIG.projectiles, [BOMB.id]: BOMB },
-  },
+const context = {
+  ...ENCOUNTER_CONFIG,
+  projectiles: { ...ENCOUNTER_CONFIG.projectiles, [BOMB.id]: BOMB },
 };
 const far = { x: 1000, y: 1000 };
 
@@ -74,6 +71,15 @@ test("a detonation whose circle reaches the player hits once and the bomb expire
   expect(result.hitPlayer).toBe(true);
   expect(result.detonated).toBe(true);
   expect(result.alive).toBe(false);
+});
+
+test.each([
+  [1.499, true],
+  [1.5, false],
+])("a detonation hits by the player's position %f tiles from its target, the radius itself missing", (distance, hits) => {
+  const bomb = createBomb(BOMB, 1, { x: 0, y: 0 }, 0);
+  const player = { x: 10, y: distance };
+  expect(advanceBomb(context, bomb, 2, player, player).hitPlayer).toBe(hits);
 });
 
 test("a hit bomb cannot hit again", () => {

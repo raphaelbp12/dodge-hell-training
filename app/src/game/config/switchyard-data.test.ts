@@ -1,12 +1,14 @@
 import { expect, test } from "vitest";
 import { pathPoseAtAge } from "../simulation/path-motion";
+import { encounterConfigOf } from "./encounter";
 import { AUTHORED_APPEARANCES, AUTHORED_ARCHETYPES, AUTHORED_ARENAS, AUTHORED_PROJECTILES } from "./data";
 
 // Plan V61 Value Sheet (DC-V61-1 to DC-V61-18). Bearings: 0 east, 90 south, y points south.
 const STEP = 1 / 60;
-const PLAYER_WIDTH = 0.556;
-const BOLT = { shape: "rectangle", w: 0.6, h: 0.3 } as const;
-const HEX = (size: number) => ({ shape: "shard-hexagon", w: size, h: size }) as const;
+// A shot hits while it is within hitSquareHalfTiles of the player on both axes, so the player is a point against a shot this wide.
+const HIT_WIDTH = 2 * encounterConfigOf("switchyard").player.hitSquareHalfTiles;
+const BOLT = { w: 0.6, h: 0.3 } as const;
+const HEX = (size: number) => ({ w: size, h: size }) as const;
 
 const SHEET = {
   bullets: {
@@ -127,7 +129,6 @@ test.each(Object.entries(SHEET.bullets))("%s loads with the sheet's values", (id
   expect(projectile.expiration).toBe("lifetime-only");
   expect(projectile.hitPolicy).toBe("once-per-shard");
   expect(projectile.motion).toEqual(row.motion);
-  expect(projectile.body).toEqual({ shape: row.shape, widthTiles: row.w, heightTiles: row.h });
 });
 
 test("switchyard-crate is a bomb with no range that lands after 1.2 s in a 1.3-tile radius", () => {
@@ -161,7 +162,7 @@ test.each([...Object.keys(SHEET.bullets), "switchyard-crate"])("%s has an appear
   if ("bodyColor" in appearance) expect(appearance.bodyColor).toBe("#FFD27A");
 });
 
-test.each(Object.entries(SHEET.bullets))("%s is drawn at about the size of its body", (id, row) => {
+test.each(Object.entries(SHEET.bullets))("%s is drawn at about the sheet size", (id, row) => {
   const appearance = AUTHORED_APPEARANCES.appearances[id];
   const template = AUTHORED_APPEARANCES.templates[appearance.templateId];
   if (template.kind !== "pixels") throw new Error("a bullet appearance has pixel rows");
@@ -544,9 +545,9 @@ const chord = (radius: number, arms: number, steps: number) => 2 * radius * Math
 
 test("the turntable's bodies are closer than the player and its opening is at least 2 tiles", () => {
   const ring = ATTACKS["turntable"].pattern as unknown as { arms: number; gapSectorsDegrees: [[number, number]] };
-  const width = bullet("switchyard-turntable").body!.widthTiles;
+  const width = HIT_WIDTH;
   expect(removedArms(ring)).toBe(4);
-  expect(chord(3, ring.arms, 1) - width).toBeLessThan(PLAYER_WIDTH);
+  expect(chord(3, ring.arms, 1) - width).toBeLessThan(0);
   expect(chord(3, ring.arms, removedArms(ring) + 1) - width).toBeGreaterThanOrEqual(2);
 });
 
@@ -565,18 +566,25 @@ test("the iris spirals from radius 8 to about 1.5 and never grows", () => {
   radii.slice(1).forEach((radius, index) => expect(radius).toBeLessThanOrEqual(radii[index] + 1e-9));
 });
 
-test("the iris is closed to a 0.556-tile player from radius 6 inwards, with an opening of at least 2 tiles to radius 3.5", () => {
+test("the iris is closed to the 1-tile hit square from radius 5.7 inwards, with an opening of at least 2 tiles to radius 3.5", () => {
   const ring = (ATTACKS["iris"].pattern as unknown as { patterns: { arms: number; gapSectorsDegrees: [[number, number]] }[] }).patterns[0];
-  const width = bullet("switchyard-iris").body!.widthTiles;
+  const width = HIT_WIDTH;
   expect(removedArms(ring)).toBe(5);
-  for (const radius of [6, 3.5, 1.5]) expect(chord(radius, ring.arms, 1) - width).toBeLessThan(PLAYER_WIDTH);
+  for (const radius of [5.7, 3.5, 1.5]) expect(chord(radius, ring.arms, 1) - width).toBeLessThan(0);
   for (const radius of [6, 3.5]) expect(chord(radius, ring.arms, removedArms(ring) + 1) - width).toBeGreaterThanOrEqual(2);
 });
 
+// FINDING (one-hitbox change): with 36 arms the gap between neighbouring shots at radius 6 is +0.046 tiles (closed from radius 5.7
+// inwards, -0.739 at 1.5), so the iris is not closed at radius 6. See docs/mechanics.md; owner decision pending (retune or accept).
+test.fails("the iris is closed to the 1-tile hit square already at radius 6", () => {
+  const ring = (ATTACKS["iris"].pattern as unknown as { patterns: { arms: number }[] }).patterns[0];
+  expect(chord(6, ring.arms, 1) - HIT_WIDTH).toBeLessThan(0);
+});
+
 test("the wall's bodies are closer than the player and each of its three gaps is at least 2 tiles", () => {
-  const width = bullet("switchyard-wagon-shot").body!.widthTiles;
+  const width = HIT_WIDTH;
   const spacing = 0.75;
-  expect(spacing - width).toBeLessThan(PLAYER_WIDTH);
+  expect(spacing - width).toBeLessThan(0);
   for (const set of ATTACKS["wall"].volleyOrigins!.randomSets!) {
     const left = WALL_ORIGINS.map((_, index) => index).filter((index) => !set.indices.includes(index));
     expect(left).toHaveLength(4);

@@ -119,7 +119,7 @@ export function advanceProjectiles(
         continue;
       }
       const result = advanceShard(
-        state,
+        state.config,
         shard,
         stepSeconds,
         playerStart,
@@ -134,7 +134,7 @@ export function advanceProjectiles(
         continue;
       }
       const result = advanceBomb(
-        state,
+        state.config,
         bomb,
         stepSeconds,
         playerStart,

@@ -7,7 +7,6 @@ import {
   bombOf,
   bulletOf,
   encounterConfigOf,
-  liveCollisionPartBoundForEncounter,
   liveShardBoundForEncounter,
   liveShardBoundPerEnemy,
   movementSpeedTilesPerSecond,
@@ -1031,12 +1030,6 @@ describe("bounds and resolvers", () => {
     });
     const one = attackShardBound(c, spreadAttack({ shots: 1 }));
     expect(liveShardBoundForEncounter(c)).toBe(one * 3 + one * 4);
-    const largest = Math.max(
-      ...Object.values(c.projectiles).map((p) => p.collisionPartsTiles.length),
-    );
-    expect(liveCollisionPartBoundForEncounter(c)).toBe(
-      liveShardBoundForEncounter(c) * largest,
-    );
   });
   test("bodyExtentTiles", () => {
     const v = [

@@ -107,8 +107,6 @@ test("a strike hits only inside its circle of 0.9 tiles, for 80, 0.8 s after its
   expect(near(outside, { x: 6.1, y: 0.7 })).toHaveLength(0);
 });
 
-test("the hit rule is on every shot, and the strike's hit is a circle of 0.9 tiles", () => {
-  for (const id of ["kaguya-h2-12", "kaguya-h3-3", "kaguya-k-5", "kaguya-k-6", "kaguya-k-7", "kaguya-h1-10", "kaguya-h1-11", "kaguya-h1-12"])
-    expect((CONFIG.projectiles[id] as BulletSpec).hitSquareHalfTiles, id).toBe(0.5);
+test("the strike's hit is a circle of 0.9 tiles", () => {
   expect((CONFIG.projectiles["kaguya-strike-s-hit"] as BulletSpec).hitCircleRadiusTiles).toBe(0.9);
 });

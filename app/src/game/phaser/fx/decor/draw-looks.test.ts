@@ -130,15 +130,14 @@ function carapace(facingX: number, facingY: number, motion: number, stride: numb
   return seen.coordinates;
 }
 
-it("the Carapace stays inside the hitbox octagon whichever way and however fast it moves", () => {
+it("the Carapace stays inside the hit square, leaving an even white rim, whichever way and however fast it moves", () => {
   for (const [facingX, facingY] of [[1, 0], [-1, 0], [0, 1], [0, -1], [0.7, -0.7], [-0.7, 0.7], [0, 0]])
     for (const motion of [0, 0.5, 1])
       for (let stride = 0; stride < Math.PI * 2; stride += Math.PI / 8) {
         const drawn = carapace(facingX, facingY, motion, stride).map(Math.abs);
         expect(drawn.length).toBeGreaterThan(0);
-        expect(Math.max(...drawn)).toBeLessThanOrEqual(1);
-        // The octagon's bevels: |u| + |v| <= 1.6.
-        for (let i = 0; i < drawn.length; i += 2) expect(drawn[i] + drawn[i + 1]).toBeLessThanOrEqual(1.6);
+        // The dark body reaches 0.9 on every side; nothing goes past it.
+        expect(Math.max(...drawn)).toBeCloseTo(0.9, 6);
       }
 });
 

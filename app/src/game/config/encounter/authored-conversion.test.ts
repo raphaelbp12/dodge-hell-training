@@ -36,17 +36,10 @@ test("a drawing keeps tintChoices and spinDegreesPerSecond when authored and has
 });
 
 const bullets = Object.values(AUTHORED_PROJECTILES).filter((projectile): projectile is AuthoredBullet => projectile.type !== "bomb");
-const extent = (parts: readonly (readonly { x: number; y: number }[])[]) => Math.max(...parts.flat().map(({ x }) => Math.abs(x)));
 
-test("a point shot keeps its hit square or circle, and its body is a square of 2 x half or radius x sqrt 2", () => {
-  const square = bullets.find((bullet) => bullet.hitSquareHalfTiles !== undefined)!;
+test("a shot keeps its hit circle when authored and has no such key otherwise", () => {
   const circle = bullets.find((bullet) => bullet.hitCircleRadiusTiles !== undefined)!;
-  const squareSpec = projectileFromAuthored({ ...square, hitSquareHalfTiles: 0.4 });
-  expect(squareSpec).toMatchObject({ hitSquareHalfTiles: 0.4 });
-  expect(squareSpec).not.toHaveProperty("hitCircleRadiusTiles");
-  expect(extent(squareSpec.collisionPartsTiles)).toBeCloseTo(0.4, 9);
-  const circleSpec = projectileFromAuthored({ ...circle, hitCircleRadiusTiles: 1 });
-  expect(circleSpec).toMatchObject({ hitCircleRadiusTiles: 1 });
-  expect(circleSpec).not.toHaveProperty("hitSquareHalfTiles");
-  expect(extent(circleSpec.collisionPartsTiles)).toBeCloseTo(Math.SQRT2 / 2, 9);
+  const plain = bullets.find((bullet) => bullet.hitCircleRadiusTiles === undefined)!;
+  expect(projectileFromAuthored({ ...circle, hitCircleRadiusTiles: 1 })).toMatchObject({ hitCircleRadiusTiles: 1 });
+  expect(projectileFromAuthored(plain)).not.toHaveProperty("hitCircleRadiusTiles");
 });

@@ -18,7 +18,6 @@ const appearance = {
   pixelsPerTile: 12.8,
   visualWidthTiles: 2 / 12.8,
   visualHeightTiles: 2 / 12.8,
-  partsTiles: [],
   source: "test",
 } satisfies ProjectileAppearanceSpec;
 

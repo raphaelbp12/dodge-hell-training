@@ -25,7 +25,7 @@ import { isMain } from "./is-main.mjs";
  * `.github/workflows/bench-calibrate.yml` three times and update the figures.
  * The calibration must also be re-run after the 2026-11-18 change that batched
  * `advance-shard` and `swept-overlap` into `advance-shard-x1000` and
- * `swept-overlap-x1000` and added the rme check (BENCH_MAX_RME_PERCENT).
+ * `swept-overlap-x1000` (since removed with the compound-part overlap) and added the rme check (BENCH_MAX_RME_PERCENT).
  * Remeasure with the same workflow after a change to the benchmarks or to
  * BENCH_ROUNDS, and record the new runs here and in docs/quality-gates.md.
  */

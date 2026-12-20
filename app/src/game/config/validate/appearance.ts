@@ -30,9 +30,9 @@ export type AuthoredAppearance = Readonly<{
   sourceUpscale: number;
   /** Native sprite pixels per tile: the catalogue's value unless the appearance authors its own. */
   pixelsPerTile: number;
-  /** Clockwise turn from the shard heading to the sprite and to the hitbox taken from it, degrees. */
+  /** Clockwise turn from the shard heading to the sprite, degrees. */
   rotationOffsetDegrees?: number;
-  /** False keeps the sprite upright on screen; only a harmless `staged` shot may use it. Default true. */
+  /** False keeps the sprite upright on screen; the hit area never turns with the sprite. Default true. */
   rotatesWithHeading?: boolean;
   /** Colours the drawn sprite is multiplied by in turn, from the shard's birth. Drawing only. */
   tintCycle?: Readonly<{ secondsPerColor: number; colors: readonly string[] }>;

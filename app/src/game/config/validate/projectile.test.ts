@@ -190,19 +190,15 @@ test.each([
   ).toThrow(RangeError);
 });
 
-test("validateProjectile requires a body, an appearance or both", () => {
-  const withBoth = {
-    ...VALID_PROJECTILE,
-    appearance: "red-stinger-small",
-  };
-  const withNeither = { ...VALID_PROJECTILE };
-  delete (withNeither as { body?: unknown }).body;
+test("validateProjectile requires a body or an appearance, not both and not neither", () => {
+  const withBoth = { ...VALID_PROJECTILE, appearance: "red-stinger-small" };
+  const { body: _body, ...withAppearance } = withBoth;
+  const { body: _noBody, ...withNeither } = VALID_PROJECTILE;
   expect(
-    validateProjectile(withBoth, "test", TEST_STEP_SECONDS, new Set(["red-stinger-small"])).appearance,
+    validateProjectile(withAppearance, "test", TEST_STEP_SECONDS, new Set(["red-stinger-small"])).appearance,
   ).toBe("red-stinger-small");
-  expect(() =>
-    validateProjectile(withNeither, "test", TEST_STEP_SECONDS, new Set()),
-  ).toThrow(/a body, an appearance or both/);
+  expect(() => validateProjectile(withBoth, "test", TEST_STEP_SECONDS, new Set(["red-stinger-small"]))).toThrow(/not both and not neither/);
+  expect(() => validateProjectile(withNeither, "test", TEST_STEP_SECONDS, new Set())).toThrow(/not both and not neither/);
   const missingAppearance: Record<string, unknown> = {
     ...VALID_PROJECTILE,
     appearance: "missing",
@@ -337,32 +333,20 @@ test("validateProjectile names path among the kinds it accepts", () => {
   expect(() => validateProjectile({ ...VALID_PROJECTILE, motion: { kind: "bent" } }, "x", TEST_STEP_SECONDS)).toThrow(/or "path"/);
 });
 
-const { body: _body, ...BODYLESS_PROJECTILE } = VALID_PROJECTILE;
-const POINT_PROJECTILE = { ...BODYLESS_PROJECTILE, motion: { kind: "linear", rangeTiles: 4 }, hitSquareHalfTiles: 0.5 };
+const CIRCLE_PROJECTILE = { ...VALID_PROJECTILE, motion: { kind: "linear", rangeTiles: 4 }, hitCircleRadiusTiles: 0.8 };
 
-test("validateProjectile accepts a point shot with a square or a circle, with no body and no appearance", () => {
-  expect(validateProjectile(POINT_PROJECTILE, "shard", TEST_STEP_SECONDS)).toMatchObject({ hitSquareHalfTiles: 0.5 });
-  expect(validateProjectile({ ...POINT_PROJECTILE, hitSquareHalfTiles: 2 }, "shard", TEST_STEP_SECONDS)).toMatchObject({ hitSquareHalfTiles: 2 });
-  const { hitSquareHalfTiles: _half, ...noSquare } = POINT_PROJECTILE;
-  expect(validateProjectile({ ...noSquare, hitCircleRadiusTiles: 0.8 }, "shard", TEST_STEP_SECONDS)).toMatchObject({ hitCircleRadiusTiles: 0.8 });
+test("validateProjectile accepts a hit circle", () => {
+  expect(validateProjectile(CIRCLE_PROJECTILE, "shard", TEST_STEP_SECONDS)).toMatchObject({ hitCircleRadiusTiles: 0.8 });
 });
 
 test.each([
-  ["a zero square", { hitSquareHalfTiles: 0 }, "p.hitSquareHalfTiles"],
-  ["a square over 2", { hitSquareHalfTiles: 2.01 }, "hitSquareHalfTiles must be at most 2"],
-  ["a body", { body: { shape: "rectangle", widthTiles: 1, heightTiles: 1 } }, "body must not be authored with hitSquareHalfTiles"],
-  ["both fields", { hitCircleRadiusTiles: 0.8 }, "hitCircleRadiusTiles must not be authored with hitSquareHalfTiles"],
-  ["a circle over 2", { hitSquareHalfTiles: undefined, hitCircleRadiusTiles: 2.5 }, "hitCircleRadiusTiles must be at most 2"],
-  ["a staged motion", { motion: { kind: "staged", firstStageSeconds: 1, nextProjectileId: "q" } }, "hitSquareHalfTiles must not be authored on a staged projectile"],
+  ["a zero circle", { hitCircleRadiusTiles: 0 }, "p.hitCircleRadiusTiles"],
+  ["a circle over 2", { hitCircleRadiusTiles: 2.5 }, "hitCircleRadiusTiles must be at most 2"],
+  ["a staged motion", { motion: { kind: "staged", firstStageSeconds: 1, nextProjectileId: "q" } }, "hitCircleRadiusTiles must not be authored on a staged projectile"],
   ["a bomb", { type: "bomb", speedTilesPerSecond: undefined, motion: undefined }, "bomb"],
-])("validateProjectile rejects a point shot with %s", (_name, extra, message) => {
-  const entry = Object.fromEntries(Object.entries({ ...POINT_PROJECTILE, ...extra }).filter(([, value]) => value !== undefined));
+])("validateProjectile rejects a hit circle with %s", (_name, extra, message) => {
+  const entry = Object.fromEntries(Object.entries({ ...CIRCLE_PROJECTILE, ...extra }).filter(([, value]) => value !== undefined));
   expect(() => validateProjectile(entry, "p", TEST_STEP_SECONDS)).toThrow(message);
-});
-
-test("validateProjectile still needs a body or an appearance when a shot has no area", () => {
-  const { hitSquareHalfTiles: _half, ...none } = POINT_PROJECTILE;
-  expect(() => validateProjectile(none, "p", TEST_STEP_SECONDS)).toThrow("must define a body, an appearance or both");
 });
 
 test.each([

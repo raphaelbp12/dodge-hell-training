@@ -23,7 +23,7 @@ const attacksOf = (id: string) => AUTHORED_ARCHETYPES[id].phases[0].attacks as r
 
 test("identity, arena, player, capacity and permanent conditions match sheet sections 1, 2 and 7", () => {
   const entry = encounterData.encounters.patience;
-  expect(entry.rulesVersion).toBe("patience-paladin-v4");
+  expect(entry.rulesVersion).toBe("patience-paladin-v5");
   expect(entry.displayName).toBe("Shatters: Patience");
   expect(entry.primaryArchetype).toBe("patience-king");
   expect(entry.playerSpawnTiles).toEqual(tiles(2496, 2992));
@@ -58,7 +58,7 @@ test("identity, arena, player, capacity and permanent conditions match sheet sec
     halfWidthTiles: 15,
     hazards: [],
   });
-  expect(CONFIG.rulesVersion).toBe("patience-paladin-v4");
+  expect(CONFIG.rulesVersion).toBe("patience-paladin-v5");
   expect(CONFIG.maxConcurrentMinions).toBe(120);
   expect(CONFIG.permanentConditions).toEqual(["sick", "silenced", "drought"]);
   expect(CONFIG.player.spawnTiles).toEqual({ x: 0.5, y: 8.25 });
@@ -66,7 +66,7 @@ test("identity, arena, player, capacity and permanent conditions match sheet sec
 
 test("Patience is registered additively, with its own fingerprint entry and no extra encounter", () => {
   expect(ENCOUNTER_LIST.map((e) => e.id)).toContain("patience");
-  expect(fingerprint.patience.rulesVersion).toBe("patience-paladin-v4");
+  expect(fingerprint.patience.rulesVersion).toBe("patience-paladin-v5");
   expect(Object.keys(fingerprint).sort()).toEqual(["celestial", "crystal-worm", "dancer-miko", "drummer-kaguya", "foundry", "killer-bee-queen", "kitsune-umi", "leucoryx", "loom", "miasma", "orrery", "patience", "sage-genji", "switchyard"]);
   expect(Object.keys(AUTHORED_ARCHETYPES).filter((id) => id.startsWith("patience-")).sort()).toEqual([
     "patience-king",
@@ -252,10 +252,10 @@ test("each Shade has a self-timed 360/300/194/110-step cycle and two 16-arm ring
 
 // Sheet section 6 with the owner decisions of 2026-12-10: real damage, range 36, every projectile ignores defence.
 const SHEET = {
-  "patience-turret-red": { raw: 20, speed: 2, range: 36, piercing: true, size: 0.6, conditions: [{ key: "bleeding", seconds: 3, tickDamageHp: 20 }] },
-  "patience-turret-blue": { raw: 45, speed: 2, range: 36, piercing: true, size: 0.6, conditions: [] },
-  "patience-shade-red": { raw: 20, speed: 4, range: 36, piercing: true, size: 0.8, conditions: [{ key: "bleeding", seconds: 3, tickDamageHp: 20 }] },
-  "patience-shade-blue": { raw: 45, speed: 4, range: 36, piercing: true, size: 0.8, conditions: [] },
+  "patience-turret-red": { raw: 20, speed: 2, range: 36, piercing: true, conditions: [{ key: "bleeding", seconds: 3, tickDamageHp: 20 }] },
+  "patience-turret-blue": { raw: 45, speed: 2, range: 36, piercing: true, conditions: [] },
+  "patience-shade-red": { raw: 20, speed: 4, range: 36, piercing: true, conditions: [{ key: "bleeding", seconds: 3, tickDamageHp: 20 }] },
+  "patience-shade-blue": { raw: 45, speed: 4, range: 36, piercing: true, conditions: [] },
 } as const;
 
 test.each(Object.entries(SHEET))("%s matches sheet section 6", (id, row) => {
@@ -269,7 +269,6 @@ test.each(Object.entries(SHEET))("%s matches sheet section 6", (id, row) => {
   expect(projectile.expiration).toBe("lifetime-only");
   expect(projectile.hitPolicy).toBe("once-per-shard");
   expect(projectile.motion).toEqual({ kind: "linear", rangeTiles: row.range });
-  expect(projectile.body).toEqual({ shape: "beveled-octagon", widthTiles: row.size, heightTiles: row.size });
   expect(projectile.source).toBe("docs/patience-encounter.md v1 (owner decisions 2026-12-10)");
   expect(projectileOf(CONFIG, id).appearance?.id).toBe(id);
   expect(AUTHORED_APPEARANCES.appearances[id]).toBeDefined();

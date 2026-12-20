@@ -3,7 +3,6 @@ import { encounterConfigOf } from "../config/encounter/authored";
 import { primaryArchetype } from "../config/encounter/lookup";
 import { type EncounterConfig } from "../config/encounter/types";
 import type { ShardState, SimulationInput, Vector2 } from "../models";
-import { sweptConvexPartsOverlap, transformBodyParts, transformBodyVertices } from "./geometry";
 import { advanceShard, createShard } from "./projectiles";
 import { advanceSimulation, createSimulation, type SimulationState } from "./simulation";
 
@@ -63,19 +62,9 @@ const bullets = Object.values(QUEEN.projectiles).filter((projectile) => projecti
 const shardTemplate = bullets[0];
 if (shardTemplate.type !== "bullet") throw new Error("expected a bullet in the Queen's catalog");
 const farAway: Vector2 = { x: 1e6, y: 1e6 };
-const shardContext = {
-  config: QUEEN,
-  collisionBoundingRadiusTiles: Math.max(...QUEEN.player.verticesTiles.map((vertex) => Math.hypot(vertex.x, vertex.y))),
-};
 /** Fixed so a Queen data edit cannot change this benchmark's workload: 109 was the densest phase's peak on 2026-12-13 (PR #153). */
 const shardCount = 109;
 let shards: ShardState[];
-
-const largest = Object.values(QUEEN.projectiles).reduce((best, projectile) =>
-  projectile.collisionPartsTiles.length > best.collisionPartsTiles.length ? projectile : best,
-);
-const playerBody = transformBodyVertices(QUEEN.player.verticesTiles, { x: 1, y: 0 });
-const projectileParts = transformBodyParts(largest.collisionPartsTiles, { x: -1, y: 0 }, 0.3);
 
 /** Calls per measured iteration of the microbenchmarks, so one takes roughly 0.5 to 2 ms and its rme stays low. */
 const REPEATS = 1000;
@@ -117,16 +106,8 @@ test("simulation benchmarks", async ({ bench }) => {
     () => {
       for (let repeat = 0; repeat < REPEATS; repeat++)
         for (const shard of shards)
-          advanceShard(shardContext, shard, QUEEN.simulation.fixedStepSeconds, farAway, farAway);
+          advanceShard(QUEEN, shard, QUEEN.simulation.fixedStepSeconds, farAway, farAway);
     },
   );
-  const swept = bench(
-    `sweptConvexPartsOverlap x${REPEATS}, ${largest.id} (${largest.collisionPartsTiles.length} parts) against the player body`,
-    { writeResult: resultPath("swept-overlap-x1000") },
-    () => {
-      for (let repeat = 0; repeat < REPEATS; repeat++)
-        sweptConvexPartsOverlap(projectileParts, { x: 0.2, y: 0.05 }, playerBody, { x: -0.05, y: 0 });
-    },
-  );
-  await bench.compare(queen, worm, advance, swept);
+  await bench.compare(queen, worm, advance);
 });

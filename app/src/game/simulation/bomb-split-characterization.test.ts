@@ -18,6 +18,8 @@ import { IDLE_INPUT as idle } from "./test-support";
  * detonations and every live projectile (id order, 9-decimal positions); one
  * FNV-1a digest per simulated second keeps the snapshot small, and the first
  * differing second is the first mismatching entry of the snapshot diff.
+ * One approved exception: the one hit square (2026-12-20, docs/mechanics.md) moved the step of some hits, so the
+ * mortal digests of phases 0, 1 and 6 were recorded again. Their hit and shot counts and every immortal value stayed.
  */
 const SEED = 20261105;
 const STEPS_PER_SECOND = 60;

@@ -8,7 +8,6 @@ import type { ShardState, Vector2 } from "../models";
 import { bombExplosionFrameIndex } from "./appearance-pixels";
 import { octagonStaircaseRows, staircaseRowBoundsPixels } from "./arena-staircase";
 import { drawGroundHazard } from "./ground-hazard";
-import { drawHitSquare } from "./hit-square";
 import { newParticleField, prefersReducedMotion } from "./survive-zone-particles";
 import { drawRectangleGround } from "./rectangle-ground";
 import { shardSpriteRotation, shardSpriteTint } from "./shard-sprite";
@@ -21,7 +20,7 @@ import {
   destroyAppearanceTextures,
   type AppearanceTextureKeys,
 } from "./projectile-textures";
-import { pixelsPerTile, presentation } from "./presentation";
+import { PLAYER_SQUARE_TILES, pixelsPerTile, presentation } from "./presentation";
 import { telegraphColourOf } from "./telegraph";
 import { tilesToPixelPoints } from "./tile-pixels";
 import { Backdrop } from "./fx/backdrop";
@@ -417,13 +416,7 @@ export class ArenaRenderer {
         telegraph ? presentation.telegraphColors[telegraph] : presentation.enemy,
       );
     }
-    draw(
-      this.bodies,
-      state.config.player.verticesTiles,
-      player.positionTiles,
-      presentation.player,
-    );
-    drawHitSquare(this.bodies, state, zoom);
+    draw(this.bodies, PLAYER_SQUARE_TILES, player.positionTiles, presentation.player);
     this.projectiles.clear();
     this.shardImageUse.clear();
     this.fallbackShardDraws = 0;
@@ -462,7 +455,7 @@ export class ArenaRenderer {
         bomb.orientationRadians,
       );
       // A light keyline keeps dark bomb bodies readable on the dark floor and
-      // the honey. It strokes the same polygon the hitbox uses (plan V17 2.2).
+      // the honey. It strokes the bomb's drawn polygon.
       const keyline = tilesToPixelPoints(
         transformBodyVertices(
           projectile.verticesTiles,

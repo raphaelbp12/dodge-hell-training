@@ -40,7 +40,7 @@ test("a bomb reports a hit and a detonation only on the step that reaches its tr
           const player = standOnTarget ? bomb.detonationTargetTiles : origin;
           const wasLive = bomb.ageSeconds < bomb.lifetimeSeconds;
           const result = advanceBomb(
-            { config: entry.config },
+            entry.config,
             bomb,
             seconds,
             player,

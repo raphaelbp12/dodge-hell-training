@@ -1,23 +1,17 @@
 import { describe, expect, test } from "vitest";
 import type { ArenaShape, Vector2 } from "../models";
 import {
-  MAXIMUM_BODY_PART_COUNT,
   arenaInradiusTiles,
   constrainBodyToArena,
   convexBodyFitsArenaShape,
   convexBodyFitsCircle,
   convexBodyFitsOctagon,
-  convexBodyOverlapsCircle,
   convexContactDistance,
-  convexPartsBoundingRadiusTiles,
   maximumBodyCenterDistance,
   pointOnRing,
   pursueBody,
   sweptConvexOverlap,
-  sweptConvexPartsOverlap,
-  transformBodyParts,
   transformBodyVertices,
-  validateConvexParts,
 } from "./geometry";
 
 type Octagon = Extract<ArenaShape, { kind: "octagon" }>;
@@ -236,47 +230,6 @@ describe("transformBodyVertices", () => {
     expect(() => transformBodyVertices(square(1), { x: 1e20, y: 0 })).toThrow(
       /distinct, representable edges/,
     );
-  });
-});
-
-describe("compound parts", () => {
-  test("validateConvexParts bounds the part count", () => {
-    expect(() => validateConvexParts([])).toThrow(/at least one part/);
-    expect(MAXIMUM_BODY_PART_COUNT).toBe(58);
-    const part = square(1);
-    expect(() =>
-      validateConvexParts(Array.from({ length: 58 }, () => part)),
-    ).not.toThrow();
-    expect(() =>
-      validateConvexParts(Array.from({ length: 59 }, () => part)),
-    ).toThrow(/at most 58 parts/);
-    expect(() => validateConvexParts([part])).not.toThrow();
-    expect(() => validateConvexParts([part, polygon(2)])).toThrow(/3 to 8/);
-  });
-
-  test("transformBodyParts rotates then translates and freezes", () => {
-    const parts = [[{ x: 1, y: 0 }], [{ x: 0, y: 2 }]];
-    const result = transformBodyParts(parts, { x: 10, y: 20 }, Math.PI / 2);
-    expect(result[0][0].x).toBeCloseTo(10, 12);
-    expect(result[0][0].y).toBeCloseTo(21, 12);
-    expect(result[1][0].x).toBeCloseTo(8, 12);
-    expect(result[1][0].y).toBeCloseTo(20, 12);
-    expect(Object.isFrozen(result)).toBe(true);
-    expect(Object.isFrozen(result[0])).toBe(true);
-    const plain = transformBodyParts(parts, { x: 3, y: 4 });
-    expect(plain[0][0]).toEqual({ x: 4, y: 4 });
-    expect(plain[1][0]).toEqual({ x: 3, y: 6 });
-  });
-
-  test("convexPartsBoundingRadiusTiles is the farthest vertex over all parts", () => {
-    expect(
-      convexPartsBoundingRadiusTiles([
-        [{ x: 3, y: 4 }],
-        [{ x: -6, y: 8 }],
-        [{ x: 1, y: 1 }],
-      ]),
-    ).toBe(10);
-    expect(convexPartsBoundingRadiusTiles([[{ x: -3, y: -4 }]])).toBe(5);
   });
 });
 
@@ -514,110 +467,6 @@ describe("sweptConvexOverlap", () => {
   test("invalid bodies throw", () => {
     expect(() => sweptConvexOverlap(polygon(2), zero, first, zero)).toThrow(/3 to 8/);
     expect(() => sweptConvexOverlap(first, zero, polygon(9), zero)).toThrow(/3 to 8/);
-  });
-});
-
-describe("sweptConvexPartsOverlap", () => {
-  const parts = [square(1, -10, 0), square(1, 10, 0)];
-  const target = square(1);
-
-  test("any part overlapping is enough", () => {
-    expect(sweptConvexPartsOverlap(parts, zero, target, zero)).toBe(false);
-    expect(sweptConvexPartsOverlap(parts, { x: 9, y: 0 }, target, zero)).toBe(true);
-    expect(sweptConvexPartsOverlap(parts, { x: -9, y: 0 }, target, zero)).toBe(true);
-    expect(sweptConvexPartsOverlap(parts, { x: 7, y: 0 }, target, zero)).toBe(false);
-    expect(sweptConvexPartsOverlap([], zero, target, zero)).toBe(false);
-  });
-
-  test("stationary edge cases match the tolerance rules", () => {
-    const one = [square(1)];
-    expect(sweptConvexPartsOverlap(one, zero, square(1, 2), zero)).toBe(true);
-    expect(sweptConvexPartsOverlap(one, zero, square(1, -2), zero)).toBe(true);
-    expect(sweptConvexPartsOverlap(one, zero, square(1, 2 + 1e-14), zero)).toBe(true);
-    expect(sweptConvexPartsOverlap(one, zero, square(1, -2 - 1e-14), zero)).toBe(true);
-    expect(sweptConvexPartsOverlap(one, zero, square(1, 2.001), zero)).toBe(false);
-    expect(sweptConvexPartsOverlap(one, zero, square(1, -2.001), zero)).toBe(false);
-    expect(sweptConvexPartsOverlap(one, zero, square(1, 0, 2.001), zero)).toBe(false);
-    expect(sweptConvexPartsOverlap(one, zero, square(1, 0, -2.001), zero)).toBe(false);
-  });
-
-  test("tolerance scales with both inputs' coordinates", () => {
-    const wide = [rect(0, 1e6, 0, 1)];
-    expect(
-      sweptConvexPartsOverlap(wide, zero, rect(1e6 + 1e-9, 1e6 + 1, 0, 1), zero),
-    ).toBe(true);
-    expect(
-      sweptConvexPartsOverlap(wide, zero, rect(1e6 + 1e-7, 1e6 + 1, 0, 1), zero),
-    ).toBe(false);
-    const tall = [rect(0, 1, 0, 1e6)];
-    expect(
-      sweptConvexPartsOverlap(tall, zero, rect(0, 1, 1e6 + 1e-9, 1e6 + 1), zero),
-    ).toBe(true);
-    expect(
-      sweptConvexPartsOverlap(
-        [rect(1e6 - 1, 1e6 - 1e-9, 0, 1)],
-        zero,
-        rect(1e6, 1e6 + 1, 0, 1),
-        zero,
-      ),
-    ).toBe(true);
-    // second body's coordinates count too
-    expect(
-      sweptConvexPartsOverlap(
-        [square(1)],
-        zero,
-        rect(1 + 1e-9, 1e6, -1, 1),
-        zero,
-      ),
-    ).toBe(true);
-  });
-
-  test("swept timing, direction and relative motion", () => {
-    const one = [square(1)];
-    expect(sweptConvexPartsOverlap(one, zero, square(1, 4, 0), { x: -1.9, y: 0 })).toBe(false);
-    expect(sweptConvexPartsOverlap(one, zero, square(1, 4, 0), { x: -2, y: 0 })).toBe(true);
-    expect(sweptConvexPartsOverlap(one, zero, square(1, 4, 0), { x: -10, y: 0 })).toBe(true);
-    expect(sweptConvexPartsOverlap(one, zero, square(1, -4, 0), { x: 1.9, y: 0 })).toBe(false);
-    expect(sweptConvexPartsOverlap(one, zero, square(1, -4, 0), { x: 10, y: 0 })).toBe(true);
-    expect(sweptConvexPartsOverlap(one, zero, square(1, 4, 0), { x: 10, y: 0 })).toBe(false);
-    expect(sweptConvexPartsOverlap(one, { x: 5, y: 0 }, square(1, 4, 0), { x: 5, y: 0 })).toBe(false);
-    expect(sweptConvexPartsOverlap(one, { x: 0, y: 5 }, square(1, 4, 0), { x: 0, y: 5 })).toBe(false);
-    expect(sweptConvexPartsOverlap(one, { x: 5, y: 0 }, square(1, 4, 0), zero)).toBe(true);
-    expect(sweptConvexPartsOverlap(one, zero, square(1, 1), { x: 50, y: 0 })).toBe(true);
-    expect(sweptConvexPartsOverlap(one, { x: 10, y: 0 }, square(1, -4, 0), { x: 20, y: 0 })).toBe(true);
-    expect(sweptConvexPartsOverlap(one, { x: 20, y: 0 }, square(1, -4, 0), { x: 10, y: 0 })).toBe(false);
-    const diag = square(1, 4, 4);
-    expect(sweptConvexPartsOverlap(one, zero, diag, { x: -10, y: -5 })).toBe(true);
-    expect(sweptConvexPartsOverlap(one, zero, diag, { x: -10, y: -2.5 })).toBe(false);
-    expect(sweptConvexPartsOverlap(one, zero, diag, { x: -2.5, y: -10 })).toBe(false);
-    expect(sweptConvexPartsOverlap(one, zero, square(1, 4, 2.5), { x: -10, y: 0 })).toBe(false);
-    expect(sweptConvexPartsOverlap(one, zero, square(1, 4, -2.5), { x: -10, y: 0 })).toBe(false);
-    expect(sweptConvexPartsOverlap(one, zero, square(1, 2.5, 4), { x: 0, y: -10 })).toBe(false);
-    expect(sweptConvexPartsOverlap(one, zero, square(1, 1.5, 4), { x: 0, y: -10 })).toBe(true);
-  });
-
-  test("non-finite displacements and overflowing projections throw", () => {
-    expect(() =>
-      sweptConvexPartsOverlap([target], { x: NaN, y: 0 }, square(1, 5), zero),
-    ).toThrow(/finite/);
-    expect(() =>
-      sweptConvexPartsOverlap([target], zero, square(1, 5), { x: 0, y: -Infinity }),
-    ).toThrow(/finite/);
-    expect(() =>
-      sweptConvexPartsOverlap([square(1e300, -1.7e308)], zero, square(1e300, 1.7e308), zero),
-    ).toThrow(/Body separation exceeds representable geometry/);
-  });
-
-  test("works with triangles and octagons (modular edge wrap)", () => {
-    expect(sweptConvexPartsOverlap([polygon(3)], zero, polygon(8), zero)).toBe(true);
-    expect(
-      sweptConvexPartsOverlap(
-        [polygon(8)],
-        zero,
-        polygon(3).map((v) => ({ x: v.x + 3, y: v.y })),
-        zero,
-      ),
-    ).toBe(false);
   });
 });
 
@@ -1099,109 +948,6 @@ describe("constrainBodyToArena", () => {
     expect(() => constrainBodyToArena(body, { x: NaN, y: 0 }, octArena())).toThrow(
       /finite/,
     );
-  });
-});
-
-describe("convexBodyOverlapsCircle", () => {
-  const body = square(1);
-
-  test("a centre inside the body overlaps regardless of radius", () => {
-    expect(convexBodyOverlapsCircle(body, { x: 0.5, y: -0.5 }, 0.001)).toBe(true);
-    expect(convexBodyOverlapsCircle(body, zero, 0.001)).toBe(true);
-  });
-
-  test("distance to each side against the radius", () => {
-    const sides: [Vector2, Vector2][] = [
-      [{ x: 1.5, y: 0 }, { x: 1, y: 0 }],
-      [{ x: -1.5, y: 0 }, { x: -1, y: 0 }],
-      [{ x: 0, y: 1.5 }, { x: 0, y: 1 }],
-      [{ x: 0, y: -1.5 }, { x: 0, y: -1 }],
-    ];
-    for (const [centre] of sides) {
-      expect(convexBodyOverlapsCircle(body, centre, 0.6)).toBe(true);
-      expect(convexBodyOverlapsCircle(body, centre, 0.4)).toBe(false);
-      expect(convexBodyOverlapsCircle(body, centre, 0.5)).toBe(true);
-    }
-    // a skewed (non-diagonal-symmetric) placement along the edge
-    expect(convexBodyOverlapsCircle(body, { x: 0.3, y: 1.5 }, 0.6)).toBe(true);
-    expect(convexBodyOverlapsCircle(body, { x: 0.3, y: 1.5 }, 0.4)).toBe(false);
-  });
-
-  test("beyond a corner the nearest point is the vertex", () => {
-    const corner = Math.hypot(0.5, 0.5);
-    for (const [sx, sy] of [
-      [1, 1],
-      [1, -1],
-      [-1, 1],
-      [-1, -1],
-    ]) {
-      const centre = { x: sx * 1.5, y: sy * 1.5 };
-      expect(convexBodyOverlapsCircle(body, centre, corner + 0.01)).toBe(true);
-      expect(convexBodyOverlapsCircle(body, centre, corner - 0.01)).toBe(false);
-    }
-    // far down the line of an edge: clamp to the segment's end
-    expect(convexBodyOverlapsCircle(body, { x: 5, y: 1 }, 3.9)).toBe(false);
-    expect(convexBodyOverlapsCircle(body, { x: 5, y: 1 }, 4.1)).toBe(true);
-    expect(convexBodyOverlapsCircle(body, { x: -5, y: -1 }, 3.9)).toBe(false);
-    expect(convexBodyOverlapsCircle(body, { x: -5, y: -1 }, 4.1)).toBe(true);
-  });
-
-  test("tolerance admits a hair beyond the radius", () => {
-    expect(convexBodyOverlapsCircle(body, { x: 1.5 + 1e-14, y: 0 }, 0.5)).toBe(true);
-    expect(convexBodyOverlapsCircle(body, { x: 1.5 + 1e-9, y: 0 }, 0.5)).toBe(false);
-    const wide = rect(0, 1e6, 0, 1);
-    expect(convexBodyOverlapsCircle(wide, { x: 1e6 + 1 + 1e-9, y: 0.5 }, 1)).toBe(true);
-    expect(convexBodyOverlapsCircle(wide, { x: 1e6 + 1 + 1e-6, y: 0.5 }, 1)).toBe(false);
-    const tall = rect(0, 1, 0, 1e6);
-    expect(convexBodyOverlapsCircle(tall, { x: 0.5, y: 1e6 + 1 + 1e-9 }, 1)).toBe(true);
-    // circle centre's own coordinates also widen the tolerance
-    expect(
-      convexBodyOverlapsCircle(rect(0, 1, 0, 1), { x: 1e6 + 0.5, y: 0.5 }, 1e6 - 0.5 - 1e-9),
-    ).toBe(true);
-    expect(
-      convexBodyOverlapsCircle(rect(0, 1, 0, 1), { x: 0.5, y: 1e6 + 0.5 }, 1e6 - 0.5 - 1e-9),
-    ).toBe(true);
-  });
-
-  test("roundoff floor on the radius", () => {
-    const radius = 1e-3;
-    expect(
-      convexBodyOverlapsCircle(body, { x: 1 + radius + 1e-17, y: 0 }, radius),
-    ).toBe(true);
-  });
-
-  test("clockwise bodies behave like counter-clockwise ones", () => {
-    const clockwise = [...body].reverse();
-    expect(convexBodyOverlapsCircle(clockwise, { x: 1.5, y: 0 }, 0.4)).toBe(false);
-    expect(convexBodyOverlapsCircle(clockwise, { x: 1.5, y: 0 }, 0.6)).toBe(true);
-  });
-
-  // Fix from the user's 2026-11-18 decision: clockwise bodies are supported.
-  test("clockwise body: centre inside overlaps", () => {
-    const clockwise = [...body].reverse();
-    expect(convexBodyOverlapsCircle(clockwise, zero, 0.001)).toBe(true);
-  });
-
-  test("clockwise body: containment matches counter-clockwise off-centre", () => {
-    const ccw = rect(-1, 3, -1, 1);
-    const cw = [...ccw].reverse();
-    for (const shape of [ccw, cw]) {
-      expect(convexBodyOverlapsCircle(shape, { x: 1, y: 0.3 }, 0.01)).toBe(true);
-      expect(convexBodyOverlapsCircle(shape, { x: 4, y: 0 }, 0.5)).toBe(false);
-    }
-  });
-
-  test("validates inputs", () => {
-    expect(() => convexBodyOverlapsCircle(polygon(2), zero, 1)).toThrow(/3 to 8/);
-    expect(() => convexBodyOverlapsCircle(body, { x: NaN, y: 0 }, 1)).toThrow(/finite/);
-    expect(() => convexBodyOverlapsCircle(body, { x: 0, y: Infinity }, 1)).toThrow(
-      /finite/,
-    );
-    for (const radius of [0, -1, NaN, Infinity]) {
-      expect(() => convexBodyOverlapsCircle(body, zero, radius)).toThrow(
-        /Circle radius must be positive finite tiles/,
-      );
-    }
   });
 });
 

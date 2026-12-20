@@ -1,5 +1,4 @@
 import { describe, expect, test } from "vitest";
-import { AUTHORED_PROJECTILES } from "../config/data";
 import { encounterConfigOf, projectileOf } from "../config/encounter";
 import type { ShardState } from "../models";
 import { phaseViewOf } from "../phaser/view";
@@ -211,12 +210,9 @@ describe("the falling curtains", () => {
   });
 
   test("outside the band every place the player fits is on a lane; inside, a gap is wider than the player", () => {
-    const body = AUTHORED_PROJECTILES["orrery-curtain"].body as { widthTiles: number; heightTiles: number };
-    const halfWidth = Math.max(...CONFIG.player.verticesTiles.map((v) => v.x));
-    const halfHeight = Math.max(...CONFIG.player.verticesTiles.map((v) => v.y));
-    // Across its path a bullet is `heightTiles` wide; a player within this distance of a lane's line is hit.
-    const reach = body.heightTiles / 2 + halfWidth;
-    expect(0.75 - body.heightTiles).toBeLessThan(2 * halfWidth);
+    // A shot is a point: a player whose position is within this distance of a lane's line, or past its ends, is hit.
+    const reach = CONFIG.player.hitSquareHalfTiles;
+    expect(0.75).toBeLessThan(2 * reach);
     const lanes = Array.from({ length: SIDE_LANES }, (_, i) => ({ x: sideX(i + 1), half: linearRangeOf(sideId(i + 1)) / 2 }));
     let checked = 0;
     for (let x = 3; x <= ARENA_RADIUS_TILES; x += 0.05)
@@ -225,13 +221,13 @@ describe("the falling curtains", () => {
         if (!convexBodyFitsCircle(vertices, CONFIG.arena.shape as never)) continue;
         checked++;
         const covered = lanes.some(
-          (lane) => Math.abs(lane.x - x) < reach && Math.abs(y) <= lane.half + body.widthTiles / 2 + halfHeight,
+          (lane) => Math.abs(lane.x - x) < reach && Math.abs(y) < lane.half + reach,
         );
         expect(covered, `(${x.toFixed(2)}, ${y.toFixed(2)})`).toBe(true);
       }
     expect(checked).toBeGreaterThan(10_000);
     // A gap of two cells leaves room between its neighbours' bullets.
-    expect(2 * 0.75 + 0.75 - body.heightTiles - 2 * halfWidth).toBeGreaterThan(1);
+    expect(3 * 0.75 - 2 * reach).toBeGreaterThan(1);
   });
 
   test("a player who stays outside the band is struck by every curtain", () => {

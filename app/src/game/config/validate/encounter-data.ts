@@ -84,7 +84,10 @@ export type AuthoredEncounterData = Readonly<{
   simulation: Readonly<{ fixedStepSeconds: number; maxStepsPerUpdate: number }>;
   player: Readonly<{
     spawnTiles: Vector2;
+    /** What the arena walls, blocking enemies and enemy contact touch. Shots use `hitSquareHalfTiles`. */
     body: AuthoredBody;
+    /** A shot hits while its centre is less than this far from the player's position on both arena axes. */
+    hitSquareHalfTiles: number;
     weapon: AuthoredWeapon;
   }>;
   camera: Readonly<{
@@ -316,6 +319,7 @@ export function validateEncounterData(value: unknown): AuthoredEncounterData {
     player: Object.freeze({
       spawnTiles: readPoint(player.spawnTiles, "encounter.player.spawnTiles"),
       body: validateBody(player.body, "encounter.player.body"),
+      hitSquareHalfTiles: positiveNumber(player.hitSquareHalfTiles, "encounter.player.hitSquareHalfTiles"),
       weapon: validateWeapon(player.weapon, "encounter.player.weapon"),
     }),
     camera: Object.freeze({

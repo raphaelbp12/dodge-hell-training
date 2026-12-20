@@ -15,7 +15,6 @@ import { nextSeed, unitFromSeed } from "./random";
 export type SimulationState = {
   config: EncounterConfig;
   debugSettings: DebugSettings;
-  collisionBoundingRadiusTiles: number;
   nextShardId: number;
   nextEnemyId: number;
   /** Elapsed time of the next scheduled spawn. */

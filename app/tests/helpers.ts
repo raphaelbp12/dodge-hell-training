@@ -75,31 +75,14 @@ export const LIVE_SHARD_BOUND_PER_ENEMY = 6 * 11 * Math.ceil(3 / 4.9);
 export const centreDistance = (point: Vector2) => Math.hypot(point.x, point.y);
 
 export const bombAppearanceIds = new Set<string>();
-export const partsByAppearance = new Map<string, number>();
 for (const [id, appearance] of Object.entries(appearanceData.appearances)) {
   if ((appearance as { template: string }).template === "bomb-explosion")
     bombAppearanceIds.add(id);
-  const template = appearanceData.templates[
-    (appearance as { template: keyof typeof appearanceData.templates }).template
-  ];
-  const rows = "rows" in template ? template.rows : [];
-  partsByAppearance.set(
-    id,
-    rows.reduce(
-      (total, row) => total + (row.match(/[^.]+/g)?.length ?? 0),
-      0,
-    ),
-  );
 }
-export const partsByProjectile = new Map<string, number>();
 export const appearanceByProjectile = new Map<string, string>();
 for (const [id, projectile] of Object.entries(projectileData.projectiles)) {
   const appearance = (projectile as { appearance?: string }).appearance;
   if (appearance) appearanceByProjectile.set(id, appearance);
-  partsByProjectile.set(
-    id,
-    Math.max(1, appearance ? partsByAppearance.get(appearance) ?? 1 : 1),
-  );
 }
 
 export async function installControlledClock(page: Page) {

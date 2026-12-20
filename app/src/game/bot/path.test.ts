@@ -121,38 +121,50 @@ describe("findPaths", () => {
     expect([...path.plan.values()].some((move) => move !== null)).toBe(true);
   });
 
-  test("keeps clear of a point shot only once the margin grows its area", () => {
-    const state = start();
-    const bullet = Object.values(state.config.projectiles).find(
-      (projectile): projectile is BulletSpec => projectile.type === "bullet" && projectile.motion.kind !== "staged",
-    )!;
-    const projectileId = bullet.id;
-    state.config = {
-      ...state.config,
-      projectiles: { ...state.config.projectiles, [projectileId]: { ...bullet, hitSquareHalfTiles: 0.5 } },
-    };
-    const standing = (marginTiles: number) => {
-      const search = searchOf(state, (step, here) =>
-        step === 30
-          ? {
-              hits: 1,
-              segments: [
-                {
-                  id: 1,
-                  projectileId,
-                  orientationRadians: 0,
-                  start: { x: here.x + 0.55, y: here.y },
-                  end: { x: here.x + 0.55, y: here.y },
-                },
-              ],
-            }
-          : {},
-      );
-      const path = findPaths({ ...search, marginTiles }).next().value!;
+  describe("the margin grows every hit area", () => {
+    // Whether the bot stands still through a step-30 threat `distance` away from it: it stands only when that threat misses.
+    const standsStill = (margin: number, threat: (here: Vector2, state: SimulationState) => Partial<Frame>, prepare = (_state: SimulationState) => {}) => {
+      const state = start();
+      prepare(state);
+      const search = searchOf(state, (step, here) => (step === 30 ? { hits: 1, ...threat(here, state) } : {}));
+      const path = findPaths({ ...search, marginTiles: margin }).next().value!;
       return [...path.plan.values()].every((move) => move === null);
     };
-    expect(standing(0)).toBe(true);
-    expect(standing(0.1)).toBe(false);
+    const shotAt = (projectileId: string, offset: Vector2) => (here: Vector2): Partial<Frame> => {
+      const at = { x: here.x + offset.x, y: here.y + offset.y };
+      return { segments: [{ id: 1, projectileId, orientationRadians: 0, start: at, end: at }] };
+    };
+    const firstBullet = (state: SimulationState) =>
+      Object.values(state.config.projectiles).find(
+        (projectile): projectile is BulletSpec => projectile.type === "bullet" && projectile.motion.kind !== "staged",
+      )!;
+
+    test("a point shot's square", () => {
+      const id = firstBullet(start()).id;
+      expect(standsStill(0, shotAt(id, { x: 0.55, y: 0 }))).toBe(true);
+      expect(standsStill(0.1, shotAt(id, { x: 0.55, y: 0 }))).toBe(false);
+    });
+
+    test("a circle shot's radius", () => {
+      let id = "";
+      const circle = (state: SimulationState) => {
+        const bullet = firstBullet(state);
+        id = bullet.id;
+        state.config = {
+          ...state.config,
+          projectiles: { ...state.config.projectiles, [id]: { ...bullet, hitCircleRadiusTiles: 0.6 } },
+        };
+      };
+      const threat = (here: Vector2) => shotAt(id, { x: 0.65, y: 0 })(here);
+      expect(standsStill(0, threat, circle)).toBe(true);
+      expect(standsStill(0.1, threat, circle)).toBe(false);
+    });
+
+    test("a blast's radius", () => {
+      const threat = (here: Vector2): Partial<Frame> => ({ blasts: [{ center: { x: here.x + 1.05, y: here.y }, radiusTiles: 1 }] });
+      expect(standsStill(0, threat)).toBe(true);
+      expect(standsStill(0.1, threat)).toBe(false);
+    });
   });
 
   test("finds nothing in an empty window", () => {

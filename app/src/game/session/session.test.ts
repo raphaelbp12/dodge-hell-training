@@ -800,13 +800,6 @@ function armBomb(session: SessionController): void {
           { x: 0.1, y: -0.1 },
           { x: 0, y: 0.1 },
         ],
-        collisionPartsTiles: [
-          [
-            { x: -0.1, y: -0.1 },
-            { x: 0.1, y: -0.1 },
-            { x: 0, y: 0.1 },
-          ],
-        ],
         appearance: null,
         expiration: "lifetime-only",
         hitPolicy: "once-per-shard",
