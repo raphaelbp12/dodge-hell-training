@@ -1,8 +1,9 @@
+// @vitest-environment jsdom
 import { describe, expect, test } from "vitest";
 import {
   acceptsGameplayKeys,
   gameplayFocus,
-  nextOverlaysVisible,
+  controlKeepsRetryKey,
   shownWhenVisible,
   weaponZoneShown,
 } from "./overlay-visibility";
@@ -41,20 +42,14 @@ describe("weaponZoneShown", () => {
   });
 });
 
-describe("nextOverlaysVisible", () => {
-  test("H flips the flag and a second press restores it", () => {
-    const hidden = nextOverlaysVisible(true, { code: "KeyH", repeat: false });
-    expect(hidden).toBe(false);
-    expect(nextOverlaysVisible(hidden, { code: "KeyH", repeat: false })).toBe(true);
-  });
-
-  test("a held key (repeat) flips once", () => {
-    expect(nextOverlaysVisible(false, { code: "KeyH", repeat: true })).toBe(false);
-  });
-
-  test("other keys leave the flag alone", () => {
-    expect(nextOverlaysVisible(true, { code: "KeyO", repeat: false })).toBe(true);
-  });
+test("Retry on Space or an arrow leaves the key to a focused button or slider; other keys never do", () => {
+  const button = document.createElement("button");
+  const slider = Object.assign(document.createElement("input"), { type: "range" });
+  expect(controlKeepsRetryKey(button, "Space")).toBe(true);
+  expect(controlKeepsRetryKey(button, "ArrowUp")).toBe(true);
+  expect(controlKeepsRetryKey(slider, "ArrowLeft")).toBe(true);
+  expect(controlKeepsRetryKey(button, "KeyR")).toBe(false);
+  expect(controlKeepsRetryKey(document.createElement("div"), "Space")).toBe(false);
 });
 
 test("shownWhenVisible keeps the items while visible and drops them while hidden", () => {

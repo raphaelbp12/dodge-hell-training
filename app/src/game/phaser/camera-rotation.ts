@@ -58,17 +58,15 @@ export function stepCameraRotation(
 }
 
 /**
- * Maps held `Q`/`E` to rotation flags. A key is ignored without gameplay
- * focus, or while suppressed (held through a pause, focus loss, the Controls
- * modal or debug tools), exactly as the movement keys are (D-24-7).
+ * Maps the held rotate actions to rotation flags, ignored without gameplay
+ * focus exactly as movement is (D-24-7).
  */
 export function rotationInputOf(
-  down: { q: boolean; e: boolean },
+  held: Readonly<{ has(action: "rotateLeft" | "rotateRight"): boolean }>,
   gameplayFocused: boolean,
-  suppressed: ReadonlySet<string>,
 ): CameraRotationInput {
   return {
-    counterClockwise: gameplayFocused && down.q && !suppressed.has("KeyQ"),
-    clockwise: gameplayFocused && down.e && !suppressed.has("KeyE"),
+    counterClockwise: gameplayFocused && held.has("rotateLeft"),
+    clockwise: gameplayFocused && held.has("rotateRight"),
   };
 }

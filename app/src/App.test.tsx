@@ -159,8 +159,9 @@ test("Home Options is labeled, lists actual bindings, closes and restores its op
   await user.click(controls);
   const dialog = screen.getByRole("dialog", { name: "Options" });
   await user.click(within(dialog).getByRole("tab", { name: "Keys" }));
-  for (const binding of ["WASD", "Mouse", "R", "O", "P", "Esc"])
-    expect(within(dialog).getByText(binding, { exact: true })).toBeVisible();
+  for (const name of ["Move up: W", "Retry: R", "Zoom out: O", "Zoom in: P"])
+    expect(within(dialog).getByRole("button", { name })).toBeVisible();
+  for (const binding of ["Mouse", "Esc"]) expect(within(dialog).getByText(binding, { exact: true })).toBeVisible();
   await user.click(within(dialog).getByRole("button", { name: "Close" }));
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   expect(controls).toHaveFocus();

@@ -91,18 +91,12 @@ test("zero elapsed time changes nothing, tiny elapsed time barely moves", () => 
   ).toBeCloseTo(3e-9, 15);
 });
 
-test("input flags follow the held keys, gameplay focus and suppression", () => {
-  const down = { q: true, e: false };
-  expect(rotationInputOf(down, true, new Set())).toEqual(counterClockwise);
-  expect(rotationInputOf({ q: false, e: true }, true, new Set())).toEqual(
-    clockwise,
-  );
-  expect(rotationInputOf({ q: true, e: true }, true, new Set())).toEqual(both);
-  expect(rotationInputOf(down, false, new Set())).toEqual(none);
-  expect(rotationInputOf(down, true, new Set(["KeyQ"]))).toEqual(none);
-  expect(
-    rotationInputOf({ q: true, e: true }, true, new Set(["KeyE"])),
-  ).toEqual(counterClockwise);
+test("input flags follow the held rotate actions and gameplay focus", () => {
+  const held = (...actions: string[]) => ({ has: (action: string) => actions.includes(action) });
+  expect(rotationInputOf(held("rotateLeft"), true)).toEqual(counterClockwise);
+  expect(rotationInputOf(held("rotateRight"), true)).toEqual(clockwise);
+  expect(rotationInputOf(held("rotateLeft", "rotateRight"), true)).toEqual(both);
+  expect(rotationInputOf(held("rotateLeft"), false)).toEqual(none);
 });
 
 test.each([["slow", 1.5], ["normal", 3], ["fast", 4.5]] as const)("one second of turning at %s is %s rad", (speed, radians) => {

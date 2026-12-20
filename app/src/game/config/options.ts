@@ -1,4 +1,5 @@
-import { MAX_PLAYER_SPEED_STAT, MIN_PLAYER_SPEED_STAT, PALADIN_STATS } from "./stats";
+import { DEFAULT_KEY_BINDINGS, parseKeyBindings, type KeyBindings } from "./key-bindings";
+import { MAX_PLAYER_SPEED_STAT,MIN_PLAYER_SPEED_STAT, PALADIN_STATS } from "./stats";
 
 /** The player's options (plan V63). Read the graphics and sound switches through the two resolvers below. */
 
@@ -48,6 +49,7 @@ export type GameOptions = Readonly<{
   cameraRotationSpeed: RotationSpeed;
   graphics: GraphicsOptions;
   sounds: SoundOptions;
+  keys: KeyBindings;
 }>;
 
 export const DEFAULT_GAME_OPTIONS: GameOptions = {
@@ -57,6 +59,7 @@ export const DEFAULT_GAME_OPTIONS: GameOptions = {
   cameraRotationSpeed: "normal",
   graphics: DEFAULT_GRAPHICS,
   sounds: DEFAULT_SOUNDS,
+  keys: DEFAULT_KEY_BINDINGS,
 };
 
 type Fields = Record<string, unknown>;
@@ -90,6 +93,7 @@ export function parseGameOptions(value: unknown): GameOptions {
       volumePercent: whole(sounds.volumePercent, MIN_VOLUME_PERCENT, MAX_VOLUME_PERCENT, volumePercent),
       ...flags(sounds, switches),
     },
+    keys: parseKeyBindings(fields.keys),
   };
 }
 

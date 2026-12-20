@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type RefObject } from "react";
-import { KeyList } from "../KeyHints";
 import { GameTab } from "./GameTab";
 import { GraphicsTab } from "./GraphicsTab";
+import { KeysTab } from "./KeysTab";
 import { useOptions } from "./OptionsContext";
 import { SoundsTab } from "./SoundsTab";
 import styles from "./OptionsDialog.module.css";
@@ -96,7 +96,7 @@ export function OptionsDialog({
           <SoundsTab />
         ) : (
           <>
-            <KeyList />
+            <KeysTab />
             <p className={styles.note}>The Help page explains every status effect.</p>
           </>
         )}

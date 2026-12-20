@@ -97,6 +97,17 @@
 .nested:disabled label {
   cursor: default;
 }
+.binding {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 3px 0;
+  font-size: 15px;
+}
+.binding button {
+  min-width: 12ch;
+}
 .footer {
   display: flex;
   flex-wrap: wrap;

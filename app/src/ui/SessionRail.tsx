@@ -13,6 +13,7 @@ import {
 import { RailGoal } from "./challenge/ChallengeHud";
 import type { ChallengeSession } from "./challengeSession";
 import styles from "../App.module.css";
+import { useOptions } from "./options/OptionsContext";
 
 type Props = {
   view: EncounterView;
@@ -69,6 +70,7 @@ export function SessionRail({
   replay = false,
   challenge,
 }: Props) {
+  const { keys } = useOptions().options;
   const hpPercent = healthPercent(view.healthHp, PALADIN_STATS.healthHp);
   // The styles drop what a run makes redundant: on a survive fight, the time survived beside the time left.
   // A replay has no result panel: the ended section carries Stop, so the rail's Stop hides only then.
@@ -133,7 +135,7 @@ export function SessionRail({
         <ConditionList conditions={view.conditions} showHints />
       </div>
       <p className={styles.zoomReadout}>
-        Zoom {formatZoom(view.zoom)}x <kbd>O</kbd> <kbd>P</kbd>
+        Zoom {formatZoom(view.zoom)}x <kbd>{keys.zoomOut.label}</kbd> <kbd>{keys.zoomIn.label}</kbd>
       </p>
       <div className={styles.railFooter}>
         {!finished && (
@@ -175,7 +177,7 @@ export function SessionRail({
               </button>
               {/* A challenge has no retry of one fight: both leave the run (DC-V54-16). */}
               <button type="button" onClick={onRetry}>
-                {challenge ? "Restart run" : "Retry"} <kbd aria-hidden="true">R</kbd>
+                {challenge ? "Restart run" : "Retry"} <kbd aria-hidden="true">{keys.retry.label}</kbd>
               </button>
               <button type="button" onClick={onHome}>
                 {challenge ? "Quit run" : "Home"}
