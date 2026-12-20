@@ -5,7 +5,8 @@ import { IDLE_INPUT } from "./test-support";
 
 // One whole fight of Sage Genji or Drummer Kaguya, simulated once, and the few things its checks read recorded at every step.
 // A fight is a whole-suite cost (about 40 s on CI), so every check of the same encounter, seed and player reads the same record
-// (`moonlight-*.test.ts`); two different fights go in two different files, which Vitest runs in parallel.
+// (`moonlight-*.soak.test.ts`, the soak project: in `npm test` they took the CI job to its time limit); two different fights go in
+// two different files, which Vitest runs in parallel.
 export const FIGHT_SECONDS = 520;
 /** The player stands in a corner, or stands where the lantern last stood (the normal way to play). */
 export type PlayerMode = "idle" | "lantern";

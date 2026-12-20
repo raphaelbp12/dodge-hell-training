@@ -5,7 +5,7 @@ import { GENJI, KAGUYA, SLOW, type Path } from "./moonlight-paths-test-support";
 import { advanceSimulation, createSimulation } from "./simulation";
 import { IDLE_INPUT } from "./test-support";
 
-// The drills of the paths: each phase on its own from seven corners, (the looped drills are in `moonlight-paths-loops.test.ts`; the script's formulas are in
+// The drills of the paths: each phase on its own from seven corners, (the looped drills are in `moonlight-paths-loops.soak.test.ts`; the script's formulas are in
 // `moonlight-paths-test-support.ts`; the whole fights are in `moonlight-*-idle` and `-follow`).
 /** Each phase on its own (a drill), the dancer put at a corner of the arena first: the worst distance from the path from 2.1 s on. */
 function worstFrom(encounter: string, bossId: string, paths: Path[], start: Vector2): number[] {
