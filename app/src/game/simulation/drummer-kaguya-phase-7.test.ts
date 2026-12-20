@@ -1,5 +1,4 @@
 import { expect, test } from "vitest";
-import type { BulletSpec } from "../config/encounter/types";
 import { apart, CONFIG, distance, expectVolley, polar, SLOW, volleyAt, wrap } from "./kaguya-test-support";
 import { fightIds, type RunB } from "./kaguya-b-test-support";
 
@@ -123,6 +122,3 @@ test("7.14 and 7.15: bolts every 4 s from 2.2 s, the third a cross: rings of fou
   expect(warnings(15.0)).toHaveLength(16);
 });
 
-test("the hit rule is on every shot of the phase", () => {
-  for (const id of ["kaguya-h4-8", "kaguya-h2-13", "kaguya-h3-4", "kaguya-h4-0", "kaguya-ha-39", "kaguya-h2-31"]) expect((CONFIG.projectiles[id] as BulletSpec).hitSquareHalfTiles, id).toBe(0.5);
-});

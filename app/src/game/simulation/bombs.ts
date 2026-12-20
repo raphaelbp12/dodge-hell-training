@@ -1,12 +1,9 @@
-import { convexBodyOverlapsCircle, pointOnRing, transformBodyVertices } from "./geometry";
+import { blastTouchesPlayer, pointOnRing } from "./geometry";
 import { roundingToleranceSeconds } from "./float-tolerance";
 import { interpolatePosition } from "./projectiles";
 import { bombOf } from "../config/encounter/lookup";
 import { type BombSpec, type EncounterConfig } from "../config/encounter/types";
 import type { BombState, Vector2 } from "../models";
-
-/** The one field bomb collision needs from SimulationState. */
-export type BombCollisionContext = Readonly<{ config: EncounterConfig }>;
 
 /**
  * Where a bomb lands. Untargeted (N24): the spawn point plus the firing
@@ -66,7 +63,7 @@ export function createBomb(
  * `detonated` reports the explosion even when it misses the player.
  */
 export function advanceBomb(
-  context: BombCollisionContext,
+  config: EncounterConfig,
   bomb: BombState,
   elapsedSeconds: number,
   playerStart: Vector2,
@@ -93,15 +90,11 @@ export function advanceBomb(
   };
   const detonating = bomb.ageSeconds + segmentSeconds >= bomb.lifetimeSeconds;
   bomb.ageSeconds = targetAgeSeconds;
-  const projectile = bombOf(context.config, bomb.projectileId);
+  const projectile = bombOf(config, bomb.projectileId);
   const hitPlayer =
     detonating &&
     !bomb.hasHitPlayer &&
-    convexBodyOverlapsCircle(
-      transformBodyVertices(context.config.player.verticesTiles, segmentPlayerEnd),
-      bomb.detonationTargetTiles,
-      projectile.detonationRadiusTiles,
-    );
+    blastTouchesPlayer(segmentPlayerEnd, bomb.detonationTargetTiles, projectile.detonationRadiusTiles);
   return {
     alive: bomb.ageSeconds < bomb.lifetimeSeconds,
     hitPlayer,

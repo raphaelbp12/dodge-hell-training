@@ -9,21 +9,18 @@ const SHEET = {
     speed: 4,
     conditions: [],
     motion: { kind: "turning", rangeTiles: 10.2102, turnRateDegreesPerSecond: 23.5059 },
-    body: { shape: "rectangle", widthTiles: 0.6, heightTiles: 0.3 },
   },
   "orrery-cage-outer": {
     damage: 100,
     speed: 4,
     conditions: [],
     motion: { kind: "turning", rangeTiles: 11.2574, turnRateDegreesPerSecond: -21.3194 },
-    body: { shape: "rectangle", widthTiles: 0.6, heightTiles: 0.3 },
   },
   "orrery-spark": {
     damage: 60,
     speed: 3.5,
     conditions: [],
     motion: { kind: "linear", rangeTiles: 9.5 },
-    body: { shape: "shard-hexagon", widthTiles: 0.45, heightTiles: 0.45 },
   },
   "orrery-comet": {
     damage: 60,
@@ -36,14 +33,12 @@ const SHEET = {
       accelerationTilesPerSecondSquared: 5,
       finalSpeedTilesPerSecond: 4.2,
     },
-    body: { shape: "shard-hexagon", widthTiles: 0.5, heightTiles: 0.5 },
   },
   "orrery-meteor": {
     damage: 50,
     speed: 3.5,
     conditions: [{ key: "cursed", seconds: 4 }],
     motion: { kind: "linear", rangeTiles: 21 },
-    body: { shape: "rectangle", widthTiles: 0.7, heightTiles: 0.25 },
   },
 } as const;
 
@@ -59,7 +54,6 @@ test.each(Object.entries(SHEET))("%s loads with the sheet's values", (id, row) =
   expect(projectile.hitPolicy).toBe("once-per-shard");
   expect(projectile.expiration).toBe("lifetime-only");
   expect(projectile.motion).toEqual(row.motion);
-  expect(projectile.body).toEqual(row.body);
 });
 
 test.each(Object.keys(SHEET))("%s resolves its appearance", (id) => {

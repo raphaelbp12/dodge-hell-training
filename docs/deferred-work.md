@@ -137,6 +137,8 @@ Rules for this register:
 
 **Fidelity gap this leaves.** Phases 1, 2 and 4-8 may be easier or harder than the real encounter. Phase 3 now follows the measured barrage.
 
+**Note (2026-12-20): the premise changed.** The sprite-derived projectile hitboxes this entry is about are deleted; a shot is now a point that hits inside the player's 1 x 1-tile square (`killer-bee-queen-nest-paladin-v27`). The cadences of the other seven phases are still unmeasured, and their difficulty moved with the new rule. The entry stays open, neither promoted nor removed.
+
 ### D14 - Crystal Worm Shard Hitbox And Appearance Correction
 
 **What.** Apply the same sprite-derived appearance and compound hitbox to the Crystal Worm child shard, which still uses the gold shard drawing and its 1.45 x 0.65 tile body.
@@ -146,6 +148,8 @@ Rules for this register:
 **Blocked on.** A decision to re-open the Crystal Worm preset and transcribe its wiki sprite.
 
 **Fidelity gap this leaves.** The Crystal Worm shard's visual and hitbox remain trainer approximations while the Killer Bee Queen's are sprite-derived.
+
+**Note (2026-12-20): the hitbox half is moot.** Every shot now hits inside the player's 1 x 1-tile square, whatever its drawing, and the sprite-derived compound hitboxes are deleted. Only the appearance half (transcribing the shard's own wiki sprite) is still open. This entry is neither promoted nor removed.
 
 ### D15 - Licensing Review For Recreated Projectile Pixel Art
 

@@ -128,4 +128,4 @@ Record the real game: stand still while single straight shots pass at measured d
 - Hits differ by side or camera angle: the area is not an axis-aligned square.
 - Hits only inside 0.5 + 0.5: the server's `PathMiss` slack is what decides.
 
-The value is one number in our data, `hitSquareHalfTiles`, so a correction is cheap.
+The value is one number in our data, `player.hitSquareHalfTiles` in `encounter.json`, so a correction is cheap. Since 2026-12-20 the same number serves every shot of every fight.

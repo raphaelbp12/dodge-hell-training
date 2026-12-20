@@ -7,6 +7,6 @@ test.each(["umi-scythe", "umi-wall", "umi-mine"])("%s keeps its heading while it
   const umi = encounterConfigOf("kitsune-umi");
   const shard = createShard(bulletOf(umi, id), 1, { x: 0, y: 0 }, 0.7);
   const away = { x: 50, y: 50 };
-  for (let step = 0; step < 60; step++) advanceShard({ config: umi, collisionBoundingRadiusTiles: 2 }, shard, 1 / 60, away, away);
+  for (let step = 0; step < 60; step++) advanceShard(umi, shard, 1 / 60, away, away);
   expect(shard.orientationRadians).toBe(0.7);
 });

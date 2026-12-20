@@ -8,7 +8,6 @@ import {
   createShard,
   curvedShardOrientationAtAge,
   curvedShardPositionAtAge,
-  type ShardCollisionContext,
 } from "./projectiles";
 
 const ORIGIN = { x: 0, y: 0 };
@@ -147,18 +146,14 @@ const PATH_BULLET: BulletSpec = {
   armorPiercing: false,
   conditions: [],
   verticesTiles: BODY,
-  collisionPartsTiles: [BODY],
   appearance: null,
   expiration: "lifetime-only",
   hitPolicy: "once-per-shard",
   motion: { kind: "path", legs: TURNTABLE },
 };
-const context: ShardCollisionContext = {
-  config: {
-    ...ENCOUNTER_CONFIG,
-    projectiles: { ...ENCOUNTER_CONFIG.projectiles, [PATH_BULLET.id]: PATH_BULLET },
-  },
-  collisionBoundingRadiusTiles: 0.001,
+const context = {
+  ...ENCOUNTER_CONFIG,
+  projectiles: { ...ENCOUNTER_CONFIG.projectiles, [PATH_BULLET.id]: PATH_BULLET },
 };
 const FAR = { x: 1000, y: 1000 };
 

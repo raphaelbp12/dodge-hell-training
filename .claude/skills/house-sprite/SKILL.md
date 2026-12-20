@@ -14,7 +14,7 @@ Decide this first. The user's word decides; without one, use the default and say
 
 | Option | What changes | Default for |
 | ------ | ------------ | ----------- |
-| `keep-shape` | Colours and everything inside the outline. Every filled cell stays filled and every empty cell stays empty. | **Shots**, always, because players dodge by their outline. Enemies drawn as their hitbox. Bosses that already face the viewer with a clear outline. |
+| `keep-shape` | Colours and everything inside the outline. Every filled cell stays filled and every empty cell stays empty. | **Shots**, always, because players read a shot by its drawn outline (it hits by its centre only, so the outline is for reading, not for collision). Enemies drawn as their hitbox. Bosses that already face the viewer with a clear outline. |
 | `new-shape` | Pose, proportions and grid size too. | Bosses seen from the side, with a ragged outline, with spikes, or larger than about 30 cells. |
 
 With `keep-shape`, the outline beats these rules of the style: facing the viewer, the prop and the size. The rest still holds, the missing face included. An outline that looks harmful when it is not is a reason to propose `new-shape`.
@@ -74,7 +74,7 @@ A warning that edge cells melt into the floor means the silhouette is lost there
   The sprite replaces the drawn hitbox. `looks.test.ts` checks that it covers the hitbox and is at most 35% larger, because a sword aimed at the sprite must hit. Only a boss that cannot be hit may use another `positionShare`, as Miko does. Ask first if the enemy deals contact damage.
 
   The game adds the warning before a phase by itself: a glow round the sprite. Never recolour or blur the sprite for a warning (the owner's rule).
-- **Shots:** the template and the appearance go in `app/src/game/data/projectile-appearances.json`. Keep the original's size, direction and main colour, because players dodge by them, and never draw a shot smaller than its `body`. The owner chose the original art for Miko's shots, so restyle a shot only when asked.
+- **Shots:** the template and the appearance go in `app/src/game/data/projectile-appearances.json`. Keep the original's size, direction and main colour, because players dodge by them, and give the shot an `appearance` and no `body`: the drawing never changes where it hits. The owner chose the original art for Miko's shots, so restyle a shot only when asked.
 - **Tests:** `src/ui/art` and `src/game/phaser/fx/decor`, run from `app/`.
 
 ## Permission

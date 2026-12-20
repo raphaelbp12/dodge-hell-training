@@ -1,19 +1,8 @@
-import {
-  sweptConvexPartsOverlap,
-  transformBodyParts,
-  transformBodyVertices,
-} from "./geometry";
-import { bulletOf, projectileOf } from "../config/encounter/lookup";
+import { bulletOf } from "../config/encounter/lookup";
 import { type BulletSpec, type EncounterConfig } from "../config/encounter/types";
 import type { ShardState, Vector2 } from "../models";
 import { clampUnit } from "../math";
 import { pathLifetimeSeconds, pathPoseAtAge } from "./path-motion";
-
-/** The two fields shard motion and collision need from SimulationState. */
-export type ShardCollisionContext = Readonly<{
-  config: EncounterConfig;
-  collisionBoundingRadiusTiles: number;
-}>;
 
 type AcceleratingMotion = Extract<BulletSpec["motion"], { kind: "accelerating" }>;
 type StepMotion = Extract<BulletSpec["motion"], { kind: "step" }>;
@@ -342,61 +331,24 @@ function segmentTouchesCircle(start: Vector2, end: Vector2, radius: number): boo
 }
 
 export function shardOverlapsPlayer(
-  context: ShardCollisionContext,
+  config: EncounterConfig,
   shardStart: Vector2,
   shardEnd: Vector2,
   playerStart: Vector2,
   playerEnd: Vector2,
   shard: ShardState,
 ): boolean {
-  const relativeStart = {
-    x: shardStart.x - playerStart.x,
-    y: shardStart.y - playerStart.y,
-  };
-  const relativeEnd = {
-    x: shardEnd.x - playerEnd.x,
-    y: shardEnd.y - playerEnd.y,
-  };
-  const bound =
-    context.collisionBoundingRadiusTiles +
-    Number.EPSILON *
-      64 *
-      Math.max(
-        1,
-        Math.abs(shardStart.x),
-        Math.abs(shardStart.y),
-        Math.abs(playerStart.x),
-        Math.abs(playerStart.y),
-      );
-  if (
-    Math.min(relativeStart.x, relativeEnd.x) > bound ||
-    Math.max(relativeStart.x, relativeEnd.x) < -bound ||
-    Math.min(relativeStart.y, relativeEnd.y) > bound ||
-    Math.max(relativeStart.y, relativeEnd.y) < -bound
-  )
-    return false;
-  const projectile = projectileOf(context.config, shard.projectileId);
+  const projectile = bulletOf(config, shard.projectileId);
   // A staged shard's first stage is harmless; it only starts colliding after transforming.
-  if (projectile.type === "bullet") {
-    if (projectile.motion.kind === "staged") return false;
-    // Nor does a shot that does nothing, such as the end stage of a warning: a hit of 0 would break a no-hit clear.
-    if (projectile.damageHp === 0 && projectile.conditions.length === 0) return false;
-    // The shot is a point, as in the source: its body, its heading and the player's outline play no part.
-    if (projectile.hitSquareHalfTiles !== undefined)
-      return segmentTouchesSquare(relativeStart, relativeEnd, projectile.hitSquareHalfTiles);
-    if (projectile.hitCircleRadiusTiles !== undefined)
-      return segmentTouchesCircle(relativeStart, relativeEnd, projectile.hitCircleRadiusTiles);
-  }
-  return sweptConvexPartsOverlap(
-    transformBodyParts(
-      projectile.collisionPartsTiles,
-      shardStart,
-      shard.orientationRadians,
-    ),
-    { x: shardEnd.x - shardStart.x, y: shardEnd.y - shardStart.y },
-    transformBodyVertices(context.config.player.verticesTiles, playerStart),
-    { x: playerEnd.x - playerStart.x, y: playerEnd.y - playerStart.y },
-  );
+  if (projectile.motion.kind === "staged") return false;
+  // Nor does a shot that does nothing, such as the end stage of a warning: a hit of 0 would break a no-hit clear.
+  if (projectile.damageHp === 0 && projectile.conditions.length === 0) return false;
+  // The shot is a point, as in the source: its body, its heading and the player's outline play no part.
+  const relativeStart = { x: shardStart.x - playerStart.x, y: shardStart.y - playerStart.y };
+  const relativeEnd = { x: shardEnd.x - playerEnd.x, y: shardEnd.y - playerEnd.y };
+  return projectile.hitCircleRadiusTiles === undefined
+    ? segmentTouchesSquare(relativeStart, relativeEnd, config.player.hitSquareHalfTiles)
+    : segmentTouchesCircle(relativeStart, relativeEnd, projectile.hitCircleRadiusTiles);
 }
 
 export function interpolatePosition(
@@ -411,7 +363,7 @@ export function interpolatePosition(
 }
 
 function moveShard(
-  context: ShardCollisionContext,
+  config: EncounterConfig,
   projectile: BulletSpec,
   shard: ShardState,
   elapsedSeconds: number,
@@ -476,7 +428,7 @@ function moveShard(
   return (
     !shard.hasHitPlayer &&
     shardOverlapsPlayer(
-      context,
+      config,
       shardStart,
       shard.positionTiles,
       playerStart,
@@ -487,14 +439,14 @@ function moveShard(
 }
 
 export function advanceShard(
-  context: ShardCollisionContext,
+  config: EncounterConfig,
   shard: ShardState,
   elapsedSeconds: number,
   playerStart: Vector2,
   playerEnd: Vector2,
 ): { alive: boolean; hitPlayer: boolean } {
   // One lookup per step: a second one made the advance-shard benchmark 47 percent slower.
-  const projectile = bulletOf(context.config, shard.projectileId);
+  const projectile = bulletOf(config, shard.projectileId);
   const initialAgeSeconds = shard.ageSeconds;
   let hitPlayer = false;
   let segmentPlayerStart = playerStart;
@@ -507,7 +459,7 @@ export function advanceShard(
       endFraction,
     );
     const segmentHit = moveShard(
-      context,
+      config,
       projectile,
       shard,
       segmentSeconds,
@@ -546,16 +498,16 @@ export function advanceShard(
   if (shard.ageSeconds < shard.lifetimeSeconds) return { alive: true, hitPlayer };
   const { motion } = projectile;
   if (motion.kind !== "staged") return { alive: false, hitPlayer };
-  transformStagedShard(context, shard, motion.nextProjectileId);
+  transformStagedShard(config, shard, motion.nextProjectileId);
   return { alive: true, hitPlayer };
 }
 
 /** Replaces a finished staged shard in place with its second-stage projectile. */
 function transformStagedShard(
-  context: ShardCollisionContext,
+  config: EncounterConfig,
   shard: ShardState,
   nextProjectileId: string,
 ): void {
-  const next = bulletOf(context.config, nextProjectileId);
+  const next = bulletOf(config, nextProjectileId);
   Object.assign(shard, createShard(next, shard.id, shard.positionTiles, shard.orientationRadians));
 }

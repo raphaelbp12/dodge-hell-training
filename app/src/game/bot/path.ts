@@ -1,12 +1,8 @@
 import type { EncounterConfig, ProjectileSpec } from "../config/encounter/types";
 import type { ShardState, SimulationInput, Vector2 } from "../models";
 import { playerTravelTiles, tickConditions } from "../simulation/conditions";
-import {
-  constrainBodyToArena,
-  convexBodyOverlapsCircle,
-  transformBodyVertices,
-} from "../simulation/geometry";
-import { shardOverlapsPlayer, type ShardCollisionContext } from "../simulation/projectiles";
+import { blastTouchesPlayer, constrainBodyToArena } from "../simulation/geometry";
+import { shardOverlapsPlayer } from "../simulation/projectiles";
 import type { SimulationState } from "../simulation/simulation";
 import { honeyAt } from "../simulation/terrain";
 
@@ -109,16 +105,23 @@ export function boundingRadius(vertices: readonly Vector2[]): number {
 }
 
 const grownConfigs = new WeakMap<EncounterConfig, Map<number, EncounterConfig>>();
-/** A point shot ignores the player's body, so its own area takes the margin. */
+/** A circle shot has its own hit area, so it takes the margin itself. */
 function grownProjectile(projectile: ProjectileSpec, marginTiles: number): ProjectileSpec {
-  if (projectile.type === "bomb") return projectile;
-  const { hitSquareHalfTiles: half, hitCircleRadiusTiles: radius } = projectile;
-  if (half !== undefined) return { ...projectile, hitSquareHalfTiles: half + marginTiles };
-  if (radius !== undefined) return { ...projectile, hitCircleRadiusTiles: radius + marginTiles };
-  return projectile;
+  if (projectile.type === "bomb" || projectile.hitCircleRadiusTiles === undefined) return projectile;
+  return { ...projectile, hitCircleRadiusTiles: projectile.hitCircleRadiusTiles + marginTiles };
 }
 
-/** The same encounter with every vertex of the player's body, and every point shot's area, pushed `marginTiles` outward. */
+/** How far from the player a shot's point can be and still hit: the largest hit area of the config. */
+function hitReachTiles(config: EncounterConfig): number {
+  return Math.max(
+    config.player.hitSquareHalfTiles,
+    ...Object.values(config.projectiles).map((projectile) =>
+      projectile.type === "bullet" ? (projectile.hitCircleRadiusTiles ?? 0) : 0,
+    ),
+  );
+}
+
+/** The same encounter with every vertex of the player's body, and every shot's hit area, pushed `marginTiles` outward. */
 function grownPlayerConfig(config: EncounterConfig, marginTiles: number): EncounterConfig {
   if (marginTiles === 0) return config;
   let byMargin = grownConfigs.get(config);
@@ -129,6 +132,7 @@ function grownPlayerConfig(config: EncounterConfig, marginTiles: number): Encoun
       ...config,
       player: {
         ...config.player,
+        hitSquareHalfTiles: config.player.hitSquareHalfTiles + marginTiles,
         verticesTiles: config.player.verticesTiles.map((vertex) => {
           const scale = 1 + marginTiles / Math.hypot(vertex.x, vertex.y);
           return { x: vertex.x * scale, y: vertex.y * scale };
@@ -156,10 +160,7 @@ export function* findPaths(search: PathSearch): Generator<Path> {
   const { state, frames, macroSteps, marginTiles } = search;
   const tick = state.ticksElapsed;
   const config = grownPlayerConfig(state.config, marginTiles);
-  const context: ShardCollisionContext = {
-    config,
-    collisionBoundingRadiusTiles: state.collisionBoundingRadiusTiles + marginTiles,
-  };
+  const hitReach = hitReachTiles(config);
   const vertices = config.player.verticesTiles;
   const playerRadius = boundingRadius(vertices);
   const stepSeconds = config.simulation.fixedStepSeconds;
@@ -191,7 +192,7 @@ export function* findPaths(search: PathSearch): Generator<Path> {
   const nearSegments = (index: number): Segment[] => {
     let list = near[index];
     if (!list) {
-      const limit = reach[index] + context.collisionBoundingRadiusTiles;
+      const limit = reach[index] + hitReach;
       list = frames.get(tick + index)!.segments.filter(
         (segment) =>
           !spent.has(segment.id) &&
@@ -221,7 +222,7 @@ export function* findPaths(search: PathSearch): Generator<Path> {
         const arrived = segment.start === segment.end;
         if (
           shardOverlapsPlayer(
-            context,
+            config,
             segment.start,
             segment.end,
             arrived ? next : position,
@@ -232,7 +233,7 @@ export function* findPaths(search: PathSearch): Generator<Path> {
           return index;
       }
       for (const blast of frame.blasts)
-        if (convexBodyOverlapsCircle(transformBodyVertices(vertices, next), blast.center, blast.radiusTiles))
+        if (blastTouchesPlayer(next, blast.center, blast.radiusTiles + marginTiles))
           return index;
       for (const contact of frame.contacts)
         if (Math.hypot(contact.x - next.x, contact.y - next.y) < contact.radius + playerRadius) return index;

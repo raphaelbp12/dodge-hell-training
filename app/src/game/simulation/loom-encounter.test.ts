@@ -33,7 +33,7 @@ const of = (state: ReturnType<typeof createSimulation>, id: string) =>
 const key = (p: { x: number; y: number }) => `${Math.round(p.x * 100) / 100},${Math.round(p.y * 100) / 100}`;
 
 test("Loom starts with the sheet's player position, arena and rules version", () => {
-  expect(CONFIG.rulesVersion).toBe("loom-paladin-v2");
+  expect(CONFIG.rulesVersion).toBe("loom-paladin-v3");
   const state = createSimulation(CONFIG, SEED);
   expect(state.player.positionTiles).toEqual({ x: 0, y: 7.5 });
 });

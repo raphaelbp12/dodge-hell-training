@@ -51,7 +51,7 @@ function until(state: State, input: (state: State) => SimulationInput, done: (st
 const chooser = (): State => createSimulation(CONFIG, SEED, { drill: { phaseIndices: [2, 3], loop: false } });
 
 test("Foundry starts with the sheet's player position, arena, rules version and one Crucible", () => {
-  expect(CONFIG.rulesVersion).toBe("foundry-paladin-v1");
+  expect(CONFIG.rulesVersion).toBe("foundry-paladin-v2");
   expect(CONFIG.maxConcurrentMinions).toBe(3);
   const state = createSimulation(CONFIG, SEED);
   expect(state.player.positionTiles).toEqual({ x: 0, y: 9 });

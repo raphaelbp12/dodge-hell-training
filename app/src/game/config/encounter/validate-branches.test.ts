@@ -267,19 +267,17 @@ describe("point shot area", () => {
     else expect(run).not.toThrow();
   };
 
-  test("a square or a circle between 0 and 2 tiles is accepted", () => {
-    checkShot({ hitSquareHalfTiles: 0.5 });
-    checkShot({ hitSquareHalfTiles: 2 });
+  test("a circle between 0 and 2 tiles is accepted", () => {
     checkShot({ hitCircleRadiusTiles: 0.8 });
+    checkShot({ hitCircleRadiusTiles: 2 });
   });
 
-  test("an area must be positive, at most 2, alone and on a moving shot", () => {
-    checkShot({ hitSquareHalfTiles: 0 }, "hitSquareHalfTiles must be positive");
+  test("a circle must be positive, at most 2 and on a moving shot", () => {
+    checkShot({ hitCircleRadiusTiles: 0 }, "hitCircleRadiusTiles must be positive");
     checkShot({ hitCircleRadiusTiles: 2.1 }, "hitCircleRadiusTiles must be at most 2");
-    checkShot({ hitSquareHalfTiles: 0.5, hitCircleRadiusTiles: 0.8 }, "must not set both hitSquareHalfTiles and hitCircleRadiusTiles");
     checkShot(
-      { hitSquareHalfTiles: 0.5, motion: { kind: "staged", firstStageSeconds: 1, nextProjectileId: bulletId } },
-      "A staged shard must not set hitSquareHalfTiles",
+      { hitCircleRadiusTiles: 0.5, motion: { kind: "staged", firstStageSeconds: 1, nextProjectileId: bulletId } },
+      "A staged shard must not set hitCircleRadiusTiles",
     );
   });
 });

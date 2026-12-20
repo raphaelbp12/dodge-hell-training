@@ -1,9 +1,7 @@
 import { expect, test } from "vitest";
 import {
   ENCOUNTER_CONFIG,
-  encounterConfigOf,
   primaryArchetype,
-  projectileOf,
   scaleBody,
 } from "../config/encounter";
 import { loadOutline } from "../config/data";
@@ -13,17 +11,11 @@ import {
   constrainBodyToArena,
   convexBodyFitsCircle,
   convexBodyFitsOctagon,
-  convexBodyOverlapsCircle,
   convexContactDistance,
-  convexPartsBoundingRadiusTiles,
-  MAXIMUM_BODY_PART_COUNT,
   maximumBodyCenterDistance,
   pursueBody,
   sweptConvexOverlap,
-  sweptConvexPartsOverlap,
-  transformBodyParts,
   transformBodyVertices,
-  validateConvexParts,
 } from "./geometry";
 
 // Local fixture bodies at the historical review scale. They exercise the
@@ -479,26 +471,6 @@ test("checks actual vertices for circular interior, contact and outside placemen
   ).toBe(false);
 });
 
-test("convexBodyOverlapsCircle detects interior, boundary and outside placements", () => {
-  // Circle center inside the body: overlap regardless of radius.
-  expect(convexBodyOverlapsCircle(square, { x: 0, y: 0 }, 0.1)).toBe(true);
-  // The square's nearest edge point to (1.5, 0) is (0.5, 0), exactly 1 tile away.
-  expect(convexBodyOverlapsCircle(square, { x: 1.5, y: 0 }, 1)).toBe(true);
-  expect(convexBodyOverlapsCircle(square, { x: 1.5, y: 0 }, 0.999)).toBe(
-    false,
-  );
-  expect(convexBodyOverlapsCircle(square, { x: 1.5, y: 0 }, 1.001)).toBe(
-    true,
-  );
-  expect(convexBodyOverlapsCircle(square, { x: 10, y: 0 }, 1)).toBe(false);
-  expect(() =>
-    convexBodyOverlapsCircle(square, { x: 0, y: 0 }, 0),
-  ).toThrow(RangeError);
-  expect(() =>
-    convexBodyOverlapsCircle(square, { x: 0, y: 0 }, Number.NaN),
-  ).toThrow(RangeError);
-});
-
 test("derives rotated corner contact from the same physical vertices", () => {
   const rotated = transformBodyVertices(square, stationary, Math.PI / 4);
   const reach = maximumBodyCenterDistance(
@@ -811,137 +783,6 @@ test("rejects invalid pursuit inputs even at coincident centers", () => {
   }
 });
 
-const rectangle = (
-  left: number,
-  top: number,
-  width: number,
-  height: number,
-): readonly Vector2[] => [
-  { x: left, y: top },
-  { x: left + width, y: top },
-  { x: left + width, y: top + height },
-  { x: left, y: top + height },
-];
-
-const squareAt = (x: number, y: number, half = 0.05): readonly Vector2[] =>
-  rectangle(x - half, y - half, half * 2, half * 2);
-
-test("a compound body with a gap misses through the gap and hits each part", () => {
-  const parts = [
-    rectangle(-1, -0.5, 0.4, 1),
-    rectangle(0.6, -0.5, 0.4, 1),
-  ];
-  expect(
-    sweptConvexPartsOverlap(parts, { x: 0, y: 0 }, squareAt(0, 0), {
-      x: 0,
-      y: 0,
-    }),
-  ).toBe(false);
-  expect(
-    sweptConvexPartsOverlap(parts, { x: 0, y: 0 }, squareAt(-0.8, 0), {
-      x: 0,
-      y: 0,
-    }),
-  ).toBe(true);
-  expect(
-    sweptConvexPartsOverlap(parts, { x: 0, y: 0 }, squareAt(0.8, 0), {
-      x: 0,
-      y: 0,
-    }),
-  ).toBe(true);
-});
-
-test("a compound body transforms exactly like the single-body transform", () => {
-  const parts = [rectangle(-0.2, -0.1, 0.4, 0.2)];
-  for (const angle of [0, Math.PI / 6, Math.PI / 2, Math.PI, -Math.PI / 3]) {
-    const compound = transformBodyParts(parts, { x: 2, y: 3 }, angle)[0]!;
-    const single = transformBodyVertices(parts[0]!, { x: 2, y: 3 }, angle);
-    expect(compound).toHaveLength(single.length);
-    for (let index = 0; index < single.length; index++) {
-      expect(compound[index]!.x).toBeCloseTo(single[index]!.x, 12);
-      expect(compound[index]!.y).toBeCloseTo(single[index]!.y, 12);
-    }
-  }
-});
-
-test("a compound body rotates its long axis, not only its centre", () => {
-  const part = rectangle(-0.2, -0.1, 0.4, 0.2);
-  const pointBesideTheLongAxis = squareAt(2, 3.15, 0.01);
-  const unrotated = transformBodyParts([part], { x: 2, y: 3 }, 0);
-  const rotated = transformBodyParts([part], { x: 2, y: 3 }, Math.PI / 2);
-  expect(
-    sweptConvexPartsOverlap(unrotated, { x: 0, y: 0 }, pointBesideTheLongAxis, {
-      x: 0,
-      y: 0,
-    }),
-  ).toBe(false);
-  expect(
-    sweptConvexPartsOverlap(rotated, { x: 0, y: 0 }, pointBesideTheLongAxis, {
-      x: 0,
-      y: 0,
-    }),
-  ).toBe(true);
-});
-
-test("the compound bounding radius is measured on the local parts", () => {
-  expect(
-    convexPartsBoundingRadiusTiles([rectangle(-1, -1, 2, 2)]),
-  ).toBeCloseTo(Math.SQRT2, 12);
-  expect(
-    convexPartsBoundingRadiusTiles([
-      rectangle(-0.5, -0.5, 1, 1),
-      rectangle(1, 1, 1, 1),
-    ]),
-  ).toBeCloseTo(Math.hypot(2, 2), 12);
-});
-
-test("compound validation rejects empty, degenerate, oversized and non-convex bodies", () => {
-  expect(() => validateConvexParts([])).toThrow(RangeError);
-  expect(() =>
-    validateConvexParts([[{ x: 0, y: 0 }, { x: 1, y: 0 }]]),
-  ).toThrow(RangeError);
-  expect(() =>
-    validateConvexParts([
-      [
-        { x: 0, y: 0 },
-        { x: 1, y: 0 },
-        { x: 1, y: 1 },
-        { x: 0.5, y: 0.5 },
-        { x: 0, y: 1 },
-      ],
-    ]),
-  ).toThrow(RangeError);
-  expect(() =>
-    validateConvexParts([
-      Array.from({ length: 9 }, (_, index) => ({
-        x: Math.cos((index * Math.PI * 2) / 9),
-        y: Math.sin((index * Math.PI * 2) / 9),
-      })),
-    ]),
-  ).toThrow(RangeError);
-  expect(() =>
-    validateConvexParts(
-      Array.from({ length: MAXIMUM_BODY_PART_COUNT + 1 }, () =>
-        rectangle(0, 0, 0.1, 0.1),
-      ),
-    ),
-  ).toThrow(RangeError);
-});
-
-test("a single-part compound body agrees with the single-body sweep", () => {
-  const part = rectangle(-0.3, -0.2, 0.6, 0.4);
-  const other = squareAt(0.1, 0.1);
-  for (const displacement of [
-    { x: 0, y: 0 },
-    { x: 0.5, y: 0 },
-    { x: 0, y: -0.5 },
-    { x: 0.2, y: 0.2 },
-  ]) {
-    expect(
-      sweptConvexPartsOverlap([part], displacement, other, { x: 0, y: 0 }),
-    ).toBe(sweptConvexOverlap(part, displacement, other, { x: 0, y: 0 }));
-  }
-});
 
 // Octagon containment (W03, plan V10 step 38.2): the authored nest-boss-room
 // geometry (9.5-tile flat half-width, 14.25-tile corner sum) and a generic
@@ -997,26 +838,9 @@ function withinEveryOctagonHalfPlane(
 const symmetricBody = scaleBody(loadOutline("beveled-octagon"), 0.556, 0.778);
 
 test("symmetric player body: shrank, is symmetric and still fits the octagon", () => {
-  // A point at x = 0.32 hits the old 0.889 square but misses the new
-  // 0.556-wide body, on either side.
-  expect(
-    convexBodyOverlapsCircle(symmetricBody, { x: 0.32, y: 0 }, 0.001),
-  ).toBe(false);
-  expect(
-    convexBodyOverlapsCircle(symmetricBody, { x: -0.32, y: 0 }, 0.001),
-  ).toBe(false);
-  // The body is symmetric: the same offset inside one side is inside the
-  // other.
-  expect(
-    convexBodyOverlapsCircle(symmetricBody, { x: 0.25, y: 0 }, 0.001),
-  ).toBe(true);
-  expect(
-    convexBodyOverlapsCircle(symmetricBody, { x: -0.25, y: 0 }, 0.001),
-  ).toBe(true);
-  const oldBody = scaleBody(loadOutline("beveled-octagon"), 0.889, 0.889);
-  expect(
-    convexBodyOverlapsCircle(oldBody, { x: 0.32, y: 0 }, 0.001),
-  ).toBe(true);
+  // 0.556 wide, not the old 0.889 square.
+  const halfWidth = Math.max(...symmetricBody.map((vertex) => vertex.x));
+  expect(halfWidth).toBeCloseTo(0.278, 3);
   const vertexSet = new Set(
     symmetricBody.map((vertex) => `${vertex.x}:${vertex.y}`),
   );
@@ -1203,27 +1027,4 @@ test("Crystal Worm's circle containment is unchanged by the octagon branch, acro
     expect(constrained.x).toBeCloseTo((bearing.x / length) * limitTiles, 9);
     expect(constrained.y).toBeCloseTo((bearing.y / length) * limitTiles, 9);
   }
-});
-
-test("the glaive's visible X is the hitbox: arms hit, empty quadrants miss", () => {
-  const glaive = projectileOf(
-    encounterConfigOf("killer-bee-queen"),
-    "red-glaive-v1",
-  );
-  const parts = glaive.collisionPartsTiles;
-  // Top-left arm pixel and the transparent top-left quadrant beside it.
-  expect(
-    sweptConvexPartsOverlap(parts, { x: 0, y: 0 }, squareAt(-0.2734, -0.2734), {
-      x: 0,
-      y: 0,
-    }),
-  ).toBe(true);
-  expect(
-    sweptConvexPartsOverlap(
-      parts,
-      { x: 0, y: 0 },
-      squareAt(-0.039, -0.195, 0.02),
-      { x: 0, y: 0 },
-    ),
-  ).toBe(false);
 });

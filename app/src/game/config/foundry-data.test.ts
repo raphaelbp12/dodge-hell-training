@@ -4,9 +4,9 @@ import { AUTHORED_APPEARANCES, AUTHORED_ARCHETYPES, AUTHORED_ARENAS, AUTHORED_PR
 // Plan V60 Value Sheet (DC-V60-1 to DC-V60-14). Bearings: 0 east, 90 south, y points south.
 const SHEET = {
   projectiles: {
-    "foundry-cog": { damage: 90, speed: 4, range: 11, shape: "shard-hexagon", w: 0.45, h: 0.45 },
-    "foundry-rivet": { damage: 100, speed: 6, range: 14, shape: "rectangle", w: 0.6, h: 0.3 },
-    "foundry-ember": { damage: 80, speed: 3, range: 8, shape: "shard-hexagon", w: 0.45, h: 0.45 },
+    "foundry-cog": { damage: 90, speed: 4, range: 11, w: 0.45, h: 0.45 },
+    "foundry-rivet": { damage: 100, speed: 6, range: 14, w: 0.6, h: 0.3 },
+    "foundry-ember": { damage: 80, speed: 3, range: 8, w: 0.45, h: 0.45 },
   },
   slag: { damage: 120, travelSeconds: 1.2, rangeTiles: 0, detonationRadiusTiles: 1.5 },
   crucibleHealth: 36000,
@@ -51,7 +51,6 @@ test.each(Object.entries(SHEET.projectiles))("%s loads with the sheet's values",
   expect(projectile.expiration).toBe("lifetime-only");
   expect(projectile.hitPolicy).toBe("once-per-shard");
   expect(projectile.motion).toEqual({ kind: "linear", rangeTiles: row.range });
-  expect(projectile.body).toEqual({ shape: row.shape, widthTiles: row.w, heightTiles: row.h });
 });
 
 test("foundry-slag is a targeted bomb that lands after 1.2 s and detonates in a 1.5-tile radius", () => {
@@ -76,7 +75,7 @@ test.each(["foundry-cog", "foundry-rivet", "foundry-ember", "foundry-slag"])("%s
   expect(AUTHORED_APPEARANCES.appearances[id].source).toBe("trainer-authored, plan V60");
 });
 
-test.each(Object.entries(SHEET.projectiles))("%s is drawn at about the size of its body", (id, row) => {
+test.each(Object.entries(SHEET.projectiles))("%s is drawn at about the sheet size", (id, row) => {
   const appearance = AUTHORED_APPEARANCES.appearances[id];
   const template = AUTHORED_APPEARANCES.templates[appearance.templateId];
   if (template.kind !== "pixels") throw new Error("a bullet appearance has pixel rows");

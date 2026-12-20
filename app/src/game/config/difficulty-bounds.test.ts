@@ -4,24 +4,23 @@ import { IDLE_INPUT, STEP_SECONDS } from "../simulation/test-support";
 import { DIFFICULTY_IDS } from "./difficulties";
 import { applyDifficulty, applyDifficultyMultipliers } from "./difficulty-transform";
 import { ENCOUNTER_CONFIGS } from "./encounter";
-import { liveCollisionPartBoundForEncounter, liveShardBoundForEncounter } from "./encounter/bounds";
+import { liveShardBoundForEncounter } from "./encounter/bounds";
 import type { AttackSpec, EncounterConfig } from "./encounter/types";
 import { CONDITION_KEYS } from "../simulation/conditions";
 import { validateAttackTiming } from "./validate/attack";
 
 // Plan V54 step 156.5 (DC-V54-31): every encounter at every difficulty stays inside the existing bounds.
 // Owner decision (2026-12-12): easy and normal stay inside the baseline (untransformed) encounter's bounds;
-// hard may exceed the live-shard and collision-part ceiling, so hard is checked against its own recalculated bound.
+// hard may exceed the live-shard ceiling, so hard is checked against its own recalculated bound.
 const RUN_STEPS = 1200; // 20 seconds of fixed steps
 const SEED = 20261212;
 
-type Peaks = Readonly<{ shards: number; bombs: number; enemies: number; conditions: number; parts: number; phase: string; elapsed: number }>;
+type Peaks = Readonly<{ shards: number; bombs: number; enemies: number; conditions: number; phase: string; elapsed: number }>;
 
 function run(config: EncounterConfig): Peaks {
   const state = createSimulation(config, SEED);
   state.debugSettings = { ...state.debugSettings, godMode: true };
   let shards = 0;
-  let parts = 0;
   let bombs = 0;
   let enemies = 0;
   let conditions = 0;
@@ -34,21 +33,15 @@ function run(config: EncounterConfig): Peaks {
       conditions,
       CONDITION_KEYS.filter((key) => state.player.conditionSeconds[key] > 0).length,
     );
-    parts = Math.max(
-      parts,
-      state.shards.reduce((sum, shard) => sum + config.projectiles[shard.projectileId].collisionPartsTiles.length, 0),
-    );
   }
-  return { shards, bombs, enemies, conditions, parts, phase: state.phase, elapsed: state.elapsedSeconds };
+  return { shards, bombs, enemies, conditions, phase: state.phase, elapsed: state.elapsedSeconds };
 }
 
 /** Bounds comparison for a run. `bounds` is the configuration whose derived bounds apply (the baseline for easy and normal). */
 function boundViolations(peaks: Peaks, bounds: EncounterConfig): string[] {
   const shardBound = liveShardBoundForEncounter(bounds);
-  const partBound = liveCollisionPartBoundForEncounter(bounds);
   const checks: [string, number, number][] = [
     ["shards", peaks.shards, shardBound],
-    ["parts", peaks.parts, partBound],
     ["bombs", peaks.bombs, shardBound],
     ["enemies", peaks.enemies, bounds.spawns.maxConcurrent + bounds.maxConcurrentMinions],
     ["conditions", peaks.conditions, CONDITION_KEYS.length],

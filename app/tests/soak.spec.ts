@@ -6,7 +6,6 @@ import {
   NORTH_SEED,
   MAX_CONCURRENT_ENEMIES,
   LIVE_SHARD_BOUND_PER_ENEMY,
-  partsByProjectile,
   inspect,
   finishCountdown,
   launch,
@@ -231,7 +230,7 @@ for (const [phaseIndex, label, phaseLabel, phaseId] of [
     await page.clock.resume();
     expect((await inspect(page)).enemyPhaseIds[0]).toBe(phaseId);
 
-    const { bound, partBound } = await page.evaluate(async () => {
+    const { bound } = await page.evaluate(async () => {
       const modulePath = new URL(
         "src/game/config/encounter.ts",
         document.baseURI,
@@ -240,7 +239,6 @@ for (const [phaseIndex, label, phaseLabel, phaseId] of [
       const config = configModule.encounterConfigOf("killer-bee-queen");
       return {
         bound: configModule.liveShardBoundForEncounter(config),
-        partBound: configModule.liveCollisionPartBoundForEncounter(config),
       };
     });
 
@@ -280,18 +278,10 @@ for (const [phaseIndex, label, phaseLabel, phaseId] of [
     let heldKey = "";
     let peakShards = 0;
     let peakEnemies = 0;
-    let peakParts = 0;
     while (Date.now() - started < browserSeconds * millisecondsPerSecond) {
       const state = await inspect(page);
       peakShards = Math.max(peakShards, state.shards.length);
       peakEnemies = Math.max(peakEnemies, state.enemies.length);
-      peakParts = Math.max(
-        peakParts,
-        state.shards.reduce(
-          (total, shard) => total + (partsByProjectile.get(shard.projectileId) ?? 1),
-          0,
-        ),
-      );
       expect(state.shards.length).toBeLessThanOrEqual(bound);
       const nextKey =
         route[
@@ -317,7 +307,6 @@ for (const [phaseIndex, label, phaseLabel, phaseId] of [
     expect(errors).toEqual([]);
     expect(peakShards).toBeGreaterThan(20);
     expect(peakShards).toBeLessThanOrEqual(bound);
-    expect(peakParts).toBeLessThanOrEqual(partBound);
 
     const metricsPath = testInfo.outputPath(`queen-${label}-drill.json`);
     await writeFile(
@@ -327,9 +316,7 @@ for (const [phaseIndex, label, phaseLabel, phaseId] of [
           phaseIndex,
           label,
           bound,
-          partBound,
           peakShards,
-          peakParts,
           peakEnemies,
           ...frames,
         },

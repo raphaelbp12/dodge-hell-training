@@ -92,7 +92,7 @@ The bolts are named by their launch speed. All shot values match the wiki's Beau
 | A leaf fan takes one of 15 bearings, 2.5 degrees apart | any bearing within 17.5 degrees | a `scatter` would move each leaf of a fan alone; the `one-of` takes as many fans as needed |
 | The petals' curve is a chain of `path` legs | a bearing that swings 70 degrees over the petal's life | `path` bends by heading; the fit is within 0.05 tiles |
 | The lantern chases that point in five legs of `move-to-point` (at most 0.12 tiles off) and then circles from where it stands | it chases a point that already circles | `orbit` walks straight; the legs follow the chase and both agree from 1.95 s on |
-| Shots are points, the drawings are larger | a hit is a shot's centre within 0.5 tiles of the player on each axis | `hitSquareHalfTiles: 0.5`, with no body: the same rule, whatever the player's outline; the drawn petal is 0.75 tiles wide, so its rim does not hit |
+| Shots are points, the drawings are larger | a hit is a shot's centre within 0.5 tiles of the player on each axis | the player's one `hitSquareHalfTiles` of 0.5 in `encounter.json`, the same rule for every shot; the drawn petal is 0.75 tiles wide, so its rim does not hit |
 | The boss has no health, voice lines, flames or loot | 2,520,000 HP, shielded in this phase | outside the game's scope |
 | No Healing and no Energized for 3 s after a lantern phase | the script gives both when a lantern phase ends; the Healing is worth at most 60 HP | the game has no Energized, and the 60 HP are left out (owner-decisions.md, point 12) |
 | The lantern itself is not drawn, only its circles | a lantern stands beside her | a hidden zone anchor, like Umi's (`miko-lantern` has the look `none`) |
@@ -191,7 +191,7 @@ Built from [the sheet](sheets/genji.md), in the plan's order. Training only and 
 | `maxConcurrentMinions` 4 | 2 | the previous phase's rig stays up to a second after its phase, and a short phase can end before the one before it is removed |
 | The warning flies as a harmless `staged` shot | a shot of 0 damage | our engine counts a 0-damage shot as a hit |
 | The player is Silenced in the lantern phases; In Combat is left out | Silenced and In Combat every 0.5 s | In Combat does not exist here |
-| Shots are points that hit within 0.5 tiles of the player on both axes | the same | `hitSquareHalfTiles: 0.5` on every shot |
+| Shots are points that hit within 0.5 tiles of the player on both axes | the same | the player's one `hitSquareHalfTiles` of 0.5, set in `encounter.json` |
 | The 1.0 s wait before the first phase is left out | the script waits 1.0 s | the fight starts at once; the 3 s countdown is ours |
 | A drill loop of phase 1 starts him where he stands, not at the centre | he starts at the centre | his path and his rig are laid out from the centre |
 | `genji-bolt-variant-*` draws one still frame, 0x76 (16 x 8 cells) | the extract animates two frames of 0.3 s, 0x76 and 0x154 (15 x 10 cells) | looks only (E16); not built. The frames differ in shape, not only in colour, so `tintCycle` cannot draw them |

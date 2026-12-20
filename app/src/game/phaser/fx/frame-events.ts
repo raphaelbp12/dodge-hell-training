@@ -5,7 +5,7 @@ import { currentPhaseOf } from "../../simulation/phases";
 import type { SimulationState } from "../../simulation/simulation";
 import type { FrameEvents, SessionPhase } from "./types";
 
-/** Centre distance under which a passing shard counts as a graze (player hitbox is about 0.56 x 0.78 tiles). */
+/** Centre distance under which a passing shard counts as a graze (the hit square reaches 0.5 on each axis, 0.71 at its corners). */
 export const GRAZE_RADIUS_TILES = 0.75;
 export const MAX_GRAZES_PER_FRAME = 4;
 

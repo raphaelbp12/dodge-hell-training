@@ -14,9 +14,9 @@ import { assertNonnegative } from "../stats";
 import { firstArmCollisionDegrees, sectorWidthDegrees, totalCoverageDegrees } from "../sectors";
 import { projectileOf } from "./lookup";
 import { shortestCooldownSeconds, shotsPerVolley } from "./bounds";
-import { MAXIMUM_POINT_HIT_TILES, POINT_HIT_FIELDS, pathLegsProblem } from "../validate/projectile";
+import { MAXIMUM_POINT_HIT_TILES, pathLegsProblem } from "../validate/projectile";
 import { playerGateProblem } from "../validate/attack";
-import { transformBodyVertices, validateConvexParts } from "../../simulation/geometry";
+import { transformBodyVertices } from "../../simulation/geometry";
 
 export function assertPositive(value: number, name: string): void {
   assertNonnegative(value, name);
@@ -38,7 +38,6 @@ export function validatePoint(point: Vector2): void {
 function validateProjectileSpec(projectile: ProjectileSpec, stepSeconds: number): void {
   assertNonnegative(projectile.damageHp, "shardDamageHp");
   transformBodyVertices(projectile.verticesTiles, { x: 0, y: 0 });
-  validateConvexParts(projectile.collisionPartsTiles);
   if (projectile.type === "bomb") {
     assertNonnegative(projectile.rangeTiles, "rangeTiles");
     assertPositive(projectile.travelSeconds, "travelSeconds");
@@ -55,15 +54,13 @@ function validateProjectileSpec(projectile: ProjectileSpec, stepSeconds: number)
 function validateBulletMotion(projectile: BulletSpec, stepSeconds: number): void {
   const { motion } = projectile;
   assertNonnegative(projectile.speedTilesPerSecond, "shardSpeedTilesPerSecond");
-  for (const field of POINT_HIT_FIELDS) {
-    const tiles = projectile[field];
-    if (tiles === undefined) continue;
-    assertPositive(tiles, field);
-    if (tiles > MAXIMUM_POINT_HIT_TILES) throw new RangeError(`${field} must be at most ${MAXIMUM_POINT_HIT_TILES}`);
-    if (motion.kind === "staged") throw new RangeError(`A staged shard must not set ${field}`);
+  const tiles = projectile.hitCircleRadiusTiles;
+  if (tiles !== undefined) {
+    assertPositive(tiles, "hitCircleRadiusTiles");
+    if (tiles > MAXIMUM_POINT_HIT_TILES)
+      throw new RangeError(`hitCircleRadiusTiles must be at most ${MAXIMUM_POINT_HIT_TILES}`);
+    if (motion.kind === "staged") throw new RangeError("A staged shard must not set hitCircleRadiusTiles");
   }
-  if (projectile.hitSquareHalfTiles !== undefined && projectile.hitCircleRadiusTiles !== undefined)
-    throw new RangeError("A shard must not set both hitSquareHalfTiles and hitCircleRadiusTiles");
   if (motion.kind === "staged") {
     assertPositive(motion.firstStageSeconds, "firstStageSeconds");
     return;

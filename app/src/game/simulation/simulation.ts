@@ -31,7 +31,6 @@ import {
 } from "./combat";
 import { arbitrarySeed, assertSeed } from "./random";
 import { archetypeOf, bulletOf } from "../config/encounter/lookup";
-import { boundingRadiusTiles } from "./enemies";
 import { constrainBodyToArena } from "./geometry";
 import { roundingToleranceSeconds } from "./float-tolerance";
 import { updateMovement } from "./movement";
@@ -116,7 +115,6 @@ export function createSimulation(
   const state: SimulationState = {
     config,
     debugSettings: DEFAULT_DEBUG_SETTINGS,
-    collisionBoundingRadiusTiles: boundingRadiusTiles(config),
     nextShardId: 1,
     nextEnemyId: 1,
     nextSpawnSeconds: config.spawns.firstSpawnSeconds,
@@ -238,7 +236,6 @@ export function setDebugSettings(
     state.player.positionTiles,
     config.arena,
   );
-  state.collisionBoundingRadiusTiles = boundingRadiusTiles(config);
   state.shards = restampLiveShards(
     state.shards,
     bulletOf(
@@ -422,7 +419,7 @@ export function advanceSimulation(
       for (const shard of state.shards.slice(existingCount)) {
         if (
           shardOverlapsPlayer(
-            state,
+            state.config,
             shard.positionTiles,
             shard.positionTiles,
             state.player.positionTiles,

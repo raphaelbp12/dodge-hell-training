@@ -298,7 +298,6 @@ test.each(Object.entries(SHEET))("%s matches its source", (id, row) => {
     // A shot on a path of the extract: kitsune-umi-encounter.test.ts checks where it ends.
     expect(projectile.motion.kind).toBe("path");
   }
-  expect(projectile.hitSquareHalfTiles).toBe(id.startsWith("umi-marker") ? undefined : 0.5);
   const spec = projectileOf(encounterConfigOf("kitsune-umi"), id);
   expect(spec.appearance?.id).toBe(row.appearance);
   expect(spec.appearance?.pixelsPerTile).toBeCloseTo(PIXELS_PER_TILE[row.appearance]!, 3);
@@ -339,7 +338,6 @@ test("staged projectiles must point at an existing non-staged bullet", () => {
   const bombEntry = bomb.projectiles["umi-mine"]!;
   delete bombEntry.speedTilesPerSecond;
   delete bombEntry.motion;
-  delete bombEntry.hitSquareHalfTiles;
   bombEntry.type = "bomb";
   bombEntry.rangeTiles = 1;
   bombEntry.travelSeconds = 1;
@@ -347,7 +345,6 @@ test("staged projectiles must point at an existing non-staged bullet", () => {
   expect(() => validateProjectiles(bomb, stepSeconds, appearanceIds)).toThrow(/nextProjectileId/);
 
   const chain = clone();
-  delete chain.projectiles["umi-mine"]!.hitSquareHalfTiles;
   chain.projectiles["umi-mine"]!.motion = {
     kind: "staged",
     firstStageSeconds: 1,

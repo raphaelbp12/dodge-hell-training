@@ -10,8 +10,6 @@ import type {
   AuthoredAppearanceTemplate,
   AuthoredArchetype,
   AuthoredAttack,
-  AuthoredBody,
-  AuthoredBullet,
   AuthoredPhase,
   AuthoredPhaseSpawn,
   AuthoredProjectile,
@@ -38,7 +36,7 @@ import {
   scaleBody,
 } from "./build";
 import type { Vector2 } from "../../models";
-import { transformBodyParts, transformBodyVertices } from "../../simulation/geometry";
+import { transformBodyVertices } from "../../simulation/geometry";
 
 /**
  * Maps an authored attack pattern to its runtime shape (K14/F5): identical
@@ -212,20 +210,6 @@ function boundingRectangleVertices(
   ]);
 }
 
-function rectanglePart(
-  leftTiles: number,
-  topTiles: number,
-  widthTiles: number,
-  heightTiles: number,
-): readonly Vector2[] {
-  return Object.freeze([
-    { x: leftTiles, y: topTiles },
-    { x: leftTiles + widthTiles, y: topTiles },
-    { x: leftTiles + widthTiles, y: topTiles + heightTiles },
-    { x: leftTiles, y: topTiles + heightTiles },
-  ]);
-}
-
 function appearancePixels(
   template: Extract<AuthoredAppearanceTemplate, { kind: "pixels" }>,
   palette: Readonly<Record<string, string>>,
@@ -239,41 +223,6 @@ function appearancePixels(
   );
 }
 
-/**
- * Converts one opaque horizontal run into a collision rectangle. The union of
- * every run is the exact visible silhouette, which is why the same pixel grid
- * drives drawing and collision (P03/P05).
- */
-function appearanceParts(
-  pixels: readonly (readonly (string | null)[])[],
-  pixelsPerTile: number,
-  widthPixels: number,
-  heightPixels: number,
-): readonly (readonly Vector2[])[] {
-  const parts: (readonly Vector2[])[] = [];
-  pixels.forEach((row, rowIndex) => {
-    let runStart = -1;
-    for (let column = 0; column <= row.length; column++) {
-      const opaque = column < row.length && row[column] !== null;
-      if (opaque && runStart < 0) runStart = column;
-      if (!opaque && runStart >= 0) {
-        const leftTiles = (runStart - widthPixels / 2) / pixelsPerTile;
-        const topTiles = (rowIndex - heightPixels / 2) / pixelsPerTile;
-        parts.push(
-          rectanglePart(
-            leftTiles,
-            topTiles,
-            (column - runStart) / pixelsPerTile,
-            1 / pixelsPerTile,
-          ),
-        );
-        runStart = -1;
-      }
-    }
-  });
-  return Object.freeze(parts);
-}
-
 function appearanceFromAuthored(
   id: string,
   authored: AuthoredAppearance,
@@ -282,9 +231,7 @@ function appearanceFromAuthored(
   // An appearance's tile size is gridPixels / (pixelsPerTile * sourceUpscale):
   // the hive grids are authored as a 4x render, so a sourceUpscale of 4
   // shrinks them back to their measured world size (P37). This is the one
-  // place a resolved grid becomes visualWidthTiles/visualHeightTiles/
-  // partsTiles, so collision parts always scale by the same divisor as the
-  // visual extent.
+  // place a resolved grid becomes visualWidthTiles/visualHeightTiles.
   const effectivePixelsPerTile = authored.pixelsPerTile * authored.sourceUpscale;
   if (template.kind === "bomb") {
     if (!authored.bodyColor)
@@ -298,7 +245,6 @@ function appearanceFromAuthored(
       pixelsPerTile: effectivePixelsPerTile,
       visualWidthTiles: projectileBombBodyTiles,
       visualHeightTiles: projectileBombBodyTiles,
-      partsTiles: Object.freeze([]),
       source: authored.source,
       bomb: Object.freeze({
         frameOuterPixels: template.frameOuterPixels,
@@ -317,12 +263,6 @@ function appearanceFromAuthored(
     pixelsPerTile: effectivePixelsPerTile,
     visualWidthTiles: template.widthPixels / effectivePixelsPerTile,
     visualHeightTiles: template.heightPixels / effectivePixelsPerTile,
-    partsTiles: appearanceParts(
-      pixels,
-      effectivePixelsPerTile,
-      template.widthPixels,
-      template.heightPixels,
-    ),
     source: authored.source,
     ...(authored.rotationOffsetDegrees === undefined
       ? {}
@@ -356,13 +296,6 @@ const STATIC_APPEARANCES: Readonly<Record<string, ProjectileAppearanceSpec>> =
  */
 export const PROJECTILE_APPEARANCES = STATIC_APPEARANCES;
 
-/** The area of a point shot as a body. It never decides a hit: it keeps the bounding radii true and is drawn when there is no sprite. */
-function pointBodyOf({ hitSquareHalfTiles: half, hitCircleRadiusTiles: radius }: AuthoredBullet): AuthoredBody | undefined {
-  // For a circle, the square inside it: its corners lie on the circle.
-  const side = half !== undefined ? 2 * half : radius !== undefined ? radius * Math.SQRT2 : undefined;
-  return side === undefined ? undefined : { shape: "rectangle", widthTiles: side, heightTiles: side };
-}
-
 /** Exported so a test can build a shot from authored data it has changed. */
 export function projectileFromAuthored(authored: AuthoredProjectile): ProjectileSpec {
   const appearance = authored.appearance
@@ -370,53 +303,22 @@ export function projectileFromAuthored(authored: AuthoredProjectile): Projectile
     : null;
   if (authored.appearance && !appearance)
     throw new RangeError(`Unknown projectile appearance: ${authored.appearance}`);
-  const pointBody = authored.type === "bullet" ? pointBodyOf(authored) : undefined;
-  const body = authored.body ?? (appearance ? undefined : pointBody);
-  if (!appearance && !body)
+  // The body is only the outline drawn when there is no sprite: shots hit as points.
+  if (!appearance && !authored.body)
     throw new RangeError(`Projectile ${authored.id} has no body or appearance`);
-  if (
-    appearance?.rotatesWithHeading === false &&
-    !(authored.type === "bullet" && authored.motion.kind === "staged")
-  )
-    throw new RangeError(
-      `Projectile ${authored.id} can hit, so its sprite cannot ignore the heading its hitbox turns with`,
-    );
 
   let verticesTiles: readonly Vector2[];
-  let collisionPartsTiles: readonly (readonly Vector2[])[];
-  if (appearance && !body) {
-    if (appearance.bomb) {
-      const bombBody = scaleBody(
-        loadOutline("beveled-octagon"),
-        projectileBombBodyTiles,
-        projectileBombBodyTiles,
-      );
-      verticesTiles = bombBody;
-      collisionPartsTiles = Object.freeze([bombBody]);
-    } else {
-      verticesTiles = boundingRectangleVertices(
-        appearance.visualWidthTiles,
-        appearance.visualHeightTiles,
-      );
-      collisionPartsTiles = appearance.partsTiles;
-      // The sprite is drawn turned from the heading by this much, so its hitbox is too.
-      if (appearance.rotationOffsetDegrees !== undefined) {
-        const offsetRadians = degreesToRadians(appearance.rotationOffsetDegrees);
-        verticesTiles = transformBodyVertices(verticesTiles, { x: 0, y: 0 }, offsetRadians);
-        collisionPartsTiles = transformBodyParts(collisionPartsTiles, { x: 0, y: 0 }, offsetRadians);
-      }
-    }
+  if (appearance?.bomb) {
+    verticesTiles = scaleBody(loadOutline("beveled-octagon"), projectileBombBodyTiles, projectileBombBodyTiles);
+  } else if (appearance) {
+    verticesTiles = boundingRectangleVertices(appearance.visualWidthTiles, appearance.visualHeightTiles);
+    // The sprite is drawn turned from the heading by this much.
+    if (appearance.rotationOffsetDegrees !== undefined)
+      verticesTiles = transformBodyVertices(verticesTiles, { x: 0, y: 0 }, degreesToRadians(appearance.rotationOffsetDegrees));
   } else {
-    const outline = loadOutline(body!.shape);
-    verticesTiles = scaleBody(
-      outline,
-      body!.widthTiles,
-      body!.heightTiles,
-    );
-    collisionPartsTiles = Object.freeze([verticesTiles]);
+    const { shape, widthTiles, heightTiles } = authored.body!;
+    verticesTiles = scaleBody(loadOutline(shape), widthTiles, heightTiles);
   }
-  if (pointBody)
-    collisionPartsTiles = Object.freeze([scaleBody(loadOutline("rectangle"), pointBody.widthTiles, pointBody.heightTiles)]);
 
   const common = {
     id: authored.id,
@@ -424,7 +326,6 @@ export function projectileFromAuthored(authored: AuthoredProjectile): Projectile
     armorPiercing: authored.armorPiercing,
     conditions: authored.conditions,
     verticesTiles,
-    collisionPartsTiles,
     appearance,
     expiration: authored.expiration,
     hitPolicy: authored.hitPolicy,
@@ -442,7 +343,6 @@ export function projectileFromAuthored(authored: AuthoredProjectile): Projectile
     type: "bullet",
     speedTilesPerSecond: authored.speedTilesPerSecond,
     motion: authored.motion,
-    ...(authored.hitSquareHalfTiles === undefined ? {} : { hitSquareHalfTiles: authored.hitSquareHalfTiles }),
     ...(authored.hitCircleRadiusTiles === undefined ? {} : { hitCircleRadiusTiles: authored.hitCircleRadiusTiles }),
   });
 }
@@ -497,6 +397,7 @@ function buildStaticEncounterConfig(
     player: {
       spawnTiles: entry.playerSpawnTiles ?? AUTHORED_ENCOUNTER_DATA.player.spawnTiles,
       weapon: AUTHORED_ENCOUNTER_DATA.player.weapon,
+      hitSquareHalfTiles: AUTHORED_ENCOUNTER_DATA.player.hitSquareHalfTiles,
       verticesTiles: scaleBody(
         loadOutline(AUTHORED_ENCOUNTER_DATA.player.body.shape),
         AUTHORED_ENCOUNTER_DATA.player.body.widthTiles,

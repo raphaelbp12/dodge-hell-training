@@ -131,8 +131,8 @@ export class EntityDecor {
       spare.halo.setVisible(false);
     }
     this.updatePose(state, orientation);
-    const body = this.extentsOf(state.config.player.verticesTiles);
-    drawCarapace(this.framed(this.over, player.positionTiles, orientation, body, false), this.pose);
+    const half = state.config.player.hitSquareHalfTiles;
+    drawCarapace(this.pen.frame(this.over, player.positionTiles, orientation, half, half), this.pose);
   }
 
   destroy(): void {

@@ -1,5 +1,4 @@
 import { describe, expect, test } from "vitest";
-import { AUTHORED_PROJECTILES } from "../config/data";
 import { encounterConfigOf, projectileOf } from "../config/encounter";
 import type { ShardState } from "../models";
 import { phaseViewOf } from "../phaser/view";
@@ -160,11 +159,8 @@ describe("the diamond", () => {
     }
   });
 
-  test("the player's body does not fit between two lanes", () => {
-    const body = AUTHORED_PROJECTILES["orrery-lane-near"].body as { heightTiles: number };
-    const playerWidthTiles = Math.max(...CONFIG.player.verticesTiles.map((v) => v.x)) * 2;
-    expect(body.heightTiles).toBe(0.3);
-    expect(1 / Math.SQRT2 - body.heightTiles).toBeLessThan(playerWidthTiles);
+  test("the player's hit square does not fit between two lanes", () => {
+    expect(1 / Math.SQRT2).toBeLessThan(2 * CONFIG.player.hitSquareHalfTiles);
   });
 });
 

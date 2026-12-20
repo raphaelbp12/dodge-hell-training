@@ -40,7 +40,7 @@ Copy the projectile sprites of `$ARGUMENTS` (if that reads as a literal placehol
 2. **A screenshot of the fight:** for a sprite that nothing overlaps, the square root of (its area in pixels / its number of art cells) is the size of one cell, whichever way it is turned. Divide the pixels of one tile by it. One tile is the width of a character without its weapon, divided by 0.556.
 3. **Neither:** ask the user for a screenshot. Do not guess from the wiki.
 
-The size of the drawing is not the hitbox. Keep the projectile's `body` as it is.
+The size of the drawing is not the hitbox: a shot hits when its centre is inside the player's 1 x 1-tile square, whatever it looks like. A projectile with an `appearance` has no `body`, so set no hit size; `body` is only the plain outline of a shot without a sprite.
 
 ## Direction And Edges
 

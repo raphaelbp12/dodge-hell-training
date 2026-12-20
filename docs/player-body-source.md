@@ -99,9 +99,15 @@ The user decided to cut the shipped body's height to 60%: `0.778` to `0.467` til
 
 Context for the decision, not a source for the value: a decompiled ROTMG Flash client (`Projectile.as` `getHit`, `GameObject.as` `radius_ = 0.5`) tests a bullet's ground point against a 1 x 1-tile square centred on the character's feet, and draws bullets 0.5 tile above that point. The current Exalt client was not measured; the 60% figure is the user's estimate of how much of the character's height the real hitbox covers.
 
+## One Hit Square - 2026-12-20
+
+The owner decided that one collision rule applies to shots in every fight: a shot is a point and hits while its centre is less than 0.5 tiles from the player's position on both arena axes, a 1 x 1-tile square on the arena's axes (`player.hitSquareHalfTiles` in `encounter.json`; evidence in [exalted-sanctum/hitbox-evidence.md](exalted-sanctum/hitbox-evidence.md)). This supersedes decision Q11, which kept shot collision on the visible body. The 1 x 1 square is the recreation's client, not a reading of Exalt's own formula.
+
+The octagon (0.556 x 0.467 tiles) is still used for the arena walls, blocking enemies and enemy contact damage. It no longer decides whether a shot or a bomb hits. The player sprite fills the 1 x 1 square and stays upright on screen (D-28-4, confirmed by the owner on 2026-12-20). The hit square keeps to the arena's axes, so the two coincide while the camera is not rotated; at 45 degrees their corners differ by up to 0.21 tiles. The earlier statement that the drawn figure is larger than what is hit no longer holds for shots. Ten fights changed rules version for this; see [the mechanics contract](mechanics.md#a-shot-that-is-a-point-playerhitsquarehalftiles-hitcircleradiustiles).
+
 ## What This Record Does Not Establish
 
 - The Paladin class image is a single front-facing frame. It is not an animation, a facing model or a client hitbox.
 - The selected body cells are a trainer's reading of that frame, not a recovered client hitbox or a verified ROTMG player size.
-- ROTMG players report the real player hitbox as a 1 x 1-tile square. That is community evidence, not a wiki stat, and is deliberately not adopted: decision Q11 keeps collision on the visible body.
+- ROTMG players report the real player hitbox as a 1 x 1-tile square. That is community evidence, not a wiki stat, and was not adopted when this record was written (decision Q11). The owner adopted it for shots on 2026-12-20 (see "One Hit Square"); the octagon still serves the walls, blocking enemies and contact damage.
 - The body's shape is a convex approximation. The sprite's non-convex details (the gap between the feet, the bent arm) are inside the hull and are not modelled.

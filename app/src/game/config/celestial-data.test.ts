@@ -16,7 +16,7 @@ const PRISM_ORIGIN_Y = -6.5625;
 
 test("identity, arena, player, capacity and session match sheet section 2", () => {
   const entry = encounterData.encounters.celestial;
-  expect(entry.rulesVersion).toBe("celestial-paladin-v4");
+  expect(entry.rulesVersion).toBe("celestial-paladin-v5");
   expect(entry.displayName).toBe("O3: Celestial");
   expect(entry.primaryArchetype).toBe("celestial-prism");
   expect(entry.arenaId).toBe("celestial-octagon");
@@ -50,9 +50,9 @@ test("identity, arena, player, capacity and session match sheet section 2", () =
     hazards: [],
   });
   const config = encounterConfigOf("celestial");
-  expect(config.rulesVersion).toBe("celestial-paladin-v4");
+  expect(config.rulesVersion).toBe("celestial-paladin-v5");
   expect(config.maxConcurrentMinions).toBe(36);
-  expect(fingerprint.celestial.rulesVersion).toBe("celestial-paladin-v4");
+  expect(fingerprint.celestial.rulesVersion).toBe("celestial-paladin-v5");
 });
 
 test("the four projectiles match sheet section 6", () => {
@@ -92,8 +92,7 @@ test("each projectile draws its own wiki sprite at the measured 14.4 pixels per 
     expect(AUTHORED_APPEARANCES.appearances[id], id).toMatchObject({ templateId, sourceUpscale: 1 });
     expect(AUTHORED_APPEARANCES.templates[templateId], id).toMatchObject({ widthPixels, heightPixels });
     expect(AUTHORED_PROJECTILES[id].body, id).toBeFalsy();
-    const { appearance, collisionPartsTiles } = projectiles[id];
-    expect(collisionPartsTiles, id).toBe(appearance!.partsTiles);
+    const { appearance } = projectiles[id];
     expect(appearance!.visualWidthTiles, id).toBeCloseTo(widthPixels / 14.4, 12);
     expect(appearance!.visualHeightTiles, id).toBeCloseTo(heightPixels / 14.4, 12);
   }

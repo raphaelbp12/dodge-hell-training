@@ -59,6 +59,7 @@ const encounterWithPlacement = (placement: unknown) => ({
   player: {
     spawnTiles: { x: 0, y: 0 },
     body: { shape: "beveled-octagon", widthTiles: 0.889, heightTiles: 0.889 },
+    hitSquareHalfTiles: 0.5,
     weapon: { type: "sword", lengthTiles: 1.5, dpsHpPerSecond: 375 },
   },
   camera: { cssPixelsPerTile: 32, defaultZoom: 1, minZoom: 0.05, maxZoom: 8, zoomStep: 0.125 },

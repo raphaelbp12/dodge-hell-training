@@ -1,15 +1,15 @@
 import { describe, expect, test } from "vitest";
 import { ENCOUNTER_CONFIG } from "../config/encounter";
-import { bodyExtentsOf } from "./fx/decor/geometry";
-import { PLAYER_DRAWN_VERTICES_TILES } from "./presentation";
+import { PLAYER_SQUARE_TILES } from "./presentation";
+
+const half = ENCOUNTER_CONFIG.player.hitSquareHalfTiles;
 
 describe("the drawn player", () => {
-  test("keeps its 0.556 x 0.778-tile figure while the hitbox is 60% of that height", () => {
-    const drawn = bodyExtentsOf(PLAYER_DRAWN_VERTICES_TILES);
-    const hitbox = bodyExtentsOf(ENCOUNTER_CONFIG.player.verticesTiles);
-    expect(drawn.halfWidthTiles * 2).toBeCloseTo(0.556, 3);
-    expect(drawn.halfHeightTiles * 2).toBeCloseTo(0.778, 3);
-    expect(hitbox.halfWidthTiles).toBeCloseTo(drawn.halfWidthTiles, 6);
-    expect(hitbox.halfHeightTiles * 2).toBeCloseTo(0.467, 3);
+  test("its hull is the hit square: every vertex is at +-hitSquareHalfTiles on both axes", () => {
+    expect(PLAYER_SQUARE_TILES).toHaveLength(4);
+    for (const { x, y } of PLAYER_SQUARE_TILES) {
+      expect(Math.abs(x)).toBeCloseTo(half, 9);
+      expect(Math.abs(y)).toBeCloseTo(half, 9);
+    }
   });
 });

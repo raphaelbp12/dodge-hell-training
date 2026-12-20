@@ -65,7 +65,6 @@ export {
   attackShardBound,
   liveShardBoundPerEnemy,
   liveShardBoundForEncounter,
-  liveCollisionPartBoundForEncounter,
 } from "./encounter/bounds";
 export {
   archetypeOf,

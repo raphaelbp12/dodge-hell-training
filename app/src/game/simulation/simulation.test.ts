@@ -79,20 +79,8 @@ const ringDistance = (state: ReturnType<typeof createSimulation>): number =>
     state.enemies[0].positionTiles.x - state.config.arena.shape.centerTiles.x,
     state.enemies[0].positionTiles.y - state.config.arena.shape.centerTiles.y,
   );
-const horizontalContactTiles =
-  Math.max(...ENCOUNTER_CONFIG.player.verticesTiles.map((vertex) => vertex.x)) +
-  Math.max(
-    ...PRIMARY_PROJECTILE.verticesTiles.map(
-      (vertex: { x: number }) => vertex.x,
-    ),
-  );
-const verticalContactTiles =
-  Math.max(...ENCOUNTER_CONFIG.player.verticesTiles.map((vertex) => vertex.y)) +
-  Math.max(
-    ...PRIMARY_PROJECTILE.verticesTiles.map(
-      (vertex: { y: number }) => vertex.y,
-    ),
-  );
+/** A shot hits while it is nearer than this to the player on both axes. */
+const contactTiles = ENCOUNTER_CONFIG.player.hitSquareHalfTiles;
 
 test("matched player size controls shard collision instead of the old larger preset body", () => {
   const state = freshSimulation();
@@ -271,7 +259,7 @@ test("arena-center chase reaches the exact center and ignores the player silhoue
 
 test("activates the selected v3 preset and eleven-volley first group atomically", () => {
   expect(SHIPPED_CONFIG.rulesVersion).toBe(
-    "crystal-worm-child-solo-paladin-v4",
+    "crystal-worm-child-solo-paladin-v5",
   );
   expect(SHIPPED_CONFIG.arena.shape).toMatchObject({ radiusTiles: 4.3225 });
   expect(primaryArchetype(SHIPPED_CONFIG).spawnTiles).toEqual({
@@ -803,7 +791,7 @@ test("one advance collects accepted hits from later fixed ticks without a persis
       id: 2,
       projectileId: "crystal-worm-child-shard",
       damageHp: 160,
-      positionTiles: { x: -(horizontalContactTiles + 0.9), y: 0 },
+      positionTiles: { x: -(contactTiles + 0.9), y: 0 },
       velocityTilesPerSecond: { x: 20, y: 0 },
     }),
   );
@@ -1102,10 +1090,10 @@ test("independent shards can each hit in one tick without global invulnerability
 
 test.each([
   [0, true],
-  [verticalContactTiles, true],
-  [verticalContactTiles + 0.000001, false],
+  [contactTiles - 0.000001, true],
+  [contactTiles, false],
 ] as const)(
-  "sweeps a fast shard at y=%s against actual polygon extents",
+  "sweeps a fast shard at y=%s against the hit square",
   (offsetY, expectedHit) => {
     const state = freshSimulation();
     const shard = makeShard({
@@ -1142,7 +1130,7 @@ test("detects a stationary shard during player movement", () => {
 test("does not confuse crossing world paths at different times with a relative-motion hit", () => {
   const state = freshSimulation();
   const travelTiles = PALADIN_DERIVED_STATS.speedTilesPerSecond * stepSeconds;
-  state.player.positionTiles = { x: -horizontalContactTiles - 0.05, y: 0 };
+  state.player.positionTiles = { x: -contactTiles - 0.05, y: 0 };
   const shard = makeShard({
     positionTiles: { x: 0, y: 0 },
     velocityTilesPerSecond: { x: travelTiles / stepSeconds, y: 0 },
@@ -1192,8 +1180,8 @@ test("never hits again when a previously consumed shard returns through the play
 });
 
 test.each([
-  [-horizontalContactTiles - 0.1, true],
-  [-horizontalContactTiles - 0.6, false],
+  [-contactTiles - 0.1, true],
+  [-contactTiles - 0.6, false],
 ] as const)(
   "checks only the live part of an expiring shard path from x=%s",
   (startX, expectedHit) => {
@@ -1214,7 +1202,7 @@ test.each([
 
 test("does not extend the player's sweep past a shard's expiry", () => {
   const state = freshSimulation();
-  state.player.positionTiles = { x: -horizontalContactTiles - 0.08, y: 0 };
+  state.player.positionTiles = { x: -contactTiles - 0.08, y: 0 };
   state.shards.push(
     makeShard({
       velocityTilesPerSecond: { x: 0, y: 0 },
@@ -1223,13 +1211,13 @@ test("does not extend the player's sweep past a shard's expiry", () => {
     }),
   );
   runTicks(state, 1, east);
-  expect(state.player.positionTiles.x).toBeGreaterThan(-horizontalContactTiles);
+  expect(state.player.positionTiles.x).toBeGreaterThan(-contactTiles);
   expect(state.hitsTaken).toBe(0);
 });
 
 test("uses the matching portion of player movement for each reversal segment", () => {
   const state = freshSimulation();
-  state.player.positionTiles = { x: -horizontalContactTiles - 0.1, y: 0 };
+  state.player.positionTiles = { x: -contactTiles - 0.1, y: 0 };
   state.shards.push(
     makeShard({
       positionTiles: { x: -0.07, y: 0 },
@@ -1312,10 +1300,8 @@ test("checks newborn overlap at the exact firing boundary", () => {
   const state = freshSimulation();
   runTicks(state, 119);
   state.enemies[0].positionTiles = { x: 0, y: 0 };
-  // The 0.556 x 0.467 player body (V11 follow-up, height cut 2026-12-16) has a smaller half-extent
-  // than the old 1.25-tile body, so the player sits closer to the enemy to
-  // keep all six newborn shards overlapping it at the firing boundary.
-  state.player.positionTiles = { x: 0, y: 0.5 };
+  // The ring's radius is under the hit square's half-size, so all six newborn shards are inside it at the firing boundary.
+  state.player.positionTiles = { x: 0, y: 0 };
   runTicks(state, 1);
   expect(state.elapsedSeconds).toBe(2);
   expect(state.shards).toHaveLength(6);
@@ -1348,12 +1334,12 @@ test("does not sweep a newborn shard against player movement before its firing t
   runTicks(state, 119);
   state.enemies[0].positionTiles = { x: 0, y: 0 };
   state.player.positionTiles = {
-    x: horizontalContactTiles + (PRIMARY_ATTACK.pattern as RingPattern).emitterRadiusTiles + 0.01,
+    x: contactTiles + (PRIMARY_ATTACK.pattern as RingPattern).emitterRadiusTiles + 0.01,
     y: 0,
   };
   runTicks(state, 1, east);
   expect(state.player.positionTiles.x).toBeGreaterThan(
-    horizontalContactTiles + (PRIMARY_ATTACK.pattern as RingPattern).emitterRadiusTiles + 0.025,
+    contactTiles + (PRIMARY_ATTACK.pattern as RingPattern).emitterRadiusTiles + 0.025,
   );
   expect(state.shards).toHaveLength(6);
   expect(state.shards.every((shard) => shard.ageSeconds === 0)).toBe(true);
@@ -1760,7 +1746,6 @@ test("a bomb's detonation goes through the shared registerShardHit path, produci
         armorPiercing: false,
         conditions: [],
         verticesTiles: PRIMARY_PROJECTILE.verticesTiles,
-        collisionPartsTiles: [PRIMARY_PROJECTILE.verticesTiles],
         appearance: null,
         expiration: "lifetime-only",
         hitPolicy: "once-per-shard",
@@ -1811,7 +1796,6 @@ test("a bomb whose detonation misses the player applies nothing", () => {
         armorPiercing: false,
         conditions: [],
         verticesTiles: PRIMARY_PROJECTILE.verticesTiles,
-        collisionPartsTiles: [PRIMARY_PROJECTILE.verticesTiles],
         appearance: null,
         expiration: "lifetime-only",
         hitPolicy: "once-per-shard",
@@ -1876,7 +1860,6 @@ test("a bomb reports exactly one detonation event at its target, even when it mi
         armorPiercing: false,
         conditions: [],
         verticesTiles: PRIMARY_PROJECTILE.verticesTiles,
-        collisionPartsTiles: [PRIMARY_PROJECTILE.verticesTiles],
         appearance: null,
         expiration: "lifetime-only",
         hitPolicy: "once-per-shard",
@@ -2238,7 +2221,7 @@ test("a fast enemy crossing the player within one step still registers contact (
   // end-position overlap check would miss this entirely: the enemy's final
   // position is far past the player on the other side. Only the swept test
   // the shard path already uses can catch a crossing this fast.
-  const far = horizontalContactTiles + 1;
+  const far = contactTiles + 1;
   const archetype = {
     ...PRIMARY,
     phases: [

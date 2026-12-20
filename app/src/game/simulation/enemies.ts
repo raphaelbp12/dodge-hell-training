@@ -3,7 +3,7 @@ import type { EncounterConfig } from "../config/encounter/types";
 import type { AttackSpec, MovementSpec } from "../config/encounter/types";
 import type { EnemyState, Vector2 } from "../models";
 import { archetypeOf } from "../config/encounter/lookup";
-import { convexPartsBoundingRadiusTiles, distanceBetween } from "./geometry";
+import { distanceBetween } from "./geometry";
 import { createAttackClocks } from "./phase-queries";
 import type { SimulationState } from "./state";
 
@@ -12,20 +12,6 @@ export function liveMinionCount(state: SimulationState): number {
   let count = 0;
   for (const enemy of state.enemies) if (enemy.spawnedByEnemyId !== null) count++;
   return count;
-}
-
-/** Broadphase bound: player body plus the largest compound body across the projectile catalog. */
-export function boundingRadiusTiles(config: EncounterConfig): number {
-  const radius = (vertices: readonly Vector2[]): number =>
-    Math.max(...vertices.map((vertex) => Math.hypot(vertex.x, vertex.y)));
-  return (
-    radius(config.player.verticesTiles) +
-    Math.max(
-      ...Object.values(config.projectiles).map((projectile) =>
-        convexPartsBoundingRadiusTiles(projectile.collisionPartsTiles),
-      ),
-    )
-  );
 }
 
 /**

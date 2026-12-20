@@ -67,7 +67,6 @@ test("Rage comes next to last, each phase lasts 72 s of the survive clock, and 4
 test("every Umi shot that hurts hits within 0.5 tiles of the player on both axes, whatever its drawing", () => {
   const ids = Object.keys(config.projectiles).filter((id) => id.startsWith("umi-") && !id.startsWith("umi-marker"));
   expect(ids).toHaveLength(30);
-  const context = { config, collisionBoundingRadiusTiles: 2 };
   const player = { x: 1, y: 2 };
   for (const id of ids)
     for (const [dx, dy, hits] of [
@@ -76,7 +75,7 @@ test("every Umi shot that hurts hits within 0.5 tiles of the player on both axes
     ] as const) {
       const at = { x: player.x + dx, y: player.y + dy };
       const shard = createShard(config.projectiles[id] as BulletSpec, 1, at, 0.7);
-      expect(shardOverlapsPlayer(context, at, at, player, player, shard), `${id} at ${dx}, ${dy}`).toBe(hits);
+      expect(shardOverlapsPlayer(config, at, at, player, player, shard), `${id} at ${dx}, ${dy}`).toBe(hits);
     }
 });
 
@@ -90,9 +89,8 @@ test.each([
 ] as const)("%s swings %i degrees and ends %f tiles from its start", (id, sweep, distance) => {
   const shard = createShard(config.projectiles[id] as BulletSpec, 1, { x: 0, y: 0 }, 0);
   const far = { x: 99, y: 99 };
-  const context = { config, collisionBoundingRadiusTiles: 2 };
   const steps = Math.round(shard.lifetimeSeconds / step);
-  for (let index = 0; index < steps; index++) advanceShard(context, shard, step, far, far);
+  for (let index = 0; index < steps; index++) advanceShard(config, shard, step, far, far);
   expect(Math.abs(Math.hypot(shard.positionTiles.x, shard.positionTiles.y) - distance)).toBeLessThan(0.1);
   expect(Math.abs((Math.atan2(shard.positionTiles.y, shard.positionTiles.x) * 180) / Math.PI - sweep)).toBeLessThan(0.5);
 });

@@ -455,13 +455,13 @@ const OTHER_ENCOUNTER_GOLDEN = {
   "killer-bee-queen": "71c946353540c38c0e6009cb58be61ed43729fd5e3584b14d78e600d3211ca80",
 } as const;
 // The rules fingerprints at commit 44e3c30 (before Celestial). The Queen is left out: her fingerprint changes with
-// every rules version and is read from rules-fingerprint.json. Updated once since, for the shared player body's
-// height cut to 60% (user decision 2026-12-16), which changed every encounter's fingerprint.
+// every rules version and is read from rules-fingerprint.json. Updated for the shared player body's height cut
+// (user decision 2026-12-16) and for the one hit rule of every shot, each of which changed every encounter's fingerprint.
 const OTHER_FINGERPRINTS = {
-  "crystal-worm": "0e2b33062ab4cacdd5df3a198b617c722495282b96d31e4b17a05e3f6fcc3171",
-  loom: "6d26aeab91919c51c142f21dd610132ea58a547b440c3aaef2219ce685d5717c",
-  miasma: "9f89ed11e40d400a9805ef55b284cf0c26246d480d1f471e56416124c2483f83",
-  patience: "0fe2893c652708ef627ad77ceafb16bae78ebf25c4a72981cbabceb7380ccab4",
+  "crystal-worm": "6c87b05fe0f6b2274d7117bab059ed83345e907de9471b4c7203425db1c5bd24",
+  loom: "9b404810a722fc132bc6bf121949530c83f68dd087a857b518ed6f34c503d6b2",
+  miasma: "24632f923cf06ad34d0b65de628334e46d12766e1b5031e8d3f511c28e26eeae",
+  patience: "1e6d4e8636012f84b13092b838c7610f72995e98061bed2d424ba424ce9d11be",
 } as const;
 
 test("no other encounter's random stream, opening or rules fingerprint changes", () => {
