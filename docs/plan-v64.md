@@ -69,6 +69,15 @@ Gates:
 - After merge the owner pastes the itch.io description into the itch.io page.
 - No benchmark: the simulation does not change.
 
+## Added After The Plan - 2026-12-20
+
+Requested and chosen by the owner from mockups after phase 187, delivered in the same pull request:
+
+- **DC-V64-17. Card order.** The Moonlight Village cards lead the RotMG row, Kitsune Umi first; then Killer Bee Queen, Oryx 3, Patience and Crystal Worm.
+- **DC-V64-18. Default encounter.** Kitsune Umi replaces the Killer Bee Queen. A `?phase=` link that names no encounter therefore drills Umi.
+- **DC-V64-19. Bosses on the cards.** Every boss stands in front of its portal, selected or not, in one row of eight with a smaller portal and boss.
+- **DC-V64-20. Oryx 3 card.** All three bosses, Celestial in front of Miasma and Leucoryx ("leader in front").
+
 ## Phase Index
 
 | Phase | Title | Status | Dependencies |

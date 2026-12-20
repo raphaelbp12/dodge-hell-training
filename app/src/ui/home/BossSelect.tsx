@@ -13,7 +13,7 @@ type Props = Readonly<{
   onSelect: (encounterId: string) => void;
 }>;
 
-/** The boss radio group as dungeon portals, RotMG then Custom; the selected boss steps out of its portal. */
+/** The boss radio group as dungeon portals, RotMG then Custom; each boss stands in front of its portal. */
 export function BossSelect({ selectedId, records, customBosses, onSelect }: Props) {
   return (
     <fieldset className={styles.select} aria-label="Encounter">
@@ -41,11 +41,13 @@ export function BossSelect({ selectedId, records, customBosses, onSelect }: Prop
                       checked={selected}
                       onChange={() => onSelect(card.encounterIds[0])}
                     />
-                    <span className={styles.art}>
+                    <span className={card.encounterIds.length > 1 ? `${styles.art} ${styles.trio}` : styles.art}>
                       {card.portal ? (
                         <>
                           <PixelArt id={card.portal} className={styles.portal} />
-                          {selected && <BossArt encounterId={selectedId} className={styles.boss} />}
+                          {card.encounterIds.map((id) => (
+                            <BossArt key={id} encounterId={id} className={styles.boss} />
+                          ))}
                         </>
                       ) : (
                         <BossArt encounterId={card.encounterIds[0]} className={styles.portal} />

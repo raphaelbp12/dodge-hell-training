@@ -63,7 +63,7 @@ export const SPAWN_RING_TILES = 0.75 * 4.3225;
 // Pins spawn placement so the opening bearing is deterministic. This seed
 // reproduces the north opening at (0, -3.241875) to six decimals (plan V34).
 export const NORTH_SEED = 229521;
-// Step 23.1: the Home screen now defaults to the Killer Bee Queen (K14), but
+// The Home screen defaults to another boss (DC-V64-18), but
 // this whole spec's shard counts, spawn geometry and timings are authored
 // against the Crystal Worm, so every navigation pins that encounter.
 export const seededUrl = (path = "./") =>

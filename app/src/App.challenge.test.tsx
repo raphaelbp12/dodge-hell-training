@@ -120,10 +120,10 @@ test("hiding the custom bosses while one is selected goes back to the default bo
   await user.click(tab("Help"));
   await user.click(screen.getByRole("checkbox", { name: "Custom bosses" }));
   await user.click(tab("Training"));
-  expect(screen.getByRole("radio", { name: "Killer Bee Queen" })).toBeChecked();
+  expect(screen.getByRole("radio", { name: "Kitsune Umi" })).toBeChecked();
   expect(screen.getByRole("radio", { name: "Full fight" })).toBeChecked();
   await user.click(screen.getByRole("button", { name: "Start" }));
-  expect(adapter.config).toBe(encounterConfigOf("killer-bee-queen"));
+  expect(adapter.config).toBe(encounterConfigOf("kitsune-umi"));
 });
 
 test("a link to one of Oryx 3's fights opens its card on that fight, and the picker changes the fight", async () => {

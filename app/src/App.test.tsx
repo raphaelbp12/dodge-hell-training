@@ -285,10 +285,10 @@ test("?encounter= selects a known encounter and ignores an unknown one", async (
   unmount();
   window.history.pushState({}, "", "?encounter=not-a-real-encounter");
   render(<App />);
-  // An unknown id is no encounter link, so the page opens on Challenge.
+  // An unknown id is no encounter link, so the default boss is selected.
   await user.click(screen.getByRole("button", { name: "Training" }));
   expect(
-    screen.getByRole("radio", { name: "Killer Bee Queen" }),
+    screen.getByRole("radio", { name: "Kitsune Umi" }),
   ).toBeChecked();
   window.history.pushState({}, "", "/");
 });
@@ -308,7 +308,7 @@ test("Home Start passes the selected phase drill to the encounter", async () => 
 });
 
 test("a ?phase= deep link seeds the Home selection and Start launches it", async () => {
-  window.history.pushState({}, "", "?phase=1,3&loop=1");
+  window.history.pushState({}, "", "?encounter=killer-bee-queen&phase=1,3&loop=1");
   const user = userEvent.setup();
   render(<App />);
   expect(

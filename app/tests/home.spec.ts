@@ -36,7 +36,7 @@ test("the Challenge landing fits the itch.io overlay and the navbar stays one ro
   expect(banner.height).toBeLessThanOrEqual(NAVBAR_MAX_HEIGHT);
 });
 
-test("the Home encounter list defaults to the Killer Bee Queen, is keyboard operable, and ?encounter= selects a known id", async ({
+test("the Home encounter list selects the Killer Bee Queen from its link, is keyboard operable, and ?encounter= selects a known id", async ({
   page,
 }) => {
   await page.goto(`./?seed=${NORTH_SEED}&encounter=killer-bee-queen`);
