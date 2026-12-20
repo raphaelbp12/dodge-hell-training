@@ -86,6 +86,11 @@
   margin: 0;
   accent-color: var(--accent);
 }
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
 .nested {
   margin: 0;
   padding: 0 0 0 24px;

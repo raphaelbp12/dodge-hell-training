@@ -13,7 +13,7 @@ export function GameTab() {
   return (
     <>
       <div>
-        <label className={styles.switch}>
+        <label className={styles.slider}>
           Player speed
           <input
             type="range"
@@ -39,7 +39,7 @@ export function GameTab() {
           Applies from your next start or retry. Training only.
         </p>
       </div>
-      <fieldset className={styles.nested}>
+      <fieldset className={styles.group}>
         <legend>Camera rotation</legend>
         {ROTATION_SPEEDS.map((speed) => (
           <label key={speed} className={styles.switch}>
