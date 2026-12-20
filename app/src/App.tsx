@@ -32,6 +32,7 @@ import {
 import { isCustomBoss } from "./ui/home/bossCards";
 import { HomeScreen } from "./ui/home/HomeScreen";
 import { TitleLogo } from "./ui/home/TitleLogo";
+import { PageTour } from "./ui/PageTour";
 import { MedalToast } from "./ui/achievements/MedalToast";
 import { useMedals } from "./ui/achievements/useMedals";
 import { OptionsContext, useStoredOptions } from "./ui/options/OptionsContext";
@@ -134,6 +135,11 @@ export default function App() {
     if (!inFight) startButton.current?.focus();
   }, [inFight]);
   const rulesVersion = selectedRulesVersion(selectedConfig, drill, optionsValue.options.playerSpeedStat);
+  const openPage = (id: Page) => {
+    setPage(id);
+    // <main> is the one scroll container and outlives the page.
+    if (shell.current) shell.current.scrollTop = 0;
+  };
   // The page stays as it is while the replay plays, so Stop returns to Replays or to Training.
   const play = (fights: readonly ReplayFile[], index: number) => {
     setChosenEncounterId(fights[index].encounterId);
@@ -166,11 +172,7 @@ export default function App() {
                 type="button"
                 data-page={id}
                 aria-current={page === id ? "page" : undefined}
-                onClick={() => {
-                  setPage(id);
-                  // <main> is the one scroll container and outlives the page.
-                  if (shell.current) shell.current.scrollTop = 0;
-                }}
+                onClick={() => openPage(id)}
               >
                 {label}
               </button>
@@ -184,6 +186,7 @@ export default function App() {
           </div>
         </header>
       )}
+      {!inFight && <PageTour onOpen={openPage} />}
       {homeOptionsOpen && !inFight && (
         <OptionsDialog onClose={() => setHomeOptionsOpen(false)} fallbackFocus={startButton} />
       )}

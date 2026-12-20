@@ -220,3 +220,15 @@ test("a fight on Training hides the navbar and leaving it focuses Start again", 
   expect(tab("Training")).toHaveAttribute("aria-current", "page");
   expect(screen.getByRole("button", { name: "Start" })).toHaveFocus();
 });
+
+test("the tour bar opens the tab it explains at the top, and is gone during a fight", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  const message = "Try to beat yourself in the Challenges.";
+  screen.getByRole("main").scrollTop = 40;
+  await user.click(screen.getByRole("button", { name: message }));
+  expect(tab("Challenge")).toHaveAttribute("aria-current", "page");
+  expect(screen.getByRole("main").scrollTop).toBe(0);
+  await user.click(screen.getByRole("button", { name: "Start run" }));
+  expect(screen.queryByRole("button", { name: message })).not.toBeInTheDocument();
+});

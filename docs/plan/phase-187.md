@@ -45,6 +45,8 @@ Capture a screenshot into an `app/*.local` folder, or name the dev-server comman
 
 **Acceptance:** the bar shows on all four menu pages and never in a fight or replay; the arrow sits under the explained tab; the existing fit and header-height assertions pass with unchanged numbers. If they cannot, stop and ask.
 
+**Execution record (2026-12-20).** `ui/PageTour.tsx` and `PageTour.module.css` added; `App.tsx` renders the bar after the header and shares `openPage` with the tab buttons. `PageTour.test.tsx` (import unresolved) and the new App case in `App.challenge.test.tsx` (no such button) were seen failing first. Choices: a mouse press on the message takes no focus, so only keyboard focus keeps the rotation paused; the paused honey line freezes and restarts from empty; positions are re-measured by a `ResizeObserver` on the bar and after `document.fonts.ready`. Checks: `npx vitest run src/ui/PageTour.test.tsx src/App` 74 passed; `npx tsc -b` clean; `home.spec` 6 passed with unchanged numbers. No other browser selector matches a message. Screenshots are in `app/tour-bar.local/`; the owner has not looked (unattended run). `npm run verify`, mutation and the full browser suite were not run.
+
 ### Step 187.3 - Browser Acceptance And Handoff
 
 Status: pending. Dependencies: 187.2.
