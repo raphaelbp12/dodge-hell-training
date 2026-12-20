@@ -30,7 +30,6 @@ import {
   validateEncounterConfig,
   validateShippedEncounter,
   DEBUG_TUNABLE_ENCOUNTER_ID,
-  DEFAULT_ENCOUNTER_ID,
   ENCOUNTER_CONFIGS,
   ENCOUNTER_LIST,
   encounterConfigOf,
@@ -967,8 +966,7 @@ test("every authored encounter has its own runtime config, and the Crystal Worm 
   expect(() => encounterConfigOf("unknown-encounter")).toThrow(RangeError);
 });
 
-test("the Killer Bee Queen is the default selection and spawns exactly one enemy, never repeated", () => {
-  expect(DEFAULT_ENCOUNTER_ID).toBe("killer-bee-queen");
+test("the Killer Bee Queen spawns exactly one enemy, never repeated", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
   expect(queenConfig.spawns.maxConcurrent).toBe(1);
   expect(queenConfig.spawns.everySeconds).toBeNull();

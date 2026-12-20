@@ -129,8 +129,7 @@ test("60 SPD moves the Training player and marks its record", async ({ page }) =
 });
 
 test("with 60 SPD set, Challenge still moves at the Paladin's own speed", async ({ page }) => {
-  await openChallenge(page);
-  await setSixtySpeed(page);
+  await openChallenge(page, setSixtySpeed);
   await startRun(page, "Easy");
   await finishCountdown(page, false);
   await expectTravel(page, PALADIN_STATS.speed);
@@ -145,8 +144,7 @@ test("with the countdown off, a Training fight begins at once", async ({ page })
 });
 
 test("with the countdown off, a Challenge fight begins at once", async ({ page }) => {
-  await openChallenge(page);
-  await turnCountdownOff(page);
+  await openChallenge(page, turnCountdownOff);
   await pauseClock(page);
   await startRun(page, "Easy");
   await expectActiveAtOnce(page);

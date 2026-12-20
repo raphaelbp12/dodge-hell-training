@@ -52,14 +52,23 @@ beforeEach(() => {
 const tab = (name: string) =>
   within(screen.getByRole("navigation", { name: "Pages" })).getByRole("button", { name });
 
-test("Challenge is the landing page: its tab is current and Start run has focus", () => {
+test("Training is the landing page of a plain URL: its tab is current and Start has focus", () => {
   render(<App />);
+  expect(tab("Training")).toHaveAttribute("aria-current", "page");
+  expect(tab("Challenge")).not.toHaveAttribute("aria-current");
+  expect(screen.getByRole("button", { name: "Start" })).toHaveFocus();
+});
+
+test("the Challenge tab opens Challenge: its tab is current and it has no encounter list", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(tab("Challenge"));
   const tabs = within(screen.getByRole("navigation", { name: "Pages" })).getAllByRole("button");
   expect(tabs.map((button) => button.textContent)).toEqual(["Challenge", "Training", "Replays", "Help"]);
   expect(tab("Challenge")).toHaveAttribute("aria-current", "page");
   expect(tab("Training")).not.toHaveAttribute("aria-current");
   expect(tab("Replays")).not.toHaveAttribute("aria-current");
-  expect(screen.getByRole("button", { name: "Start run" })).toHaveFocus();
+  expect(screen.getByRole("button", { name: "Start run" })).toBeVisible();
   expect(screen.queryByRole("group", { name: "Encounter" })).not.toBeInTheDocument();
 });
 
@@ -111,10 +120,10 @@ test("hiding the custom bosses while one is selected goes back to the default bo
   await user.click(tab("Help"));
   await user.click(screen.getByRole("checkbox", { name: "Custom bosses" }));
   await user.click(tab("Training"));
-  expect(screen.getByRole("radio", { name: "Killer Bee Queen" })).toBeChecked();
+  expect(screen.getByRole("radio", { name: "Kitsune Umi" })).toBeChecked();
   expect(screen.getByRole("radio", { name: "Full fight" })).toBeChecked();
   await user.click(screen.getByRole("button", { name: "Start" }));
-  expect(adapter.config).toBe(encounterConfigOf("killer-bee-queen"));
+  expect(adapter.config).toBe(encounterConfigOf("kitsune-umi"));
 });
 
 test("a link to one of Oryx 3's fights opens its card on that fight, and the picker changes the fight", async () => {
@@ -141,14 +150,14 @@ test("only the Queen's and Dancer Miko's pages say they are unpolished", async (
   expect(screen.queryByText("This fight still needs tuning.")).not.toBeInTheDocument();
 });
 
-test("a drill link opens Training, and an unknown encounter id opens Challenge", () => {
+test("a drill link opens Training, and so does an unknown encounter id", () => {
   window.history.pushState({}, "", "/?phase=1");
   const { unmount } = render(<App />);
   expect(tab("Training")).toHaveAttribute("aria-current", "page");
   unmount();
   window.history.pushState({}, "", "/?encounter=not-a-real-encounter");
   render(<App />);
-  expect(tab("Challenge")).toHaveAttribute("aria-current", "page");
+  expect(tab("Training")).toHaveAttribute("aria-current", "page");
 });
 
 test("the tabs switch pages by keyboard without moving focus or touching the URL", async () => {
@@ -183,6 +192,7 @@ test("a tab opens its page at the top, whatever the scroll of the page before", 
 test("Start run plays the selected difficulty; quitting returns to the landing with it selected", async () => {
   const user = userEvent.setup();
   render(<App />);
+  await user.click(tab("Challenge"));
   await user.click(screen.getByRole("radio", { name: "Hard" }));
   expect(adapter.created).toBe(0);
   await user.click(screen.getByRole("button", { name: "Start run" }));
@@ -209,4 +219,16 @@ test("a fight on Training hides the navbar and leaving it focuses Start again", 
   await user.click(screen.getByRole("button", { name: "Home" }));
   expect(tab("Training")).toHaveAttribute("aria-current", "page");
   expect(screen.getByRole("button", { name: "Start" })).toHaveFocus();
+});
+
+test("the tour bar opens the tab it explains at the top, and is gone during a fight", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  const message = "Try to beat yourself in the Challenges.";
+  screen.getByRole("main").scrollTop = 40;
+  await user.click(screen.getByRole("button", { name: message }));
+  expect(tab("Challenge")).toHaveAttribute("aria-current", "page");
+  expect(screen.getByRole("main").scrollTop).toBe(0);
+  await user.click(screen.getByRole("button", { name: "Start run" }));
+  expect(screen.queryByRole("button", { name: message })).not.toBeInTheDocument();
 });

@@ -63,7 +63,7 @@ export const SPAWN_RING_TILES = 0.75 * 4.3225;
 // Pins spawn placement so the opening bearing is deterministic. This seed
 // reproduces the north opening at (0, -3.241875) to six decimals (plan V34).
 export const NORTH_SEED = 229521;
-// Step 23.1: the Home screen now defaults to the Killer Bee Queen (K14), but
+// The Home screen defaults to another boss (DC-V64-18), but
 // this whole spec's shard counts, spawn geometry and timings are authored
 // against the Crystal Worm, so every navigation pins that encounter.
 export const seededUrl = (path = "./") =>
@@ -511,10 +511,12 @@ export function idleReplayFile(overrides: Record<string, unknown> = {}) {
   };
 }
 
-/** Opens the game on its landing page, Challenge: a URL with no encounter parameter. */
-export async function openChallenge(page: Page) {
+/** Opens the game on a URL with no encounter parameter, then the Challenge tab. `beforeTab` handles a dialog that covers the tabs. */
+export async function openChallenge(page: Page, beforeTab?: (page: Page) => Promise<void>) {
   await page.goto(`./?seed=${NORTH_SEED}`);
   await trackGames(page);
+  await beforeTab?.(page);
+  await page.getByRole("navigation", { name: "Pages" }).getByRole("button", { name: "Challenge", exact: true }).click();
   await expect(page.getByRole("button", { name: "Start run", exact: true })).toBeVisible();
 }
 

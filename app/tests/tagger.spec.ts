@@ -207,6 +207,8 @@ test.describe("timeline tagger", () => {
     const dismiss = page.getByRole("button", { name: "Dismiss list" });
     if (await dismiss.isVisible()) await dismiss.click();
     await loadTestClip(page);
+    // The tagger opens on the default encounter; this test records the Queen's attacks.
+    await page.getByRole("combobox", { name: "Encounter", exact: true }).selectOption("killer-bee-queen");
     const frameTime = async () =>
       Number.parseFloat((await page.getByLabel("Current frame time").textContent()) ?? "0");
     const goTo = async (seconds: string) => {

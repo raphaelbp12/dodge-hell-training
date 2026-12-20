@@ -78,7 +78,7 @@
   position: absolute;
   left: 50%;
   bottom: -4px;
-  width: 80px;
+  width: 66px;
   height: 84%;
   filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 8px #000);
 }
@@ -114,9 +114,39 @@
 .card:has(input:checked) .portal {
   filter: drop-shadow(0 0 12px color-mix(in srgb, var(--card-accent) 65%, transparent));
 }
-/* The portal makes room for the boss stepping out of it. */
+/* The portal makes room for the boss in front of it; both are sized to fit eight cards in a row. */
 .portal:has(+ .boss) {
-  transform: translateX(-26px);
+  width: 80px;
+  transform: translateX(-20px);
+}
+/* Three bosses: the third leads in front of the other two. Percentages, so the group follows the art's size. */
+.trio {
+  width: 100%;
+  max-width: 141px;
+  height: clamp(64px, 10svh, 88px);
+}
+.trio .portal {
+  position: absolute;
+  left: 17%;
+  bottom: 11%;
+  width: 65%;
+  height: 91%;
+  transform: none;
+}
+.trio .boss {
+  left: 8%;
+  bottom: 2%;
+  width: 27%;
+  height: 50%;
+}
+.trio .boss:nth-child(3) {
+  left: 65%;
+}
+.trio .boss:nth-child(4) {
+  left: 31%;
+  bottom: -7%;
+  width: 38%;
+  height: 70%;
 }
 .card:has(input:checked) .name {
   color: var(--card-accent);

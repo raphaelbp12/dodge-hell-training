@@ -25,27 +25,8 @@ export type BossCard = Readonly<{
 
 const ORIGINAL = { group: "Custom", place: "Dodge Hell original", portal: null } as const;
 
-/** The default encounter's card leads, since it is the one selected on load. */
+/** Moonlight Village leads; the default encounter's card is first, since it is the one selected on load. */
 export const BOSS_CARDS: readonly BossCard[] = [
-  {
-    id: "killer-bee-queen",
-    displayName: "Killer Bee Queen",
-    group: "RotMG",
-    place: "The Nest",
-    portal: "the-nest",
-    accent: "#F2A91E",
-    encounterIds: ["killer-bee-queen"],
-    unpolished: true,
-  },
-  {
-    id: "oryx-3",
-    displayName: "Oryx 3",
-    group: "RotMG",
-    place: "Oryx's Sanctuary",
-    portal: "oryxs-sanctuary",
-    accent: "#8FB2FF",
-    encounterIds: ["miasma", "leucoryx", "celestial"],
-  },
   {
     id: "kitsune-umi",
     displayName: "Kitsune Umi",
@@ -84,6 +65,25 @@ export const BOSS_CARDS: readonly BossCard[] = [
     accent: "#5AA9E6",
     encounterIds: ["drummer-kaguya"],
     unpolished: true,
+  },
+  {
+    id: "killer-bee-queen",
+    displayName: "Killer Bee Queen",
+    group: "RotMG",
+    place: "The Nest",
+    portal: "the-nest",
+    accent: "#F2A91E",
+    encounterIds: ["killer-bee-queen"],
+    unpolished: true,
+  },
+  {
+    id: "oryx-3",
+    displayName: "Oryx 3",
+    group: "RotMG",
+    place: "Oryx's Sanctuary",
+    portal: "oryxs-sanctuary",
+    accent: "#8FB2FF",
+    encounterIds: ["miasma", "leucoryx", "celestial"],
   },
   {
     id: "patience",

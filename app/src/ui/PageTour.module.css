@@ -1,0 +1,84 @@
+/* --tab and --anchor are measured from the real tab buttons; clip, not hidden, so focus cannot scroll the bar. */
+.bar {
+  --height: 36px;
+  --message-offset: 70px;
+  --message-gap: 14px;
+  --stroke: 2px;
+  --corner: 12px;
+  --head-width: 10px;
+  --head-height: 7px;
+  --move: 0.5s;
+  position: relative;
+  flex-shrink: 0;
+  height: var(--height);
+  overflow: clip;
+}
+.arrow,
+.trail {
+  position: absolute;
+  transition: left var(--move), width var(--move);
+}
+.arrow {
+  top: 0;
+  left: calc(var(--tab) - var(--head-width) / 2);
+  width: var(--head-width);
+  height: var(--head-height);
+  background: var(--smoke);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.trail {
+  top: var(--head-height);
+  left: calc(var(--tab) - var(--stroke) / 2);
+  width: calc(var(--anchor) + var(--message-offset) - var(--message-gap) - var(--tab));
+  height: calc(var(--height) / 2 - var(--head-height) + var(--stroke) / 2);
+  border-left: var(--stroke) dashed var(--smoke);
+  border-bottom: var(--stroke) dashed var(--smoke);
+  border-bottom-left-radius: var(--corner);
+}
+.message {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--anchor) + var(--message-offset));
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.message button {
+  padding: 0;
+  font-size: 17px;
+  color: var(--smoke);
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.message button:hover:not(:disabled) {
+  background: none;
+}
+.message button:focus-visible {
+  outline-offset: -2px;
+}
+.line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--stroke);
+  background: var(--honey);
+  transform-origin: left;
+  animation: fill var(--seconds) linear both;
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrow,
+  .trail {
+    transition: none;
+  }
+  .line {
+    display: none;
+  }
+}

@@ -31,7 +31,7 @@
     "comment": "Trainer-authored, not sourced: how long a lob's detonation circle is telegraphed before it goes off.",
     "lobTelegraphSeconds": 0.3
   },
-  "defaultEncounter": "killer-bee-queen",
+  "defaultEncounter": "kitsune-umi",
   "encounters": {
     "crystal-worm": {
       "rulesVersion": "crystal-worm-child-solo-paladin-v5",

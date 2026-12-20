@@ -53,6 +53,7 @@ test("the navbar ends with the Discord link right after Options, and a launched 
 test("neither the landing nor Training shows the Discord card: the navbar's link is there", async () => {
   const user = userEvent.setup();
   render(<App />);
+  await user.click(screen.getByRole("button", { name: "Challenge" }));
   expect(screen.getByRole("button", { name: "Start run" })).toBeVisible();
   expect(screen.queryByText(CARD_TEXT)).toBeNull();
   await user.click(screen.getByRole("button", { name: "Training" }));

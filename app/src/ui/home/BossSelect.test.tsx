@@ -3,16 +3,19 @@ import { expect, test, vi } from "vitest";
 import { encounterConfigOf } from "../../game/config/encounter";
 import { BossSelect } from "./BossSelect";
 
-test("the cards are grouped as RotMG and Custom, and the selected boss stands in front of its portal", () => {
-  const { container, rerender } = render(<BossSelect selectedId="celestial" onSelect={vi.fn()} records={[]} customBosses />);
+test("the cards are grouped as RotMG and Custom, and every boss stands in front of its portal", () => {
+  const { container } = render(<BossSelect selectedId="loom" onSelect={vi.fn()} records={[]} customBosses />);
   expect(screen.getAllByRole("heading").map((heading) => heading.textContent)).toEqual(["RotMG", "Custom"]);
   expect(screen.getAllByRole("radio")).toHaveLength(12);
-  expect(screen.getByRole("radio", { name: "Oryx 3" })).toBeChecked();
-  const art = () => [...container.querySelectorAll("[data-art]")].map((svg) => svg.getAttribute("data-art"));
-  expect(art()).toContain("celestial");
-  rerender(<BossSelect selectedId="loom" onSelect={vi.fn()} records={[]} customBosses />);
   expect(screen.getByRole("radio", { name: "Loom" })).toBeChecked();
-  expect(art()).not.toContain("celestial");
+  const art = (name: string) =>
+    [...screen.getByRole("radio", { name }).parentElement!.querySelectorAll("[data-art]")].map((svg) =>
+      svg.getAttribute("data-art"),
+    );
+  expect(art("Kitsune Umi")).toEqual(["moonlight-village", "kitsune-umi"]);
+  expect(art("Crystal Worm")).toEqual(["crystal-cavern", "crystal-worm"]);
+  expect(art("Oryx 3")).toEqual(["oryxs-sanctuary", "miasma", "leucoryx", "celestial"]);
+  expect(container.querySelectorAll('[data-art="loom"]')).toHaveLength(1);
 });
 
 test("each card is a radio named by the boss alone, showing its dungeon, label and best time", () => {

@@ -150,7 +150,7 @@ test("a custom boss's replay plays with the custom bosses hidden, and Training t
   expect(await screen.findByRole("heading", { name: "Loom", level: 1 })).toBeVisible();
   await user.click(screen.getByRole("button", { name: "Stop" }));
   await user.click(screen.getByRole("button", { name: "Training" }));
-  expect(screen.getByRole("radio", { name: "Killer Bee Queen" })).toBeChecked();
+  expect(screen.getByRole("radio", { name: "Kitsune Umi" })).toBeChecked();
 });
 
 test("Stop returns to the Replays screen it was started from", async () => {
