@@ -177,64 +177,78 @@ Gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 180 | One Options Store And One Mixer | pending | none |
-| 181 | The Options Dialog And The Sounds Tab | pending | 180 |
-| 182 | The Graphics Tab | pending | 181 |
-| 183 | The Game Tab | pending | 181 |
-| 184 | Changeable Keys | pending | 181 |
-| 185 | Cleanup Without Visible Change | pending | 184 |
-| 186 | Options Acceptance And Handoff | pending | 182, 183, 184, 185 |
+| 180 | One Options Store And One Mixer | complete | none |
+| 181 | The Options Dialog And The Sounds Tab | complete | 180 |
+| 182 | The Graphics Tab | complete | 181 |
+| 183 | The Game Tab | complete | 181 |
+| 184 | Changeable Keys | complete | 181 |
+| 185 | Cleanup Without Visible Change | complete | 184 |
+| 186 | Options Acceptance And Handoff | complete | 182, 183, 184, 185 |
 
 Phases 182, 183 and 184 all edit `encounter.ts`, so run them one after another.
 
 ## Phase 180: One Options Store And One Mixer
 
-Status: pending. Dependencies: none. [Phase 180 prompts](plan/phase-180.md).
+Status: complete. Dependencies: none. [Phase 180 record](plan-archive/phase-180.md).
 
-- 180.1 The Options Model And Its Storage - pending. Dependencies: none.
-- 180.2 One Mixer With Volume And Sound Switches - pending. Dependencies: 180.1.
-- 180.3 One Door From The Options To The Game - pending. Dependencies: 180.1, 180.2.
+One stored options model, one shared audio mixer and one path from the options to the running game are in place.
+
+- 180.1 The Options Model And Its Storage - complete. Dependencies: none.
+- 180.2 One Mixer With Volume And Sound Switches - complete. Dependencies: 180.1.
+- 180.3 One Door From The Options To The Game - complete. Dependencies: 180.1, 180.2.
 
 ## Phase 181: The Options Dialog And The Sounds Tab
 
-Status: pending. Dependencies: 180. [Phase 181 prompts](plan/phase-181.md).
+Status: complete. Dependencies: 180. [Phase 181 record](plan-archive/phase-181.md).
 
-- 181.1 The Dialog, Its Tabs And The Sounds Tab - pending. Dependencies: 180.3.
-- 181.2 Opening At Startup - pending. Dependencies: 181.1.
+The Options dialog replaces Controls, has its Sounds tab and opens at startup.
+
+- 181.1 The Dialog, Its Tabs And The Sounds Tab - complete. Dependencies: 180.3.
+- 181.2 Opening At Startup - complete. Dependencies: 181.1.
 
 ## Phase 182: The Graphics Tab
 
-Status: pending. Dependencies: 181. [Phase 182 prompts](plan/phase-182.md).
+Status: complete. Dependencies: 181. [Phase 182 record](plan-archive/phase-182.md).
 
-- 182.1 The Effect Layers Obey The Options - pending. Dependencies: 180.3.
-- 182.2 The Overlays, The Previews And The Tab - pending. Dependencies: 181.1, 182.1.
+The Graphics tab switches the effect layers and overlays, in fights and previews.
+
+- 182.1 The Effect Layers Obey The Options - complete. Dependencies: 180.3.
+- 182.2 The Overlays, The Previews And The Tab - complete. Dependencies: 181.1, 182.1.
 
 ## Phase 183: The Game Tab
 
-Status: pending. Dependencies: 181. [Phase 183 prompts](plan/phase-183.md).
+Status: complete. Dependencies: 181. [Phase 183 record](plan-archive/phase-183.md).
 
-- 183.1 Camera Speed And The Start Countdown - pending. Dependencies: 181.1.
-- 183.2 Player Speed In The Simulation, The Session And The Replay - pending. Dependencies: 180.3.
-- 183.3 Records Per Speed And The Slider - pending. Dependencies: 183.1, 183.2.
+The Game tab sets camera speed, the start countdown and player speed, with records kept per speed.
+
+- 183.1 Camera Speed And The Start Countdown - complete. Dependencies: 181.1.
+- 183.2 Player Speed In The Simulation, The Session And The Replay - complete. Dependencies: 180.3.
+- 183.3 Records Per Speed And The Slider - complete. Dependencies: 183.1, 183.2.
 
 ## Phase 184: Changeable Keys
 
-Status: pending. Dependencies: 181. [Phase 184 prompts](plan/phase-184.md).
+Status: complete. Dependencies: 181. [Phase 184 record](plan-archive/phase-184.md).
 
-- 184.1 The Binding Rules - pending. Dependencies: 180.1.
-- 184.2 The Fight Reads Actions Instead Of Keys - pending. Dependencies: 184.1.
-- 184.3 The Keys Tab And Every Key Hint - pending. Dependencies: 181.1, 184.2.
+Every fight key can be changed in the Keys tab, and every key hint shows the chosen key.
+
+- 184.1 The Binding Rules - complete. Dependencies: 180.1.
+- 184.2 The Fight Reads Actions Instead Of Keys - complete. Dependencies: 184.1.
+- 184.3 The Keys Tab And Every Key Hint - complete. Dependencies: 181.1, 184.2.
 
 ## Phase 185: Cleanup Without Visible Change
 
-Status: pending. Dependencies: 184. [Phase 185 prompts](plan/phase-185.md).
+Status: complete. Dependencies: 184. [Phase 185 record](plan-archive/phase-185.md).
 
-- 185.1 One Storage Helper - pending. Dependencies: 180.1.
-- 185.2 One Dialog Shell And One Table Of Fixed Keys - pending. Dependencies: 184.3.
+One storage helper, one dialog shell and one table of fixed keys replace the duplicates with no visible change.
+
+- 185.1 One Storage Helper - complete. Dependencies: 180.1.
+- 185.2 One Dialog Shell And One Table Of Fixed Keys - complete. Dependencies: 184.3.
 
 ## Phase 186: Options Acceptance And Handoff
 
-Status: pending. Dependencies: 182, 183, 184, 185. [Phase 186 prompts](plan/phase-186.md).
+Status: complete. Dependencies: 182, 183, 184, 185. [Phase 186 record](plan-archive/phase-186.md).
 
-- 186.1 Browser Acceptance - pending. Dependencies: 182.2, 183.3, 184.3, 185.2.
-- 186.2 Documentation Handoff - pending. Dependencies: 186.1.
+The options have browser acceptance cases and updated documents; `npm run verify`, the 129-test non-soak browser suite and the benchmark gate passed (mutation diff left to CI).
+
+- 186.1 Browser Acceptance - complete. Dependencies: 182.2, 183.3, 184.3, 185.2.
+- 186.2 Documentation Handoff - complete. Dependencies: 186.1.

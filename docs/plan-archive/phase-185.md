@@ -6,7 +6,7 @@ This phase changes no behaviour (DC-V63-34). The existing tests are the proof: c
 
 ### Step 185.1 - One Storage Helper
 
-Status: pending. Dependencies: 180.1.
+Status: complete. Dependencies: 180.1.
 
 **Implementation prompt**
 
@@ -27,7 +27,7 @@ Status: pending. Dependencies: 180.1.
 
 ### Step 185.2 - One Dialog Shell And One Table Of Fixed Keys
 
-Status: pending. Dependencies: 184.3.
+Status: complete. Dependencies: 184.3.
 
 **Implementation prompt**
 

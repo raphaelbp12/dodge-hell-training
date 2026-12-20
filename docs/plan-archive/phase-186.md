@@ -4,7 +4,7 @@
 
 ### Step 186.1 - Browser Acceptance
 
-Status: pending. Dependencies: 182.2, 183.3, 184.3, 185.2.
+Status: complete. Dependencies: 182.2, 183.3, 184.3, 185.2.
 
 **Implementation prompt**
 
@@ -26,7 +26,7 @@ Also check that the itch.io iframe spec still passes with the dialog opening at 
 
 ### Step 186.2 - Documentation Handoff
 
-Status: pending. Dependencies: 186.1.
+Status: complete. Dependencies: 186.1.
 
 **Implementation prompt**
 

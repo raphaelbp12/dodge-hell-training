@@ -4,7 +4,7 @@
 
 ### Step 180.1 - The Options Model And Its Storage
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -23,7 +23,7 @@ Add the options as one typed, stored value (DC-V63-6, DC-V63-33). Nothing reads 
 
 ### Step 180.2 - One Mixer With Volume And Sound Switches
 
-Status: pending. Dependencies: 180.1.
+Status: complete. Dependencies: 180.1.
 
 **Implementation prompt**
 
@@ -43,7 +43,7 @@ Make every sound leave through one output that carries volume and mute (DC-V63-2
 
 ### Step 180.3 - One Door From The Options To The Game
 
-Status: pending. Dependencies: 180.1, 180.2.
+Status: complete. Dependencies: 180.1, 180.2.
 
 **Implementation prompt**
 

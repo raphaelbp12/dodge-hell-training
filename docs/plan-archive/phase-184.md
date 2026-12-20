@@ -4,7 +4,7 @@
 
 ### Step 184.1 - The Binding Rules
 
-Status: pending. Dependencies: 180.1.
+Status: complete. Dependencies: 180.1.
 
 **Implementation prompt**
 
@@ -25,7 +25,7 @@ Create `app/src/game/config/key-bindings.ts`, pure (DC-V63-25 to DC-V63-28, DC-V
 
 ### Step 184.2 - The Fight Reads Actions Instead Of Keys
 
-Status: pending. Dependencies: 184.1.
+Status: complete. Dependencies: 184.1.
 
 **Implementation prompt**
 
@@ -47,7 +47,7 @@ Replace every hard-coded fight key in the Phaser layer with the bindings (DC-V63
 
 ### Step 184.3 - The Keys Tab And Every Key Hint
 
-Status: pending. Dependencies: 181.1, 184.2.
+Status: complete. Dependencies: 181.1, 184.2.
 
 **Implementation prompt**
 

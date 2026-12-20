@@ -4,7 +4,7 @@
 
 ### Step 183.1 - Camera Speed And The Start Countdown
 
-Status: pending. Dependencies: 181.1.
+Status: complete. Dependencies: 181.1.
 
 **Implementation prompt**
 
@@ -21,7 +21,7 @@ Status: pending. Dependencies: 181.1.
 
 ### Step 183.2 - Player Speed In The Simulation, The Session And The Replay
 
-Status: pending. Dependencies: 180.3.
+Status: complete. Dependencies: 180.3.
 
 **Implementation prompt**
 
@@ -43,7 +43,7 @@ Three test fixtures write a `PlayerState` by hand (`conditions.test.ts` twice, `
 
 ### Step 183.3 - Records Per Speed And The Slider
 
-Status: pending. Dependencies: 183.1, 183.2.
+Status: complete. Dependencies: 183.1, 183.2.
 
 **Implementation prompt**
 

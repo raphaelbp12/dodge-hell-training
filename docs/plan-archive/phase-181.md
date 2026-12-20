@@ -4,7 +4,7 @@
 
 ### Step 181.1 - The Dialog, Its Tabs And The Sounds Tab
 
-Status: pending. Dependencies: 180.3.
+Status: complete. Dependencies: 180.3.
 
 **Implementation prompt**
 
@@ -35,7 +35,7 @@ Use the existing styles of `App.module.css` (`.controls`, `.mute`, `.defs`) as t
 
 ### Step 181.2 - Opening At Startup
 
-Status: pending. Dependencies: 181.1.
+Status: complete. Dependencies: 181.1.
 
 **Implementation prompt**
 

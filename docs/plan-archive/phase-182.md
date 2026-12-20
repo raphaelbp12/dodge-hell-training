@@ -4,7 +4,7 @@
 
 ### Step 182.1 - The Effect Layers Obey The Options
 
-Status: pending. Dependencies: 180.3.
+Status: complete. Dependencies: 180.3.
 
 **Implementation prompt**
 
@@ -29,7 +29,7 @@ Make each Phaser layer read the result of `shownGraphics` (DC-V63-15 to DC-V63-2
 
 ### Step 182.2 - The Overlays, The Previews And The Tab
 
-Status: pending. Dependencies: 181.1, 182.1.
+Status: complete. Dependencies: 181.1, 182.1.
 
 **Implementation prompt**
 
