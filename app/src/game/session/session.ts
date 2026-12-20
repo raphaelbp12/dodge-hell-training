@@ -4,7 +4,8 @@ import {
   type EncounterConfig,
 } from "../config/encounter";
 import { DEBUG_RULES_VERSION } from "../config/debug";
-import { assertNonnegative } from "../config/stats";
+import type { GameOptions } from "../config/options";
+import { assertNonnegative, PALADIN_STATS } from "../config/stats";
 import type {
   AcceptedHit,
   DrillSelection,
@@ -92,6 +93,10 @@ export class SessionController {
   /** Drill mode (step 22.5): a single phase to start in and optionally loop. */
   private drillOptions: CreateSimulationOptions;
   private readonly challengeEntry: PlaylistEntry | undefined;
+  private startCountdown = true;
+  private nextSpeedStat: number = PALADIN_STATS.speed;
+  /** The speed of the attempt shown; a replay's own, the Paladin's in a Challenge (DC-V63-8, DC-V63-10). */
+  playerSpeedStat: number = PALADIN_STATS.speed;
 
   constructor(
     nextSeed: () => number = arbitrarySeed,
@@ -109,6 +114,7 @@ export class SessionController {
     this.config = setup ? setup.config : config;
     this.playback = replay ? new ReplayPlayback(replay, setup) : null;
     this.isReplay = replay !== undefined;
+    this.playerSpeedStat = replay?.playerSpeedStat ?? PALADIN_STATS.speed;
     this.countdownRoundingToleranceSeconds =
       this.config.session.startCountdownSeconds * Number.EPSILON * 32;
     this.liveSimulation = createSimulation(
@@ -123,9 +129,15 @@ export class SessionController {
     return this.playback ? this.playback.state : this.liveSimulation;
   }
 
+  /** The options an attempt takes; the simulation never sees them. */
+  setOptions(options: Pick<GameOptions, "startCountdown" | "playerSpeedStat">): void {
+    this.startCountdown = options.startCountdown;
+    this.nextSpeedStat = options.playerSpeedStat;
+  }
+
   start(): boolean {
     if (this.phase !== "home") return false;
-    this.initialize(this.config.session.startCountdownSeconds);
+    this.initialize(this.startCountdown ? this.config.session.startCountdownSeconds : 0);
     return true;
   }
 
@@ -169,12 +181,13 @@ export class SessionController {
   private initialize(countdownSeconds: number): void {
     this.attemptSeed = this.nextSeed();
     if (this.playback) this.playback.seek(0);
-    else
-      this.liveSimulation = createSimulation(
-        this.config,
-        this.attemptSeed,
-        this.drillOptions,
-      );
+    else {
+      if (!this.challengeEntry) this.playerSpeedStat = this.nextSpeedStat;
+      this.liveSimulation = createSimulation(this.config, this.attemptSeed, {
+        ...this.drillOptions,
+        playerSpeedStat: this.playerSpeedStat,
+      });
+    }
     setDebugSettings(this.simulation, this.debugSettings);
     this.attemptId++;
     this.result = null;
@@ -308,6 +321,7 @@ export class SessionController {
       durationSteps: this.simulation.ticksElapsed,
       hitsTaken: this.simulation.hitsTaken,
       outcome: this.simulation.phase === "cleared" ? "cleared" : "death",
+      ...(this.playerSpeedStat !== PALADIN_STATS.speed && { playerSpeedStat: this.playerSpeedStat }),
       ...(entry && {
         challenge: {
           difficulty: entry.difficulty,

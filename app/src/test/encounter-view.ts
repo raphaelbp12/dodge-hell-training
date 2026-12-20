@@ -9,6 +9,7 @@ export function encounterView(overrides: Partial<EncounterView> = {}): Encounter
     surviveClockSeconds: 0,
     surviveZone: null,
     hitsTaken: 0,
+    playerSpeedStat: PALADIN_STATS.speed,
     status: "running",
     countdownRemainingSeconds: 0,
     zoom: 1,

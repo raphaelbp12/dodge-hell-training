@@ -18,6 +18,7 @@ import {
   HISTORY_STORAGE_KEY,
   HISTORY_SCHEMA_VERSION,
 } from "./storage/attempts";
+import { OPTIONS_STORAGE_KEY } from "./storage/stored-preference";
 import styles from "./test/probe.module.css";
 
 const adapter = vi.hoisted(() => ({
@@ -31,10 +32,11 @@ const adapter = vi.hoisted(() => ({
   pause: vi.fn(),
   applyDrill: vi.fn(),
   advanceSubPhase: vi.fn(),
-  setMuted: vi.fn(),
+  setOptions: vi.fn(),
   setControlsOpen: vi.fn(),
   setDebugSettings: vi.fn(),
   initialMuted: false,
+  initialMusic: true,
   initialZoom: undefined as number | undefined,
   drill: undefined as DrillSelection | null | undefined,
   onZoomChange: undefined as undefined | ((zoom: number) => void),
@@ -45,7 +47,7 @@ vi.mock("./game/phaser/encounter", () => ({
     host: HTMLElement,
     publish: (view: EncounterView) => void,
     options: {
-      initialMuted?: boolean;
+      initialOptions?: { sounds: { muted: boolean; music: boolean } };
       initialZoom?: number;
       drill?: { drill?: DrillSelection | null };
       onZoomChange?: (zoom: number) => void;
@@ -53,7 +55,8 @@ vi.mock("./game/phaser/encounter", () => ({
     },
   ) => {
     adapter.initialZoom = options.initialZoom;
-    adapter.initialMuted = options.initialMuted ?? false;
+    adapter.initialMuted = options.initialOptions?.sounds.muted ?? false;
+    adapter.initialMusic = options.initialOptions?.sounds.music ?? true;
     adapter.drill = options.drill?.drill ?? null;
     adapter.onZoomChange = options.onZoomChange;
     adapter.publish = publish;
@@ -68,7 +71,7 @@ vi.mock("./game/phaser/encounter", () => ({
       pause: adapter.pause,
       applyDrill: adapter.applyDrill,
       advanceSubPhase: adapter.advanceSubPhase,
-      setMuted: adapter.setMuted, setMusicEnabled: () => undefined,
+      setOptions: adapter.setOptions,
       setControlsOpen: adapter.setControlsOpen,
       setDebugSettings: adapter.setDebugSettings,
       destroy: () => {
@@ -83,6 +86,8 @@ vi.mock("./game/phaser/encounter", () => ({
 beforeEach(() => {
   vi.restoreAllMocks();
   localStorage.clear();
+  // The Options dialog opens over a first visit; these tests start past it.
+  localStorage.setItem(OPTIONS_STORAGE_KEY, JSON.stringify({ openOnStartup: false }));
   adapter.active = 0;
   adapter.created = 0;
   adapter.destroyed = 0;
@@ -138,23 +143,25 @@ test("debug deaths never write normal attempt history", async () => {
   expect(localStorage.getItem(HISTORY_STORAGE_KEY)).toBeNull();
 });
 
-test("K opens Home Controls and closes it again", async () => {
+test("K opens Home Options and closes it again", async () => {
   const user = userEvent.setup();
   render(<App />);
   await user.keyboard("k");
-  expect(screen.getByRole("dialog", { name: "Controls" })).toBeInTheDocument();
+  expect(screen.getByRole("dialog", { name: "Options" })).toBeInTheDocument();
   await user.keyboard("k");
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 });
 
-test("Home Controls is labeled, lists actual bindings, closes and restores its opener without launching", async () => {
+test("Home Options is labeled, lists actual bindings, closes and restores its opener without launching", async () => {
   const user = userEvent.setup();
   render(<App />);
-  const controls = screen.getByRole("button", { name: "Controls" });
+  const controls = screen.getByRole("button", { name: "Options" });
   await user.click(controls);
-  const dialog = screen.getByRole("dialog", { name: "Controls" });
-  for (const binding of ["WASD", "Mouse", "R", "O", "P", "Esc"])
-    expect(within(dialog).getByText(binding, { exact: true })).toBeVisible();
+  const dialog = screen.getByRole("dialog", { name: "Options" });
+  await user.click(within(dialog).getByRole("tab", { name: "Keys" }));
+  for (const name of ["Move up: W", "Retry: R", "Zoom out: O", "Zoom in: P"])
+    expect(within(dialog).getByRole("button", { name })).toBeVisible();
+  for (const binding of ["Mouse", "Esc"]) expect(within(dialog).getByText(binding, { exact: true })).toBeVisible();
   await user.click(within(dialog).getByRole("button", { name: "Close" }));
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   expect(controls).toHaveFocus();
@@ -178,12 +185,12 @@ test("the Help page lists all fifteen conditions and marks the seven inert ones"
     ).toBeVisible();
 });
 
-test("HUD Controls uses runtime modal isolation and never resumes on close", async () => {
+test("HUD Options uses runtime modal isolation and never resumes on close", async () => {
   const user = userEvent.setup();
   render(<App />);
   await user.click(screen.getByRole("button", { name: "Start" }));
   act(() => adapter.publish!(runningView));
-  await user.click(screen.getByRole("button", { name: "Controls" }));
+  await user.click(screen.getByRole("button", { name: "Options" }));
   expect(adapter.setControlsOpen).toHaveBeenLastCalledWith(true);
   act(() => adapter.publish!({ ...runningView, status: "paused" }));
   expect(screen.getByLabelText("Paused overlay")).toHaveTextContent("Paused");
@@ -227,7 +234,7 @@ const runningView: EncounterView = {
   elapsedSeconds: 12.25,
   surviveClockSeconds: 12.25,
   surviveZone: null,
-  hitsTaken: 1,
+  hitsTaken: 1, playerSpeedStat: 41,
   status: "running",
   countdownRemainingSeconds: 0,
   zoom: 1,
@@ -481,23 +488,23 @@ test("Home resets the live selection and closes the phase panel", async () => {
   expect(adapter.drill).toBeNull();
 });
 
-test("live Controls and the live phase panel are mutually exclusive", async () => {
+test("live Options and the live phase panel are mutually exclusive", async () => {
   const user = userEvent.setup();
   const phasesButton = await launchLive(user);
-  // Controls waits for the scene's first view.
+  // Options waits for the scene's first view.
   act(() => adapter.publish!(runningView));
   await user.click(phasesButton);
   expect(
     screen.getByRole("complementary", { name: "Phase selection" }),
   ).toBeVisible();
 
-  await user.click(screen.getByRole("button", { name: "Controls" }));
+  await user.click(screen.getByRole("button", { name: "Options" }));
 
   expect(adapter.setControlsOpen).toHaveBeenLastCalledWith(true);
   expect(
     screen.queryByRole("complementary", { name: "Phase selection" }),
   ).not.toBeInTheDocument();
-  expect(screen.getByRole("dialog", { name: "Controls" })).toBeVisible();
+  expect(screen.getByRole("dialog", { name: "Options" })).toBeVisible();
 });
 
 test("HUD Resume and Retry close the live phase panel", async () => {
@@ -547,25 +554,74 @@ test("Home includes description, accurate changelog, and delegated links", () =>
   );
 });
 
-test("visible mute is visit-local, survives Home and updates audio without recreating play", async () => {
+test("mute and music survive a reload and a change during a fight reaches the handle once", async () => {
   const user = userEvent.setup();
+  const first = render(<App />);
+  const box = (name: string) => screen.getByRole("checkbox", { name });
+  const openOptions = async () => {
+    await user.click(screen.getByRole("button", { name: "Options" }));
+    await user.click(screen.getByRole("tab", { name: "Sounds" }));
+  };
+  const closeOptions = () => user.click(screen.getByRole("button", { name: "Close" }));
+  // The sound switches live in the dialog only.
+  expect(screen.queryByRole("checkbox", { name: "Mute" })).toBeNull();
+  expect(screen.queryByRole("checkbox", { name: "Music" })).toBeNull();
+  await openOptions();
+  await user.click(box("Mute"));
+  await user.click(box("Music"));
+  first.unmount();
   render(<App />);
-  const mute = screen.getByRole("checkbox", { name: "Mute hit audio" });
-  expect(mute).not.toBeChecked();
-  await user.click(mute);
   await user.click(screen.getByRole("button", { name: "Start" }));
-  expect(adapter.initialMuted).toBe(true);
-  // The session rail owns its own Mute checkbox, with the same state.
-  const sessionMute = screen.getByRole("checkbox", { name: "Mute hit audio" });
-  expect(sessionMute).toBeChecked();
-  await user.click(sessionMute);
-  expect(adapter.setMuted).toHaveBeenLastCalledWith(false);
+  expect([adapter.initialMuted, adapter.initialMusic]).toEqual([true, false]);
+  expect(screen.queryByRole("checkbox", { name: "Mute" })).toBeNull();
+  act(() => adapter.publish!(runningView));
+  await openOptions();
+  expect(box("Mute")).toBeChecked();
+  adapter.setOptions.mockClear();
+  await user.click(box("Mute"));
+  expect(adapter.setOptions).toHaveBeenCalledTimes(1);
+  expect(adapter.setOptions.mock.lastCall![0].sounds).toMatchObject({ muted: false, music: false });
   expect(adapter.created).toBe(1);
+  await closeOptions();
   await user.click(screen.getByRole("button", { name: "Home" }));
-  expect(
-    screen.getByRole("checkbox", { name: "Mute hit audio" }),
-  ).not.toBeChecked();
-  expect(localStorage.getItem("dodge-hell-training.mute")).toBeNull();
+  await openOptions();
+  expect(box("Mute")).not.toBeChecked();
+});
+
+test("a first visit opens Options once: closing it focuses Start, and a fight does not bring it back", async () => {
+  localStorage.removeItem(OPTIONS_STORAGE_KEY);
+  const user = userEvent.setup();
+  render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+  expect(screen.getByRole("dialog", { name: "Options" })).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Close" }));
+  const start = screen.getByRole("button", { name: "Start" });
+  expect(start).toHaveFocus();
+  await user.keyboard("{Enter}");
+  act(() => adapter.publish!(runningView));
+  await user.click(screen.getByRole("button", { name: "Home" }));
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+});
+
+test("ticking the startup box keeps the dialog away on the next load", async () => {
+  localStorage.removeItem(OPTIONS_STORAGE_KEY);
+  const user = userEvent.setup();
+  const first = render(<App />);
+  await user.click(screen.getByRole("checkbox", { name: "Do not open this dialog on startup" }));
+  first.unmount();
+  render(<App />);
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+});
+
+test("with storage blocked the dialog opens at every load", () => {
+  vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+    throw new Error("blocked");
+  });
+  render(<App />);
+  expect(screen.getByRole("dialog", { name: "Options" })).toBeInTheDocument();
 });
 
 test("HUD reads snapshots and results Retry keeps the runtime while Home cleans up", async () => {

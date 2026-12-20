@@ -32,7 +32,6 @@
   "src/game/phaser/fx/backdrop.ts": "Phaser runtime drawing and texture baking; its layout is tested in backdrop/layout.test.ts, and tests/effects.spec.ts draws it in a browser (it is skipped under software WebGL otherwise)",
   "src/game/phaser/fx/decor/pen.ts": "Phaser Graphics wrapper; runs in every Playwright fight",
   "src/game/phaser/fx/decor/player-look.ts": "exercised by draw-looks.test.ts",
-  "src/game/phaser/fx/juice/index.ts": "Phaser runtime integration; its effects, particles, motes, blade and palette are tested beside it, and tests/effects.spec.ts runs it in a browser (it is skipped under software WebGL otherwise)",
   "src/game/phaser/fx/audio/index.ts": "exercised by audio-fx.test.ts, which drives AudioFx against a fake AudioContext",
   "src/game/phaser/fx/audio/cues.ts": "exercised by audio-fx.test.ts and scheduler.test.ts",
   "src/game/phaser/fx/audio/synth.ts": "exercised by audio-fx.test.ts, which drives AudioFx against a fake AudioContext",
@@ -40,7 +39,6 @@
   "src/game/phaser/fx/audio/policy.ts": "constants only: audio levels, limits and rates",
   "src/ui/achievements/MedalToken.tsx": "static markup, rendered by MedalToast.test.tsx and MedalCase.test.tsx",
   "src/ui/home/HomeScreen.tsx": "exercised by App.test.tsx and the other App tests, which drive the Home screen through it",
-  "src/ui/home/PaladinCard.tsx": "static markup, rendered by the App tests through HomeScreen",
   "src/ui/home/TitleLogo.tsx": "static markup, rendered by the App tests",
   "src/ui/hud/useFullscreen.ts": "exercised by FullscreenButton.test.tsx"
 }

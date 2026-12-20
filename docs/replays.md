@@ -29,6 +29,8 @@ On 2026-12-15 the user asked for Challenge replays, the five shelves of the Repl
 - A replay never writes attempt history, best times or medals (plan V46, D-46-8).
 - The camera rotation and zoom of the recorded player are not stored; the viewer controls both.
 - A fight's file is format version 1. It gained two optional fields, so files recorded before them still load: `outcome` (`"death"` or `"cleared"`; a file without it shows "Recording" where the outcome would be) and `challenge` (`difficulty` and, for a drilled entry, `drillPhaseIndices`), which says the fight ran on a Challenge entry's configuration instead of the encounter's own.
+- A Training fight played at a speed other than 41 SPD also stores the optional `playerSpeedStat` (a whole number from 0 to 75), and always replays at it. A Challenge fight may not carry it.
+- A replay's menu has an Options button, without a hotkey because `K` plays and pauses there. Opening it pauses the playback.
 - A Challenge run's file is format version 2: `playlistId`, `rulesVersion` and `fights`, the fight files in the order played. Its `rulesVersion` joins the encounter and the rules version of every entry of the playlist, so it changes when any fight of the playlist changes. A build from before version 2 refuses the file by its version.
 
 ## How seeking works

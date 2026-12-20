@@ -1,15 +1,16 @@
 import { useEffect, useRef } from "react";
 import type { EncounterConfig } from "../game/config/encounter";
+import { shownGraphics } from "../game/config/options";
+import { prefersReducedMotion } from "../game/reduced-motion";
+import { useOptions } from "./options/OptionsContext";
 import type { PhasePreviewHandle } from "../game/phaser/phase-preview";
 import styles from "../App.module.css";
 
 const PREVIEW_DEBOUNCE_MILLISECONDS = 120;
 
 export function motionAllowed(): boolean {
-  return (
-    typeof window.matchMedia === "function" &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+  // No `matchMedia` means jsdom: no preview there, which keeps Phaser out of unit tests.
+  return typeof window.matchMedia === "function" && !prefersReducedMotion();
 }
 
 type Props = { config: EncounterConfig; phaseIndex: number };
@@ -24,6 +25,9 @@ export function PhasePreview({ config, phaseIndex }: Props) {
   const handle = useRef<PhasePreviewHandle | null>(null);
   const latestPhase = useRef(phaseIndex);
   latestPhase.current = phaseIndex;
+  const { options } = useOptions();
+  const latestOptions = useRef(options);
+  latestOptions.current = options;
 
   useEffect(() => {
     if (!motionAllowed()) return;
@@ -34,6 +38,7 @@ export function PhasePreview({ config, phaseIndex }: Props) {
         host.current,
         config,
         latestPhase.current,
+        shownGraphics(latestOptions.current),
       );
     });
     return () => {
@@ -42,6 +47,10 @@ export function PhasePreview({ config, phaseIndex }: Props) {
       handle.current = null;
     };
   }, [config]);
+
+  useEffect(() => {
+    handle.current?.setGraphics(shownGraphics(options));
+  }, [options]);
 
   useEffect(() => {
     const timer = window.setTimeout(

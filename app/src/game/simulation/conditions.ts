@@ -7,7 +7,6 @@ import { honeySpeedMultiplier } from "./terrain";
 import { roundingToleranceSeconds } from "./float-tolerance";
 import {
   derivePlayerStats,
-  PALADIN_DERIVED_STATS,
   PALADIN_STATS,
 } from "../config/stats";
 
@@ -268,7 +267,7 @@ export function playerTravelTiles(
     ? 0
     : hasCondition(player, "slowed")
       ? SLOWED_SPEED_TILES_PER_SECOND
-      : PALADIN_DERIVED_STATS.speedTilesPerSecond;
+      : player.speedTilesPerSecond;
   // Honey is a pure multiplier stacked on top of whatever the condition
   // system already decided (paralyzed stays 0; slowed's reduced speed is
   // further reduced) - it never sets a condition of its own.

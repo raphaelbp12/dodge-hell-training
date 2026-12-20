@@ -350,3 +350,13 @@ test("the library warning is shown when storage is unavailable", async () => {
   setup(new ReplayLibrary(() => undefined as unknown as IDBFactory));
   expect(await screen.findByRole("status")).not.toBeEmptyDOMElement();
 });
+
+test("a replay at another speed of the current rules shows the speed and is not older", async () => {
+  const library = makeLibrary();
+  const current = encounterConfigOf(FIRST.id).rulesVersion;
+  await library.save(file({ playerSpeedStat: 60, rulesVersion: `${current}-spd60` }), "Fast Tape");
+  setup(library);
+  const card = (await screen.findByRole("button", { name: "Watch Fast Tape" })).closest("li")!;
+  expect(card).toHaveTextContent("60 SPD");
+  expect(card).not.toHaveTextContent("older rules");
+});

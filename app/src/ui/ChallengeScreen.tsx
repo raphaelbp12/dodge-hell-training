@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { playlistRulesVersion, resolveChallengeEntry } from "../game/config/challenge-entry";
 import type { ReplayFile } from "../game/replay/replay";
 import type { ReplayLibrary } from "../storage/replays";
@@ -11,6 +11,7 @@ import {
   type ChallengeRun,
 } from "../game/config/challenge-run";
 import { DEFAULT_DEBUG_SETTINGS } from "../game/config/debug";
+import { DIFFICULTY_STEP_BY_CODE, ENTER_CODE } from "../game/config/key-bindings";
 import { PLAYLISTS, playlistOf, type Playlist } from "../game/config/playlists";
 import type { EncounterHandle } from "../game/phaser/encounter";
 import type { AttemptHistory, HistorySnapshot } from "../storage/attempts";
@@ -34,8 +35,6 @@ const capitalised = (word: string) => `${word[0].toUpperCase()}${word.slice(1)}`
 /** The landing's live preview alternates between these two fights. */
 const SHOWCASE_ENCOUNTER_IDS = ["celestial", "patience"];
 export const SHOWCASE_SECONDS = 25;
-/** Keys that move the Difficulty picker from anywhere on the landing, by physical key like WASD. */
-const DIFFICULTY_STEP_BY_CODE: Record<string, number> = { ArrowLeft: -1, KeyA: -1, ArrowRight: 1, KeyD: 1 };
 
 /** Each level's colour: its picker button, and the whole landing while it is selected. */
 const LEVEL_ACCENTS: Readonly<Record<string, string>> = {
@@ -54,29 +53,23 @@ export function ChallengeScreen({
   zoomPreference,
   overlaysPreference,
   zoomStorage,
-  muted,
-  music,
   history,
   historySnapshot,
   onHistoryChange,
   bests,
   library,
-  sessionTools,
   onRunChange = noop,
   startButton,
 }: {
   zoomPreference: RefObject<number>;
   overlaysPreference: RefObject<boolean>;
   zoomStorage: ZoomPreference;
-  muted: boolean;
-  music?: boolean;
   history: AttemptHistory;
   historySnapshot: HistorySnapshot;
   onHistoryChange: (snapshot: HistorySnapshot) => void;
   bests: ChallengeBestStore;
   /** Where a finished run's recording may become its difficulty's best run. */
   library?: ReplayLibrary;
-  sessionTools: ReactNode;
   /** The encounter being played, or null with no run on: the page gives a fight the whole window and its accent. */
   onRunChange?: (encounterId: string | null) => void;
   /** Start run, which the page focuses whenever no fight is on. */
@@ -114,7 +107,7 @@ export function ChallengeScreen({
           const index = PLAYLISTS.findIndex((playlist) => playlist.id === id);
           return PLAYLISTS[(index + step + PLAYLISTS.length) % PLAYLISTS.length].id;
         });
-      } else if (event.key === "Enter" && (onDifficulty || !target.closest("button, a, input, summary"))) {
+      } else if (event.key === ENTER_CODE && (onDifficulty || !target.closest("button, a, input, summary"))) {
         // Any other focused control keeps its own Enter.
         startButton.current?.click();
       }
@@ -259,8 +252,6 @@ export function ChallengeScreen({
       zoomPreference={zoomPreference}
       overlaysPreference={overlaysPreference}
       zoomStorage={zoomStorage}
-      muted={muted}
-      music={music}
       debugSettings={DEFAULT_DEBUG_SETTINGS}
       onHome={session.onPlaylists}
       history={history}
@@ -271,7 +262,6 @@ export function ChallengeScreen({
       displayName={encounterName(entry.encounterId)}
       drill={resolved.drill}
       onDrillChange={noop}
-      sessionTools={sessionTools}
       challenge={session}
     />
   );

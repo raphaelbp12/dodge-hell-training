@@ -1,5 +1,6 @@
 import { ENCOUNTER_CONFIG } from "../game/config/encounter";
 import type { HistoryStorage } from "./attempts";
+import { StoredPreference } from "./stored-preference";
 
 export const ZOOM_STORAGE_KEY = "dodge-hell-training.zoom";
 
@@ -12,37 +13,19 @@ function validZoom(value: unknown): value is number {
   );
 }
 
-export class ZoomPreference {
-  private value: number = ENCOUNTER_CONFIG.camera.defaultZoom;
-  private storage: HistoryStorage | null = null;
+function parseZoom(value: unknown): number {
+  if (!validZoom(value)) throw new TypeError("Invalid saved zoom");
+  return value;
+}
 
+/** An unreadable saved zoom stays in storage: nothing is written for the visit. */
+export class ZoomPreference extends StoredPreference<number> {
   constructor(getStorage: () => HistoryStorage) {
-    try {
-      const storage = getStorage();
-      const text = storage.getItem(ZOOM_STORAGE_KEY);
-      if (text !== null) {
-        const value: unknown = JSON.parse(text);
-        if (!validZoom(value)) throw new TypeError("Invalid saved zoom");
-        this.value = value;
-      }
-      this.storage = storage;
-    } catch {
-      this.storage = null;
-    }
+    super(getStorage, ZOOM_STORAGE_KEY, parseZoom, ENCOUNTER_CONFIG.camera.defaultZoom, "keep");
   }
 
-  get(): number {
-    return this.value;
-  }
-
-  set(value: number): void {
+  override set(value: number): void {
     if (!validZoom(value)) throw new RangeError("Zoom outside camera limits");
-    if (value === this.value) return;
-    this.value = value;
-    try {
-      this.storage?.setItem(ZOOM_STORAGE_KEY, JSON.stringify(value));
-    } catch {
-      this.storage = null;
-    }
+    if (value !== this.get()) super.set(value);
   }
 }

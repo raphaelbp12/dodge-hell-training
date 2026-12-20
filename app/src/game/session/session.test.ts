@@ -7,6 +7,7 @@ import { validateReplayFile, type ReplayFile } from "../replay/replay";
 import { createBomb } from "../simulation/bombs";
 import { bombOf } from "../config/encounter/lookup";
 import { SessionController } from "./session";
+import { DEFAULT_GAME_OPTIONS } from "../config/options";
 import { DEFAULT_DEBUG_SETTINGS, DEBUG_RULES_VERSION } from "../config/debug";
 import { IDLE_INPUT as idle, STEP_SECONDS as tick } from "../simulation/test-support";
 
@@ -920,3 +921,75 @@ test.each(["ended", "cleared"] as const)(
     expect(result).not.toBeNull();
   },
 );
+
+test("with the start countdown off a start is playing at once, with no simulated time passed", () => {
+  const session = seededSession();
+  session.setOptions({ ...DEFAULT_GAME_OPTIONS, startCountdown: false });
+  session.start();
+  expect(session.phase).toBe("playing");
+  expect(session.countdownRemainingSeconds).toBe(0);
+  expect(session.simulation.ticksElapsed).toBe(0);
+});
+
+test("a replay started with the countdown off plays to the same result", () => {
+  const live = running();
+  live.advance(tick, idle);
+  const recorded = kill(live)!;
+  const playback = replayOf(live.recording!);
+  playback.setOptions({ ...DEFAULT_GAME_OPTIONS, startCountdown: false });
+  playback.start();
+  expect(playback.phase).toBe("playing");
+  playback.advance(tick, idle);
+  expect(kill(playback)).toMatchObject({ elapsedSeconds: recorded.elapsedSeconds, outcome: recorded.outcome });
+});
+
+const speedOptions = (playerSpeedStat: number) => ({ ...DEFAULT_GAME_OPTIONS, playerSpeedStat });
+
+test("a speed change during a fight waits for the next attempt", () => {
+  const session = running();
+  session.setOptions(speedOptions(60));
+  session.advance(tick, idle);
+  expect(session.playerSpeedStat).toBe(41);
+  expect(session.simulation.rulesVersion).toBe(ENCOUNTER_CONFIG.rulesVersion);
+  session.retry();
+  expect(session.playerSpeedStat).toBe(60);
+  expect(session.simulation.rulesVersion).toBe(`${ENCOUNTER_CONFIG.rulesVersion}-spd60`);
+  session.setOptions(speedOptions(20));
+  session.applyDrill(null);
+  expect(session.playerSpeedStat).toBe(20);
+});
+
+test("a Challenge entry ignores the speed option", () => {
+  const entry = { encounterId: "killer-bee-queen", difficulty: "normal" } as const;
+  const { config, drill } = resolveChallengeEntry(entry);
+  const session = new SessionController(() => seed, { drill }, config, undefined, entry);
+  session.setOptions(speedOptions(60));
+  session.start();
+  expect(session.playerSpeedStat).toBe(41);
+  expect(session.simulation.rulesVersion).toBe(config.rulesVersion);
+});
+
+test("a fight recorded at 60 SPD replays step for step while the option says 20", () => {
+  const live = seededSession();
+  live.setOptions(speedOptions(60));
+  live.start();
+  live.retry();
+  for (let step = 0; step < 30; step++) live.advance(tick, east);
+  kill(live);
+  expect(live.recording!.playerSpeedStat).toBe(60);
+  expect(validateReplayFile(live.recording)).toBe(live.recording);
+  const playback = replayOf(live.recording!);
+  playback.setOptions(speedOptions(20));
+  playback.start();
+  playback.advance(ENCOUNTER_CONFIG.session.startCountdownSeconds, idle);
+  for (let step = 0; step < 30; step++) playback.advance(tick, idle);
+  expect(playback.playerSpeedStat).toBe(60);
+  kill(playback);
+  expect(playback.simulation).toEqual(live.simulation);
+});
+
+test("a fight at the Paladin's own speed writes no speed field", () => {
+  const live = running();
+  kill(live);
+  expect(live.recording).not.toHaveProperty("playerSpeedStat");
+});

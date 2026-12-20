@@ -243,11 +243,11 @@ test("holding E turns the camera at the module's rate and Z resets it", async ({
 }) => {
   // Paused fake clock: the hold lasts exactly the simulated time stepped below.
   await launch(page, false);
-  const rate = (await sourceExport(
+  const { normal: rate } = (await sourceExport(
     page,
     "src/game/phaser/camera-rotation.ts",
     "CAMERA_ROTATION_RADIANS_PER_SECOND",
-  )) as number;
+  )) as { normal: number };
   await page
     .getByRole("region", { name: "Encounter", exact: true })
     .evaluate((element) => (element as HTMLElement).focus());
@@ -331,4 +331,46 @@ test("with the camera turned, A moves the player to the screen-left, not along w
   expect(dy / distance).toBeCloseTo(expectedY, 1);
   // Not the world-fixed direction: A at angle 0 would move along -x only.
   expect(Math.abs(dy) / distance).toBeGreaterThan(0.3);
+});
+
+test("a changed key and the right mouse button move the player", async ({ page }) => {
+  await page.goto(seededUrl());
+  await page.getByRole("button", { name: "Options" }).click();
+  const dialog = page.getByRole("dialog", { name: "Options" });
+  await dialog.getByRole("tab", { name: "Keys" }).click();
+  // Escape ends the wait and leaves the dialog open.
+  await dialog.getByRole("button", { name: "Move right: D" }).click();
+  await page.keyboard.press("Escape");
+  await dialog.getByRole("button", { name: "Move right: D" }).click();
+  await page.keyboard.press("t");
+  await dialog.getByRole("button", { name: "Move left: A" }).click();
+  await dialog.getByRole("heading", { name: "Fight", exact: true }).click({ button: "right" });
+  await expect(dialog.getByRole("button", { name: "Move left: Right mouse" })).toBeVisible();
+  await dialog.getByRole("button", { name: "Close" }).click();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  await finishCountdown(page, false);
+
+  const x = async () => (await inspect(page)).player.positionTiles.x;
+  // Frames of 50 ms; a changed direction moves well past 0.5 tiles in 10 of them.
+  const run = () => page.clock.runFor(500);
+  const start = await x();
+  await page.keyboard.down("t");
+  await run();
+  await page.keyboard.up("t");
+  const right = await x();
+  expect(right - start).toBeGreaterThan(0.5);
+
+  const arena = (await page.getByLabel("Encounter").boundingBox())!;
+  await page.mouse.move(arena.x + arena.width / 2, arena.y + arena.height / 2);
+  await page.mouse.down({ button: "right" });
+  await run();
+  const left = await x();
+  expect(right - left).toBeGreaterThan(0.5);
+  // Let go outside the arena: the button is not left held.
+  await page.mouse.move(1, 1);
+  await page.mouse.up({ button: "right" });
+  await run();
+  const released = await x();
+  await run();
+  expect(await x()).toBeCloseTo(released, 5);
 });

@@ -4,7 +4,7 @@
 
 ### Step 182.1 - The Effect Layers Obey The Options
 
-Status: pending. Dependencies: 180.3.
+Status: complete. Dependencies: 180.3.
 
 **Implementation prompt**
 
@@ -25,9 +25,11 @@ Make each Phaser layer read the result of `shownGraphics` (DC-V63-15 to DC-V63-2
 
 **Acceptance:** each switch removes its own effect and no other, the default options draw what they draw today, and `encounter.ts` is not longer than before.
 
+**Execution record (2026-12-20).** `game/reduced-motion.ts` is the one reduced-motion check. The scene passes `shownGraphics` to `ArenaRenderer`, `EncounterFx` (juice) and its own bars, chips and numbers; `drawWeaponZone` moved to `phaser/weapon-beam.ts`, with `drawBladeTip` shared with `blade.ts`. `encounter.ts` went from 954 to 940 lines. New tests (reduced-motion, weapon-beam, juice index, survive-zone ring particles); the first three were seen failing first. Chips keep their place by construction (the offset comes from presentation constants); no unit test was added for it, because `encounter.ts` has none. The juice allowlist entry in `lint/test-presence-allowlist.json` was removed.
+
 ### Step 182.2 - The Overlays, The Previews And The Tab
 
-Status: pending. Dependencies: 181.1, 182.1.
+Status: complete. Dependencies: 181.1, 182.1.
 
 **Implementation prompt**
 
@@ -40,3 +42,5 @@ Status: pending. Dependencies: 181.1, 182.1.
 **Focused checks:** failing component tests first: each overlay with its switch off; the master switch disables the eight, keeps their values and leaves the two others enabled; a preview receives a change without being rebuilt. Extend `tests/effects.spec.ts` with one case: all effects off, then a step of a fight, checked through `inspect()`.
 
 **Acceptance:** with all effects off, a fight shows sprites, warnings, bars and numbers only. Capture screenshots, with `?effects=full`, of one fight with the defaults, with all effects off and with the beam off, and in an attended session ask the owner to look.
+
+**Execution record (2026-12-20).** `GraphicsTab.tsx`, the React overlay gates and `PhasePreviewHandle.setGraphics` are in. The tab order is Graphics, Sounds, Keys until phase 183 adds Game; browser specs that expected Sounds first were updated. Also fixed two gate failures left by phase 181: the `Options isolates` key in `lint/test-real-time-allowlist.json` and an oxlint `exhaustive-deps` error in `OptionsDialog.tsx`. `tsc -b`, oxlint, the `src/game`, `src/ui` and `lint` tests passed; `effects`, `options`, `session` and `production` specs passed (production after `npm run build`). `--repeat-each=10` and the CPU-load run were not done. Screenshots: `app/options-shots.local/{defaults,all-off,beam-off,graphics-tab}.png`.

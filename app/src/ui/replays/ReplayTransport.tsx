@@ -1,4 +1,6 @@
 import { useEffect, type CSSProperties } from "react";
+import { REPLAY_PLAY_CODE, type ReplayKeyCode } from "../../game/config/key-bindings";
+import { targetOwnsKey } from "../../game/phaser/overlay-visibility";
 import { PLAYBACK_SPEEDS, type PlaybackView } from "../../game/replay/playback";
 import {
   fasterSpeed,
@@ -27,18 +29,6 @@ type Props = {
   onRestart: () => void;
   keysEnabled?: boolean;
 };
-
-const TYPING_TARGET = "input, textarea, select, [contenteditable]";
-const ARROW_CODES = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"];
-
-/** True when the focused element handles this key itself, so the shortcut must stand aside. */
-function targetOwnsKey(target: EventTarget | null, code: string): boolean {
-  if (!(target instanceof Element)) return false;
-  const field = target.closest(TYPING_TARGET);
-  if (field instanceof HTMLInputElement && field.type === "range") return ARROW_CODES.includes(code);
-  if (field) return true;
-  return code === "Space" && target.closest("button") !== null;
-}
 
 const seekableSteps = (view: PlaybackView) => Math.min(view.totalSteps, view.scannedSteps);
 
@@ -75,9 +65,11 @@ export function ReplayTransport(props: Props) {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       if (targetOwnsKey(event.target, event.code)) return;
-      const handlers: Record<string, () => void> = {
+      // Typed by the shared list, which the fight reads to leave these keys alone. Shift only modifies an arrow.
+      const handlers: Partial<Record<string, () => void>> &
+        Record<Exclude<ReplayKeyCode, "ShiftLeft" | "ShiftRight">, () => void> = {
         Space: () => toggle(handlerProps),
-        KeyK: () => toggle(handlerProps),
+        [REPLAY_PLAY_CODE]: () => toggle(handlerProps),
         ArrowLeft: event.shiftKey
           ? () => jump(handlerProps, previousHitTarget(playback))
           : () => skip(handlerProps, -SKIP_SECONDS),
@@ -92,7 +84,7 @@ export function ReplayTransport(props: Props) {
       const handler = handlers[event.code];
       if (!handler) return;
       event.preventDefault();
-      if ((event.code === "Space" || event.code === "KeyK") && event.repeat) return;
+      if ((event.code === "Space" || event.code === REPLAY_PLAY_CODE) && event.repeat) return;
       handler();
     };
     window.addEventListener("keydown", onKeyDown);

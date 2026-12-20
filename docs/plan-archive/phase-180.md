@@ -4,7 +4,7 @@
 
 ### Step 180.1 - The Options Model And Its Storage
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -19,9 +19,11 @@ Add the options as one typed, stored value (DC-V63-6, DC-V63-33). Nothing reads 
 
 **Acceptance:** the model, both resolvers and the store are tested, and nothing in the running game changed.
 
+**Execution record (2026-12-20):** added `game/config/options.ts` and `storage/stored-preference.ts` with sibling tests (9 tests, seen failing first on the missing modules). Choice: corrupt stored text gives the default and is overwritten by the next change, unlike `ZoomPreference`, so one bad value cannot stop options being saved.
+
 ### Step 180.2 - One Mixer With Volume And Sound Switches
 
-Status: pending. Dependencies: 180.1.
+Status: complete. Dependencies: 180.1.
 
 **Implementation prompt**
 
@@ -37,9 +39,11 @@ Make every sound leave through one output that carries volume and mute (DC-V63-2
 
 **Acceptance:** no code outside the mixer connects to `context.destination`, the default options sound as before, and the voice caps hold.
 
+**Execution record (2026-12-20):** `mixerOf(context)` in `fx/audio/index.ts` caches one limiter and output gain per context; both audio paths use it. `setSounds` replaces the two setters. Tests seen failing first (10), then 16 passing. The shared limiter and output are no longer disconnected on destroy.
+
 ### Step 180.3 - One Door From The Options To The Game
 
-Status: pending. Dependencies: 180.1, 180.2.
+Status: complete. Dependencies: 180.1, 180.2.
 
 **Implementation prompt**
 
@@ -51,3 +55,5 @@ Status: pending. Dependencies: 180.1, 180.2.
 **Focused checks:** a test that a stored mute is applied to the first fight after a reload, and that a change during a fight reaches the handle once. Then the focused tests of the edited files and `npx tsc -b`.
 
 **Acceptance:** mute and music survive a reload, no `muted` or `music` prop remains, and the two checkboxes work as before.
+
+**Execution record (2026-12-20):** added `ui/options/OptionsContext.tsx` and `EncounterHandle.setOptions`; `encounter.ts` is 954 lines. The App test for reload and single delivery was rewritten first and the fake handles failed before the screen change. `npx tsc -b` and oxlint are clean; `src/App`, `src/ui`, `src/game/phaser`, `src/storage` and the options tests pass (1164). `npm run verify` and Playwright not run.

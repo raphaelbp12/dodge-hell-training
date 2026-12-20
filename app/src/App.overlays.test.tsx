@@ -2,6 +2,7 @@ import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import App from "./App";
+import { OPTIONS_STORAGE_KEY } from "./storage/stored-preference";
 
 const adapter = vi.hoisted(() => ({
   initial: undefined as boolean | undefined,
@@ -24,8 +25,7 @@ vi.mock("./game/phaser/encounter", () => ({
       pause: vi.fn(),
       applyDrill: vi.fn(),
       advanceSubPhase: vi.fn(),
-      setMuted: vi.fn(),
-      setMusicEnabled: vi.fn(),
+      setOptions: vi.fn(),
       setControlsOpen: vi.fn(),
       setDebugSettings: vi.fn(),
       destroy: () => canvas.remove(),
@@ -35,6 +35,7 @@ vi.mock("./game/phaser/encounter", () => ({
 
 test("a fresh page load starts with overlays visible; a hidden choice survives Home in memory only", async () => {
   window.history.pushState({}, "", "/?encounter=killer-bee-queen");
+  localStorage.setItem(OPTIONS_STORAGE_KEY, JSON.stringify({ openOnStartup: false }));
   const writes = vi.spyOn(Storage.prototype, "setItem");
   const user = userEvent.setup();
   const first = render(<App />);

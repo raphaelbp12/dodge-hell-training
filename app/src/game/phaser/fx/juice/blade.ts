@@ -71,7 +71,18 @@ export function drawBlade(
     graphics.lineBetween(sx, sy, ux, uy);
   }
 
+  drawBladeTip(graphics, tx, ty, clockSeconds, boost);
+}
+
+/** The pulsing circle at the blade's tip, at a world-pixel point. It stays when the weapon beam is off (DC-V63-16). */
+export function drawBladeTip(
+  graphics: Phaser.GameObjects.Graphics,
+  x: number,
+  y: number,
+  clockSeconds: number,
+  boost: number,
+): void {
   const pulse = 0.75 + 0.25 * Math.sin(clockSeconds * FLARE_HERTZ * Math.PI * 2);
-  graphics.fillStyle(juicePalette.blade.tip, alpha(TIP_ALPHA * pulse));
-  graphics.fillCircle(tx, ty, TIP_RADIUS_TILES * pixelsPerTile * (0.8 + 0.4 * pulse));
+  graphics.fillStyle(juicePalette.blade.tip, Math.min(BLADE_MAX_ALPHA, TIP_ALPHA * pulse * boost));
+  graphics.fillCircle(x, y, TIP_RADIUS_TILES * pixelsPerTile * (0.8 + 0.4 * pulse));
 }

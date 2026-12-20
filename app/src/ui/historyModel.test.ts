@@ -1,8 +1,10 @@
 import { describe, expect, test } from "vitest";
+import { ENCOUNTER_CONFIG } from "../game/config/encounter";
 import type { AttemptRecord } from "../storage/attempts";
 import {
   compareResult,
   describeRulesVersion,
+  selectedRulesVersion,
   sparklinePoints,
   sparklineSeconds,
 } from "./historyModel";
@@ -54,5 +56,22 @@ describe("sparkline", () => {
   test("needs two points", () => {
     expect(sparklinePoints([1], 100, 10)).toBeNull();
     expect(sparklinePoints([1, 3], 100, 10)).toBe("0.0,10.0 100.0,0.0");
+  });
+});
+
+describe("records at another speed (plan V63)", () => {
+  test("the selection carries the speed, with and without a drill", () => {
+    const config: Parameters<typeof selectedRulesVersion>[0] = { ...ENCOUNTER_CONFIG, rulesVersion: BASE };
+    expect(selectedRulesVersion(config, null, 41)).toBe(BASE);
+    expect(selectedRulesVersion(config, null, 60)).toBe(`${BASE}-spd60`);
+    expect(selectedRulesVersion(config, { phaseIndices: [0], loop: true }, 60)).toBe(`${BASE}-drill-p0-spd60`);
+  });
+
+  test.each([
+    [`${BASE}-spd60`, "Killer Bee Queen, full fight, 60 SPD"],
+    [`${BASE}-drill-p0-spd0`, "Killer Bee Queen, phase 1 on loop, 0 SPD"],
+    ["stale-rules-spd60", "Other rules"],
+  ])("labels %s", (version, expected) => {
+    expect(describeRulesVersion(version, BASE, encounters)).toBe(expected);
   });
 });

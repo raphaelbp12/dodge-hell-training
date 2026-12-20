@@ -1,6 +1,7 @@
 import { resolveChallengeEntry, type ChallengeEntryConfig } from "../config/challenge-entry";
 import { DIFFICULTY_IDS, type Difficulty } from "../config/difficulties";
 import { ENCOUNTER_CONFIGS } from "../config/encounter";
+import { isPlayerSpeedStat } from "../config/stats";
 import type { SimulationInput } from "../models";
 
 /** The replay file (plan V46, D-46-5): minimal, versioned so it can grow. */
@@ -20,6 +21,8 @@ export type ReplayFile = Readonly<{
     difficulty: Difficulty;
     drillPhaseIndices?: readonly number[];
   }>;
+  /** Present only when the fight was played at another speed than the Paladin's own. */
+  playerSpeedStat?: number;
   inputs: readonly ReplayInput[];
 }>;
 
@@ -228,6 +231,12 @@ export function validateReplayFile(
     reject("outcome", 'must be "death" or "cleared"');
   if (file.challenge !== undefined)
     validateChallenge(file.challenge, file.encounterId as string);
+  if (file.playerSpeedStat !== undefined) {
+    if (!isPlayerSpeedStat(file.playerSpeedStat))
+      reject("playerSpeedStat", "must be a whole number from 0 to 75");
+    if (file.challenge !== undefined)
+      reject("playerSpeedStat", "is not allowed in a Challenge fight");
+  }
   if (!Array.isArray(file.inputs)) return reject("inputs", "must be a list");
   let previousStep = -1;
   file.inputs.forEach((entry: unknown, index: number) => {

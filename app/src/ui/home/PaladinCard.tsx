@@ -1,4 +1,5 @@
-import { PALADIN_DERIVED_STATS, PALADIN_STATS } from "../../game/config/stats";
+import { derivePlayerStats, PALADIN_STATS } from "../../game/config/stats";
+import { useOptions } from "../options/OptionsContext";
 import styles from "./Home.module.css";
 
 /** The Paladin's authored equipment, matching `PALADIN_EQUIPMENT_BONUSES`. */
@@ -10,13 +11,15 @@ const PALADIN_EQUIPMENT = [
 ] as const;
 
 export function PaladinCard() {
+  const speed = useOptions().options.playerSpeedStat;
+  const derived = derivePlayerStats({ ...PALADIN_STATS, speed });
   const stats = [
     [PALADIN_STATS.healthHp, "HP"],
     [PALADIN_STATS.vitality, "VIT"],
-    [PALADIN_STATS.speed, "SPD"],
+    [speed, "SPD"],
     [PALADIN_STATS.defense, "DEF"],
-    [PALADIN_DERIVED_STATS.speedTilesPerSecond.toFixed(1), "tiles/s"],
-    [PALADIN_DERIVED_STATS.regenerationHpPerSecond.toFixed(1), "HP/s regeneration"],
+    [derived.speedTilesPerSecond.toFixed(1), "tiles/s"],
+    [derived.regenerationHpPerSecond.toFixed(1), "HP/s regeneration"],
   ] as const;
   return (
     <section className={`${styles.panel} ${styles.paladin}`} aria-labelledby="preset-title">

@@ -1,18 +1,4 @@
-/** The key that toggles the presentation-only overlays flag (D-50-1). */
-export const OVERLAY_TOGGLE_CODE = "KeyH";
-
-/** The flag after a key press: `H` flips it once per press, key repeat and other keys change nothing (D-50-5). */
-export function nextOverlaysVisible(
-  visible: boolean,
-  event: { code: string; repeat: boolean },
-): boolean {
-  return event.code === OVERLAY_TOGGLE_CODE && !event.repeat ? !visible : visible;
-}
-
-/** The keys the encounter handles as gameplay: movement, zoom, camera rotation and its reset, overlays. */
-export const GAMEPLAY_KEY_CODES: ReadonlySet<string> = new Set([
-  "KeyW", "KeyA", "KeyS", "KeyD", "KeyO", "KeyP", "KeyQ", "KeyE", "KeyZ", "KeyH",
-]);
+import { ARROW_CODES } from "../config/key-bindings";
 
 /** Keyboard input reaches the encounter only while the game host has focus in the countdown or playing phase (D-50-5). */
 export function acceptsGameplayKeys(hostFocused: boolean, phase: string): boolean {
@@ -31,6 +17,23 @@ export function focusFacts(active: Element | null): FocusFacts {
 /** Live play needs the canvas host focused; a replay needs focus anywhere in the app's main element outside a text field. */
 export function gameplayFocus(hostFocused: boolean, replay: boolean, focus: FocusFacts): boolean {
   return replay ? focus.inAppMain && !focus.inTextField : hostFocused;
+}
+
+const TYPING_TARGET = "input, textarea, select, [contenteditable]";
+
+/** True when the focused element handles this key itself, so a shortcut must stand aside. */
+export function targetOwnsKey(target: EventTarget | null, code: string): boolean {
+  if (!(target instanceof Element)) return false;
+  const field = target.closest(TYPING_TARGET);
+  if (field instanceof HTMLInputElement && field.type === "range") return ARROW_CODES.includes(code);
+  if (field) return true;
+  return code === "Space" && target.closest("button") !== null;
+}
+
+/** Retry on Space or an arrow leaves the key to a focused button or control; other keys retry from anywhere. */
+export function controlKeepsRetryKey(active: Element | null, code: string): boolean {
+  if (code !== "Space" && !ARROW_CODES.includes(code)) return false;
+  return targetOwnsKey(active, code) || active?.closest("button") != null;
 }
 
 /** The weapon hit zone is drawn only with an aim, while playing and while overlays are visible (D-50-3). */

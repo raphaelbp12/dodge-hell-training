@@ -52,27 +52,33 @@ for (const width of [1440, 390]) {
       path: testInfo.outputPath(`release-home-${width}.png`),
       fullPage: true,
     });
-    await page.getByRole("checkbox", { name: "Mute hit audio" }).check();
-    await expect(
-      page.getByRole("checkbox", { name: "Mute hit audio" }),
-    ).toBeChecked();
-    await page.getByRole("checkbox", { name: "Mute hit audio" }).uncheck();
     for (const closeBy of ["Escape", "button"] as const) {
       const opener = page.getByRole("button", {
-        name: "Controls",
+        name: "Options",
         exact: true,
       });
       await opener.click();
       const dialog = page.getByRole("dialog", {
-        name: "Controls",
+        name: "Options",
         exact: true,
       });
       await expect(dialog).toBeVisible();
       const close = dialog.getByRole("button", { name: "Close", exact: true });
-      await expect(close).toBeFocused();
-      for (const key of ["Tab", "Shift+Tab"]) {
+      await expect(dialog.getByRole("tab", { name: "Game", exact: true })).toBeFocused();
+      await dialog.getByRole("tab", { name: "Sounds", exact: true }).click();
+      const mute = dialog.getByRole("checkbox", { name: "Mute", exact: true });
+      await mute.check();
+      await expect(mute).toBeChecked();
+      await mute.uncheck();
+      await dialog.getByRole("tab", { name: "Keys", exact: true }).click();
+      // The native modal keeps focus out of the page behind it.
+      for (const key of ["Tab", "Tab", "Tab", "Shift+Tab"]) {
         await page.keyboard.press(key);
-        await expect(close).toBeFocused();
+        expect(
+          await dialog.evaluate(
+            (element) => element.contains(document.activeElement) || document.activeElement === document.body,
+          ),
+        ).toBe(true);
       }
       expect(
         await dialog.evaluate((element) => {
@@ -122,7 +128,7 @@ for (const width of [1440, 390]) {
     await expect(page.getByLabel("Survival time")).toHaveText("0.0 s");
     await finishCountdown(page, false);
     const beforeControls = await renderedPixels(page);
-    await page.getByRole("button", { name: "Controls", exact: true }).click();
+    await page.getByRole("button", { name: "Options", exact: true }).click();
     await expect(page.getByLabel("Session status")).toHaveText("Paused");
     const frozenTime = await page.getByLabel("Survival time").textContent();
     for (const key of ["w", "r", "o", "p"]) await page.keyboard.press(key);
@@ -378,9 +384,10 @@ for (const width of [1440, 390]) {
     await expect(page.locator("canvas")).toHaveCount(0);
     await page.reload();
     expect(await savedAttempts(page)).toEqual(saved);
-    await expect(
-      page.getByRole("checkbox", { name: "Mute hit audio" }),
-    ).not.toBeChecked();
+    await page.getByRole("button", { name: "Options", exact: true }).click();
+    await page.getByRole("tab", { name: "Sounds", exact: true }).click();
+    await expect(page.getByRole("checkbox", { name: "Mute", exact: true })).not.toBeChecked();
+    await page.getByRole("button", { name: "Close", exact: true }).click();
     await expect(
       page.getByRole("listitem", { name: /completed attempt/i }),
     ).toHaveCount(2);

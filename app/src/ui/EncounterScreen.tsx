@@ -3,7 +3,6 @@ import {
   useRef,
   useState,
   type CSSProperties,
-  type ReactNode,
   type RefObject,
 } from "react";
 import {
@@ -20,14 +19,15 @@ import type { ZoomPreference } from "../storage/zoom";
 import type { DrillSelection } from "../game/models";
 import { DEBUG_RULES_VERSION, type DebugSettings } from "../game/config/debug";
 import { PhaseSelector } from "./PhaseSelector";
-import { ControlsDialog } from "./ControlsDialog";
-import { useControlsHotkey } from "./useControlsHotkey";
+import { useOptions } from "./options/OptionsContext";
+import { OptionsDialog } from "./options/OptionsDialog";
+import { useOptionsHotkey } from "./useOptionsHotkey";
 import { focusFacts } from "../game/phaser/overlay-visibility";
 import { KeyHints } from "./KeyHints";
 import { ResultsPanel } from "./ResultsPanel";
 import type { ReplayFile } from "../game/replay/replay";
 import type { ReplayLibrary } from "../storage/replays";
-import { drillRulesVersion } from "../game/config/drill";
+import { drillRulesVersion, speedRulesVersion } from "../game/config/drill";
 import { SessionRail } from "./SessionRail";
 import { ReplayTransport } from "./replays/ReplayTransport";
 import { formatSeconds } from "./format";
@@ -37,6 +37,7 @@ import { PlayerVitals } from "./hud/PlayerVitals";
 import type { LadderPhase } from "./PhaseLadder";
 import { liteEffects } from "../game/phaser/fx/quality";
 import { GoalCall, SurviveBar } from "./challenge/ChallengeHud";
+import { shownGraphics } from "../game/config/options";
 import { healthGoalCaption } from "./challenge/goal";
 import type { ChallengeSession } from "./challengeSession";
 import styles from "../App.module.css";
@@ -67,8 +68,6 @@ export function EncounterScreen({
   zoomPreference,
   overlaysPreference,
   zoomStorage,
-  muted,
-  music = true,
   debugSettings,
   onHome,
   history,
@@ -79,7 +78,6 @@ export function EncounterScreen({
   displayName,
   drill,
   onDrillChange,
-  sessionTools,
   replayFile = null,
   challenge,
   library,
@@ -90,9 +88,6 @@ export function EncounterScreen({
   /** Presentation-only overlays flag, kept in memory across Retry and Home (D-50-4). */
   overlaysPreference: RefObject<boolean>;
   zoomStorage: ZoomPreference;
-  muted: boolean;
-  /** Presentation-only music flag; sound effects follow `muted`. */
-  music?: boolean;
   debugSettings: DebugSettings;
   onHome: () => void;
   history: AttemptHistory;
@@ -103,7 +98,6 @@ export function EncounterScreen({
   displayName: string;
   drill: DrillSelection | null;
   onDrillChange: (drill: DrillSelection | null) => void;
-  sessionTools: ReactNode;
   /** A replay to play back with the transport bar; its attempt never reaches history (D-46-8). */
   replayFile?: ReplayFile | null;
   /** A challenge entry: hides the Training-only controls and reports the outcome (plan V54). */
@@ -125,8 +119,11 @@ export function EncounterScreen({
   const [phaseOpen, setPhaseOpen] = useState(false);
   const [replay, setReplay] = useState<ReplayFile | null>(null);
   const [bestSaved, setBestSaved] = useState(false);
-  const initialMuted = useRef(muted);
-  const initialMusic = useRef(music);
+  const { options } = useOptions();
+  const graphics = shownGraphics(options);
+  const initialOptions = useRef(options);
+  // The fight starts once, so only the option it started with decides whether the countdown is drawn.
+  const [countdownShown] = useState(options.startCountdown);
   const initialDebugSettings = useRef(debugSettings);
   // The launch selection is fixed for this runtime; live Apply updates the
   // session and the shared selector via the App-owned drill state.
@@ -144,6 +141,7 @@ export function EncounterScreen({
     surviveClockSeconds: 0,
     surviveZone: null,
     hitsTaken: 0,
+    playerSpeedStat: replayFile?.playerSpeedStat ?? (challenge || replayFile ? PALADIN_STATS.speed : options.playerSpeedStat),
     status: "countdown",
     countdownRemainingSeconds: config.session.startCountdownSeconds,
     zoom: zoomPreference.current,
@@ -212,8 +210,7 @@ export function EncounterScreen({
         onOverlaysVisibleChange: (visible) => {
           if (active) overlaysPreference.current = visible;
         },
-        initialMuted: initialMuted.current,
-        initialMusicEnabled: initialMusic.current,
+        initialOptions: initialOptions.current,
         // A recording holds no debug flags, so playback runs with the defaults.
         // Neither a recording nor a challenge entry takes debug flags (DC-V54-28).
         initialDebugSettings: initialReplay.current || initialChallenge
@@ -255,18 +252,15 @@ export function EncounterScreen({
     };
   }, [zoomPreference, overlaysPreference, zoomStorage, history, onHistoryChange, library]);
   useEffect(() => {
-    runtime.current?.setMuted(muted);
-  }, [muted]);
-  useEffect(() => {
-    runtime.current?.setMusicEnabled(music);
-  }, [music]);
+    runtime.current?.setOptions(options);
+  }, [options]);
   useEffect(() => {
     if (!initialChallenge) runtime.current?.setDebugSettings(debugSettings);
   }, [debugSettings, initialChallenge]);
   const showControls = (open: boolean) => {
-    // The scene exists before its create() has run: told about Controls that early, it throws and stays stuck.
+    // The scene exists before its create() has run: told about Options that early, it throws and stays stuck.
     if (open && !scenePublished.current) return;
-    // Controls gives focus back to where it was. Outside <main>, or in the Phases panel that closes here, that
+    // Options gives focus back to where it was. Outside <main>, or in the Phases panel that closes here, that
     // leaves it on <body>, where the scene hears neither Esc nor R: the arena takes it first.
     const focused = document.activeElement;
     if (open && (!focusFacts(focused).inAppMain || focused?.closest("#phase-selector")))
@@ -275,8 +269,8 @@ export function EncounterScreen({
     runtime.current?.setControlsOpen(open);
     setControlsOpen(open);
   };
-  // The same reach as the rail's Controls button: a live attempt that has not ended.
-  useControlsHotkey(() => showControls(!controlsOpen), replayFile === null && !view.result);
+  // A live attempt that has not ended. A replay has the rail's button only: K plays and pauses there.
+  useOptionsHotkey(() => showControls(!controlsOpen), replayFile === null && !view.result);
   const openPhasePanel = () => {
     runtime.current?.setControlsOpen(false);
     setControlsOpen(false);
@@ -296,7 +290,10 @@ export function EncounterScreen({
     runtime.current?.retry();
   };
   // A Challenge fight's replay brings its drill, which is part of the version it was recorded on.
-  const currentRulesVersion = drillRulesVersion(config.rulesVersion, drill);
+  const currentRulesVersion = speedRulesVersion(
+    drillRulesVersion(config.rulesVersion, drill),
+    replayFile?.playerSpeedStat ?? PALADIN_STATS.speed,
+  );
   const rulesVersionMismatch =
     replayFile !== null && replayFile.rulesVersion !== currentRulesVersion;
   const surviveSeconds =
@@ -324,7 +321,6 @@ export function EncounterScreen({
         onHome={onHome}
         replay={replayFile !== null}
         onControls={() => showControls(true)}
-        sessionTools={sessionTools}
         onFullscreenDone={() => {
           // Clicking the button blurred the host, which paused play. The layout just
           // changed under the player, so the fight stays paused until they resume it.
@@ -342,15 +338,15 @@ export function EncounterScreen({
             data-effects={liteEffects() ? "lite" : "full"}
             className={styles.arena}
           />
-          {view.status === "running" && view.hitsTaken > 0 && (
+          {graphics.screenFlashes && view.status === "running" && view.hitsTaken > 0 && (
             <div
               key={view.hitsTaken}
               className={styles.hitFlash}
               aria-hidden="true"
             />
           )}
-          {dangerous && <div className={styles.danger} aria-hidden="true" />}
-          {!liteEffects() && <div className={styles.vignette} aria-hidden="true" />}
+          {graphics.screenFlashes && dangerous && <div className={styles.danger} aria-hidden="true" />}
+          {graphics.animatedBackground && !liteEffects() && <div className={styles.vignette} aria-hidden="true" />}
           {view.status !== "countdown" && !view.result && (
             <>
               {surviveSeconds === null ? (
@@ -368,10 +364,10 @@ export function EncounterScreen({
               <PlayerVitals view={view} showStreak={!challenge} />
             </>
           )}
-          {view.status === "running" && view.elapsedSeconds < GO_FLASH_SECONDS && (
+          {graphics.phaseBanner && view.status === "running" && view.elapsedSeconds < GO_FLASH_SECONDS && (
             <div className={styles.goFlash} aria-hidden="true" data-text="Dodge!" />
           )}
-          {banner && !view.result && (
+          {graphics.phaseBanner && banner && !view.result && (
             <div
               className={styles.phaseBanner}
               style={{ "--banner-colour": banner.colour } as CSSProperties}
@@ -380,7 +376,7 @@ export function EncounterScreen({
               {banner.label}
             </div>
           )}
-          {view.status === "countdown" && (
+          {countdownShown && view.status === "countdown" && (
             <div className={styles.countdown} aria-hidden="true">
               <b className={styles.introName} data-text={displayName} />
               <span key={Math.ceil(view.countdownRemainingSeconds)}>
@@ -487,7 +483,7 @@ export function EncounterScreen({
         )}
       </div>
       {controlsOpen && (
-        <ControlsDialog onClose={() => showControls(false)} />
+        <OptionsDialog onClose={() => showControls(false)} />
       )}
     </div>
   );

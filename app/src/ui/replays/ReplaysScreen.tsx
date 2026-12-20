@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type DragEvent, type ReactNode } from "react";
 import { playlistRulesVersion } from "../../game/config/challenge-entry";
+import { speedRulesVersion } from "../../game/config/drill";
 import { ENCOUNTER_LIST, encounterConfigOf } from "../../game/config/encounter";
+import { PALADIN_STATS } from "../../game/config/stats";
 import { PLAYLISTS, type Playlist } from "../../game/config/playlists";
 import type { AnyReplayFile } from "../../game/replay/replay";
 import {
@@ -64,10 +66,11 @@ function Card(props: {
       : facts.outcome === "death"
         ? "Slain"
         : "Recording";
+  const speed = facts.playerSpeedStat ?? PALADIN_STATS.speed;
   const older = run
     ? playlist !== undefined && facts.rulesVersion !== currentRunRules(playlist)
     : ENCOUNTER_LIST.some((e) => e.id === facts.encounterId) &&
-      facts.rulesVersion !== encounterConfigOf(facts.encounterId).rulesVersion;
+      facts.rulesVersion !== speedRulesVersion(encounterConfigOf(facts.encounterId).rulesVersion, speed);
   return (
     <div className={styles.card} data-outcome={facts.outcome ?? "unknown"}>
       <span className={styles.screen} aria-hidden="true" />
@@ -76,6 +79,7 @@ function Card(props: {
         <p className={styles.meta}>
           {subject !== props.name && <span>{subject}</span>}
           <span>{outcome}</span>
+          {speed !== PALADIN_STATS.speed && <span>{speed} SPD</span>}
           <span>{formatSeconds(seconds(facts), 1)}</span>
           <span>{facts.hitsTaken} {facts.hitsTaken === 1 ? "hit" : "hits"}</span>
           {completed && facts.hitsTaken === 0 && (

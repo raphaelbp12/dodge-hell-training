@@ -247,3 +247,17 @@ test("plan V59 step 164.2: a survive result shows the survive clock against the 
   });
   expect(screen.getByText("Survival time").nextElementSibling).toHaveTextContent("50.00 s of 60 s");
 });
+
+test("a fight at another speed is compared with the records of its own speed", () => {
+  const version = `${config.rulesVersion}-spd60`;
+  renderPanel({
+    elapsedSeconds: 50,
+    records: [
+      { ...record("new", 50), rulesVersion: version },
+      { ...record("old", 40), rulesVersion: version },
+      record("default-speed", 90),
+    ],
+    extra: { playerSpeedStat: 60 },
+  });
+  expect(screen.getByText("New best")).toBeInTheDocument();
+});

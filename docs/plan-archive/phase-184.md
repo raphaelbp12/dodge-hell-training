@@ -4,7 +4,7 @@
 
 ### Step 184.1 - The Binding Rules
 
-Status: pending. Dependencies: 180.1.
+Status: complete. Dependencies: 180.1.
 
 **Implementation prompt**
 
@@ -21,9 +21,11 @@ Create `app/src/game/config/key-bindings.ts`, pure (DC-V63-25 to DC-V63-28, DC-V
 
 **Acceptance:** no reachable or storable set has two actions on one key.
 
+**Execution record (2026-12-20).** Added `config/key-bindings.ts` and `keys` on `GameOptions`. Its test was seen failing first (module missing). Choices: arrow labels are the glyphs `↑ ↓ ← →`; a printing key with no single typed character (a dead key) shows its code without `Key`/`Digit`; a stored set with a missing action or an empty label gives the defaults.
+
 ### Step 184.2 - The Fight Reads Actions Instead Of Keys
 
-Status: pending. Dependencies: 184.1.
+Status: complete. Dependencies: 184.1.
 
 **Implementation prompt**
 
@@ -41,9 +43,11 @@ Replace every hard-coded fight key in the Phaser layer with the bindings (DC-V63
 
 **Acceptance:** the defaults behave as today on a QWERTY keyboard, and no fight key code is written outside `key-bindings.ts`.
 
+**Execution record (2026-12-20).** Old behaviour, read from the source: Phaser's `KeyboardPlugin` looks its `Key` objects up by `event.keyCode` (the character), so movement and rotation followed the layout; zoom, reset, overlays and retry already read `event.code`. A held key was recorded whatever the focus or phase, and a pause or lost focus suppressed it until a new press. `held-inputs.ts` keeps both rules and its test was seen failing first. `encounter.ts` stays at 939 lines. `targetOwnsKey`, and the new `controlKeepsRetryKey` (Space and arrows also stay with a focused button), live in `overlay-visibility.ts`; `REPLAY_KEY_CODES` lives in `key-bindings.ts`. `nextOverlaysVisible` was removed with its tests. A mouse button on Retry acts on an arena press.
+
 ### Step 184.3 - The Keys Tab And Every Key Hint
 
-Status: pending. Dependencies: 181.1, 184.2.
+Status: complete. Dependencies: 181.1, 184.2.
 
 **Implementation prompt**
 
@@ -59,3 +63,5 @@ Let the player change the keys, and show the player's keys everywhere (DC-V63-25
 **Focused checks:** failing component tests first: change a key, see it on the tab, the pause card and the Help page; a refused key names the other action; Esc cancels the wait only; reset; the Enter that started the wait is not captured; a right click is captured and opens no menu. One browser spec on the paused clock: move the player with a changed key and with the right mouse button.
 
 **Acceptance:** every fight key can be changed, stored and reset, and no screen shows a key that no longer works.
+
+**Execution record (2026-12-20).** Added `ui/options/KeysTab.tsx`; its test was seen failing first (module missing). `KeyHints`, the Help page, the side menu and the results panel read the bindings. Choices: the read-only list on the tab also shows Mouse, Esc and K under "Fixed fight keys" (DC-V63-25); Ctrl, Alt and system-key shortcuts pass to the browser while waiting. `controls`, `session`, `overlay-visibility`, `replay-controls` and `production` passed (48 tests); the new `controls` test passed 10 of 10 under CPU load. The changelog and itch.io description were not touched.

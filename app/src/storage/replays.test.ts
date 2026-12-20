@@ -543,3 +543,14 @@ describe("ReplayLibrary", () => {
     });
   });
 });
+
+describe("a fight at another speed (plan V63 DC-V63-35)", () => {
+  it("never replaces the stored best run, but can be saved by hand", async () => {
+    const lib = library();
+    await lib.offerBest(file({ outcome: "death" }), "at 41");
+    const fast = file({ outcome: "cleared", playerSpeedStat: 60, rulesVersion: "r-spd60", durationSteps: 999 });
+    expect(await lib.offerBest(fast, "at 60")).toBeNull();
+    expect((await lib.list()).map((stored) => stored.name)).toEqual(["at 41"]);
+    expect(await lib.save(fast, "kept")).toMatchObject({ playerSpeedStat: 60 });
+  });
+});

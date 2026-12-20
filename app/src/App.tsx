@@ -16,8 +16,8 @@ import { parseDrillFromLocation } from "./game/config/drill";
 import type { DrillSelection } from "./game/models";
 import { DiscordLink } from "./ui/DiscordLink";
 import { DEFAULT_DEBUG_SETTINGS } from "./game/config/debug";
-import { ControlsDialog } from "./ui/ControlsDialog";
-import { useControlsHotkey } from "./ui/useControlsHotkey";
+import { OptionsDialog } from "./ui/options/OptionsDialog";
+import { useOptionsHotkey } from "./ui/useOptionsHotkey";
 import { HelpScreen } from "./ui/HelpScreen";
 import { selectedRulesVersion } from "./ui/historyModel";
 import { EncounterScreen } from "./ui/EncounterScreen";
@@ -34,6 +34,7 @@ import { HomeScreen } from "./ui/home/HomeScreen";
 import { TitleLogo } from "./ui/home/TitleLogo";
 import { MedalToast } from "./ui/achievements/MedalToast";
 import { useMedals } from "./ui/achievements/useMedals";
+import { OptionsContext, useStoredOptions } from "./ui/options/OptionsContext";
 
 type Page = "challenge" | "training" | "replays" | "help";
 
@@ -117,9 +118,9 @@ export default function App() {
   const [previewPhase, setPreviewPhase] = useState<number | null>(null);
   const phases = ladderPhasesOf(selectedConfig);
   const shownPhaseIndex = previewPhase ?? drill?.phaseIndices[0] ?? 0;
-  const [homeControlsOpen, setHomeControlsOpen] = useState(false);
-  const [muted, setMuted] = useState(false);
-  const [music, setMusic] = useState(true);
+  const optionsValue = useStoredOptions();
+  // Once per page load (DC-V63-4): only the first render reads the option.
+  const [homeOptionsOpen, setHomeOptionsOpen] = useState(optionsValue.options.openOnStartup);
   const startButton = useRef<HTMLButtonElement>(null);
   const shell = useRef<HTMLElement>(null);
   const encounterHandle = useRef<EncounterHandle | null>(null);
@@ -130,36 +131,12 @@ export default function App() {
   const overlaysPreference = useRef(true);
   // A fight takes the whole window: no navbar, no page scroll.
   const inFight = launched || runEncounterId !== null;
-  useControlsHotkey(() => setHomeControlsOpen((open) => !open), !inFight);
+  useOptionsHotkey(() => setHomeOptionsOpen((open) => !open), !inFight);
   // Only entering the page or leaving a fight focuses Start: a tab switch must not, or a held Enter starts a run.
   useEffect(() => {
     if (!inFight) startButton.current?.focus();
   }, [inFight]);
-  const rulesVersion = selectedRulesVersion(selectedConfig, drill);
-  // The Mute and Music checkboxes live in the navbar and, once an
-  // attempt starts, in the session rail; one fragment keeps handlers identical.
-  const audioControls = (
-    <>
-      <label className={styles.mute}>
-        <input
-          type="checkbox"
-          aria-label="Mute hit audio"
-          checked={muted}
-          onChange={(event) => setMuted(event.target.checked)}
-        />
-        Mute
-      </label>
-      <label className={styles.mute}>
-        <input
-          type="checkbox"
-          aria-label="Play music"
-          checked={music}
-          onChange={(event) => setMusic(event.target.checked)}
-        />
-        Music
-      </label>
-    </>
-  );
+  const rulesVersion = selectedRulesVersion(selectedConfig, drill, optionsValue.options.playerSpeedStat);
   // The page stays as it is while the replay plays, so Stop returns to Replays or to Training.
   const play = (fights: readonly ReplayFile[], index: number) => {
     setChosenEncounterId(fights[index].encounterId);
@@ -176,6 +153,7 @@ export default function App() {
       ? `${selectedEncounter.displayName} - fight ${replay.index + 1} of ${replay.fights.length}`
       : selectedEncounter.displayName;
   return (
+    <OptionsContext.Provider value={optionsValue}>
     <main
       ref={shell}
       className={`${styles.shell} ${inFight ? styles.session : ""}`}
@@ -202,16 +180,15 @@ export default function App() {
             ))}
           </nav>
           <div className={styles.headerTools}>
-            {audioControls}
-            <button type="button" onClick={() => setHomeControlsOpen(true)}>
-              Controls <kbd aria-hidden="true">K</kbd>
+            <button type="button" onClick={() => setHomeOptionsOpen(true)}>
+              Options <kbd aria-hidden="true">K</kbd>
             </button>
             <DiscordLink />
           </div>
         </header>
       )}
-      {homeControlsOpen && !inFight && (
-        <ControlsDialog onClose={() => setHomeControlsOpen(false)} />
+      {homeOptionsOpen && !inFight && (
+        <OptionsDialog onClose={() => setHomeOptionsOpen(false)} fallbackFocus={startButton} />
       )}
       <p className={styles.keyboardNotice}>Desktop keyboard required</p>
       <div className={styles.debugLayout}>
@@ -224,8 +201,6 @@ export default function App() {
               zoomPreference={zoomPreference}
               overlaysPreference={overlaysPreference}
               zoomStorage={zoomStorage}
-              muted={muted}
-              music={music}
               debugSettings={DEFAULT_DEBUG_SETTINGS}
               replayFile={replayFile}
               onNextReplay={
@@ -246,21 +221,17 @@ export default function App() {
               displayName={encounterTitle}
               drill={replaySetup ? replaySetup.drill : drill}
               onDrillChange={setDrill}
-              sessionTools={audioControls}
             />
           ) : page === "challenge" ? (
             <ChallengeScreen
               zoomPreference={zoomPreference}
               overlaysPreference={overlaysPreference}
               zoomStorage={zoomStorage}
-              muted={muted}
-              music={music}
               history={history}
               historySnapshot={historySnapshot}
               onHistoryChange={onHistoryChange}
               bests={bests}
               library={library}
-              sessionTools={audioControls}
               startButton={startButton}
               onRunChange={setRunEncounterId}
             />
@@ -305,5 +276,6 @@ export default function App() {
       </div>
       <MedalToast id={medals.toast} onDone={medals.dismiss} />
     </main>
+    </OptionsContext.Provider>
   );
 }

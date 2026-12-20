@@ -1,4 +1,4 @@
-import type { ReactNode, RefObject } from "react";
+import type { RefObject } from "react";
 import type { EncounterView } from "../game/phaser/encounter";
 import { PALADIN_STATS } from "../game/config/stats";
 import { ConditionList } from "./ConditionList";
@@ -13,6 +13,7 @@ import {
 import { RailGoal } from "./challenge/ChallengeHud";
 import type { ChallengeSession } from "./challengeSession";
 import styles from "../App.module.css";
+import { useOptions } from "./options/OptionsContext";
 
 type Props = {
   view: EncounterView;
@@ -27,10 +28,8 @@ type Props = {
   onControls: () => void;
   /** Called after a fullscreen toggle, to give the game back its focus. */
   onFullscreenDone?: () => void;
-  /** Playback: the rail shows Stop only; the transport bar holds the other controls. */
+  /** Playback: the rail shows Stop and Options only; the transport bar holds the other controls. */
   replay?: boolean;
-  /** The Debug button and Mute checkbox, owned by `App` so refs and handlers match Home. */
-  sessionTools: ReactNode;
   /** A challenge entry: its run block replaces the ladder and the Phases button (DC-V54-27, DC-V54-28). */
   challenge?: ChallengeSession;
 };
@@ -69,9 +68,9 @@ export function SessionRail({
   onControls,
   onFullscreenDone = () => {},
   replay = false,
-  sessionTools,
   challenge,
 }: Props) {
+  const { keys } = useOptions().options;
   const hpPercent = healthPercent(view.healthHp, PALADIN_STATS.healthHp);
   // The styles drop what a run makes redundant: on a survive fight, the time survived beside the time left.
   // A replay has no result panel: the ended section carries Stop, so the rail's Stop hides only then.
@@ -125,7 +124,7 @@ export function SessionRail({
         </span>
         <span aria-label="Primary stats" className={styles.stats}>
           <span>{PALADIN_STATS.vitality} VIT</span>
-          <span>{PALADIN_STATS.speed} SPD</span>
+          <span>{view.playerSpeedStat} SPD</span>
           <span>{PALADIN_STATS.defense} DEF</span>
         </span>
       </div>
@@ -136,7 +135,7 @@ export function SessionRail({
         <ConditionList conditions={view.conditions} showHints />
       </div>
       <p className={styles.zoomReadout}>
-        Zoom {formatZoom(view.zoom)}x <kbd>O</kbd> <kbd>P</kbd>
+        Zoom {formatZoom(view.zoom)}x <kbd>{keys.zoomOut.label}</kbd> <kbd>{keys.zoomIn.label}</kbd>
       </p>
       <div className={styles.railFooter}>
         {!finished && (
@@ -148,9 +147,14 @@ export function SessionRail({
           aria-hidden={finished}
         >
           {replay ? (
-            <button type="button" onClick={onHome}>
-              Stop
-            </button>
+            <>
+              <button type="button" onClick={onHome}>
+                Stop
+              </button>
+              <button type="button" onClick={onControls}>
+                Options
+              </button>
+            </>
           ) : (
             <>
               {!challenge && (
@@ -173,19 +177,18 @@ export function SessionRail({
               </button>
               {/* A challenge has no retry of one fight: both leave the run (DC-V54-16). */}
               <button type="button" onClick={onRetry}>
-                {challenge ? "Restart run" : "Retry"} <kbd aria-hidden="true">R</kbd>
+                {challenge ? "Restart run" : "Retry"} <kbd aria-hidden="true">{keys.retry.label}</kbd>
               </button>
               <button type="button" onClick={onHome}>
                 {challenge ? "Quit run" : "Home"}
               </button>
               <button type="button" onClick={onControls}>
-                Controls <kbd aria-hidden="true">K</kbd>
+                Options <kbd aria-hidden="true">K</kbd>
               </button>
               <FullscreenButton onDone={onFullscreenDone} />
             </>
           )}
         </div>
-        <div className={styles.sessionTools}>{sessionTools}</div>
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import type { GraphicsOptions } from "../../config/options";
 import type { AcceptedHit, EnemyState, SimulationEvent, Vector2 } from "../../models";
 import type { AttemptResult, SessionController } from "../../session/session";
 import type { DetonationEvent, SimulationState } from "../../simulation/simulation";
@@ -59,5 +60,7 @@ export interface EncounterFxListener {
   /** A new attempt began (Retry or a drill was applied): drop every transient effect. */
   reset(): void;
   setPaused(paused: boolean): void;
+  /** The graphics switches as drawn (plan V63); applies at once, also to a paused scene. */
+  setGraphics?(graphics: GraphicsOptions): void;
   destroy(): void;
 }

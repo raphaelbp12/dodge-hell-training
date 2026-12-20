@@ -12,6 +12,7 @@ import { bossHealthPercent, formatSeconds } from "./format";
 import { RunOutcome } from "./challenge/RunOutcome";
 import type { ChallengeSession } from "./challengeSession";
 import styles from "../App.module.css";
+import { useOptions } from "./options/OptionsContext";
 
 type Props = {
   view: EncounterView;
@@ -49,9 +50,10 @@ export function ResultsPanel({
   challenge,
 }: Props) {
   const result = view.result!;
+  const { keys } = useOptions().options;
   const [saving, setSaving] = useState(false);
   const [saveState, setSaveState] = useState<{ saved: string } | { warning: string } | null>(null);
-  const rulesVersion = selectedRulesVersion(config, view.drill);
+  const rulesVersion = selectedRulesVersion(config, view.drill, view.playerSpeedStat);
   const isDebug = result.rulesVersion === DEBUG_RULES_VERSION;
   const survive = challenge?.goal.surviveSeconds ?? null;
   const comparison = isDebug
@@ -143,7 +145,7 @@ export function ResultsPanel({
       {!challenge && (
         <div className={styles.actions}>
           <button className={styles.primary} type="button" onClick={onRetry}>
-            Retry <kbd aria-hidden="true">R</kbd>
+            Retry <kbd aria-hidden="true">{keys.retry.label}</kbd>
           </button>
           <button type="button" onClick={onHome}>
             Home

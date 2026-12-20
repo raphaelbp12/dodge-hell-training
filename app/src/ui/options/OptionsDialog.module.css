@@ -1,0 +1,127 @@
+/* A fixed height, so the dialog keeps its place when the tab changes. */
+.dialog {
+  width: min(480px, calc(100% - 32px));
+  height: min(560px, calc(100svh - 32px));
+  max-height: none;
+  padding: 0;
+  color: var(--wax);
+  background: var(--comb);
+  border: 1px solid var(--seam);
+  border-radius: 3px;
+}
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--night) 70%, transparent);
+}
+.dialog h2 {
+  margin: 0;
+  padding: 20px 24px 12px;
+  font-size: 22px;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--seam);
+}
+.tabs button {
+  padding: 6px 12px;
+  font-size: 14px;
+  background: none;
+  border-color: transparent;
+  border-bottom: 2px solid transparent;
+}
+.tabs button[aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+.panel {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 24px;
+}
+.panel:focus-visible {
+  outline-offset: -2px;
+}
+.panel h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+.note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--smoke);
+}
+.slider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+.slider input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+.slider output {
+  width: 4ch;
+  text-align: right;
+}
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 15px;
+  cursor: pointer;
+}
+.switch input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.nested {
+  margin: 0;
+  padding: 0 0 0 24px;
+  border: 0;
+}
+.nested:disabled {
+  opacity: 0.5;
+}
+.nested:disabled label {
+  cursor: default;
+}
+.binding {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 3px 0;
+  font-size: 15px;
+}
+.binding button {
+  min-width: 12ch;
+}
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 24px;
+  border-top: 1px solid var(--seam);
+}
+.footer button {
+  margin-left: auto;
+}

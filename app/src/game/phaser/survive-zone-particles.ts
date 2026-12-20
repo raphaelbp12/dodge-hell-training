@@ -21,10 +21,6 @@ export const emissionRatePerSecond = (lit: boolean): number => (lit ? LIT_PARTIC
 export const particleAlpha = (ageSeconds: number): number =>
   MAX_ALPHA * Math.max(0, 1 - ageSeconds / PARTICLE_LIFETIME_SECONDS);
 
-/** True when the player asked the system for less motion (the same query the backdrop reads). */
-export const prefersReducedMotion = (): boolean =>
-  typeof window !== "undefined" && (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
-
 /** Ages and lifts the live particles, then emits new ones at the rate for the zone's state, never past the pool size. */
 export function stepParticles(
   field: ParticleField,

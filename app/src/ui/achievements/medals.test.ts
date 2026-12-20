@@ -117,3 +117,9 @@ test("plan V59 step 164.2: a medal threshold reads the survive clock and falls b
   expect(earnedMedals([record({ elapsedSeconds: 60 })])).toContain("survive-60");
   expect(earnedMedals([record({ elapsedSeconds: 70, surviveClockSeconds: 20 })])).not.toContain("survive-30");
 });
+
+test("a fight at another speed earns no skill medal, and counts as an attempt like a drill", () => {
+  const fast = record({ rulesVersion: `${full}-spd60`, elapsedSeconds: 999, hitsTaken: 0, outcome: "cleared" });
+  const drill = record({ rulesVersion: `${full}-drill-p0`, elapsedSeconds: 999, hitsTaken: 0, outcome: "cleared" });
+  expect(earnedMedals([fast])).toEqual(earnedMedals([drill]));
+});

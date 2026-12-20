@@ -168,12 +168,12 @@ Pursuit stops at direction-dependent silhouette contact with zero extra gap. Act
 | WASD                           | Move; diagonals normalized                                                         |
 | R / Retry                      | Immediate fresh attempt, no retry countdown; held R does not repeat                |
 | O / P                          | Zoom out / in; exact valid values persist across same-origin reload                |
-| Escape                         | Pause/resume active play; in Controls, close only and stay paused                  |
-| Controls                       | Home/HUD native modal; freezes play/countdown and blocks background gameplay keys  |
-| Resume                         | Deliberately resume after focus loss, pause or closing session Controls            |
+| Escape                         | Pause/resume active play; in Controls (now Options, plan V63), close only and stay paused |
+| Controls (now Options, plan V63) | Home/HUD native modal; freezes play/countdown and blocks background gameplay keys  |
+| Resume                         | Deliberately resume after focus loss, pause or closing session Controls (now Options, plan V63) |
 | Mute                           | Visit-local hit-audio checkbox, independent of accepted hits/history               |
 | Home                           | Abort unfinished attempt, remove runtime and focus Start                           |
-| Tab / Shift+Tab, Enter / Space | Standard UI navigation/activation; Controls contains focus and restores its opener |
+| Tab / Shift+Tab, Enter / Space | Standard UI navigation/activation; Controls (now Options, plan V63) contains focus and restores its opener |
 
 Start counts down for three active seconds. Focus loss clears held input and pauses; no stale movement/time catch-up. Zoom/resize never changes speed, collision, scoring or rules identity. Keyboard is required at narrow widths; no touch controls.
 
@@ -289,6 +289,8 @@ Eighteen development-server Chromium checks cover countdown, immediate/held/repe
 Two production Chromium checks use built output without importing dev-only diagnostic modules. At 1440x1000 and 390x844 they verify the Pages pathname/assets, countdown and initial cooldown, rendered shards and health loss, two actual deaths, result metrics, button Retry plus repeated R, Home cleanup/abort, and valid deduplicated records/bests surviving refresh. Desktop additionally checks WASD through rendered camera-relative motion and O/P through rendered player size; both check pause/resume, readable layout, nonblank canvas pixels, and static same-origin requests only. The same tests can target the live site explicitly, as documented below. Screenshots and JSON evidence remain ignored under `app/test-results/`.
 
 ## Controls
+
+These are the default keys. The fight and camera keys can be changed in Options ([plan V63](docs/plan-v63.md)).
 
 | Input  | Action                                                               |
 | ------ | -------------------------------------------------------------------- |

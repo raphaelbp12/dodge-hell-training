@@ -477,6 +477,8 @@ Rules for this register:
 
 **What.** Slow (1.5 rad/s), Normal (3.0 rad/s) and Fast (4.5 rad/s) camera rotation speeds with a selector, as the user's issue describes ROTMG's options.
 
+**Promoted (plan V63, DC-V63-13).** The selector shipped in the Game tab of Options, with the value stored with the other options.
+
 **Why deferred.** Plan V24's D-24-1 builds only Normal; a selector needs settings UI and storage.
 
 **Blocked on.** A decision to add a player-facing settings surface and where its value is stored.
@@ -851,8 +853,8 @@ The tool, with a 5-sprite list the user confirmed, scores 10% found and 20% fals
 These are standing non-goals from the original draft and the confirmed design. They are listed so a step never proposes them as an improvement.
 
 - A backend, accounts, online leaderboards, or any server component.
-- Touch controls and key rebinding.
-- A player-facing tuning UI beyond the existing developer debug panel.
+- Touch controls.
+- A player-facing tuning UI beyond the existing developer debug panel. The one exception is the Training player-speed slider of plan V63 (DC-V63-9).
 - Seal activation and the wider ROTMG ability system.
 - Multiplayer mechanics that have no single-player meaning: teleporting all players to the boss room, group-size-scaled Beehemoth healing above 5 players, and other crowd-dependent behaviour.
 - Redistributing third-party artwork files. Reference screenshots stay local review material; the original ROTMG PNGs are not committed or shipped. Code-generated pixel-grid recreations derived from the wiki sprites are approved for this non-commercial trainer by P01 and P02 in [plan V6](implementation-plan-v6.md), with licensing review deferred as D15.

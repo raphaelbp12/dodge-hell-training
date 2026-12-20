@@ -24,6 +24,7 @@ import type { AcceptedHit, DrillSelection, SimulationEvent, Vector2 } from "../m
 import { SessionController, type AttemptResult } from "../session/session";
 import { surviveView, type SurviveView } from "./survive-zone-ring";
 import { HitAudio } from "./hit-audio";
+import { DEFAULT_GAME_OPTIONS, heardSounds, shownGraphics, type GameOptions } from "../config/options";
 import {
   DamageNumberField,
   damageNumberOffsetYPixels,
@@ -49,7 +50,6 @@ import {
   presentation,
   tilesToPixels,
 } from "./presentation";
-import { replayAimShown } from "./replay-aim";
 import { ReplayView, shownAimRadians } from "./replay-view";
 import { createNumberText } from "./hit-number-text";
 import { enemyInspection, hitNumberInspection, type DamageNumberLabel } from "./inspect-view";
@@ -57,24 +57,23 @@ import type { PlaybackView } from "../replay/playback";
 import { enemyHealthBarLayout, healthBarLayout, type HealthBarLayout } from "./health-bar";
 import { pointerAimRadians } from "./camera-aim";
 import { attachTimeCounter, inspectTimeCounter } from "./time-counter-text";
-import { weaponZonePixels } from "./hit-zone-drawing";
+import { drawWeaponZone } from "./weapon-beam";
 import { drawConditionChipsFor } from "./condition-chips";
 import {
   acceptsGameplayKeys,
+  controlKeepsRetryKey,
   focusFacts,
-  GAMEPLAY_KEY_CODES,
   gameplayFocus,
-  nextOverlaysVisible,
   shownWhenVisible,
-  weaponZoneShown,
 } from "./overlay-visibility";
-import { WEAPON_HIT_ZONE_WIDTH_TILES } from "../config/data";
+import { actionOf, MOUSE_CODES, REPLAY_KEY_CODES, type ActionId } from "../config/key-bindings";
+import { HeldInputs } from "./held-inputs";
 import { EncounterFx } from "./fx/encounter-fx";
 
 export type EncounterView = {
   healthHp: number;
   elapsedSeconds: number;
-  hitsTaken: number;
+  hitsTaken: number; playerSpeedStat: number;
   status: "running" | "countdown" | "paused" | "ended";
   countdownRemainingSeconds: number;
   zoom: number;
@@ -108,9 +107,7 @@ export type EncounterHandle = {
   pause(): void;
   retry(): void;
   applyDrill(drill: DrillSelection | null): void;
-  setMuted(muted: boolean): void;
-  /** Turns only the music on or off; sound effects follow `setMuted`. */
-  setMusicEnabled(enabled: boolean): void;
+  setOptions(options: GameOptions): void;
   setControlsOpen(open: boolean): void;
   setDebugSettings(settings: DebugSettings): void;
   /** Debug panel's "next sub-phase" action; a no-op without sub-phases. */
@@ -131,9 +128,7 @@ type EncounterOptions = {
   replay?: ConstructorParameters<typeof SessionController>[3];
   challengeEntry?: ConstructorParameters<typeof SessionController>[4]; // a Challenge fight's playlist entry, so the attempt is recorded
   initialZoom?: number;
-  initialMuted?: boolean;
-  /** Presentation-only music flag; omitted means on. */
-  initialMusicEnabled?: boolean;
+  initialOptions?: GameOptions;
   initialDebugSettings?: DebugSettings;
   onZoomChange?: (zoom: number) => void;
   /** Presentation-only overlays flag (V50); omitted means visible. */
@@ -185,11 +180,11 @@ class EncounterScene extends Phaser.Scene {
   /** Presentation-only effect layers (particles, shake, sound); they never touch the simulation. */
   private fx = new EncounterFx(this, () => this.host, () =>
     this.sound instanceof Phaser.Sound.WebAudioSoundManager ? this.sound.context : null);
-  private keys!: Record<
-    "north" | "south" | "east" | "west" | "rotateLeft" | "rotateRight",
-    Phaser.Input.Keyboard.Key
-  >;
+  private bindings = DEFAULT_GAME_OPTIONS.keys;
+  private held = new HeldInputs();
   private zoom: number;
+  private graphics = DEFAULT_GAME_OPTIONS.graphics;
+  private rotationSpeed = DEFAULT_GAME_OPTIONS.cameraRotationSpeed;
   /** Hit zone, condition chips and time counter are drawn only while true (D-50-6); never simulated or recorded. */
   private overlaysVisible: boolean;
   private rotation = initialCameraRotation();
@@ -197,7 +192,6 @@ class EncounterScene extends Phaser.Scene {
   private rotationTurningSeconds = 0;
   private heldControls = new Set<string>();
   private controlsOpen = false;
-  private suppressedMovement = new Set<string>();
   private processedKeyEvents = new WeakSet<KeyboardEvent>();
   private disposed = false;
   private skipDelta = true;
@@ -229,8 +223,7 @@ class EncounterScene extends Phaser.Scene {
     this.overlaysVisible = options.initialOverlaysVisible ?? true;
     this.onOverlaysVisibleChange = options.onOverlaysVisibleChange;
     this.onRetryRequest = options.onRetryRequest ?? (() => this.retry());
-    this.setMuted(options.initialMuted ?? false);
-    this.fx.setMusicEnabled(options.initialMusicEnabled ?? true);
+    this.setOptions(options.initialOptions ?? DEFAULT_GAME_OPTIONS);
     this.session.setDebugSettings(
       options.initialDebugSettings ?? DEFAULT_DEBUG_SETTINGS,
     );
@@ -239,6 +232,7 @@ class EncounterScene extends Phaser.Scene {
   create(): void {
     if (this.disposed) return;
     this.arenaRenderer = new ArenaRenderer(this, () => this.state);
+    this.arenaRenderer.setGraphics(this.graphics);
     this.healthBar = this.add.graphics().setDepth(3);
     this.conditionChips = this.add.graphics().setDepth(3);
     attachTimeCounter(this, () => ({ state: this.state, zoom: this.zoom, cameraRotation: this.cameraRotation, overlaysVisible: this.overlaysVisible }));
@@ -246,20 +240,11 @@ class EncounterScene extends Phaser.Scene {
     this.replayView = new ReplayView(this);
     this.input.on(Phaser.Input.Events.POINTER_MOVE, this.onPointerMove);
     const keyboard = this.input.keyboard!;
-    this.keys = keyboard.addKeys(
-      {
-        north: "W",
-        south: "S",
-        east: "D",
-        west: "A",
-        rotateLeft: "Q",
-        rotateRight: "E",
-      },
-      false,
-      false,
-    ) as typeof this.keys;
     keyboard.on("keydown", this.onKeyDown);
     keyboard.on("keyup", this.onKeyUp);
+    this.host.addEventListener("mousedown", this.onMouseDown);
+    this.host.addEventListener("contextmenu", this.onContextMenu);
+    window.addEventListener("mouseup", this.onMouseUp);
     this.host.addEventListener("focusout", this.onFocusOut);
     this.host.addEventListener("pointerdown", this.unlockAudio);
     window.addEventListener("blur", this.pauseForFocus);
@@ -278,17 +263,25 @@ class EncounterScene extends Phaser.Scene {
   private gameplayFocused = (): boolean =>
     gameplayFocus(document.activeElement === this.host, this.session.isReplay, focusFacts(document.activeElement));
 
+  /** The action on a key or mouse button; in a replay the playback keys are left to the transport. */
+  private actionFor(code: string): ActionId | undefined {
+    if (this.session.isReplay && (REPLAY_KEY_CODES as readonly string[]).includes(code)) return undefined;
+    return actionOf(this.bindings, code);
+  }
+
   private onKeyDown = (event: KeyboardEvent): void => {
     if (this.processedKeyEvents.has(event)) return;
     this.processedKeyEvents.add(event);
+    const action = this.actionFor(event.code);
+    // Held wherever the press lands; a pause or a lost focus suppresses it later.
+    if (action) this.held.press(action, event.repeat);
     if (this.controlsOpen) return;
     if (
       (document.activeElement as HTMLElement | null)?.closest(
         "[data-debug-tools]",
       )
     ) {
-      if (["KeyW", "KeyA", "KeyS", "KeyD", "KeyQ", "KeyE"].includes(event.code))
-        this.suppressedMovement.add(event.code);
+      if (action) this.held.suppress(action);
       return;
     }
     if (
@@ -299,36 +292,37 @@ class EncounterScene extends Phaser.Scene {
       return;
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     this.hitAudio.unlock();
-    if (event.code === "KeyR" || event.code === "Escape") {
+    if (action === "retry" || event.code === "Escape") {
       if (event.code === "Escape" && !["playing", "paused"].includes(this.session.phase))
         return;
+      if (controlKeepsRetryKey(document.activeElement, event.code)) return;
       event.preventDefault();
       if (event.repeat || this.heldControls.has(event.code)) return;
       this.heldControls.add(event.code);
-      if (event.code === "KeyR") this.onRetryRequest();
+      if (action === "retry") this.onRetryRequest();
       else if (this.session.phase === "paused") this.resume();
       else this.pauseForFocus();
       return;
     }
     if (!acceptsGameplayKeys(this.gameplayFocused(), this.session.phase)) return;
-    if (!GAMEPLAY_KEY_CODES.has(event.code)) return;
+    if (!action) return;
     event.preventDefault();
-    if (event.repeat) return;
-    this.suppressedMovement.delete(event.code);
-    if (event.code === "KeyZ" && this.session.phase === "playing") {
+    if (!event.repeat) this.perform(action);
+  };
+
+  /** What a press does at once; movement and rotation act while held, in `update`. */
+  private perform(action: ActionId): void {
+    if (action === "resetCamera" && this.session.phase === "playing") {
       this.rotation = resetCameraRotation();
       this.rotationTurningSeconds = 0;
     }
     const { minZoom, maxZoom, zoomStep } = ENCOUNTER_CONFIG.camera;
     const previousZoom = this.zoom;
-    if (event.code === "KeyO")
-      this.zoom = Math.max(minZoom, this.zoom - zoomStep);
-    if (event.code === "KeyP")
-      this.zoom = Math.min(maxZoom, this.zoom + zoomStep);
-    const overlaysVisible = nextOverlaysVisible(this.overlaysVisible, event);
-    if (overlaysVisible !== this.overlaysVisible) {
-      this.overlaysVisible = overlaysVisible;
-      this.onOverlaysVisibleChange?.(overlaysVisible);
+    if (action === "zoomOut") this.zoom = Math.max(minZoom, this.zoom - zoomStep);
+    if (action === "zoomIn") this.zoom = Math.min(maxZoom, this.zoom + zoomStep);
+    if (action === "hideOverlays") {
+      this.overlaysVisible = !this.overlaysVisible;
+      this.onOverlaysVisibleChange?.(this.overlaysVisible);
       this.drawEntities();
     }
     if (this.zoom !== previousZoom) {
@@ -336,23 +330,37 @@ class EncounterScene extends Phaser.Scene {
       this.drawEntities();
     }
     this.centerCamera();
-    if (event.code === "KeyO" || event.code === "KeyP") this.publishView();
+    if (action === "zoomOut" || action === "zoomIn") this.publishView();
+  }
+
+  /** A mouse button counts when pressed on the arena and is released anywhere (DC-V63-29). */
+  private onMouseDown = (event: MouseEvent): void => {
+    const action = this.actionFor(MOUSE_CODES[event.button] ?? "");
+    if (!action) return;
+    event.preventDefault(); // no autoscroll on the middle button
+    if (this.disposed || this.controlsOpen) return;
+    this.held.press(action);
+    if (action === "retry") this.onRetryRequest();
+    else if (acceptsGameplayKeys(this.gameplayFocused(), this.session.phase)) this.perform(action);
+  };
+  private onMouseUp = (event: MouseEvent): void => {
+    const action = this.actionFor(MOUSE_CODES[event.button] ?? "");
+    if (action) this.held.release(action);
+  };
+  private onContextMenu = (event: MouseEvent): void => {
+    if (this.actionFor("MouseRight")) event.preventDefault();
   };
 
   private onKeyUp = (event: KeyboardEvent): void => {
     if (this.processedKeyEvents.has(event)) return;
     this.processedKeyEvents.add(event);
     this.heldControls.delete(event.code);
-    this.suppressedMovement.delete(event.code);
+    const action = this.actionFor(event.code);
+    if (action) this.held.release(action);
   };
 
   private clearMovement(): void {
-    const codes = { north: "KeyW", south: "KeyS", east: "KeyD", west: "KeyA", rotateLeft: "KeyQ", rotateRight: "KeyE" };
-    for (const [direction, code] of Object.entries(codes)) {
-      if (this.keys[direction as keyof typeof this.keys].isDown)
-        this.suppressedMovement.add(code);
-    }
-    this.input.keyboard?.resetKeys();
+    this.held.suppressHeld();
     this.skipDelta = true;
   }
 
@@ -463,11 +471,19 @@ class EncounterScene extends Phaser.Scene {
 
   private shownAim = (): number | null => shownAimRadians(this.session.playback, () => this.aimRadians());
 
-  setMusicEnabled = (enabled: boolean): void => this.fx.setMusicEnabled(enabled);
-  setMuted(muted: boolean): void {
-    this.fx.setMuted(muted);
-    this.hitAudio.setMuted(muted);
-    if (!muted) this.hitAudio.unlock();
+  setOptions(options: GameOptions): void {
+    const sounds = heardSounds(options);
+    this.session.setOptions(options);
+    if (options.keys !== this.bindings) this.held.clear();
+    this.bindings = options.keys;
+    this.rotationSpeed = options.cameraRotationSpeed;
+    this.fx.setSounds(sounds);
+    this.hitAudio.setSounds(sounds);
+    if (!sounds.muted) this.hitAudio.unlock();
+    this.graphics = shownGraphics(options);
+    this.fx.setGraphics(this.graphics);
+    this.arenaRenderer?.setGraphics(this.graphics);
+    if (this.arenaRenderer) this.drawEntities();
   }
 
   setDebugSettings(settings: DebugSettings): void {
@@ -502,7 +518,7 @@ class EncounterScene extends Phaser.Scene {
     if (!this.disposed) this.replayView.scan(this.session.playback, delta, () => this.publishView());
     if (
       this.disposed ||
-      !this.keys ||
+      !this.arenaRenderer ||
       this.controlsOpen ||
       this.session.phase === "paused" ||
       document.hidden
@@ -532,19 +548,11 @@ class EncounterScene extends Phaser.Scene {
     const newDetonations: DetonationEvent[] = [];
     const newEvents: SimulationEvent[] = [];
     if (this.session.phase === "playing") {
-      const rotationInput = rotationInputOf(
-        { q: this.keys.rotateLeft.isDown, e: this.keys.rotateRight.isDown },
-        gameplayFocused,
-        this.suppressedMovement,
-      );
+      const rotationInput = rotationInputOf(this.held, gameplayFocused);
       const rotationSeconds = delta / presentation.millisecondsPerSecond;
       if (rotationInput.clockwise !== rotationInput.counterClockwise)
         this.rotationTurningSeconds += rotationSeconds;
-      this.rotation = stepCameraRotation(
-        this.rotation,
-        rotationInput,
-        rotationSeconds,
-      );
+      this.rotation = stepCameraRotation(this.rotation, rotationInput, rotationSeconds, this.rotationSpeed);
     }
     // Intentional (D-31-4): the weapon is always on, so aim is passed every step regardless of `gameplayFocused`.
     const aimRadians = this.aimRadians();
@@ -553,22 +561,10 @@ class EncounterScene extends Phaser.Scene {
       {
         ...cameraRelativeInput(
         {
-          north:
-            gameplayFocused &&
-            this.keys.north.isDown &&
-            !this.suppressedMovement.has("KeyW"),
-          south:
-            gameplayFocused &&
-            this.keys.south.isDown &&
-            !this.suppressedMovement.has("KeyS"),
-          east:
-            gameplayFocused &&
-            this.keys.east.isDown &&
-            !this.suppressedMovement.has("KeyD"),
-          west:
-            gameplayFocused &&
-            this.keys.west.isDown &&
-            !this.suppressedMovement.has("KeyA"),
+          north: gameplayFocused && this.held.has("moveUp"),
+          south: gameplayFocused && this.held.has("moveDown"),
+          east: gameplayFocused && this.held.has("moveRight"),
+          west: gameplayFocused && this.held.has("moveLeft"),
         },
         this.rotation.angleRadians,
         hasCondition(this.state.player, "confused"),
@@ -611,7 +607,7 @@ class EncounterScene extends Phaser.Scene {
       healthHp: this.state.player.healthHp,
       elapsedSeconds: this.state.elapsedSeconds,
       ...surviveView(this.state),
-      hitsTaken: this.state.hitsTaken,
+      hitsTaken: this.state.hitsTaken, playerSpeedStat: this.session.playerSpeedStat,
       status:
         this.session.phase === "playing"
           ? "running"
@@ -716,7 +712,7 @@ class EncounterScene extends Phaser.Scene {
         ...barInput,
         healthHp: player.healthHp,
         maxHealthHp: PALADIN_STATS.healthHp,
-        hidden: this.state.debugSettings.godMode,
+        hidden: this.state.debugSettings.godMode || !this.graphics.healthBars,
         bottomTiles: bottom,
       }),
     );
@@ -735,15 +731,25 @@ class EncounterScene extends Phaser.Scene {
       this.drawHealthBar(
         graphics,
         tilesToPixels(bodyCenterOf(this.state.config, enemy)),
-        enemyHealthBarLayout(enemy, this.state.elapsedSeconds, {
+        this.graphics.healthBars ? enemyHealthBarLayout(enemy, this.state.elapsedSeconds, {
           ...barInput,
           bottomTiles: hitboxBottomTiles(
             archetypeOf(this.state.config, enemy.archetypeId).verticesTiles,
           ),
-        }),
+        }) : null,
       );
     });
-    this.drawWeaponZone();
+    drawWeaponZone(this.weaponZone, this.replayView, {
+      replay: this.session.playback !== null,
+      aim: this.shownAim(),
+      playerTiles: player.positionTiles,
+      lengthTiles: this.state.config.player.weapon.lengthTiles,
+      phase: this.session.phase,
+      overlaysVisible: this.overlaysVisible,
+      beam: this.graphics.weaponBeam,
+      clockSeconds: this.state.elapsedSeconds,
+      zoom: this.zoom,
+    });
     const border = bar.borderCssPixels / this.zoom;
     const left = -(bar.widthCssPixels / this.zoom) / 2;
     const height = bar.heightCssPixels / this.zoom;
@@ -762,6 +768,7 @@ class EncounterScene extends Phaser.Scene {
         this.cameraRotation,
       );
       number.payload.text
+        .setVisible(this.graphics.damageNumbers)
         .setScale(1 / this.zoom)
         .setRotation(placed.rotation)
         .setPosition(placed.x, placed.y);
@@ -790,33 +797,6 @@ class EncounterScene extends Phaser.Scene {
     return layout;
   }
 
-  /** Translucent weapon hit zone from the simulation's own geometry (D-31-14). */
-  private drawWeaponZone(): void {
-    this.weaponZone.clear();
-    this.replayView.clear();
-    const aim = this.shownAim();
-    const replay = this.session.playback !== null;
-    const shown = replay
-      ? replayAimShown(aim, this.overlaysVisible)
-      : weaponZoneShown(aim, this.session.phase, this.overlaysVisible);
-    if (!shown || aim === null) return;
-    if (replay) {
-      this.replayView.drawAim(this.state.player.positionTiles, aim, this.state.config.player.weapon.lengthTiles, this.zoom);
-    }
-    const zone = presentation.weaponZone;
-    this.weaponZone
-      .fillStyle(zone.color, zone.alpha)
-      .fillPoints(
-        weaponZonePixels(
-          this.state.player.positionTiles,
-          aim,
-          this.state.config.player.weapon.lengthTiles,
-          WEAPON_HIT_ZONE_WIDTH_TILES,
-        ).map((corner) => new Phaser.Math.Vector2(corner.x, corner.y)),
-        true,
-      );
-  }
-
   /** Draws one labelled chip per active-or-visible condition, below the health bar. */
   private drawConditionChips(
     player: typeof this.state.player,
@@ -829,7 +809,7 @@ class EncounterScene extends Phaser.Scene {
     this.conditionChipTexts = drawConditionChipsFor(
       this,
       this.conditionChips,
-      shownWhenVisible(this.overlaysVisible, visibleConditions(player)),
+      shownWhenVisible(this.overlaysVisible && this.graphics.playerStatuses, visibleConditions(player)),
       anchor,
       left,
       topOfBar,
@@ -879,7 +859,9 @@ class EncounterScene extends Phaser.Scene {
     this.fx.destroy();
     this.hitAudio.dispose();
     this.session.home();
-    this.input?.keyboard?.resetKeys();
+    this.host.removeEventListener("mousedown", this.onMouseDown);
+    this.host.removeEventListener("contextmenu", this.onContextMenu);
+    window.removeEventListener("mouseup", this.onMouseUp);
     this.input?.keyboard?.off("keydown", this.onKeyDown);
     this.input?.keyboard?.off("keyup", this.onKeyUp);
     this.input?.off(Phaser.Input.Events.POINTER_MOVE, this.onPointerMove);
@@ -933,8 +915,10 @@ export function createEncounter(
     pause: () => scene?.pause(),
     retry: () => scene?.retry(),
     applyDrill: (drill) => scene?.applyDrill(drill),
-    setMuted: (muted) => scene?.setMuted(muted),
-    setMusicEnabled: (enabled) => scene?.setMusicEnabled(enabled),
+    setOptions: (next) => {
+      options.initialOptions = next;
+      scene?.setOptions(next);
+    },
     setControlsOpen: (open) => scene?.setControlsOpen(open),
     setDebugSettings: (settings) => {
       options.initialDebugSettings = settings;

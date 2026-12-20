@@ -14,7 +14,7 @@ const STEPS_PER_SECOND = 1 / BASE.simulation.fixedStepSeconds;
 
 type Call = { method: string; args: number[] };
 
-function draw(zone: typeof ZONE | undefined, chargeSteps: number, reducedMotion = false) {
+function draw(zone: typeof ZONE | undefined, chargeSteps: number, reducedMotion = false, particles = true, field = newParticleField()) {
   const state = createSimulation({ ...BASE, ...(zone ? { surviveZone: zone } : {}) }, 1);
   state.surviveZoneChargeSteps = chargeSteps;
   const calls: Call[] = [];
@@ -24,7 +24,7 @@ function draw(zone: typeof ZONE | undefined, chargeSteps: number, reducedMotion 
       return graphics;
     },
   });
-  drawSurviveZone(graphics as never, state, ZOOM, newParticleField(), reducedMotion);
+  drawSurviveZone(graphics as never, state, ZOOM, field, reducedMotion, 0, particles);
   return { calls, state };
 }
 
@@ -141,4 +141,17 @@ test("surviveView reports the outer ring's multiplier while only it works", () =
   const state = createSimulation({ ...BASE, surviveZone: { ...ZONE, outer: { radiusTiles: 4, clockMultiplier: 1.5 } } }, 1);
   state.surviveZoneInOuter = true;
   expect(surviveView(state).surviveZone).toEqual({ chargeFraction: 0, lit: false, clockMultiplier: 1.5 });
+});
+
+test("with particles off the icons are gone at once, and the disk, edge and glow stay", () => {
+  const field = newParticleField();
+  field.particles.push({ x: 0, y: 0, ageSeconds: 0, kind: "plus" });
+  const off = draw(ZONE, STEPS_PER_SECOND, false, false, field);
+  expect(field.particles).toEqual([]);
+  expect(off.calls.some((call) => call.method === "fillPoints")).toBe(false);
+  const on = draw(ZONE, STEPS_PER_SECOND);
+  for (const method of ["fillCircle", "strokeCircle"])
+    expect(off.calls.filter((call) => call.method === method)).toHaveLength(
+      on.calls.filter((call) => call.method === method).length,
+    );
 });

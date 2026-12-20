@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
 import { afterEach, beforeAll, beforeEach, expect, test, vi } from "vitest";
 import { DEBUG_RULES_VERSION, DEFAULT_DEBUG_SETTINGS } from "../game/config/debug";
+import { DEFAULT_GAME_OPTIONS, type GraphicsOptions } from "../game/config/options";
 import { encounterConfigOf } from "../game/config/encounter";
 import { PALADIN_STATS } from "../game/config/stats";
 import { createEncounter, type EncounterHandle, type EncounterView } from "../game/phaser/encounter";
@@ -13,6 +14,7 @@ import { encounterView } from "../test/encounter-view";
 import type { ChallengeSession } from "./challengeSession";
 import { challengeGoalOf } from "./challenge/goal";
 import { EncounterScreen } from "./EncounterScreen";
+import { OptionsContext } from "./options/OptionsContext";
 
 // There is no prop seam for the Phaser runtime, so the module that creates it is faked.
 vi.mock("../game/phaser/encounter", () => ({ createEncounter: vi.fn() }));
@@ -41,8 +43,7 @@ beforeEach(() => {
     pause: vi.fn(),
     retry: vi.fn(),
     applyDrill: vi.fn(),
-    setMuted: vi.fn(),
-    setMusicEnabled: vi.fn(),
+    setOptions: vi.fn(),
     setControlsOpen: vi.fn(),
     setDebugSettings: vi.fn(),
     advanceSubPhase: vi.fn(),
@@ -63,7 +64,12 @@ afterEach(() => {
 
 type Props = Parameters<typeof EncounterScreen>[0];
 
-function mount(overrides: Partial<Props> = {}) {
+function mount(
+  overrides: Partial<Props> = {},
+  graphics: Partial<GraphicsOptions> = {},
+  game: Partial<typeof DEFAULT_GAME_OPTIONS> = {},
+) {
+  const options = { ...DEFAULT_GAME_OPTIONS, ...game, graphics: { ...DEFAULT_GAME_OPTIONS.graphics, ...graphics } };
   const saved: string[] = [];
   const history = new AttemptHistory(() => ({
     getItem: () => null,
@@ -77,7 +83,6 @@ function mount(overrides: Partial<Props> = {}) {
     zoomPreference: { current: 1 },
     overlaysPreference: { current: true },
     zoomStorage: { set: zoomSet } as unknown as Props["zoomStorage"],
-    muted: false,
     debugSettings: DEFAULT_DEBUG_SETTINGS,
     onHome: vi.fn(),
     history,
@@ -88,12 +93,15 @@ function mount(overrides: Partial<Props> = {}) {
     displayName: "Killer Bee Queen",
     drill: null,
     onDrillChange: vi.fn(),
-    sessionTools: <span>tools</span>,
     ...overrides,
   };
   // Inside <main>, as the app renders it: the screen asks whether focus is in there.
   const utils = render(<EncounterScreen {...props} />, {
-    wrapper: ({ children }: { children: ReactNode }) => <main>{children}</main>,
+    wrapper: ({ children }: { children: ReactNode }) => (
+      <OptionsContext.Provider value={{ options, update: () => {} }}>
+        <main>{children}</main>
+      </OptionsContext.Provider>
+    ),
   });
   return { ...utils, props, saved, onHistoryChange, zoomSet };
 }
@@ -110,7 +118,7 @@ test("starts on a countdown that names the phase and the controls", () => {
   mount();
   const keys = screen.getByLabelText("Fight keys");
   expect(keys.parentElement).toHaveTextContent(String(Math.ceil(config.session.startCountdownSeconds)));
-  for (const hint of ["WASDMove", "MouseAim weapon", "QERotate camera", "OPZoom", "HHide overlays", "RRetry", "EscPause", "KControls"])
+  for (const hint of ["WASDMove", "MouseAim weapon", "QERotate camera", "OPZoom", "HHide overlays", "RRetry", "EscPause", "KOptions"])
     expect(keys).toHaveTextContent(hint);
 });
 
@@ -145,7 +153,7 @@ test("a paused view shows the paused overlay", () => {
   publish(encounterView({ status: "paused" }));
   expect(screen.getByLabelText("Paused overlay")).toHaveTextContent("Press Esc to resume");
   expect(screen.getByLabelText("Paused overlay")).toHaveTextContent("Check the menu on the left");
-  for (const hint of ["WASDMove", "RRetry", "ZReset camera", "HHide overlays", "KControls"])
+  for (const hint of ["WASDMove", "RRetry", "ZReset camera", "HHide overlays", "KOptions"])
     expect(screen.getByLabelText("Fight keys")).toHaveTextContent(hint);
 });
 
@@ -221,18 +229,17 @@ test("Controls opens the dialog and closing it tells the handle", async () => {
   const user = userEvent.setup();
   mount();
   publish(encounterView({ status: "running" }));
-  await user.click(screen.getByRole("button", { name: "Controls" }));
+  await user.click(screen.getByRole("button", { name: "Options" }));
   expect(handle.setControlsOpen).toHaveBeenLastCalledWith(true);
-  expect(screen.getByRole("dialog", { name: "Controls" })).toBeInTheDocument();
+  expect(screen.getByRole("dialog", { name: "Options" })).toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Close" }));
   expect(handle.setControlsOpen).toHaveBeenLastCalledWith(false);
-  expect(screen.queryByRole("dialog", { name: "Controls" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("dialog", { name: "Options" })).not.toBeInTheDocument();
 });
 
-test("a changed mute setting and debug settings reach the handle", () => {
+test("changed debug settings reach the handle", () => {
   const { rerender, props } = mount();
-  rerender(<EncounterScreen {...props} muted debugSettings={{ ...DEFAULT_DEBUG_SETTINGS }} />);
-  expect(handle.setMuted).toHaveBeenLastCalledWith(true);
+  rerender(<EncounterScreen {...props} debugSettings={{ ...DEFAULT_DEBUG_SETTINGS }} />);
   expect(handle.setDebugSettings).toHaveBeenCalled();
 });
 
@@ -380,10 +387,10 @@ test("K opens Controls and closes it again, telling the handle each time", async
   publish(encounterView({ status: "running" }));
   await user.keyboard("k");
   expect(handle.setControlsOpen).toHaveBeenLastCalledWith(true);
-  expect(screen.getByRole("dialog", { name: "Controls" })).toBeInTheDocument();
+  expect(screen.getByRole("dialog", { name: "Options" })).toBeInTheDocument();
   await user.keyboard("k");
   expect(handle.setControlsOpen).toHaveBeenLastCalledWith(false);
-  expect(screen.queryByRole("dialog", { name: "Controls" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("dialog", { name: "Options" })).not.toBeInTheDocument();
 });
 
 // PR #186 review: the scene exists before its create() has run, and telling it about Controls that early threw and left it stuck.
@@ -391,13 +398,13 @@ test("the Controls button and K do nothing until the scene has published its fir
   const user = userEvent.setup();
   mount();
   await user.keyboard("k");
-  await user.click(screen.getByRole("button", { name: "Controls" }));
+  await user.click(screen.getByRole("button", { name: "Options" }));
   expect(handle.setControlsOpen).not.toHaveBeenCalled();
-  expect(screen.queryByRole("dialog", { name: "Controls" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("dialog", { name: "Options" })).not.toBeInTheDocument();
   publish(encounterView({ status: "countdown" }));
   await user.keyboard("k");
   expect(handle.setControlsOpen).toHaveBeenLastCalledWith(true);
-  expect(screen.getByRole("dialog", { name: "Controls" })).toBeInTheDocument();
+  expect(screen.getByRole("dialog", { name: "Options" })).toBeInTheDocument();
 });
 
 // PR #186 review: K removed the focused Phases panel, focus fell to <body>, and the scene hears no key from there.
@@ -408,7 +415,7 @@ test("K over the open Phases panel hands focus to the arena, so Esc and R reach 
   await user.click(screen.getByRole("button", { name: "Phases" }));
   expect(document.activeElement?.closest("#phase-selector")).not.toBeNull();
   await user.keyboard("k");
-  expect(screen.getByRole("dialog", { name: "Controls" })).toBeInTheDocument();
+  expect(screen.getByRole("dialog", { name: "Options" })).toBeInTheDocument();
   await user.keyboard("k");
   expect(screen.getByRole("region", { name: "Encounter" })).toHaveFocus();
 });
@@ -418,9 +425,9 @@ test("the Controls button keeps the focus it was given, also over the open Phase
   mount();
   publish(encounterView({ status: "running", phaseCount: 8 }));
   await user.click(screen.getByRole("button", { name: "Phases" }));
-  await user.click(screen.getByRole("button", { name: "Controls" }));
+  await user.click(screen.getByRole("button", { name: "Options" }));
   await user.click(screen.getByRole("button", { name: "Close" }));
-  expect(screen.getByRole("button", { name: "Controls" })).toHaveFocus();
+  expect(screen.getByRole("button", { name: "Options" })).toHaveFocus();
 });
 
 test("Escape on Controls opened over the pause card closes the dialog and resumes nothing", async () => {
@@ -428,12 +435,24 @@ test("Escape on Controls opened over the pause card closes the dialog and resume
   mount();
   publish(encounterView({ status: "paused" }));
   await user.keyboard("k");
-  const dialog = screen.getByRole("dialog", { name: "Controls" });
+  const dialog = screen.getByRole("dialog", { name: "Options" });
   // jsdom has no close watcher: the browser turns Escape on a modal dialog into this event.
   act(() => void dialog.dispatchEvent(new Event("cancel", { cancelable: true })));
-  expect(screen.queryByRole("dialog", { name: "Controls" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("dialog", { name: "Options" })).not.toBeInTheDocument();
   expect(handle.setControlsOpen).toHaveBeenLastCalledWith(false);
   expect(screen.getByLabelText("Paused overlay")).toBeInTheDocument();
+  expect(handle.resume).not.toHaveBeenCalled();
+});
+
+test("a replay's menu opens Options and pauses it there, and closing leaves it paused", async () => {
+  const user = userEvent.setup();
+  mount({ replayFile });
+  publish(encounterView({ status: "running", playback }));
+  await user.click(screen.getByRole("button", { name: "Options" }));
+  expect(screen.getByRole("dialog", { name: "Options" })).toBeInTheDocument();
+  expect(handle.setControlsOpen).toHaveBeenLastCalledWith(true);
+  await user.click(screen.getByRole("button", { name: "Close" }));
+  expect(handle.setControlsOpen).toHaveBeenLastCalledWith(false);
   expect(handle.resume).not.toHaveBeenCalled();
 });
 
@@ -441,13 +460,13 @@ test("K opens nothing in a replay, where it plays and pauses, or once the attemp
   const user = userEvent.setup();
   const replay = mount({ replayFile });
   await user.keyboard("k");
-  expect(screen.queryByRole("dialog", { name: "Controls" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("dialog", { name: "Options" })).not.toBeInTheDocument();
   replay.unmount();
   mount();
   const result = { attemptId: 1, rulesVersion: config.rulesVersion, elapsedSeconds: 5, hitsTaken: 0, outcome: "death" as const };
   publish(encounterView({ status: "ended", result }));
   await user.keyboard("k");
-  expect(screen.queryByRole("dialog", { name: "Controls" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("dialog", { name: "Options" })).not.toBeInTheDocument();
 });
 
 test("a replay never shows the paused overlay, a live attempt does", () => {
@@ -532,4 +551,43 @@ test("the best run is offered, and Save replay saves, under the display name", a
   publish(encounterView({ status: "ended", result: ok, elapsedSeconds: 5, hitsTaken: 0 }));
   await userEvent.click(screen.getByRole("button", { name: "Save replay" }));
   expect(library.save).toHaveBeenCalledWith(replayFile, "Killer Bee Queen");
+});
+
+test.each([
+  ["screenFlashes", ["hitFlash", "danger"]],
+  ["animatedBackground", ["vignette"]],
+  ["phaseBanner", ["goFlash", "phaseBanner"]],
+] as const)("with %s off only its own overlays are gone", (key, gone) => {
+  const all = ["hitFlash", "danger", "vignette", "goFlash", "phaseBanner"];
+  const shown = (graphics: Partial<GraphicsOptions>) => {
+    const { container, unmount } = mount({}, graphics);
+    publish(encounterView({ status: "running", phaseIndex: 0, phaseCount: 8 }));
+    publish(
+      encounterView({
+        status: "running",
+        phaseIndex: 1,
+        phaseCount: 8,
+        hitsTaken: 1,
+        elapsedSeconds: 0.1,
+        healthHp: PALADIN_STATS.healthHp * 0.2,
+      }),
+    );
+    const found = all.filter((name) => container.querySelector(`[class*="${name}"]`));
+    unmount();
+    return found;
+  };
+  expect(shown({})).toEqual(all);
+  expect(shown({ [key]: false })).toEqual(all.filter((name) => !(gone as readonly string[]).includes(name)));
+});
+
+test("with the start countdown off the overlay is never rendered", () => {
+  mount({}, {}, { startCountdown: false });
+  expect(screen.queryByLabelText("Fight keys")).not.toBeInTheDocument();
+  publish(encounterView({ status: "countdown", countdownRemainingSeconds: 0 }));
+  expect(screen.queryByLabelText("Fight keys")).not.toBeInTheDocument();
+});
+
+test("a replay at another speed of the current rules is not called outdated", () => {
+  mount({ replayFile: { ...replayFile, playerSpeedStat: 60, rulesVersion: `${config.rulesVersion}-spd60` } });
+  expect(screen.queryByRole("status", { name: "Rules version notice" })).not.toBeInTheDocument();
 });

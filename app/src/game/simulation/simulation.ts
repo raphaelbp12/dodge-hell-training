@@ -17,7 +17,7 @@ import type { DebugSettings } from "../config/debug";
 import { ENCOUNTER_CONFIG, PRIMARY_ARCHETYPE_ID } from "../config/encounter/build";
 import type { EncounterConfig } from "../config/encounter/types";
 import { HONEY_DAMAGE_HP, HONEY_DAMAGE_INTERVAL_SECONDS, honeyAt } from "./terrain";
-import { PALADIN_STATS, assertNonnegative } from "../config/stats";
+import { PALADIN_STATS, assertNonnegative, derivePlayerStats, isPlayerSpeedStat } from "../config/stats";
 import { activeAttacks, currentPhaseOf, isResting } from "./phase-queries";
 import { applyPhaseTransitions, enterDrillPhase } from "./phases";
 import {
@@ -35,7 +35,7 @@ import { constrainBodyToArena } from "./geometry";
 import { roundingToleranceSeconds } from "./float-tolerance";
 import { updateMovement } from "./movement";
 import { createConditionSeconds, cureBleeding, hasCondition, tickConditions, type ConditionKey } from "./conditions";
-import { drillRulesVersion, normalizeDrillSelection } from "../config/drill";
+import { drillRulesVersion, normalizeDrillSelection, speedRulesVersion } from "../config/drill";
 import { healPlayer, regeneratePlayer } from "./health";
 import { restampLiveShards, shardOverlapsPlayer } from "./projectiles";
 import { despawnAgedEnemies, spawnEnemy, updateSpawns, updateSpawnWaves } from "./spawning";
@@ -76,6 +76,8 @@ export type CreateSimulationOptions = Readonly<{
   startPhaseIndex?: number;
   /** Legacy alias: when true, the drilled phase re-enters itself on exit. */
   loopPhase?: boolean;
+  /** Absent means the Paladin's own speed. */
+  playerSpeedStat?: number;
 }>;
 
 export function createSimulation(
@@ -112,6 +114,9 @@ export function createSimulation(
     : options.startPhaseIndex !== undefined
       ? `${config.rulesVersion}-drill-p${options.startPhaseIndex}`
       : config.rulesVersion;
+  const speed = options.playerSpeedStat ?? PALADIN_STATS.speed;
+  if (!isPlayerSpeedStat(speed))
+    throw new RangeError("playerSpeedStat must be a whole number from 0 to 75");
   const state: SimulationState = {
     config,
     debugSettings: DEFAULT_DEBUG_SETTINGS,
@@ -119,7 +124,7 @@ export function createSimulation(
     nextEnemyId: 1,
     nextSpawnSeconds: config.spawns.firstSpawnSeconds,
     randomSeed: assertSeed(seed),
-    rulesVersion,
+    rulesVersion: speedRulesVersion(rulesVersion, speed),
     drill,
     phase: "playing",
     hitsTaken: 0,
@@ -131,6 +136,7 @@ export function createSimulation(
       permanentConditions: [...(config.permanentConditions ?? [])],
       phaseConditions: NO_PHASE_CONDITIONS,
       bleeding: null,
+      speedTilesPerSecond: derivePlayerStats({ ...PALADIN_STATS, speed }).speedTilesPerSecond,
       honeyContactSeconds: 0,
       nextHoneyDamageAtSeconds: 0,
     },

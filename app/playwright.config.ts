@@ -5,6 +5,7 @@ import {
   sharedFreePort,
   TEST_PORT_ENV,
 } from "./scripts/free-port.mjs";
+import { OPTIONS_STORAGE_KEY } from "./src/storage/stored-preference.ts";
 import viteConfig from "./vite.config.ts";
 
 // Random free ports (plan V25 D-25-5). Playwright evaluates this config again in
@@ -47,6 +48,14 @@ export default defineConfig({
     baseURL,
     trace: "retain-on-failure",
     reducedMotion: "reduce",
+    // The Options dialog opens over a first visit; specs start past it (plan V63).
+    storageState: {
+      cookies: [],
+      origins: [baseURL, previewURL, ...(liveURL ? [liveURL] : [])].map((url) => ({
+        origin: new URL(url).origin,
+        localStorage: [{ name: OPTIONS_STORAGE_KEY, value: JSON.stringify({ openOnStartup: false }) }],
+      })),
+    },
   },
   projects: liveURL
     ? [
