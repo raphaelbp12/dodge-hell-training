@@ -35,7 +35,7 @@ export function PageTour({ onOpen }: { onOpen: (page: TourPage) => void }) {
 
   useEffect(() => {
     if (paused) return;
-    const timer = setTimeout(() => setIndex((i) => (i + 1) % MESSAGES.length), PAGE_TOUR_SECONDS * 1000);
+    const timer = setTimeout(() => setIndex((index + 1) % MESSAGES.length), PAGE_TOUR_SECONDS * 1000);
     return () => clearTimeout(timer);
   }, [index, paused]);
 
