@@ -6,6 +6,7 @@ import {
   REPOSITORY_URL,
   NORTH_SEED,
   seededUrl,
+  openChallenge,
   inspect,
   finishCountdown,
   stepUntil,
@@ -21,7 +22,7 @@ const NAVBAR_MAX_HEIGHT = 64;
 
 test("the Challenge landing fits the itch.io overlay and the navbar stays one row", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: ITCH_OVERLAY_HEIGHT });
-  await page.goto(`./?seed=${NORTH_SEED}`);
+  await openChallenge(page);
   const bottomOf = async (locator: ReturnType<typeof page.locator>) => {
     await expect(locator).toBeVisible();
     const box = (await locator.boundingBox())!;

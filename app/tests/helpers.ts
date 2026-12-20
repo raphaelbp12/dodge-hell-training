@@ -511,10 +511,12 @@ export function idleReplayFile(overrides: Record<string, unknown> = {}) {
   };
 }
 
-/** Opens the game on its landing page, Challenge: a URL with no encounter parameter. */
-export async function openChallenge(page: Page) {
+/** Opens the game on a URL with no encounter parameter, then the Challenge tab. `beforeTab` handles a dialog that covers the tabs. */
+export async function openChallenge(page: Page, beforeTab?: (page: Page) => Promise<void>) {
   await page.goto(`./?seed=${NORTH_SEED}`);
   await trackGames(page);
+  await beforeTab?.(page);
+  await page.getByRole("navigation", { name: "Pages" }).getByRole("button", { name: "Challenge", exact: true }).click();
   await expect(page.getByRole("button", { name: "Start run", exact: true })).toBeVisible();
 }
 

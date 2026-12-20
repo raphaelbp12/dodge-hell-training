@@ -18,6 +18,8 @@ Then fix every test that relied on the Challenge page being first, by opening th
 
 **Acceptance:** a plain URL, an encounter link and a drill link all open Training; the Options dialog behaves as before; the existing Challenge fit bounds are unchanged.
 
+**Execution record (2026-12-20).** `App.tsx` starts on `"training"`; the URL test and its comment are gone, and no options code changed. The new landing assertion in `App.challenge.test.tsx` and the unknown-id case were seen failing before the change. Tests that relied on Challenge being first now open its tab: `App.challenge.test.tsx`, `App.discord.test.tsx`, `openChallenge` in `tests/helpers.ts` (with an optional `beforeTab` for the startup dialog in `options.spec.ts`), `home.spec.ts` and `challenge.spec.ts`. A tab switch moves no focus, so the bare-URL Enter test now asserts Start focused on Training and focuses Start run itself before pressing Enter. Checks: `npx vitest run src/App` 68 passed; `npx tsc -b` clean; `challenge.spec` and `home.spec` passed; `options.spec` 9 passed. `npm run verify` and the full browser suite were not run.
+
 ### Step 187.2 - The Tour Bar
 
 Status: pending. Dependencies: 187.1.

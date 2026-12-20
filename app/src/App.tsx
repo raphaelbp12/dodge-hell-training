@@ -111,10 +111,7 @@ export default function App() {
       window.location.search,
     ),
   );
-  /** React state only, no URL (DC-V54-26): an encounter or drill link opens Training, anything else Challenge. */
-  const [page, setPage] = useState<Page>(() =>
-    readEncounterIdFromLocation(customBosses) !== undefined || drill !== null ? "training" : "challenge",
-  );
+  const [page, setPage] = useState<Page>("training");
   const [previewPhase, setPreviewPhase] = useState<number | null>(null);
   const phases = ladderPhasesOf(selectedConfig);
   const shownPhaseIndex = previewPhase ?? drill?.phaseIndices[0] ?? 0;

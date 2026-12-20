@@ -11,6 +11,7 @@ import {
   inspect,
   installControlledClock,
   openChallenge,
+  NORTH_SEED,
   seededUrl,
   setSurviveClock,
   sourceExport,
@@ -61,7 +62,7 @@ async function clearQueenFight(page: Page) {
 
 test.beforeEach(async ({ page }) => installControlledClock(page));
 
-test("the landing page opens on Challenge and shows each playlist's entries when selected", async ({ page }) => {
+test("the Challenge tab opens Challenge and shows each playlist's entries when selected", async ({ page }) => {
   await openChallenge(page);
   await expect(nav(page, "Challenge")).toHaveAttribute("aria-current", "page");
   await expect(page.getByRole("radio", { name: "Easy", exact: true })).toBeChecked();
@@ -82,9 +83,13 @@ test("the landing page opens on Challenge and shows each playlist's entries when
   await expect(page.getByRole("radio")).toHaveCount(playlists.length);
 });
 
-test("the bare URL opens Challenge with Start run focused, and Enter starts fight 1 of Easy", async ({ page }) => {
-  await openChallenge(page);
-  await expect(page.getByRole("button", { name: "Start run", exact: true })).toBeFocused();
+test("the bare URL opens Training; on the Challenge tab Enter on Start run starts fight 1 of Easy", async ({ page }) => {
+  await page.goto(`./?seed=${NORTH_SEED}`);
+  await expect(nav(page, "Training")).toHaveAttribute("aria-current", "page");
+  await expect(page.getByRole("button", { name: "Start", exact: true })).toBeFocused();
+  await nav(page, "Challenge").click();
+  // A tab switch does not move focus, so Start run is focused here.
+  await page.getByRole("button", { name: "Start run", exact: true }).focus();
   // Exactly one live preview on the landing, none during a run.
   await expect(page.locator("[data-phase-preview]")).toHaveCount(1);
   await page.keyboard.press("Enter");
@@ -215,8 +220,10 @@ test("a death ends the run, offers only a new run, and the best result survives 
   await finishCountdown(page, false);
   await expect(page.getByLabel("Challenge entry")).toHaveText(entryLine(0, easy));
 
-  // Reloading during a run abandons it and reopens the landing page (the URL has no encounter).
+  // Reloading during a run abandons it and reopens the game on Training.
   await page.reload();
+  await expect(nav(page, "Training")).toHaveAttribute("aria-current", "page");
+  await nav(page, "Challenge").click();
   await expect(nav(page, "Challenge")).toHaveAttribute("aria-current", "page");
   await expect(page.getByLabel("Challenge entry")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Start run", exact: true })).toBeVisible();
