@@ -1,5 +1,6 @@
+import { bulletOf } from "../config/encounter/lookup";
 import type { EncounterConfig, ProjectileSpec } from "../config/encounter/types";
-import type { ShardState, SimulationInput, Vector2 } from "../models";
+import type { SimulationInput, Vector2 } from "../models";
 import { playerTravelTiles, tickConditions } from "../simulation/conditions";
 import { blastTouchesPlayer, constrainBodyToArena } from "../simulation/geometry";
 import { shardOverlapsPlayer } from "../simulation/projectiles";
@@ -227,7 +228,7 @@ export function* findPaths(search: PathSearch): Generator<Path> {
             segment.end,
             arrived ? next : position,
             next,
-            segment as unknown as ShardState,
+            bulletOf(config, segment.projectileId),
           )
         )
           return index;

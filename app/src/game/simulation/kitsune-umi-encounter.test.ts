@@ -74,8 +74,8 @@ test("every Umi shot that hurts hits within 0.5 tiles of the player on both axes
       [0.51, 0, false], [-0.51, 0, false], [0, 0.51, false], [0, -0.51, false],
     ] as const) {
       const at = { x: player.x + dx, y: player.y + dy };
-      const shard = createShard(config.projectiles[id] as BulletSpec, 1, at, 0.7);
-      expect(shardOverlapsPlayer(config, at, at, player, player, shard), `${id} at ${dx}, ${dy}`).toBe(hits);
+      const shot = config.projectiles[id] as BulletSpec;
+      expect(shardOverlapsPlayer(config, at, at, player, player, shot), `${id} at ${dx}, ${dy}`).toBe(hits);
     }
 });
 

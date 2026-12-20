@@ -336,9 +336,8 @@ export function shardOverlapsPlayer(
   shardEnd: Vector2,
   playerStart: Vector2,
   playerEnd: Vector2,
-  shard: ShardState,
+  projectile: BulletSpec,
 ): boolean {
-  const projectile = bulletOf(config, shard.projectileId);
   // A staged shard's first stage is harmless; it only starts colliding after transforming.
   if (projectile.motion.kind === "staged") return false;
   // Nor does a shot that does nothing, such as the end stage of a warning: a hit of 0 would break a no-hit clear.
@@ -433,7 +432,7 @@ function moveShard(
       shard.positionTiles,
       playerStart,
       playerEnd,
-      shard,
+      projectile,
     )
   );
 }

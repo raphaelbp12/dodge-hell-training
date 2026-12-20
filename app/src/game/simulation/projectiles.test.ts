@@ -271,10 +271,9 @@ test.each([
   (_axis, along) => {
     // The player runs from -50 to 50 while the shard runs from -45 to 45, so the
     // shard starts 5 tiles ahead and ends 5 tiles behind: it passes through.
-    const shard = createShard(LINEAR_PROJECTILE, 1, along(-45), 0);
-    expect(shardOverlapsPlayer(context, along(-45), along(45), along(-50), along(50), shard)).toBe(true);
+    expect(shardOverlapsPlayer(context, along(-45), along(45), along(-50), along(50), LINEAR_PROJECTILE)).toBe(true);
     // Moving together, never meeting.
-    expect(shardOverlapsPlayer(context, along(-45), along(55), along(-50), along(50), shard)).toBe(false);
+    expect(shardOverlapsPlayer(context, along(-45), along(55), along(-50), along(50), LINEAR_PROJECTILE)).toBe(false);
   },
 );
 
@@ -401,13 +400,13 @@ function pointContext(shot: BulletSpec, hitSquareHalfTiles = ENCOUNTER_CONFIG.pl
 function pointHits(
   from: Vector2,
   to: Vector2 = from,
-  { heading = 0, playerTo = ORIGIN, shot = POINT_SHOT, halfTiles }: { heading?: number; playerTo?: Vector2; shot?: BulletSpec; halfTiles?: number } = {},
+  { playerTo = ORIGIN, shot = POINT_SHOT, halfTiles }: { playerTo?: Vector2; shot?: BulletSpec; halfTiles?: number } = {},
 ): boolean {
-  return shardOverlapsPlayer(pointContext(shot, halfTiles), from, to, ORIGIN, playerTo, createShard(shot, 1, from, heading));
+  return shardOverlapsPlayer(pointContext(shot, halfTiles), from, to, ORIGIN, playerTo, shot);
 }
 
-test.each([0, 0.4, Math.PI / 4, 2.5])("a point shot hits within its square on each axis, the edge excluded, at heading %f", (heading) => {
-  const hit = (x: number, y: number) => pointHits(at(x, y), at(x, y), { heading });
+test("a point shot hits within its square on each axis, the edge excluded", () => {
+  const hit = (x: number, y: number) => pointHits(at(x, y));
   for (const [x, y] of [[0.499, 0], [-0.499, 0], [0, 0.499], [0, -0.499], [0.49, 0.49], [-0.49, 0.49]])
     expect(hit(x, y)).toBe(true);
   for (const [x, y] of [[0.5, 0], [-0.5, 0], [0, 0.5], [0.5, 0.5], [0.501, 0], [-0.501, 0], [0, 0.501], [0, -0.501], [0.51, 0.49], [0.49, 0.51]])
@@ -483,7 +482,7 @@ test.each<[string, number, BulletSpec["motion"]]>([
 
 test("a point shot with a circle hits within its radius in a straight line", () => {
   const shot: BulletSpec = { ...POINT_SHOT, hitCircleRadiusTiles: 0.8 };
-  const hit = (from: Vector2, to = from) => pointHits(from, to, { shot, heading: 0.7 });
+  const hit = (from: Vector2, to = from) => pointHits(from, to, { shot });
   expect(hit(at(0.799, 0))).toBe(true);
   expect(hit(at(0, -0.799))).toBe(true);
   expect(hit(at(0.565, 0.565))).toBe(true);

@@ -424,7 +424,7 @@ export function advanceSimulation(
             shard.positionTiles,
             state.player.positionTiles,
             state.player.positionTiles,
-            shard,
+            bulletOf(state.config, shard.projectileId),
           )
         )
           registerShardHit(state, shard, acceptedHits);
