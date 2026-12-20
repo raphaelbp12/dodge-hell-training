@@ -1,5 +1,7 @@
 import Phaser from "phaser";
 import { projectileOf } from "../../../config/encounter";
+import { DEFAULT_GAME_OPTIONS } from "../../../config/options";
+import { prefersReducedMotion } from "../../../reduced-motion";
 import { pixelsPerTile } from "../../presentation";
 import type { EncounterFxListener, FxFrame } from "../types";
 import { drawBlade } from "./blade";
@@ -82,9 +84,9 @@ export function createJuiceFx(
   host: HTMLElement,
 ): EncounterFxListener {
   const rng: Rng = Math.random;
-  const reducedMotion =
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducedMotion = prefersReducedMotion();
+  let switches = DEFAULT_GAME_OPTIONS.graphics;
+  let lastFrame: FxFrame | null = null;
 
   const over = new ParticleField(OVER_CAPACITY, rng);
   const under = new ParticleField(UNDER_CAPACITY, rng);
@@ -96,6 +98,7 @@ export function createJuiceFx(
 
   let shake: Animation | null = null;
   const effects = new EventEffects(over, under, reducedMotion, (strength) => {
+    if (!switches.screenShake) return;
     const canvas = host.querySelector("canvas");
     if (!canvas || typeof canvas.animate !== "function") return;
     shake?.cancel();
@@ -113,14 +116,16 @@ export function createJuiceFx(
   function drawMotes(view: Phaser.Geom.Rectangle, dt: number, zoom: number): void {
     motes ??= createMotes(reducedMotion ? REDUCED_MOTE_COUNT : MOTE_COUNT, view, rng);
     stepMotes(motes, view, dt);
-    moteGraphics.clear().fillStyle(juicePalette.mote, MOTE_ALPHA);
+    moteGraphics.clear();
+    if (!switches.particles) return;
+    moteGraphics.fillStyle(juicePalette.mote, MOTE_ALPHA);
     for (const m of motes) moteGraphics.fillCircle(m.x, m.y, 1.4 / zoom);
   }
 
   function drawGlows(frame: FxFrame): void {
     if (!glowKey) return;
     const { shards, config } = frame.state;
-    const used = Math.min(shards.length, GLOW_CAPACITY);
+    const used = switches.projectileGlow ? Math.min(shards.length, GLOW_CAPACITY) : 0;
     while (glows.length < used)
       glows.push(
         scene.add
@@ -159,7 +164,7 @@ export function createJuiceFx(
 
   function drawSword(frame: FxFrame, dt: number): void {
     bladeGraphics.clear();
-    if (frame.sessionPhase !== "playing" || frame.aimRadians === null) return;
+    if (!switches.weaponBeam || frame.sessionPhase !== "playing" || frame.aimRadians === null) return;
     bladeClockSeconds += dt;
     const cutting = frame.events.some((e) => e.kind === "enemy-damaged" && e.source === "weapon");
     drawBlade(
@@ -173,19 +178,40 @@ export function createJuiceFx(
     );
   }
 
+  /** Particles that are off are dropped as soon as they are born; the events still start the shake. */
+  function drawParticles(zoom: number): void {
+    if (!switches.particles) {
+      over.clear();
+      under.clear();
+    }
+    drawField(overGraphics, over, zoom);
+    drawField(underGraphics, under, zoom);
+  }
+
   return {
+    setGraphics(next) {
+      switches = next;
+      if (!next.screenShake) shake?.cancel();
+      if (!lastFrame) return;
+      // A paused scene gets no frames, so redraw what this one shows now.
+      drawParticles(lastFrame.zoom);
+      drawMotes(scene.cameras.main.worldView, 0, lastFrame.zoom);
+      drawGlows(lastFrame);
+      drawSword(lastFrame, 0);
+    },
     frame(frame) {
+      lastFrame = frame;
       const dt = Math.min(frame.deltaSeconds, MAX_FRAME_SECONDS);
       effects.frame(frame);
       over.step(dt);
       under.step(dt);
-      drawField(overGraphics, over, frame.zoom);
-      drawField(underGraphics, under, frame.zoom);
+      drawParticles(frame.zoom);
       drawMotes(scene.cameras.main.worldView, dt, frame.zoom);
       drawGlows(frame);
       drawSword(frame, dt);
     },
     reset() {
+      lastFrame = null;
       effects.reset();
       over.clear();
       under.clear();

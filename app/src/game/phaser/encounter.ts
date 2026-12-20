@@ -24,7 +24,7 @@ import type { AcceptedHit, DrillSelection, SimulationEvent, Vector2 } from "../m
 import { SessionController, type AttemptResult } from "../session/session";
 import { surviveView, type SurviveView } from "./survive-zone-ring";
 import { HitAudio } from "./hit-audio";
-import { DEFAULT_GAME_OPTIONS, heardSounds, type GameOptions } from "../config/options";
+import { DEFAULT_GAME_OPTIONS, heardSounds, shownGraphics, type GameOptions } from "../config/options";
 import {
   DamageNumberField,
   damageNumberOffsetYPixels,
@@ -50,7 +50,6 @@ import {
   presentation,
   tilesToPixels,
 } from "./presentation";
-import { replayAimShown } from "./replay-aim";
 import { ReplayView, shownAimRadians } from "./replay-view";
 import { createNumberText } from "./hit-number-text";
 import { enemyInspection, hitNumberInspection, type DamageNumberLabel } from "./inspect-view";
@@ -58,7 +57,7 @@ import type { PlaybackView } from "../replay/playback";
 import { enemyHealthBarLayout, healthBarLayout, type HealthBarLayout } from "./health-bar";
 import { pointerAimRadians } from "./camera-aim";
 import { attachTimeCounter, inspectTimeCounter } from "./time-counter-text";
-import { weaponZonePixels } from "./hit-zone-drawing";
+import { drawWeaponZone } from "./weapon-beam";
 import { drawConditionChipsFor } from "./condition-chips";
 import {
   acceptsGameplayKeys,
@@ -67,9 +66,7 @@ import {
   gameplayFocus,
   nextOverlaysVisible,
   shownWhenVisible,
-  weaponZoneShown,
 } from "./overlay-visibility";
-import { WEAPON_HIT_ZONE_WIDTH_TILES } from "../config/data";
 import { EncounterFx } from "./fx/encounter-fx";
 
 export type EncounterView = {
@@ -187,6 +184,7 @@ class EncounterScene extends Phaser.Scene {
     Phaser.Input.Keyboard.Key
   >;
   private zoom: number;
+  private graphics = DEFAULT_GAME_OPTIONS.graphics;
   /** Hit zone, condition chips and time counter are drawn only while true (D-50-6); never simulated or recorded. */
   private overlaysVisible: boolean;
   private rotation = initialCameraRotation();
@@ -235,6 +233,7 @@ class EncounterScene extends Phaser.Scene {
   create(): void {
     if (this.disposed) return;
     this.arenaRenderer = new ArenaRenderer(this, () => this.state);
+    this.arenaRenderer.setGraphics(this.graphics);
     this.healthBar = this.add.graphics().setDepth(3);
     this.conditionChips = this.add.graphics().setDepth(3);
     attachTimeCounter(this, () => ({ state: this.state, zoom: this.zoom, cameraRotation: this.cameraRotation, overlaysVisible: this.overlaysVisible }));
@@ -464,7 +463,10 @@ class EncounterScene extends Phaser.Scene {
     this.fx.setSounds(sounds);
     this.hitAudio.setSounds(sounds);
     if (!sounds.muted) this.hitAudio.unlock();
-    if (this.arenaRenderer && this.session.phase === "paused") this.drawEntities();
+    this.graphics = shownGraphics(options);
+    this.fx.setGraphics(this.graphics);
+    this.arenaRenderer?.setGraphics(this.graphics);
+    if (this.arenaRenderer) this.drawEntities();
   }
 
   setDebugSettings(settings: DebugSettings): void {
@@ -713,7 +715,7 @@ class EncounterScene extends Phaser.Scene {
         ...barInput,
         healthHp: player.healthHp,
         maxHealthHp: PALADIN_STATS.healthHp,
-        hidden: this.state.debugSettings.godMode,
+        hidden: this.state.debugSettings.godMode || !this.graphics.healthBars,
         bottomTiles: bottom,
       }),
     );
@@ -732,15 +734,25 @@ class EncounterScene extends Phaser.Scene {
       this.drawHealthBar(
         graphics,
         tilesToPixels(bodyCenterOf(this.state.config, enemy)),
-        enemyHealthBarLayout(enemy, this.state.elapsedSeconds, {
+        this.graphics.healthBars ? enemyHealthBarLayout(enemy, this.state.elapsedSeconds, {
           ...barInput,
           bottomTiles: hitboxBottomTiles(
             archetypeOf(this.state.config, enemy.archetypeId).verticesTiles,
           ),
-        }),
+        }) : null,
       );
     });
-    this.drawWeaponZone();
+    drawWeaponZone(this.weaponZone, this.replayView, {
+      replay: this.session.playback !== null,
+      aim: this.shownAim(),
+      playerTiles: player.positionTiles,
+      lengthTiles: this.state.config.player.weapon.lengthTiles,
+      phase: this.session.phase,
+      overlaysVisible: this.overlaysVisible,
+      beam: this.graphics.weaponBeam,
+      clockSeconds: this.state.elapsedSeconds,
+      zoom: this.zoom,
+    });
     const border = bar.borderCssPixels / this.zoom;
     const left = -(bar.widthCssPixels / this.zoom) / 2;
     const height = bar.heightCssPixels / this.zoom;
@@ -759,6 +771,7 @@ class EncounterScene extends Phaser.Scene {
         this.cameraRotation,
       );
       number.payload.text
+        .setVisible(this.graphics.damageNumbers)
         .setScale(1 / this.zoom)
         .setRotation(placed.rotation)
         .setPosition(placed.x, placed.y);
@@ -787,33 +800,6 @@ class EncounterScene extends Phaser.Scene {
     return layout;
   }
 
-  /** Translucent weapon hit zone from the simulation's own geometry (D-31-14). */
-  private drawWeaponZone(): void {
-    this.weaponZone.clear();
-    this.replayView.clear();
-    const aim = this.shownAim();
-    const replay = this.session.playback !== null;
-    const shown = replay
-      ? replayAimShown(aim, this.overlaysVisible)
-      : weaponZoneShown(aim, this.session.phase, this.overlaysVisible);
-    if (!shown || aim === null) return;
-    if (replay) {
-      this.replayView.drawAim(this.state.player.positionTiles, aim, this.state.config.player.weapon.lengthTiles, this.zoom);
-    }
-    const zone = presentation.weaponZone;
-    this.weaponZone
-      .fillStyle(zone.color, zone.alpha)
-      .fillPoints(
-        weaponZonePixels(
-          this.state.player.positionTiles,
-          aim,
-          this.state.config.player.weapon.lengthTiles,
-          WEAPON_HIT_ZONE_WIDTH_TILES,
-        ).map((corner) => new Phaser.Math.Vector2(corner.x, corner.y)),
-        true,
-      );
-  }
-
   /** Draws one labelled chip per active-or-visible condition, below the health bar. */
   private drawConditionChips(
     player: typeof this.state.player,
@@ -826,7 +812,7 @@ class EncounterScene extends Phaser.Scene {
     this.conditionChipTexts = drawConditionChipsFor(
       this,
       this.conditionChips,
-      shownWhenVisible(this.overlaysVisible, visibleConditions(player)),
+      shownWhenVisible(this.overlaysVisible && this.graphics.playerStatuses, visibleConditions(player)),
       anchor,
       left,
       topOfBar,

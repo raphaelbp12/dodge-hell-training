@@ -571,7 +571,7 @@ for (const closeBy of ["Escape", "k"] as const) {
     await expect(dialog).toBeVisible();
     // The dialog opens on its first tab, with its title in view.
     await expect(dialog.getByRole("heading", { name: "Options" })).toBeInViewport();
-    await expect(dialog.getByRole("tab", { name: "Sounds" })).toBeFocused();
+    await expect(dialog.getByRole("tab", { name: "Graphics" })).toBeFocused();
 
     await page.keyboard.press(closeBy);
     await expect(dialog).toHaveCount(0);
@@ -689,6 +689,7 @@ for (const mode of ["muted", "unavailable"] as const) {
     await launch(page, false);
     const setMuted = async (muted: boolean) => {
       await page.getByRole("button", { name: "Options", exact: true }).click();
+      await page.getByRole("tab", { name: "Sounds", exact: true }).click();
       await page.getByRole("checkbox", { name: "Mute", exact: true }).setChecked(muted);
       await page.getByRole("button", { name: "Close", exact: true }).click();
       await page.getByRole("button", { name: "Resume", exact: true }).click();

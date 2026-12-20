@@ -31,10 +31,10 @@ const tab = (name: string) => screen.getByRole("tab", { name });
 test("opens as a modal dialog titled Options on its first tab, which has focus", () => {
   render(<Dialog />);
   expect(screen.getByRole("dialog", { name: "Options" })).toHaveAttribute("open");
-  expect(screen.getAllByRole("tab").map((element) => element.textContent)).toEqual(["Sounds", "Keys"]);
-  expect(tab("Sounds")).toHaveAttribute("aria-selected", "true");
-  expect(tab("Sounds")).toHaveFocus();
-  expect(screen.getByRole("tabpanel", { name: "Sounds" })).toBeInTheDocument();
+  expect(screen.getAllByRole("tab").map((element) => element.textContent)).toEqual(["Graphics", "Sounds", "Keys"]);
+  expect(tab("Graphics")).toHaveAttribute("aria-selected", "true");
+  expect(tab("Graphics")).toHaveFocus();
+  expect(screen.getByRole("tabpanel", { name: "Graphics" })).toBeInTheDocument();
 });
 
 test("a click and the arrow keys change the tab, wrapping around", async () => {
@@ -43,8 +43,8 @@ test("a click and the arrow keys change the tab, wrapping around", async () => {
   await user.click(tab("Keys"));
   expect(screen.getByRole("tabpanel", { name: "Keys" })).toBeInTheDocument();
   await user.keyboard("{ArrowRight}");
-  expect(tab("Sounds")).toHaveFocus();
-  expect(tab("Sounds")).toHaveAttribute("aria-selected", "true");
+  expect(tab("Graphics")).toHaveFocus();
+  expect(tab("Graphics")).toHaveAttribute("aria-selected", "true");
   await user.keyboard("{ArrowLeft}");
   expect(tab("Keys")).toHaveFocus();
   expect(screen.getByRole("tabpanel", { name: "Keys" })).toBeInTheDocument();

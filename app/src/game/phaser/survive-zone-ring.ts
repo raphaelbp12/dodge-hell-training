@@ -76,6 +76,7 @@ export function drawSurviveZone(
   field: ParticleField,
   reducedMotion: boolean,
   cameraRotation = 0,
+  particles = true,
 ): void {
   const zone = config.surviveZone;
   if (zone === undefined) return;
@@ -98,7 +99,7 @@ export function drawSurviveZone(
   const frameSeconds = Number.isNaN(field.lastElapsedSeconds) ? 0 : elapsedSeconds - field.lastElapsedSeconds;
   field.lastElapsedSeconds = elapsedSeconds;
   // Visual randomness only: the simulation's seeded generator is never read here.
-  stepParticles(field, Math.min(Math.max(frameSeconds, 0), MAX_FRAME_SECONDS), { centres, radiusTiles: zone.radiusTiles, lit }, reducedMotion, Math.random, cameraRotation);
+  stepParticles(field, Math.min(Math.max(frameSeconds, 0), MAX_FRAME_SECONDS), { centres, radiusTiles: zone.radiusTiles, lit }, reducedMotion || !particles, Math.random, cameraRotation);
   for (const particle of field.particles) drawIcon(graphics, particle, cameraRotation);
   const glow = playerGlowAlpha(lit, elapsedSeconds, reducedMotion);
   if (glow > 0)

@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { DEFAULT_DEBUG_SETTINGS } from "../config/debug";
 import type { EncounterConfig } from "../config/encounter";
+import type { GraphicsOptions } from "../config/options";
 import {
   advanceSimulation,
   createSimulation,
@@ -18,6 +19,7 @@ const PREVIEW_MARGIN = 1.04;
 
 export type PhasePreviewHandle = {
   setPhase(phaseIndex: number): void;
+  setGraphics(graphics: GraphicsOptions): void;
   destroy(): void;
 };
 
@@ -39,8 +41,11 @@ class PhasePreviewScene extends Phaser.Scene {
   private previewState: SimulationState;
   private arenaRenderer?: ArenaRenderer;
 
-  constructor(encounterConfig: EncounterConfig, phaseIndex: number) {
+  private graphics: GraphicsOptions;
+
+  constructor(encounterConfig: EncounterConfig, phaseIndex: number, graphics: GraphicsOptions) {
     super("PhasePreview");
+    this.graphics = graphics;
     this.encounterConfig = encounterConfig;
     this.phaseIndex = phaseIndex;
     this.previewState = createPreviewState(encounterConfig, phaseIndex);
@@ -48,9 +53,15 @@ class PhasePreviewScene extends Phaser.Scene {
 
   create(): void {
     this.arenaRenderer = new ArenaRenderer(this, () => this.previewState);
+    this.arenaRenderer.setGraphics(this.graphics);
     this.arenaRenderer.drawGround();
     this.fitCamera();
     this.scale.on(Phaser.Scale.Events.RESIZE, this.fitCamera, this);
+  }
+
+  setGraphics(graphics: GraphicsOptions): void {
+    this.graphics = graphics;
+    this.arenaRenderer?.setGraphics(graphics);
   }
 
   setPhase(phaseIndex: number): void {
@@ -95,6 +106,7 @@ export function createPhasePreview(
   host: HTMLElement,
   config: EncounterConfig,
   phaseIndex: number,
+  graphics: GraphicsOptions,
 ): PhasePreviewHandle {
   let disposed = false;
   let game: Phaser.Game | undefined;
@@ -103,7 +115,7 @@ export function createPhasePreview(
   // Same microtask guard as createEncounter, for StrictMode's double effect.
   queueMicrotask(() => {
     if (disposed) return;
-    scene = new PhasePreviewScene(config, phaseIndex);
+    scene = new PhasePreviewScene(config, phaseIndex, graphics);
     game = new Phaser.Game({
       type: Phaser.AUTO,
       parent: host,
@@ -131,6 +143,10 @@ export function createPhasePreview(
   });
   return {
     setPhase: (index) => scene?.setPhase(index),
+    setGraphics: (next) => {
+      graphics = next;
+      scene?.setGraphics(next);
+    },
     destroy: () => {
       if (disposed) return;
       disposed = true;

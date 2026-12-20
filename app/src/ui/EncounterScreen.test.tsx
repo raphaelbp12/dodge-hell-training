@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
 import { afterEach, beforeAll, beforeEach, expect, test, vi } from "vitest";
 import { DEBUG_RULES_VERSION, DEFAULT_DEBUG_SETTINGS } from "../game/config/debug";
+import { DEFAULT_GAME_OPTIONS, type GraphicsOptions } from "../game/config/options";
 import { encounterConfigOf } from "../game/config/encounter";
 import { PALADIN_STATS } from "../game/config/stats";
 import { createEncounter, type EncounterHandle, type EncounterView } from "../game/phaser/encounter";
@@ -13,6 +14,7 @@ import { encounterView } from "../test/encounter-view";
 import type { ChallengeSession } from "./challengeSession";
 import { challengeGoalOf } from "./challenge/goal";
 import { EncounterScreen } from "./EncounterScreen";
+import { OptionsContext } from "./options/OptionsContext";
 
 // There is no prop seam for the Phaser runtime, so the module that creates it is faked.
 vi.mock("../game/phaser/encounter", () => ({ createEncounter: vi.fn() }));
@@ -62,7 +64,8 @@ afterEach(() => {
 
 type Props = Parameters<typeof EncounterScreen>[0];
 
-function mount(overrides: Partial<Props> = {}) {
+function mount(overrides: Partial<Props> = {}, graphics: Partial<GraphicsOptions> = {}) {
+  const options = { ...DEFAULT_GAME_OPTIONS, graphics: { ...DEFAULT_GAME_OPTIONS.graphics, ...graphics } };
   const saved: string[] = [];
   const history = new AttemptHistory(() => ({
     getItem: () => null,
@@ -90,7 +93,11 @@ function mount(overrides: Partial<Props> = {}) {
   };
   // Inside <main>, as the app renders it: the screen asks whether focus is in there.
   const utils = render(<EncounterScreen {...props} />, {
-    wrapper: ({ children }: { children: ReactNode }) => <main>{children}</main>,
+    wrapper: ({ children }: { children: ReactNode }) => (
+      <OptionsContext.Provider value={{ options, update: () => {} }}>
+        <main>{children}</main>
+      </OptionsContext.Provider>
+    ),
   });
   return { ...utils, props, saved, onHistoryChange, zoomSet };
 }
@@ -540,4 +547,31 @@ test("the best run is offered, and Save replay saves, under the display name", a
   publish(encounterView({ status: "ended", result: ok, elapsedSeconds: 5, hitsTaken: 0 }));
   await userEvent.click(screen.getByRole("button", { name: "Save replay" }));
   expect(library.save).toHaveBeenCalledWith(replayFile, "Killer Bee Queen");
+});
+
+test.each([
+  ["screenFlashes", ["hitFlash", "danger"]],
+  ["animatedBackground", ["vignette"]],
+  ["phaseBanner", ["goFlash", "phaseBanner"]],
+] as const)("with %s off only its own overlays are gone", (key, gone) => {
+  const all = ["hitFlash", "danger", "vignette", "goFlash", "phaseBanner"];
+  const shown = (graphics: Partial<GraphicsOptions>) => {
+    const { container, unmount } = mount({}, graphics);
+    publish(encounterView({ status: "running", phaseIndex: 0, phaseCount: 8 }));
+    publish(
+      encounterView({
+        status: "running",
+        phaseIndex: 1,
+        phaseCount: 8,
+        hitsTaken: 1,
+        elapsedSeconds: 0.1,
+        healthHp: PALADIN_STATS.healthHp * 0.2,
+      }),
+    );
+    const found = all.filter((name) => container.querySelector(`[class*="${name}"]`));
+    unmount();
+    return found;
+  };
+  expect(shown({})).toEqual(all);
+  expect(shown({ [key]: false })).toEqual(all.filter((name) => !(gone as readonly string[]).includes(name)));
 });

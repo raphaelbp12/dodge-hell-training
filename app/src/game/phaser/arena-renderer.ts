@@ -8,7 +8,9 @@ import type { ShardState, Vector2 } from "../models";
 import { bombExplosionFrameIndex } from "./appearance-pixels";
 import { octagonStaircaseRows, staircaseRowBoundsPixels } from "./arena-staircase";
 import { drawGroundHazard } from "./ground-hazard";
-import { newParticleField, prefersReducedMotion } from "./survive-zone-particles";
+import { newParticleField } from "./survive-zone-particles";
+import { prefersReducedMotion } from "../reduced-motion";
+import type { GraphicsOptions } from "../config/options";
 import { drawRectangleGround } from "./rectangle-ground";
 import { shardSpriteRotation, shardSpriteTint } from "./shard-sprite";
 import { drawSurviveZone } from "./survive-zone-ring";
@@ -78,6 +80,7 @@ export class ArenaRenderer {
   private decor: EntityDecor;
   private readonly zoneField = newParticleField();
   private readonly reducedMotion = prefersReducedMotion();
+  private particles = true;
 
   // tsconfig sets erasableSyntaxOnly, so fields are assigned by hand.
   constructor(scene: Phaser.Scene, getState: () => SimulationState) {
@@ -103,10 +106,14 @@ export class ArenaRenderer {
     };
   }
 
+  setGraphics({ particles, animatedBackground }: GraphicsOptions): void {
+    this.particles = particles;
+    this.backdrop.setVisible(animatedBackground);
+  }
+
   clearExplosions(): void {
     this.bombExplosions = [];
   }
-
   resetCounters(): void {
     this.bombsDetonated = 0;
     this.bombExplosionFramesDrawn = 0;
@@ -399,7 +406,7 @@ export class ArenaRenderer {
       graphics.fillStyle(color).fillPoints(points, true);
     };
     // Ground markings first, so every body is drawn over them.
-    drawSurviveZone(this.bodies, state, zoom, this.zoneField, this.reducedMotion, this.cameraRotation);
+    drawSurviveZone(this.bodies, state, zoom, this.zoneField, this.reducedMotion, this.cameraRotation, this.particles);
     drawVolleyWarnings(this.bodies, volleyWarningsOf(state), this.reducedMotion);
     for (const enemy of enemies)
       if (archetypeOf(state.config, enemy.archetypeId).drawAs === "ground-hazard")
@@ -493,7 +500,6 @@ export class ArenaRenderer {
   }
 
   private cameraRotation = 0;
-
   /** Drawn rotation of a sprite with world `heading`: counter-rotated, then given its on-screen heading. */
   private uprightOrientation(heading?: number): number {
     return uprightOrientation(this.cameraRotation, heading);

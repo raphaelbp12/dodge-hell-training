@@ -37,6 +37,7 @@ import { PlayerVitals } from "./hud/PlayerVitals";
 import type { LadderPhase } from "./PhaseLadder";
 import { liteEffects } from "../game/phaser/fx/quality";
 import { GoalCall, SurviveBar } from "./challenge/ChallengeHud";
+import { shownGraphics } from "../game/config/options";
 import { healthGoalCaption } from "./challenge/goal";
 import type { ChallengeSession } from "./challengeSession";
 import styles from "../App.module.css";
@@ -119,6 +120,7 @@ export function EncounterScreen({
   const [replay, setReplay] = useState<ReplayFile | null>(null);
   const [bestSaved, setBestSaved] = useState(false);
   const { options } = useOptions();
+  const graphics = shownGraphics(options);
   const initialOptions = useRef(options);
   const initialDebugSettings = useRef(debugSettings);
   // The launch selection is fixed for this runtime; live Apply updates the
@@ -330,15 +332,15 @@ export function EncounterScreen({
             data-effects={liteEffects() ? "lite" : "full"}
             className={styles.arena}
           />
-          {view.status === "running" && view.hitsTaken > 0 && (
+          {graphics.screenFlashes && view.status === "running" && view.hitsTaken > 0 && (
             <div
               key={view.hitsTaken}
               className={styles.hitFlash}
               aria-hidden="true"
             />
           )}
-          {dangerous && <div className={styles.danger} aria-hidden="true" />}
-          {!liteEffects() && <div className={styles.vignette} aria-hidden="true" />}
+          {graphics.screenFlashes && dangerous && <div className={styles.danger} aria-hidden="true" />}
+          {graphics.animatedBackground && !liteEffects() && <div className={styles.vignette} aria-hidden="true" />}
           {view.status !== "countdown" && !view.result && (
             <>
               {surviveSeconds === null ? (
@@ -356,10 +358,10 @@ export function EncounterScreen({
               <PlayerVitals view={view} showStreak={!challenge} />
             </>
           )}
-          {view.status === "running" && view.elapsedSeconds < GO_FLASH_SECONDS && (
+          {graphics.phaseBanner && view.status === "running" && view.elapsedSeconds < GO_FLASH_SECONDS && (
             <div className={styles.goFlash} aria-hidden="true" data-text="Dodge!" />
           )}
-          {banner && !view.result && (
+          {graphics.phaseBanner && banner && !view.result && (
             <div
               className={styles.phaseBanner}
               style={{ "--banner-colour": banner.colour } as CSSProperties}

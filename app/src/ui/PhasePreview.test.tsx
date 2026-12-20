@@ -1,7 +1,9 @@
 import { act, render } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { encounterConfigOf } from "../game/config/encounter";
+import { DEFAULT_GAME_OPTIONS } from "../game/config/options";
 import { createPhasePreview } from "../game/phaser/phase-preview";
+import { OptionsContext } from "./options/OptionsContext";
 import { motionAllowed, PhasePreview } from "./PhasePreview";
 
 // The Phaser preview is faked: the component only creates it, retargets it and destroys it.
@@ -10,7 +12,7 @@ vi.mock("../game/phaser/phase-preview", () => ({ createPhasePreview: vi.fn() }))
 const config = encounterConfigOf("killer-bee-queen");
 const DEBOUNCE_MILLISECONDS = 120;
 
-const handle = { setPhase: vi.fn(), destroy: vi.fn() };
+const handle = { setPhase: vi.fn(), setGraphics: vi.fn(), destroy: vi.fn() };
 
 function stubMotion(reduce: boolean) {
   vi.stubGlobal("matchMedia", (query: string) => ({
@@ -54,6 +56,7 @@ test("creates the preview for the config and phase it was given", async () => {
     container.querySelector("[data-phase-preview]"),
     config,
     2,
+    DEFAULT_GAME_OPTIONS.graphics,
   );
 });
 
@@ -92,4 +95,23 @@ test("never creates the preview if it unmounts before the import resolves", asyn
   unmount();
   await flush();
   expect(createPhasePreview).not.toHaveBeenCalled();
+});
+
+test("an option change reaches the preview without rebuilding it", async () => {
+  const preview = (particles: boolean) => (
+    <OptionsContext.Provider
+      value={{
+        options: { ...DEFAULT_GAME_OPTIONS, graphics: { ...DEFAULT_GAME_OPTIONS.graphics, particles } },
+        update: () => {},
+      }}
+    >
+      <PhasePreview config={config} phaseIndex={0} />
+    </OptionsContext.Provider>
+  );
+  const { rerender } = render(preview(true));
+  await flush();
+  rerender(preview(false));
+  expect(handle.setGraphics).toHaveBeenLastCalledWith(expect.objectContaining({ particles: false }));
+  expect(createPhasePreview).toHaveBeenCalledTimes(1);
+  expect(handle.destroy).not.toHaveBeenCalled();
 });

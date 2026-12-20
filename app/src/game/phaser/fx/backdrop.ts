@@ -3,6 +3,7 @@ import type { SimulationState } from "../../simulation/simulation";
 import { pixelsPerTile } from "../presentation";
 import { animationAt, bakeScale, buildScenery, type Prim, type Scenery } from "./backdrop/layout";
 import { liteEffects } from "./quality";
+import { prefersReducedMotion } from "../../reduced-motion";
 
 /** Below the floor (depth 0): static scenery, then the animated touches. */
 const stillDepth = -3;
@@ -50,13 +51,12 @@ export class Backdrop {
   private scenery: Scenery | null = null;
   private lastSeconds = Number.NaN;
   private readonly reducedMotion: boolean;
+  private visible = true;
 
   constructor(scene: Phaser.Scene, getState: () => SimulationState) {
     this.scene = scene;
     this.getState = getState;
-    this.reducedMotion =
-      typeof window !== "undefined" &&
-      (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
+    this.reducedMotion = prefersReducedMotion();
   }
 
   /** Called once, right after the arena floor is drawn. */
@@ -82,7 +82,16 @@ export class Backdrop {
       .setDepth(stillDepth);
     this.animated = this.scene.add.graphics().setDepth(animatedDepth);
     this.lastSeconds = Number.NaN;
-    this.draw(1, 0);  }
+    this.setVisible(this.visible);
+    this.draw(1, 0);
+  }
+
+  /** The "Animated background" option (DC-V63-36): the whole layer, its still scenery included. */
+  setVisible(visible: boolean): void {
+    this.visible = visible;
+    this.still?.setVisible(visible);
+    this.animated?.setVisible(visible);
+  }
 
   /** Called once per drawn frame. */
   draw(_zoom: number, _cameraRotation: number): void {

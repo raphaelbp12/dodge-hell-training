@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type RefObject } from "react";
 import { KeyList } from "../KeyHints";
+import { GraphicsTab } from "./GraphicsTab";
 import { useOptions } from "./OptionsContext";
 import { SoundsTab } from "./SoundsTab";
 import styles from "./OptionsDialog.module.css";
 
 /** In the order shown; the dialog opens on the first. */
 const TABS = [
+  { id: "graphics", label: "Graphics" },
   { id: "sounds", label: "Sounds" },
   { id: "keys", label: "Keys" },
 ] as const;
@@ -34,6 +36,7 @@ export function OptionsDialog({
       element.close();
       // StrictMode runs the effect twice, so the opener can also be a tab of this very dialog.
       const opened = opener !== document.body && !element.contains(opener);
+      // oxlint-disable-next-line react-hooks/exhaustive-deps -- the target is read at closing time on purpose
       const target = opened ? opener : fallbackFocus?.current;
       if (target instanceof HTMLElement && target.isConnected) target.focus({ preventScroll: true });
     };
@@ -83,7 +86,9 @@ export function OptionsDialog({
         className={styles.panel}
         tabIndex={0}
       >
-        {selected === "sounds" ? (
+        {selected === "graphics" ? (
+          <GraphicsTab />
+        ) : selected === "sounds" ? (
           <SoundsTab />
         ) : (
           <>
