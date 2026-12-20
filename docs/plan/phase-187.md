@@ -60,3 +60,5 @@ Status: pending. Dependencies: 187.2.
 **Focused checks:** `Changelog.test.tsx`; the new spec.
 
 **Acceptance:** the new spec passes, the full non-soak browser suite passes (locally or in CI), and the store description matches the game.
+
+**Execution record (2026-12-20).** `tests/page-tour.spec.ts` added: controlled clock paused before the load, one `runFor(5_000)`, no fixed sleeps. It covers behaviour steps 187.1 and 187.2 had already built, so it passed on its first run and was not seen failing. The store description's one stale sentence (opens on Challenge) now says Training with the Options dialog, then the Challenge tab; the tour bar is not listed under Features. The changelog item joins the existing 20 Dec 2026 entry. Checks: `Changelog.test.tsx` 4 passed; `npx tsc -b` and `oxlint` on the spec clean; the spec 10/10 with `--repeat-each=10` and 1/1 under one busy loop per core. `npm run verify`, mutation and the full browser suite were not run. After merge the owner pastes the description into the itch.io page.
