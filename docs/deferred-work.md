@@ -848,6 +848,16 @@ The tool, with a 5-sprite list the user confirmed, scores 10% found and 20% fals
 
 **Fidelity gap this leaves.** A player whose character has another speed can practise at that speed only in Training.
 
+### D85 - Closing The Tab Tour Bar
+
+**What.** Let a player close the tab tour bar of plan V64 for good.
+
+**Why deferred.** Plan V64 (DC-V64-6) keeps the bar looping with no close button, so nothing new is stored.
+
+**Blocked on.** Players asking for it, and a user decision.
+
+**Fidelity gap this leaves.** None for gameplay; a player who already knows the pages still sees a changing line on every menu page.
+
 ## Out Of Scope - Not Planned
 
 These are standing non-goals from the original draft and the confirmed design. They are listed so a step never proposes them as an improvement.
