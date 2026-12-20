@@ -54,10 +54,27 @@ export const MOUSE_CODES: Readonly<Partial<Record<number, string>>> = { 1: "Mous
 
 export const ARROW_CODES: readonly string[] = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"];
 
+/** Opens and closes Options. */
+export const OPTIONS_KEY_CODE = "KeyK";
+/** Closes what is open. */
+export const ESCAPE_CODE = "Escape";
+/** Starts the fight or the run. */
+export const ENTER_CODE = "Enter";
+/** Play / pause in a replay, beside Space. */
+export const REPLAY_PLAY_CODE = "KeyK";
+
+/** Keys that move the Challenge page's Difficulty picker, by physical key like WASD. */
+export const DIFFICULTY_STEP_BY_CODE: Readonly<Partial<Record<string, number>>> = {
+  ArrowLeft: -1,
+  KeyA: -1,
+  ArrowRight: 1,
+  KeyD: 1,
+};
+
 /** What replay playback listens to: these win over a changed key in a replay (DC-V63-31). */
 export const REPLAY_KEY_CODES = [
   "Space",
-  "KeyK",
+  REPLAY_PLAY_CODE,
   "ArrowLeft",
   "ArrowRight",
   "ArrowUp",
@@ -70,7 +87,7 @@ export const REPLAY_KEY_CODES = [
 ] as const;
 export type ReplayKeyCode = (typeof REPLAY_KEY_CODES)[number];
 
-const FIXED_CODES = new Set(["Escape", "Enter", "Tab", "KeyK"]);
+const FIXED_CODES = new Set([ESCAPE_CODE, ENTER_CODE, "Tab", OPTIONS_KEY_CODE]);
 
 const FIXED_LABELS: Readonly<Partial<Record<string, string>>> = {
   Space: "Space",

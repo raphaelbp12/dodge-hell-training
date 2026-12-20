@@ -11,6 +11,7 @@ import {
   type ChallengeRun,
 } from "../game/config/challenge-run";
 import { DEFAULT_DEBUG_SETTINGS } from "../game/config/debug";
+import { DIFFICULTY_STEP_BY_CODE, ENTER_CODE } from "../game/config/key-bindings";
 import { PLAYLISTS, playlistOf, type Playlist } from "../game/config/playlists";
 import type { EncounterHandle } from "../game/phaser/encounter";
 import type { AttemptHistory, HistorySnapshot } from "../storage/attempts";
@@ -34,8 +35,6 @@ const capitalised = (word: string) => `${word[0].toUpperCase()}${word.slice(1)}`
 /** The landing's live preview alternates between these two fights. */
 const SHOWCASE_ENCOUNTER_IDS = ["celestial", "patience"];
 export const SHOWCASE_SECONDS = 25;
-/** Keys that move the Difficulty picker from anywhere on the landing, by physical key like WASD. */
-const DIFFICULTY_STEP_BY_CODE: Record<string, number> = { ArrowLeft: -1, KeyA: -1, ArrowRight: 1, KeyD: 1 };
 
 /** Each level's colour: its picker button, and the whole landing while it is selected. */
 const LEVEL_ACCENTS: Readonly<Record<string, string>> = {
@@ -108,7 +107,7 @@ export function ChallengeScreen({
           const index = PLAYLISTS.findIndex((playlist) => playlist.id === id);
           return PLAYLISTS[(index + step + PLAYLISTS.length) % PLAYLISTS.length].id;
         });
-      } else if (event.key === "Enter" && (onDifficulty || !target.closest("button, a, input, summary"))) {
+      } else if (event.key === ENTER_CODE && (onDifficulty || !target.closest("button, a, input, summary"))) {
         // Any other focused control keeps its own Enter.
         startButton.current?.click();
       }

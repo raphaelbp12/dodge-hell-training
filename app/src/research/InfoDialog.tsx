@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
+import { ModalDialog } from "../ui/ModalDialog";
 import styles from "./TaggerRoute.module.css";
 
 /**
@@ -17,19 +18,7 @@ export function InfoDialog({
   children: ReactNode;
 }>) {
   const [open, setOpen] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-
-  useEffect(() => {
-    const element = dialog.current;
-    if (!element || !open) return;
-    if (typeof element.showModal === "function") element.showModal();
-    else element.setAttribute("open", "");
-    return () => {
-      if (typeof element.close === "function") element.close();
-      else element.removeAttribute("open");
-    };
-  }, [open]);
 
   return (
     <>
@@ -37,11 +26,13 @@ export function InfoDialog({
         {label}
       </button>
       {open && (
-        <dialog
-          ref={dialog}
+        <ModalDialog
           className={styles.glossaryDialog}
           aria-labelledby={titleId}
-          onClose={() => setOpen(false)}
+          onClose={(event) => {
+            // StrictMode reopens the dialog before the first close event arrives; that one is stale.
+            if (!event.currentTarget.open) setOpen(false);
+          }}
           onClick={(event) => {
             if (event.target === event.currentTarget) setOpen(false);
           }}
@@ -53,7 +44,7 @@ export function InfoDialog({
             </button>
           </div>
           {children}
-        </dialog>
+        </ModalDialog>
       )}
     </>
   );

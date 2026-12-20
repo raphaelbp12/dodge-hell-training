@@ -1,5 +1,5 @@
 import { useEffect, type CSSProperties } from "react";
-import type { ReplayKeyCode } from "../../game/config/key-bindings";
+import { REPLAY_PLAY_CODE, type ReplayKeyCode } from "../../game/config/key-bindings";
 import { targetOwnsKey } from "../../game/phaser/overlay-visibility";
 import { PLAYBACK_SPEEDS, type PlaybackView } from "../../game/replay/playback";
 import {
@@ -69,7 +69,7 @@ export function ReplayTransport(props: Props) {
       const handlers: Partial<Record<string, () => void>> &
         Record<Exclude<ReplayKeyCode, "ShiftLeft" | "ShiftRight">, () => void> = {
         Space: () => toggle(handlerProps),
-        KeyK: () => toggle(handlerProps),
+        [REPLAY_PLAY_CODE]: () => toggle(handlerProps),
         ArrowLeft: event.shiftKey
           ? () => jump(handlerProps, previousHitTarget(playback))
           : () => skip(handlerProps, -SKIP_SECONDS),
@@ -84,7 +84,7 @@ export function ReplayTransport(props: Props) {
       const handler = handlers[event.code];
       if (!handler) return;
       event.preventDefault();
-      if ((event.code === "Space" || event.code === "KeyK") && event.repeat) return;
+      if ((event.code === "Space" || event.code === REPLAY_PLAY_CODE) && event.repeat) return;
       handler();
     };
     window.addEventListener("keydown", onKeyDown);

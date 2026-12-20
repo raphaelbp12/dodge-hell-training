@@ -19,6 +19,12 @@ Status: pending. Dependencies: 180.1.
 
 **Acceptance:** one implementation of "read, parse, fall back, write" serves all four preferences, and stored values from before the change still load.
 
+**Execution record**
+
+- `ZoomPreference` and `PreviewPreference` now extend `StoredPreference`, and the Custom bosses functions use it. Keys and stored text are unchanged; the existing tests are unchanged.
+- `StoredPreference` takes an unreadable-value policy (`keep`, `overwrite-text` as before, `overwrite`), so each class keeps its behaviour, also when the read throws. A new table test was seen failing first.
+- Not merged: `App` still passes both `zoomPreference` and `zoomStorage`, because `EncounterScreen.test.tsx` asserts on `zoomPreference.current`.
+
 ### Step 185.2 - One Dialog Shell And One Table Of Fixed Keys
 
 Status: pending. Dependencies: 184.3.
@@ -32,3 +38,9 @@ Status: pending. Dependencies: 184.3.
 **Focused checks:** the existing tests of the touched files, `npx tsc -b`, and a search that finds no `"Key` literal outside `key-bindings.ts`, the tagger and the tests.
 
 **Acceptance:** nothing changes on screen, and both dialogs share one shell.
+
+**Execution record**
+
+- New shell `ui/ModalDialog.tsx`, used by both dialogs; its test was seen failing first. `InfoDialog` ignores a close event that arrives while the dialog is open again (StrictMode).
+- `key-bindings.ts` now holds the Options, Esc, Enter, replay-play and difficulty codes. The other Esc listeners (fight, Keys tab, phase selector, replay names, fullscreen lock) are not in the step's list and keep their literals.
+- The `"Key` search finds only the `"Keys"` tab label. Browser specs: see the run report.

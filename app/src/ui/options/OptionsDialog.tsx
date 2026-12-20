@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type RefObject } from "react";
+import { useState, type KeyboardEvent, type RefObject } from "react";
+import { ModalDialog } from "../ModalDialog";
 import { GameTab } from "./GameTab";
 import { GraphicsTab } from "./GraphicsTab";
 import { KeysTab } from "./KeysTab";
@@ -26,23 +27,17 @@ export function OptionsDialog({
   /** Takes the focus on closing when nothing had it on opening: the dialog that opened by itself. */
   fallbackFocus?: RefObject<HTMLElement | null>;
 }) {
-  const dialog = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState<TabId>(TABS[0].id);
   const { options, update } = useOptions();
-  useEffect(() => {
-    const opener = document.activeElement;
-    const element = dialog.current!;
-    element.showModal();
+  const onShow = (element: HTMLDialogElement, opener: Element | null) => {
     element.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus();
     return () => {
-      element.close();
       // StrictMode runs the effect twice, so the opener can also be a tab of this very dialog.
       const opened = opener !== document.body && !element.contains(opener);
-      // oxlint-disable-next-line react-hooks/exhaustive-deps -- the target is read at closing time on purpose
       const target = opened ? opener : fallbackFocus?.current;
       if (target instanceof HTMLElement && target.isConnected) target.focus({ preventScroll: true });
     };
-  }, [fallbackFocus]);
+  };
   const onTabKey = (event: KeyboardEvent<HTMLDivElement>) => {
     const step = TAB_STEP[event.key];
     if (!step) return;
@@ -53,8 +48,8 @@ export function OptionsDialog({
     event.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]')[next].focus();
   };
   return (
-    <dialog
-      ref={dialog}
+    <ModalDialog
+      onShow={onShow}
       className={styles.dialog}
       aria-labelledby="options-title"
       onCancel={(event) => {
@@ -117,6 +112,6 @@ export function OptionsDialog({
           Close
         </button>
       </div>
-    </dialog>
+    </ModalDialog>
   );
 }

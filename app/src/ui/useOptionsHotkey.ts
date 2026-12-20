@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent } from "react";
+import { OPTIONS_KEY_CODE } from "../game/config/key-bindings";
 import { focusFacts } from "../game/phaser/overlay-visibility";
 
 /**
@@ -10,7 +11,7 @@ export function useOptionsHotkey(onToggle: () => void, enabled = true) {
   useEffect(() => {
     if (!enabled) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.code !== "KeyK" || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.code !== OPTIONS_KEY_CODE || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
       if (focusFacts(document.activeElement).inTextField) return;
       toggle();
     };

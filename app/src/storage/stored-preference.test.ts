@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { DEFAULT_GAME_OPTIONS, parseGameOptions } from "../game/config/options";
 import { OPTIONS_STORAGE_KEY, StoredPreference } from "./stored-preference";
 
@@ -42,4 +42,21 @@ test("storage that throws keeps the value for the visit", () => {
     preference.set(muted);
     expect(preference.get()).toEqual(muted);
   }
+});
+
+test.each([
+  ["keep", "{", 0],
+  ["keep", null, 0],
+  ["overwrite-text", "{", 1],
+  ["overwrite-text", null, 0],
+  ["overwrite", "{", 1],
+  ["overwrite", null, 1],
+] as const)("%s: after unreadable text %s (null: the read throws) it writes %i times", (policy, text, writes) => {
+  const setItem = vi.fn();
+  const getItem = () => {
+    if (text === null) throw new Error("blocked");
+    return text;
+  };
+  new StoredPreference(() => ({ getItem, setItem }), "key", JSON.stringify, "", policy).set("next");
+  expect(setItem).toHaveBeenCalledTimes(writes);
 });
