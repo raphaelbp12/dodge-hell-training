@@ -132,33 +132,6 @@ kbd {
   display: none;
 }
 
-/* ---------- Controls dialog ---------- */
-.controls {
-  width: min(480px, calc(100% - 32px));
-  max-height: calc(100svh - 32px);
-  overflow: auto;
-  padding: 24px;
-  color: var(--wax);
-  background: var(--comb);
-  border: 1px solid var(--seam);
-  border-radius: 3px;
-}
-.controls::backdrop {
-  background: color-mix(in srgb, var(--night) 70%, transparent);
-}
-.controls h2 {
-  margin: 0 0 16px;
-  font-size: 22px;
-}
-.controls h3 {
-  margin: 0 0 10px;
-  font-size: 16px;
-}
-.controls p {
-  margin: 0 0 20px;
-  font-size: 14px;
-  color: var(--smoke);
-}
 /* A term and its meaning on each row: the key lists and the status effects. */
 .defs {
   display: grid;
@@ -443,15 +416,6 @@ kbd {
   font-size: 11px;
   letter-spacing: 0;
 }
-.sessionTools {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.sessionTools button {
-  padding: 5px 12px;
-}
-
 /* The phase ladder: a segmented strip in the band, a list in the rail. */
 .ladder {
   grid-area: ladder;

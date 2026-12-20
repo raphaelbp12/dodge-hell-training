@@ -11,7 +11,7 @@ test("the fight overlays show the Fight keys and the Camera keys as two lists, w
   render(<KeyHints />);
   const [fight, camera, ...rest] = screen.getByRole("group", { name: "Fight keys" }).children;
   expect(rest).toEqual([]);
-  expect(rowsOf(fight)).toEqual(["WASDMove", "MouseAim weapon", "RRetry", "EscPause", "KControls"]);
+  expect(rowsOf(fight)).toEqual(["WASDMove", "MouseAim weapon", "RRetry", "EscPause", "KOptions"]);
   expect(rowsOf(camera)).toEqual(["QERotate camera", "ZReset camera", "OPZoom", "HHide overlays"]);
 });
 
@@ -29,8 +29,8 @@ test("the full list groups the keys by where they work, each key on its own cap"
     "WASDMove",
     "MouseAim weapon",
     "RRetry at once. In a Challenge run: restart the run",
-    "EscPause / resume, or close Controls",
-    "KOpen / close Controls (in a replay it plays and pauses)",
+    "EscPause / resume, or close Options",
+    "KOpen / close Options (in a replay it plays and pauses)",
   ]);
   expect(rowsUnder("Camera and view")).toEqual([
     "QERotate camera counter-clockwise / clockwise",

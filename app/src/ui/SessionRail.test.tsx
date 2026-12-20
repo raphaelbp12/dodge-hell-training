@@ -14,7 +14,7 @@ const phases: readonly LadderPhase[] = [
 
 function renderRail(
   view = encounterView(),
-  options: { phaseOpen?: boolean } = {},
+  options: { phaseOpen?: boolean; replay?: boolean } = {},
 ) {
   const handlers = {
     onPhases: vi.fn(),
@@ -31,17 +31,27 @@ function renderRail(
       phaseOpen={options.phaseOpen ?? false}
       phaseButton={createRef<HTMLButtonElement>()}
       {...handlers}
-      sessionTools={<label>Mute <input type="checkbox" /></label>}
+      replay={options.replay}
     />,
   );
   return handlers;
 }
 
-test("shows the encounter name, an active status and the session tools", () => {
+test("a replay's menu has Stop and an Options button without a key hint", async () => {
+  const user = userEvent.setup();
+  const handlers = renderRail(encounterView(), { replay: true });
+  const options = screen.getByRole("button", { name: "Options" });
+  expect(options).toHaveTextContent(/^Options$/);
+  expect(screen.getByRole("button", { name: "Stop" })).toBeInTheDocument();
+  await user.click(options);
+  expect(handlers.onControls).toHaveBeenCalledOnce();
+});
+
+test("shows the encounter name and an active status, and no sound checkbox", () => {
   renderRail();
   expect(screen.getByRole("heading", { name: "Killer Bee Queen" })).toBeInTheDocument();
   expect(screen.getByRole("status", { name: "Session status" })).toHaveTextContent("Active");
-  expect(screen.getByRole("checkbox")).toBeInTheDocument();
+  expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
 });
 
 test.each([
@@ -104,7 +114,7 @@ test("the action buttons call their callbacks", async () => {
   await user.click(screen.getByRole("button", { name: "Resume" }));
   await user.click(screen.getByRole("button", { name: "Retry" }));
   await user.click(screen.getByRole("button", { name: "Home" }));
-  await user.click(screen.getByRole("button", { name: "Controls" }));
+  await user.click(screen.getByRole("button", { name: "Options" }));
   for (const handler of Object.values(handlers)) expect(handler).toHaveBeenCalledTimes(1);
 });
 

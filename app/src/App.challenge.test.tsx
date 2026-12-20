@@ -5,6 +5,7 @@ import App from "./App";
 import { encounterConfigOf } from "./game/config/encounter";
 import type { EncounterView } from "./game/phaser/encounter";
 import { CUSTOM_BOSSES_STORAGE_KEY } from "./storage/featureFlags";
+import { OPTIONS_STORAGE_KEY } from "./storage/stored-preference";
 import { encounterView } from "./test/encounter-view";
 
 const adapter = vi.hoisted(() => ({
@@ -42,6 +43,7 @@ vi.mock("./game/phaser/encounter", () => ({
 
 beforeEach(() => {
   localStorage.clear();
+  localStorage.setItem(OPTIONS_STORAGE_KEY, JSON.stringify({ openOnStartup: false }));
   adapter.created = 0;
   adapter.destroyed = 0;
   window.history.pushState({}, "", "/");

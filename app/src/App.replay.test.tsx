@@ -9,6 +9,7 @@ import { HISTORY_STORAGE_KEY } from "./storage/attempts";
 import { UNAVAILABLE_WARNING } from "./storage/replays";
 import type { ReplayFile } from "./game/replay/replay";
 import { encounterView } from "./test/encounter-view";
+import { OPTIONS_STORAGE_KEY } from "./storage/stored-preference";
 
 const adapter = vi.hoisted(() => ({
   active: 0,
@@ -51,6 +52,7 @@ vi.mock("./game/phaser/encounter", () => ({
 
 beforeEach(() => {
   localStorage.clear();
+  localStorage.setItem(OPTIONS_STORAGE_KEY, JSON.stringify({ openOnStartup: false }));
   adapter.active = 0;
   adapter.created = 0;
   adapter.replay = undefined;

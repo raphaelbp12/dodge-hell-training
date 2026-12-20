@@ -86,7 +86,6 @@ function mount(overrides: Partial<Props> = {}) {
     displayName: "Killer Bee Queen",
     drill: null,
     onDrillChange: vi.fn(),
-    sessionTools: <span>tools</span>,
     ...overrides,
   };
   // Inside <main>, as the app renders it: the screen asks whether focus is in there.
@@ -108,7 +107,7 @@ test("starts on a countdown that names the phase and the controls", () => {
   mount();
   const keys = screen.getByLabelText("Fight keys");
   expect(keys.parentElement).toHaveTextContent(String(Math.ceil(config.session.startCountdownSeconds)));
-  for (const hint of ["WASDMove", "MouseAim weapon", "QERotate camera", "OPZoom", "HHide overlays", "RRetry", "EscPause", "KControls"])
+  for (const hint of ["WASDMove", "MouseAim weapon", "QERotate camera", "OPZoom", "HHide overlays", "RRetry", "EscPause", "KOptions"])
     expect(keys).toHaveTextContent(hint);
 });
 
@@ -143,7 +142,7 @@ test("a paused view shows the paused overlay", () => {
   publish(encounterView({ status: "paused" }));
   expect(screen.getByLabelText("Paused overlay")).toHaveTextContent("Press Esc to resume");
   expect(screen.getByLabelText("Paused overlay")).toHaveTextContent("Check the menu on the left");
-  for (const hint of ["WASDMove", "RRetry", "ZReset camera", "HHide overlays", "KControls"])
+  for (const hint of ["WASDMove", "RRetry", "ZReset camera", "HHide overlays", "KOptions"])
     expect(screen.getByLabelText("Fight keys")).toHaveTextContent(hint);
 });
 
@@ -219,12 +218,12 @@ test("Controls opens the dialog and closing it tells the handle", async () => {
   const user = userEvent.setup();
   mount();
   publish(encounterView({ status: "running" }));
-  await user.click(screen.getByRole("button", { name: "Controls" }));
+  await user.click(screen.getByRole("button", { name: "Options" }));
   expect(handle.setControlsOpen).toHaveBeenLastCalledWith(true);
-  expect(screen.getByRole("dialog", { name: "Controls" })).toBeInTheDocument();
+  expect(screen.getByRole("dialog", { name: "Options" })).toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Close" }));
   expect(handle.setControlsOpen).toHaveBeenLastCalledWith(false);
-  expect(screen.queryByRole("dialog", { name: "Controls" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("dialog", { name: "Options" })).not.toBeInTheDocument();
 });
 
 test("changed debug settings reach the handle", () => {
@@ -377,10 +376,10 @@ test("K opens Controls and closes it again, telling the handle each time", async
   publish(encounterView({ status: "running" }));
   await user.keyboard("k");
   expect(handle.setControlsOpen).toHaveBeenLastCalledWith(true);
-  expect(screen.getByRole("dialog", { name: "Controls" })).toBeInTheDocument();
+  expect(screen.getByRole("dialog", { name: "Options" })).toBeInTheDocument();
   await user.keyboard("k");
   expect(handle.setControlsOpen).toHaveBeenLastCalledWith(false);
-  expect(screen.queryByRole("dialog", { name: "Controls" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("dialog", { name: "Options" })).not.toBeInTheDocument();
 });
 
 // PR #186 review: the scene exists before its create() has run, and telling it about Controls that early threw and left it stuck.
@@ -388,13 +387,13 @@ test("the Controls button and K do nothing until the scene has published its fir
   const user = userEvent.setup();
   mount();
   await user.keyboard("k");
-  await user.click(screen.getByRole("button", { name: "Controls" }));
+  await user.click(screen.getByRole("button", { name: "Options" }));
   expect(handle.setControlsOpen).not.toHaveBeenCalled();
-  expect(screen.queryByRole("dialog", { name: "Controls" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("dialog", { name: "Options" })).not.toBeInTheDocument();
   publish(encounterView({ status: "countdown" }));
   await user.keyboard("k");
   expect(handle.setControlsOpen).toHaveBeenLastCalledWith(true);
-  expect(screen.getByRole("dialog", { name: "Controls" })).toBeInTheDocument();
+  expect(screen.getByRole("dialog", { name: "Options" })).toBeInTheDocument();
 });
 
 // PR #186 review: K removed the focused Phases panel, focus fell to <body>, and the scene hears no key from there.
@@ -405,7 +404,7 @@ test("K over the open Phases panel hands focus to the arena, so Esc and R reach 
   await user.click(screen.getByRole("button", { name: "Phases" }));
   expect(document.activeElement?.closest("#phase-selector")).not.toBeNull();
   await user.keyboard("k");
-  expect(screen.getByRole("dialog", { name: "Controls" })).toBeInTheDocument();
+  expect(screen.getByRole("dialog", { name: "Options" })).toBeInTheDocument();
   await user.keyboard("k");
   expect(screen.getByRole("region", { name: "Encounter" })).toHaveFocus();
 });
@@ -415,9 +414,9 @@ test("the Controls button keeps the focus it was given, also over the open Phase
   mount();
   publish(encounterView({ status: "running", phaseCount: 8 }));
   await user.click(screen.getByRole("button", { name: "Phases" }));
-  await user.click(screen.getByRole("button", { name: "Controls" }));
+  await user.click(screen.getByRole("button", { name: "Options" }));
   await user.click(screen.getByRole("button", { name: "Close" }));
-  expect(screen.getByRole("button", { name: "Controls" })).toHaveFocus();
+  expect(screen.getByRole("button", { name: "Options" })).toHaveFocus();
 });
 
 test("Escape on Controls opened over the pause card closes the dialog and resumes nothing", async () => {
@@ -425,12 +424,24 @@ test("Escape on Controls opened over the pause card closes the dialog and resume
   mount();
   publish(encounterView({ status: "paused" }));
   await user.keyboard("k");
-  const dialog = screen.getByRole("dialog", { name: "Controls" });
+  const dialog = screen.getByRole("dialog", { name: "Options" });
   // jsdom has no close watcher: the browser turns Escape on a modal dialog into this event.
   act(() => void dialog.dispatchEvent(new Event("cancel", { cancelable: true })));
-  expect(screen.queryByRole("dialog", { name: "Controls" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("dialog", { name: "Options" })).not.toBeInTheDocument();
   expect(handle.setControlsOpen).toHaveBeenLastCalledWith(false);
   expect(screen.getByLabelText("Paused overlay")).toBeInTheDocument();
+  expect(handle.resume).not.toHaveBeenCalled();
+});
+
+test("a replay's menu opens Options and pauses it there, and closing leaves it paused", async () => {
+  const user = userEvent.setup();
+  mount({ replayFile });
+  publish(encounterView({ status: "running", playback }));
+  await user.click(screen.getByRole("button", { name: "Options" }));
+  expect(screen.getByRole("dialog", { name: "Options" })).toBeInTheDocument();
+  expect(handle.setControlsOpen).toHaveBeenLastCalledWith(true);
+  await user.click(screen.getByRole("button", { name: "Close" }));
+  expect(handle.setControlsOpen).toHaveBeenLastCalledWith(false);
   expect(handle.resume).not.toHaveBeenCalled();
 });
 
@@ -438,13 +449,13 @@ test("K opens nothing in a replay, where it plays and pauses, or once the attemp
   const user = userEvent.setup();
   const replay = mount({ replayFile });
   await user.keyboard("k");
-  expect(screen.queryByRole("dialog", { name: "Controls" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("dialog", { name: "Options" })).not.toBeInTheDocument();
   replay.unmount();
   mount();
   const result = { attemptId: 1, rulesVersion: config.rulesVersion, elapsedSeconds: 5, hitsTaken: 0, outcome: "death" as const };
   publish(encounterView({ status: "ended", result }));
   await user.keyboard("k");
-  expect(screen.queryByRole("dialog", { name: "Controls" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("dialog", { name: "Options" })).not.toBeInTheDocument();
 });
 
 test("a replay never shows the paused overlay, a live attempt does", () => {

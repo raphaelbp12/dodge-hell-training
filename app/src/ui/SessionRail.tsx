@@ -1,4 +1,4 @@
-import type { ReactNode, RefObject } from "react";
+import type { RefObject } from "react";
 import type { EncounterView } from "../game/phaser/encounter";
 import { PALADIN_STATS } from "../game/config/stats";
 import { ConditionList } from "./ConditionList";
@@ -27,10 +27,8 @@ type Props = {
   onControls: () => void;
   /** Called after a fullscreen toggle, to give the game back its focus. */
   onFullscreenDone?: () => void;
-  /** Playback: the rail shows Stop only; the transport bar holds the other controls. */
+  /** Playback: the rail shows Stop and Options only; the transport bar holds the other controls. */
   replay?: boolean;
-  /** The Debug button and Mute checkbox, owned by `App` so refs and handlers match Home. */
-  sessionTools: ReactNode;
   /** A challenge entry: its run block replaces the ladder and the Phases button (DC-V54-27, DC-V54-28). */
   challenge?: ChallengeSession;
 };
@@ -69,7 +67,6 @@ export function SessionRail({
   onControls,
   onFullscreenDone = () => {},
   replay = false,
-  sessionTools,
   challenge,
 }: Props) {
   const hpPercent = healthPercent(view.healthHp, PALADIN_STATS.healthHp);
@@ -148,9 +145,14 @@ export function SessionRail({
           aria-hidden={finished}
         >
           {replay ? (
-            <button type="button" onClick={onHome}>
-              Stop
-            </button>
+            <>
+              <button type="button" onClick={onHome}>
+                Stop
+              </button>
+              <button type="button" onClick={onControls}>
+                Options
+              </button>
+            </>
           ) : (
             <>
               {!challenge && (
@@ -179,13 +181,12 @@ export function SessionRail({
                 {challenge ? "Quit run" : "Home"}
               </button>
               <button type="button" onClick={onControls}>
-                Controls <kbd aria-hidden="true">K</kbd>
+                Options <kbd aria-hidden="true">K</kbd>
               </button>
               <FullscreenButton onDone={onFullscreenDone} />
             </>
           )}
         </div>
-        <div className={styles.sessionTools}>{sessionTools}</div>
       </div>
     </div>
   );

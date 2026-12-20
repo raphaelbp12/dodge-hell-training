@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { playlistRulesVersion, resolveChallengeEntry } from "../game/config/challenge-entry";
 import type { ReplayFile } from "../game/replay/replay";
 import type { ReplayLibrary } from "../storage/replays";
@@ -59,7 +59,6 @@ export function ChallengeScreen({
   onHistoryChange,
   bests,
   library,
-  sessionTools,
   onRunChange = noop,
   startButton,
 }: {
@@ -72,7 +71,6 @@ export function ChallengeScreen({
   bests: ChallengeBestStore;
   /** Where a finished run's recording may become its difficulty's best run. */
   library?: ReplayLibrary;
-  sessionTools: ReactNode;
   /** The encounter being played, or null with no run on: the page gives a fight the whole window and its accent. */
   onRunChange?: (encounterId: string | null) => void;
   /** Start run, which the page focuses whenever no fight is on. */
@@ -265,7 +263,6 @@ export function ChallengeScreen({
       displayName={encounterName(entry.encounterId)}
       drill={resolved.drill}
       onDrillChange={noop}
-      sessionTools={sessionTools}
       challenge={session}
     />
   );

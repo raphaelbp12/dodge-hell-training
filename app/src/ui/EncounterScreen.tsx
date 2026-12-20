@@ -3,7 +3,6 @@ import {
   useRef,
   useState,
   type CSSProperties,
-  type ReactNode,
   type RefObject,
 } from "react";
 import {
@@ -21,8 +20,8 @@ import type { DrillSelection } from "../game/models";
 import { DEBUG_RULES_VERSION, type DebugSettings } from "../game/config/debug";
 import { PhaseSelector } from "./PhaseSelector";
 import { useOptions } from "./options/OptionsContext";
-import { ControlsDialog } from "./ControlsDialog";
-import { useControlsHotkey } from "./useControlsHotkey";
+import { OptionsDialog } from "./options/OptionsDialog";
+import { useOptionsHotkey } from "./useOptionsHotkey";
 import { focusFacts } from "../game/phaser/overlay-visibility";
 import { KeyHints } from "./KeyHints";
 import { ResultsPanel } from "./ResultsPanel";
@@ -78,7 +77,6 @@ export function EncounterScreen({
   displayName,
   drill,
   onDrillChange,
-  sessionTools,
   replayFile = null,
   challenge,
   library,
@@ -99,7 +97,6 @@ export function EncounterScreen({
   displayName: string;
   drill: DrillSelection | null;
   onDrillChange: (drill: DrillSelection | null) => void;
-  sessionTools: ReactNode;
   /** A replay to play back with the transport bar; its attempt never reaches history (D-46-8). */
   replayFile?: ReplayFile | null;
   /** A challenge entry: hides the Training-only controls and reports the outcome (plan V54). */
@@ -256,9 +253,9 @@ export function EncounterScreen({
     if (!initialChallenge) runtime.current?.setDebugSettings(debugSettings);
   }, [debugSettings, initialChallenge]);
   const showControls = (open: boolean) => {
-    // The scene exists before its create() has run: told about Controls that early, it throws and stays stuck.
+    // The scene exists before its create() has run: told about Options that early, it throws and stays stuck.
     if (open && !scenePublished.current) return;
-    // Controls gives focus back to where it was. Outside <main>, or in the Phases panel that closes here, that
+    // Options gives focus back to where it was. Outside <main>, or in the Phases panel that closes here, that
     // leaves it on <body>, where the scene hears neither Esc nor R: the arena takes it first.
     const focused = document.activeElement;
     if (open && (!focusFacts(focused).inAppMain || focused?.closest("#phase-selector")))
@@ -267,8 +264,8 @@ export function EncounterScreen({
     runtime.current?.setControlsOpen(open);
     setControlsOpen(open);
   };
-  // The same reach as the rail's Controls button: a live attempt that has not ended.
-  useControlsHotkey(() => showControls(!controlsOpen), replayFile === null && !view.result);
+  // A live attempt that has not ended. A replay has the rail's button only: K plays and pauses there.
+  useOptionsHotkey(() => showControls(!controlsOpen), replayFile === null && !view.result);
   const openPhasePanel = () => {
     runtime.current?.setControlsOpen(false);
     setControlsOpen(false);
@@ -316,7 +313,6 @@ export function EncounterScreen({
         onHome={onHome}
         replay={replayFile !== null}
         onControls={() => showControls(true)}
-        sessionTools={sessionTools}
         onFullscreenDone={() => {
           // Clicking the button blurred the host, which paused play. The layout just
           // changed under the player, so the fight stays paused until they resume it.
@@ -479,7 +475,7 @@ export function EncounterScreen({
         )}
       </div>
       {controlsOpen && (
-        <ControlsDialog onClose={() => showControls(false)} />
+        <OptionsDialog onClose={() => showControls(false)} />
       )}
     </div>
   );

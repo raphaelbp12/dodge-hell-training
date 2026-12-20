@@ -518,6 +518,9 @@ for (const failure of ["corrupt", "blocked", "quota"] as const) {
           throw new Error("QuotaExceededError");
         };
     }, failure);
+    // Blocked storage remembers nothing, so the Options dialog opens at every load (DC-V63-4).
+    const options = page.getByRole("dialog", { name: "Options" });
+    await page.addLocatorHandler(options, () => options.getByRole("button", { name: "Close" }).click());
     // Step simulated frames to the death instead of playing it in real time.
     await launch(page, false);
     expect(
@@ -553,21 +556,22 @@ for (const failure of ["corrupt", "blocked", "quota"] as const) {
 }
 
 for (const closeBy of ["Escape", "k"] as const) {
-  test(`Controls opened over the pause card closes with ${closeBy} and leaves the fight paused`, async ({
+  test(`Options opened over the pause card closes with ${closeBy} and leaves the fight paused`, async ({
     page,
   }) => {
     await launch(page, false);
     const status = page.getByLabel("Session status");
     const pauseCard = page.getByLabel("Paused overlay");
-    const dialog = page.getByRole("dialog", { name: "Controls", exact: true });
+    const dialog = page.getByRole("dialog", { name: "Options", exact: true });
     await page.keyboard.press("Escape");
     await expect(pauseCard).toBeVisible();
     const pausedTime = await page.getByLabel("Survival time").textContent();
 
     await page.keyboard.press("k");
     await expect(dialog).toBeVisible();
-    // The list opens on its first key, not scrolled to the Close button at its end.
-    await expect(dialog.getByRole("heading", { name: "Controls" })).toBeInViewport();
+    // The dialog opens on its first tab, with its title in view.
+    await expect(dialog.getByRole("heading", { name: "Options" })).toBeInViewport();
+    await expect(dialog.getByRole("tab", { name: "Sounds" })).toBeFocused();
 
     await page.keyboard.press(closeBy);
     await expect(dialog).toHaveCount(0);
@@ -585,10 +589,10 @@ for (const closeBy of ["Escape", "k"] as const) {
 }
 
 // PR #186 review: K removed the focused Phases panel, focus fell to <body>, and the fight heard neither Esc nor R.
-test("Escape still resumes after K opened Controls over the Phases panel", async ({ page }) => {
+test("Escape still resumes after K opened Options over the Phases panel", async ({ page }) => {
   await launch(page, false);
   const status = page.getByLabel("Session status");
-  const dialog = page.getByRole("dialog", { name: "Controls", exact: true });
+  const dialog = page.getByRole("dialog", { name: "Options", exact: true });
   await page.getByRole("button", { name: "Phases", exact: true }).click();
   await expect(page.getByRole("complementary", { name: "Phase selection" })).toBeVisible();
 
@@ -683,10 +687,13 @@ for (const mode of ["muted", "unavailable"] as const) {
     // Step simulated frames to the first hit and the death instead of
     // playing them in real time.
     await launch(page, false);
-    if (mode === "muted") {
-      await page.getByRole("checkbox", { name: "Mute hit audio" }).check();
+    const setMuted = async (muted: boolean) => {
+      await page.getByRole("button", { name: "Options", exact: true }).click();
+      await page.getByRole("checkbox", { name: "Mute", exact: true }).setChecked(muted);
+      await page.getByRole("button", { name: "Close", exact: true }).click();
       await page.getByRole("button", { name: "Resume", exact: true }).click();
-    }
+    };
+    if (mode === "muted") await setMuted(true);
     expect(
       await stepUntil(
         page,
@@ -699,8 +706,7 @@ for (const mode of ["muted", "unavailable"] as const) {
     expect(silent.audio.requests).toBe(silent.hitsTaken);
     expect(silent.audio.played).toBe(0);
     if (mode === "muted") {
-      await page.getByRole("checkbox", { name: "Mute hit audio" }).uncheck();
-      await page.getByRole("button", { name: "Resume", exact: true }).click();
+      await setMuted(false);
       expect(
         await stepUntil(
           page,
@@ -729,7 +735,7 @@ for (const mode of ["muted", "unavailable"] as const) {
 }
 
 for (const phase of ["countdown", "playing", "paused"] as const) {
-  test(`Controls isolates ${phase} and requires explicit Resume without catch-up`, async ({
+  test(`Options isolates ${phase} and requires explicit Resume without catch-up`, async ({
     page,
   }) => {
     await page.goto(seededUrl());
@@ -743,9 +749,9 @@ for (const phase of ["countdown", "playing", "paused"] as const) {
     if (phase === "paused") await page.keyboard.press("Escape");
     const canvas = await page.locator("canvas").elementHandle();
     await page.keyboard.down("w");
-    const opener = page.getByRole("button", { name: "Controls", exact: true });
+    const opener = page.getByRole("button", { name: "Options", exact: true });
     await opener.click();
-    await expect(page.getByRole("dialog", { name: "Controls" })).toBeVisible();
+    await expect(page.getByRole("dialog", { name: "Options" })).toBeVisible();
     await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
     const frozen = await inspect(page);
     for (const key of ["a", "s", "d", "r", "o", "p"])

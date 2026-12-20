@@ -1,13 +1,13 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
-import { useControlsHotkey } from "./useControlsHotkey";
+import { useOptionsHotkey } from "./useOptionsHotkey";
 
 function HotkeyProbe({ onToggle, enabled }: { onToggle: () => void; enabled?: boolean }) {
-  useControlsHotkey(onToggle, enabled);
+  useOptionsHotkey(onToggle, enabled);
   return <input aria-label="Name" />;
 }
 
-test("the Controls key is K by position, once per press, never with a modifier or while typing", () => {
+test("the Options key is K by position, once per press, never with a modifier or while typing", () => {
   const onToggle = vi.fn();
   const { rerender } = render(<HotkeyProbe onToggle={onToggle} />);
   fireEvent.keyDown(window, { code: "KeyK" });

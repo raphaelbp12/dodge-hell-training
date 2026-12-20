@@ -83,7 +83,6 @@ function mount(overrides: Partial<Props> = {}) {
     historySnapshot: { records: [], warning: null },
     onHistoryChange: vi.fn(),
     bests: new ChallengeBestStore(adapter),
-    sessionTools: <span>tools</span>,
     startButton: createRef(),
     ...overrides,
   };

@@ -24,6 +24,15 @@ Use the existing styles of `App.module.css` (`.controls`, `.mute`, `.defs`) as t
 
 **Acceptance:** the dialog replaces Controls everywhere, the sound options work in a fight and in a replay, and no Mute or Music checkbox remains outside the dialog. Capture a screenshot of each tab at 1440x1000 and 390x844 and, in an attended session, ask the owner to look before going on.
 
+**Execution record (2026-12-20)**
+
+- `ui/options/OptionsDialog.tsx`, `SoundsTab.tsx` and `OptionsDialog.module.css` replace `ControlsDialog`; `useOptionsHotkey` and the Options buttons replace the Controls ones; `sessionTools` is gone.
+- The component tests were seen failing before the change. `npx tsc -b` and `npx vitest run src/App src/ui lint/test-presence` (491 tests) pass.
+- Screenshots are in `app/options-shots.local/`. The owner was away, so nobody else has looked.
+- Kept the internal names `setControlsOpen`, `showControls` and `onControls`: `encounter.ts` is unchanged.
+- Once an attempt has a result the rail's actions are inert, so sound options are reachable only after Retry or from Home. The old checkboxes stayed usable there.
+- Left for phase 186: the itch.io description and the changelog.
+
 ### Step 181.2 - Opening At Startup
 
 Status: pending. Dependencies: 181.1.
@@ -40,3 +49,10 @@ Open the dialog once per page load while `openOnStartup` is true (DC-V63-4).
 **Focused checks:** failing component tests first: the dialog opens on first render and not when stored off; ticking the box is remembered; it does not reopen after a fight; closing it focuses Start; storage that throws still opens it. One browser spec without the stored flag: load, close, press Enter, and the run starts.
 
 **Acceptance:** a new player sees the dialog once per load, the checkbox stops it, and the existing browser specs pass without per-spec changes beyond the exceptions named above.
+
+**Execution record (2026-12-20)**
+
+- `App` opens the dialog from `openOnStartup` on first render; with no opener, closing it focuses Start. `playwright.config.ts` stores the option off; the five `App*` test files do the same.
+- The component tests were seen failing before the change. `tests/options.spec.ts` failed once on the Start focus under StrictMode, which the dialog now handles, and passes with `--repeat-each=10`.
+- One exception beyond those named: the blocked-storage case in `session.spec.ts` closes the dialog, which opens there by design. `itch-frame.spec.ts` needed no change.
+- Browser specs run: `options`, `session`, `production`, `itch-frame` and `overlay-visibility`. Three failures in the first run were fixed and re-run; the full suite was not run, and no run under CPU load was made.

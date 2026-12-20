@@ -1,10 +1,10 @@
 import styles from "../App.module.css";
 
-/** Keys, the short action the fight overlays show, and the fuller line of the Controls list when it says more. */
+/** Keys, the short action the fight overlays show, and the fuller line of the Keys list when it says more. */
 type KeyEntry = readonly [keys: readonly string[], action: string, detail?: string];
 type KeyGroup = readonly [title: string, entries: readonly KeyEntry[]];
 
-/** The one list of keys: the overlays, the Controls dialog and the Help page all read it. */
+/** The one list of keys: the overlays, the Options dialog and the Help page all read it. */
 const FIGHT_GROUPS: readonly KeyGroup[] = [
   [
     "Fight",
@@ -12,8 +12,8 @@ const FIGHT_GROUPS: readonly KeyGroup[] = [
       [["WASD"], "Move"],
       [["Mouse"], "Aim weapon"],
       [["R"], "Retry", "Retry at once. In a Challenge run: restart the run"],
-      [["Esc"], "Pause", "Pause / resume, or close Controls"],
-      [["K"], "Controls", "Open / close Controls (in a replay it plays and pauses)"],
+      [["Esc"], "Pause", "Pause / resume, or close Options"],
+      [["K"], "Options", "Open / close Options (in a replay it plays and pauses)"],
     ],
   ],
   [
@@ -71,7 +71,7 @@ export function KeyHints({ retryLabel = "Retry" }: { retryLabel?: string }) {
   );
 }
 
-/** Every key, grouped by where it works: the body of the Controls dialog and of the Help page. */
+/** Every key, grouped by where it works: the body of the Options dialog's Keys tab and of the Help page. */
 export function KeyList() {
   return [...FIGHT_GROUPS, ...OTHER_GROUPS].map(([title, entries]) => (
     <section key={title}>
