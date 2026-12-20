@@ -34,6 +34,7 @@ import { HomeScreen } from "./ui/home/HomeScreen";
 import { TitleLogo } from "./ui/home/TitleLogo";
 import { MedalToast } from "./ui/achievements/MedalToast";
 import { useMedals } from "./ui/achievements/useMedals";
+import { OptionsContext, useStoredOptions } from "./ui/options/OptionsContext";
 
 type Page = "challenge" | "training" | "replays" | "help";
 
@@ -118,8 +119,10 @@ export default function App() {
   const phases = ladderPhasesOf(selectedConfig);
   const shownPhaseIndex = previewPhase ?? drill?.phaseIndices[0] ?? 0;
   const [homeControlsOpen, setHomeControlsOpen] = useState(false);
-  const [muted, setMuted] = useState(false);
-  const [music, setMusic] = useState(true);
+  const optionsValue = useStoredOptions();
+  const { muted, music } = optionsValue.options.sounds;
+  const setSound = (key: "muted" | "music", value: boolean) =>
+    optionsValue.update((now) => ({ ...now, sounds: { ...now.sounds, [key]: value } }));
   const startButton = useRef<HTMLButtonElement>(null);
   const shell = useRef<HTMLElement>(null);
   const encounterHandle = useRef<EncounterHandle | null>(null);
@@ -145,7 +148,7 @@ export default function App() {
           type="checkbox"
           aria-label="Mute hit audio"
           checked={muted}
-          onChange={(event) => setMuted(event.target.checked)}
+          onChange={(event) => setSound("muted", event.target.checked)}
         />
         Mute
       </label>
@@ -154,7 +157,7 @@ export default function App() {
           type="checkbox"
           aria-label="Play music"
           checked={music}
-          onChange={(event) => setMusic(event.target.checked)}
+          onChange={(event) => setSound("music", event.target.checked)}
         />
         Music
       </label>
@@ -176,6 +179,7 @@ export default function App() {
       ? `${selectedEncounter.displayName} - fight ${replay.index + 1} of ${replay.fights.length}`
       : selectedEncounter.displayName;
   return (
+    <OptionsContext.Provider value={optionsValue}>
     <main
       ref={shell}
       className={`${styles.shell} ${inFight ? styles.session : ""}`}
@@ -224,8 +228,6 @@ export default function App() {
               zoomPreference={zoomPreference}
               overlaysPreference={overlaysPreference}
               zoomStorage={zoomStorage}
-              muted={muted}
-              music={music}
               debugSettings={DEFAULT_DEBUG_SETTINGS}
               replayFile={replayFile}
               onNextReplay={
@@ -253,8 +255,6 @@ export default function App() {
               zoomPreference={zoomPreference}
               overlaysPreference={overlaysPreference}
               zoomStorage={zoomStorage}
-              muted={muted}
-              music={music}
               history={history}
               historySnapshot={historySnapshot}
               onHistoryChange={onHistoryChange}
@@ -305,5 +305,6 @@ export default function App() {
       </div>
       <MedalToast id={medals.toast} onDone={medals.dismiss} />
     </main>
+    </OptionsContext.Provider>
   );
 }

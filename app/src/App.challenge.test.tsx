@@ -30,8 +30,7 @@ vi.mock("./game/phaser/encounter", () => ({
       pause: vi.fn(),
       applyDrill: vi.fn(),
       advanceSubPhase: vi.fn(),
-      setMuted: vi.fn(),
-      setMusicEnabled: vi.fn(),
+      setOptions: vi.fn(),
       setControlsOpen: vi.fn(),
       setDebugSettings: vi.fn(),
       destroy: () => {

@@ -1,6 +1,10 @@
 import { expect, test, vi } from "vitest";
 import { unsafeFixture } from "../../test/fixture";
 import { HitAudio, HIT_AUDIO_POLICY } from "./hit-audio";
+import { mixerOf } from "./fx/audio";
+import { DEFAULT_GAME_OPTIONS, type SoundOptions } from "../config/options";
+
+const sounds = (change: Partial<SoundOptions> = {}): SoundOptions => ({ ...DEFAULT_GAME_OPTIONS.sounds, ...change });
 
 function context() {
   const oscillators: {
@@ -30,9 +34,17 @@ function context() {
       return oscillator;
     }),
     createGain: vi.fn(() => ({
-      gain: { setValueAtTime: vi.fn(), linearRampToValueAtTime: vi.fn() },
+      gain: { value: 1, setValueAtTime: vi.fn(), linearRampToValueAtTime: vi.fn() },
       connect: vi.fn(),
       disconnect: vi.fn(),
+    })),
+    createDynamicsCompressor: vi.fn(() => ({
+      threshold: {},
+      knee: {},
+      ratio: {},
+      attack: {},
+      release: {},
+      connect: vi.fn(),
     })),
   };
   return { port, oscillators, borrowed: port as unknown as AudioContext };
@@ -64,10 +76,11 @@ test("mute, suspension and pause drop cues without later catch-up; retry resets 
   const fake = context();
   const audio = new HitAudio(() => fake.borrowed);
   audio.play();
-  audio.setMuted(true);
-  expect(audio.inspect().activeVoices).toBe(0);
+  audio.setSounds(sounds({ muted: true }));
+  expect(audio.inspect()).toMatchObject({ muted: true, activeVoices: 0 });
   audio.play();
-  audio.setMuted(false);
+  expect(audio.inspect().requests).toBe(2);
+  audio.setSounds(sounds());
   fake.port.state = "suspended";
   audio.play();
   fake.port.resume.mockRejectedValueOnce(Error("blocked"));
@@ -83,6 +96,29 @@ test("mute, suspension and pause drop cues without later catch-up; retry resets 
   audio.dispose();
   audio.play();
   expect(audio.inspect().played).toBe(0);
+});
+
+test("the hit sound goes to the mixer output, which carries volume, and not to the speakers", () => {
+  const fake = context();
+  const audio = new HitAudio(() => fake.borrowed);
+  audio.setSounds(sounds({ volumePercent: 50 }));
+  audio.play();
+  const { output } = mixerOf(fake.borrowed);
+  expect(output.gain.value).toBe(0.5);
+  const voiceGain = fake.port.createGain.mock.results
+    .map((result) => result.value)
+    .find((gain) => gain.gain.linearRampToValueAtTime.mock.calls.length > 0)!;
+  expect(voiceGain.connect).toHaveBeenCalledWith(output);
+  expect(voiceGain.connect).not.toHaveBeenCalledWith(fake.port.destination);
+});
+
+test("the hit switch stops new hit sounds and lets a playing one finish", () => {
+  const fake = context();
+  const audio = new HitAudio(() => fake.borrowed);
+  audio.play();
+  audio.setSounds(sounds({ hitOnPlayer: false }));
+  audio.play();
+  expect(audio.inspect()).toEqual({ muted: false, requests: 2, played: 1, activeVoices: 1 });
 });
 
 test("missing, throwing and closed audio contexts never block practice", () => {

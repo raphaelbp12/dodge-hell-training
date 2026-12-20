@@ -2,7 +2,10 @@ import { expect, test, vi } from "vitest";
 import { PALADIN_STATS } from "../../../config/stats";
 import type { FxFrame } from "../types";
 import { cuesOf, GrazeRun, isLowHealth } from "./cues";
-import { createAudioFx } from "./index";
+import { createAudioFx, mixerOf } from "./index";
+import { DEFAULT_GAME_OPTIONS, heardSounds, type SoundOptions } from "../../../config/options";
+
+const sounds = (change: Partial<SoundOptions> = {}): SoundOptions => ({ ...DEFAULT_GAME_OPTIONS.sounds, ...change });
 
 const param = () => ({
   value: 0,
@@ -112,7 +115,7 @@ test("nothing is scheduled while the context is missing or suspended, and no con
 test("sound effects play, with detonation clusters rate limited and voices capped", () => {
   const fake = fakeContext();
   const fx = createAudioFx(() => fake.context);
-  fx.setMusicEnabled(false);
+  fx.setSounds(sounds({ music: false }));
   fx.frame(frame({ derived: { started: true } }));
   for (let index = 0; index < 5; index++) fx.frame(frame({ detonations: [{}] }));
   expect(fx.inspect().cues).toMatchObject({ go: 1, detonation: 1 });
@@ -128,7 +131,7 @@ test("sound effects play, with detonation clusters rate limited and voices cappe
 test("weapon ticks and volley ticks are limited to a few per second", () => {
   const fake = fakeContext();
   const fx = createAudioFx(() => fake.context);
-  fx.setMusicEnabled(false);
+  fx.setSounds(sounds({ music: false }));
   for (let tick = 0; tick < 60; tick++) {
     fake.port.currentTime = 10 + tick / 60;
     fx.frame(frame({ events: [weapon], derived: { shotsFired: 1 } }));
@@ -142,8 +145,8 @@ test("weapon ticks and volley ticks are limited to a few per second", () => {
 test("the heartbeat beats about once a second while health is low and the attempt plays", () => {
   const fake = fakeContext();
   const fx = createAudioFx(() => fake.context);
-  fx.setMusicEnabled(false);
-  const low = PALADIN_STATS.healthHp * 0.1;
+  fx.setSounds(sounds({ music: false }));
+  const low =PALADIN_STATS.healthHp * 0.1;
   for (let tick = 0; tick < 300; tick++) {
     fake.port.currentTime = 10 + tick * 0.016;
     fx.frame(frame({ health: low }));
@@ -179,12 +182,12 @@ test("music: drone and bass in the countdown, more layers when played, stops on 
   fx.setPaused(false);
   expect(bus.setTargetAtTime).toHaveBeenLastCalledWith(0.4, expect.any(Number), 0.35);
 
-  fx.setMuted(true);
+  fx.setSounds(sounds({ muted: true }));
   expect(fx.inspect().activeMusicVoices + fx.inspect().activeSfxVoices).toBe(0);
   const notes = fx.inspect().musicNotesPlayed;
   run(1, {});
   expect(fx.inspect().musicNotesPlayed).toBe(notes);
-  fx.setMuted(false);
+  fx.setSounds(sounds());
   expect(fx.inspect().sfxPlayed).toBeGreaterThanOrEqual(0);
 
   fx.frame(frame({ derived: { ended: { attemptId: 1, rulesVersion: "", elapsedSeconds: 1, hitsTaken: 0, outcome: "cleared" } } }));
@@ -203,12 +206,54 @@ test("ended nodes are disconnected and destroy releases everything", () => {
   fx.frame(frame({ derived: { started: true } }));
   const source = fake.sources[0]!;
   source.onended!();
-  expect(fake.port.createGain.mock.results[3]!.value.disconnect).toHaveBeenCalled();
+  expect(fake.port.createGain.mock.results[4]!.value.disconnect).toHaveBeenCalled();
   fx.destroy();
   expect(fx.inspect().activeSfxVoices).toBe(0);
   const created = fake.port.createOscillator.mock.calls.length;
   fx.frame(frame({ derived: { started: true } }));
   expect(fake.port.createOscillator.mock.calls.length).toBe(created);
+});
+
+test("one mixer per context: volume sets the output, mute sets 0 and unmute restores it", () => {
+  const fake = fakeContext();
+  const fx = createAudioFx(() => fake.context);
+  fx.setSounds(sounds({ volumePercent: 50 }));
+  fx.frame(frame({ derived: { started: true } }));
+  const { output } = mixerOf(fake.context);
+  expect(mixerOf(fake.context).output).toBe(output);
+  expect(output.connect).toHaveBeenCalledWith(fake.context.destination);
+  expect(fake.port.createDynamicsCompressor).toHaveBeenCalledTimes(1);
+  expect(output.gain.value).toBe(0.5);
+  fx.setSounds(sounds({ volumePercent: 50, muted: true }));
+  expect(output.gain.value).toBe(0);
+  fx.setSounds(sounds({ volumePercent: 50 }));
+  expect(output.gain.value).toBe(0.5);
+});
+
+test("each switch silences its own sound only; all effects off leaves the music", () => {
+  const play = (change: Partial<SoundOptions>) => {
+    const fake = fakeContext();
+    const fx = createAudioFx(() => fake.context);
+    fx.setSounds(heardSounds({ ...DEFAULT_GAME_OPTIONS, sounds: sounds(change) }));
+    fx.frame(
+      frame({
+        health: PALADIN_STATS.healthHp * 0.1,
+        events: [weapon],
+        derived: { started: true, shotsFired: 1, grazes: [{ x: 0, y: 0 }] },
+      }),
+    );
+    const { cues, heartbeats, musicNotesPlayed } = fx.inspect();
+    return { heard: [...Object.keys(cues), ...(heartbeats ? ["heartbeat"] : [])].sort(), musicNotesPlayed };
+  };
+  const all = ["go", "graze", "heartbeat", "volley", "weapon"];
+  expect(play({}).heard).toEqual(all);
+  const switches = { almostHit: "graze", hitOnEnemy: "weapon", enemyShots: "volley", lowHealthHeartbeat: "heartbeat" };
+  for (const [key, cue] of Object.entries(switches))
+    expect(play({ [key]: false }).heard).toEqual(all.filter((name) => name !== cue));
+  expect(play({ hitOnPlayer: false }).heard).toEqual(all);
+  const off = play({ allEffects: false });
+  expect(off.heard).toEqual([]);
+  expect(off.musicNotesPlayed).toBeGreaterThan(0);
 });
 
 test("graze ticks rise a step in quick succession and start over after a quiet second", () => {

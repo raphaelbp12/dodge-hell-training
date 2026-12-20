@@ -20,6 +20,7 @@ import type { ZoomPreference } from "../storage/zoom";
 import type { DrillSelection } from "../game/models";
 import { DEBUG_RULES_VERSION, type DebugSettings } from "../game/config/debug";
 import { PhaseSelector } from "./PhaseSelector";
+import { useOptions } from "./options/OptionsContext";
 import { ControlsDialog } from "./ControlsDialog";
 import { useControlsHotkey } from "./useControlsHotkey";
 import { focusFacts } from "../game/phaser/overlay-visibility";
@@ -67,8 +68,6 @@ export function EncounterScreen({
   zoomPreference,
   overlaysPreference,
   zoomStorage,
-  muted,
-  music = true,
   debugSettings,
   onHome,
   history,
@@ -90,9 +89,6 @@ export function EncounterScreen({
   /** Presentation-only overlays flag, kept in memory across Retry and Home (D-50-4). */
   overlaysPreference: RefObject<boolean>;
   zoomStorage: ZoomPreference;
-  muted: boolean;
-  /** Presentation-only music flag; sound effects follow `muted`. */
-  music?: boolean;
   debugSettings: DebugSettings;
   onHome: () => void;
   history: AttemptHistory;
@@ -125,8 +121,8 @@ export function EncounterScreen({
   const [phaseOpen, setPhaseOpen] = useState(false);
   const [replay, setReplay] = useState<ReplayFile | null>(null);
   const [bestSaved, setBestSaved] = useState(false);
-  const initialMuted = useRef(muted);
-  const initialMusic = useRef(music);
+  const { options } = useOptions();
+  const initialOptions = useRef(options);
   const initialDebugSettings = useRef(debugSettings);
   // The launch selection is fixed for this runtime; live Apply updates the
   // session and the shared selector via the App-owned drill state.
@@ -212,8 +208,7 @@ export function EncounterScreen({
         onOverlaysVisibleChange: (visible) => {
           if (active) overlaysPreference.current = visible;
         },
-        initialMuted: initialMuted.current,
-        initialMusicEnabled: initialMusic.current,
+        initialOptions: initialOptions.current,
         // A recording holds no debug flags, so playback runs with the defaults.
         // Neither a recording nor a challenge entry takes debug flags (DC-V54-28).
         initialDebugSettings: initialReplay.current || initialChallenge
@@ -255,11 +250,8 @@ export function EncounterScreen({
     };
   }, [zoomPreference, overlaysPreference, zoomStorage, history, onHistoryChange, library]);
   useEffect(() => {
-    runtime.current?.setMuted(muted);
-  }, [muted]);
-  useEffect(() => {
-    runtime.current?.setMusicEnabled(music);
-  }, [music]);
+    runtime.current?.setOptions(options);
+  }, [options]);
   useEffect(() => {
     if (!initialChallenge) runtime.current?.setDebugSettings(debugSettings);
   }, [debugSettings, initialChallenge]);

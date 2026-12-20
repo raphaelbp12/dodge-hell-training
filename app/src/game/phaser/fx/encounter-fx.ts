@@ -1,4 +1,5 @@
 import type Phaser from "phaser";
+import { DEFAULT_GAME_OPTIONS, type SoundOptions } from "../../config/options";
 import type { AcceptedHit, SimulationEvent } from "../../models";
 import type { SessionController } from "../../session/session";
 import type { DetonationEvent } from "../../simulation/simulation";
@@ -23,8 +24,7 @@ export class EncounterFx {
   private audio: AudioFx | null = null;
   /** Built on the first frame: a scene cannot add objects before it has booted. */
   private listeners: readonly EncounterFxListener[] | null = null;
-  private muted = false;
-  private musicEnabled = true;
+  private sounds: SoundOptions = DEFAULT_GAME_OPTIONS.sounds;
 
   constructor(
     scene: Phaser.Scene,
@@ -39,8 +39,7 @@ export class EncounterFx {
   private layers(): readonly EncounterFxListener[] {
     if (!this.listeners) {
       this.audio = createAudioFx(this.getAudioContext);
-      this.audio.setMuted(this.muted);
-      this.audio.setMusicEnabled(this.musicEnabled);
+      this.audio.setSounds(this.sounds);
       const juice = liteEffects() ? [] : [createJuiceFx(this.scene, this.getHost())];
       this.listeners = [...juice, this.audio];
     }
@@ -90,14 +89,9 @@ export class EncounterFx {
     for (const listener of this.listeners ?? []) listener.setPaused(paused);
   }
 
-  setMuted(muted: boolean): void {
-    this.muted = muted;
-    this.audio?.setMuted(muted);
-  }
-
-  setMusicEnabled(enabled: boolean): void {
-    this.musicEnabled = enabled;
-    this.audio?.setMusicEnabled(enabled);
+  setSounds(sounds: SoundOptions): void {
+    this.sounds = sounds;
+    this.audio?.setSounds(sounds);
   }
 
   destroy(): void {

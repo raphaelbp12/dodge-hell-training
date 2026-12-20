@@ -1,3 +1,6 @@
+import { DEFAULT_GAME_OPTIONS, type SoundOptions } from "../config/options";
+import { mixerOf, outputLevelOf } from "./fx/audio";
+
 export const HIT_AUDIO_POLICY = {
   peakGain: 0.018,
   attackSeconds: 0.005,
@@ -11,7 +14,7 @@ type Voice = { oscillator: OscillatorNode; gain: GainNode };
 
 export class HitAudio {
   private voices = new Set<Voice>();
-  private muted = false;
+  private sounds: SoundOptions = DEFAULT_GAME_OPTIONS.sounds;
   private disposed = false;
   private requests = 0;
   private played = 0;
@@ -32,7 +35,8 @@ export class HitAudio {
   play(): void {
     if (this.disposed) return;
     this.requests++;
-    if (this.muted || this.voices.size >= HIT_AUDIO_POLICY.maxVoices) return;
+    const { muted, hitOnPlayer } = this.sounds;
+    if (muted || !hitOnPlayer || this.voices.size >= HIT_AUDIO_POLICY.maxVoices) return;
     let oscillator: OscillatorNode | undefined;
     let gain: GainNode | undefined;
     try {
@@ -55,7 +59,9 @@ export class HitAudio {
       );
       gain.gain.linearRampToValueAtTime(0, now + policy.durationSeconds);
       oscillator.connect(gain);
-      gain.connect(context.destination);
+      const { output } = mixerOf(context);
+      output.gain.value = outputLevelOf(this.sounds);
+      gain.connect(output);
       const voice = { oscillator, gain };
       oscillator.onended = () => this.release(voice);
       oscillator.start(now);
@@ -84,9 +90,10 @@ export class HitAudio {
     }
   }
 
-  setMuted(muted: boolean): void {
-    this.muted = muted;
-    if (muted) this.stop();
+  /** Mute cuts playing voices; the hit switch only stops new ones. */
+  setSounds(sounds: SoundOptions): void {
+    this.sounds = sounds;
+    if (sounds.muted) this.stop();
   }
   reset(): void {
     this.stop();
@@ -99,7 +106,7 @@ export class HitAudio {
   }
   inspect() {
     return {
-      muted: this.muted,
+      muted: this.sounds.muted,
       requests: this.requests,
       played: this.played,
       activeVoices: this.voices.size,

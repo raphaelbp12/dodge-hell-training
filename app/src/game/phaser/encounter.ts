@@ -24,6 +24,7 @@ import type { AcceptedHit, DrillSelection, SimulationEvent, Vector2 } from "../m
 import { SessionController, type AttemptResult } from "../session/session";
 import { surviveView, type SurviveView } from "./survive-zone-ring";
 import { HitAudio } from "./hit-audio";
+import { DEFAULT_GAME_OPTIONS, heardSounds, type GameOptions } from "../config/options";
 import {
   DamageNumberField,
   damageNumberOffsetYPixels,
@@ -108,9 +109,7 @@ export type EncounterHandle = {
   pause(): void;
   retry(): void;
   applyDrill(drill: DrillSelection | null): void;
-  setMuted(muted: boolean): void;
-  /** Turns only the music on or off; sound effects follow `setMuted`. */
-  setMusicEnabled(enabled: boolean): void;
+  setOptions(options: GameOptions): void;
   setControlsOpen(open: boolean): void;
   setDebugSettings(settings: DebugSettings): void;
   /** Debug panel's "next sub-phase" action; a no-op without sub-phases. */
@@ -131,9 +130,7 @@ type EncounterOptions = {
   replay?: ConstructorParameters<typeof SessionController>[3];
   challengeEntry?: ConstructorParameters<typeof SessionController>[4]; // a Challenge fight's playlist entry, so the attempt is recorded
   initialZoom?: number;
-  initialMuted?: boolean;
-  /** Presentation-only music flag; omitted means on. */
-  initialMusicEnabled?: boolean;
+  initialOptions?: GameOptions;
   initialDebugSettings?: DebugSettings;
   onZoomChange?: (zoom: number) => void;
   /** Presentation-only overlays flag (V50); omitted means visible. */
@@ -229,8 +226,7 @@ class EncounterScene extends Phaser.Scene {
     this.overlaysVisible = options.initialOverlaysVisible ?? true;
     this.onOverlaysVisibleChange = options.onOverlaysVisibleChange;
     this.onRetryRequest = options.onRetryRequest ?? (() => this.retry());
-    this.setMuted(options.initialMuted ?? false);
-    this.fx.setMusicEnabled(options.initialMusicEnabled ?? true);
+    this.setOptions(options.initialOptions ?? DEFAULT_GAME_OPTIONS);
     this.session.setDebugSettings(
       options.initialDebugSettings ?? DEFAULT_DEBUG_SETTINGS,
     );
@@ -463,11 +459,12 @@ class EncounterScene extends Phaser.Scene {
 
   private shownAim = (): number | null => shownAimRadians(this.session.playback, () => this.aimRadians());
 
-  setMusicEnabled = (enabled: boolean): void => this.fx.setMusicEnabled(enabled);
-  setMuted(muted: boolean): void {
-    this.fx.setMuted(muted);
-    this.hitAudio.setMuted(muted);
-    if (!muted) this.hitAudio.unlock();
+  setOptions(options: GameOptions): void {
+    const sounds = heardSounds(options);
+    this.fx.setSounds(sounds);
+    this.hitAudio.setSounds(sounds);
+    if (!sounds.muted) this.hitAudio.unlock();
+    if (this.arenaRenderer && this.session.phase === "paused") this.drawEntities();
   }
 
   setDebugSettings(settings: DebugSettings): void {
@@ -933,8 +930,10 @@ export function createEncounter(
     pause: () => scene?.pause(),
     retry: () => scene?.retry(),
     applyDrill: (drill) => scene?.applyDrill(drill),
-    setMuted: (muted) => scene?.setMuted(muted),
-    setMusicEnabled: (enabled) => scene?.setMusicEnabled(enabled),
+    setOptions: (next) => {
+      options.initialOptions = next;
+      scene?.setOptions(next);
+    },
     setControlsOpen: (open) => scene?.setControlsOpen(open),
     setDebugSettings: (settings) => {
       options.initialDebugSettings = settings;

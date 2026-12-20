@@ -1,3 +1,4 @@
+import { DEFAULT_GAME_OPTIONS, MAX_VOLUME_PERCENT, type SoundOptions } from "../../../config/options";
 import type { EncounterFxListener, FxFrame } from "../types";
 import { bossHealthFraction, cuesOf, GrazeRun, isLowHealth, primaryEnemy, RateLimiter, type Cue } from "./cues";
 import { barNotes, intensityOf, planOf, stepSecondsOf, type MusicNote, type MusicPlan } from "./music-theory";
@@ -7,10 +8,8 @@ import { Synth } from "./synth";
 import { playCue, playHeartbeat, playNote } from "./voices";
 
 export interface AudioFx extends EncounterFxListener {
-  /** Silences sound effects and music alike. */
-  setMuted(muted: boolean): void;
-  /** Turns only the music on or off; sound effects follow `setMuted`. */
-  setMusicEnabled(enabled: boolean): void;
+  /** Takes the sounds as `heardSounds` resolves them, with volume and mute. */
+  setSounds(sounds: SoundOptions): void;
   /** Counters for tests and the browser check. */
   inspect(): AudioInspection;
 }
@@ -28,33 +27,52 @@ export type AudioInspection = Readonly<{
 type Graph = {
   context: AudioContext;
   master: GainNode;
-  limiter: DynamicsCompressorNode;
   sfxBus: GainNode;
   musicBus: GainNode;
   sfx: Synth;
   music: Synth;
 };
 
-export function buildGraph(context: AudioContext): Graph {
+/** The one way to the speakers: limiter, then the output that carries volume and mute. */
+type Mixer = { limiter: DynamicsCompressorNode; output: GainNode };
+
+const mixers = new WeakMap<AudioContext, Mixer>();
+
+export function mixerOf(context: AudioContext): Mixer {
+  let mixer = mixers.get(context);
+  if (!mixer) {
+    const policy = AUDIO_POLICY;
+    const limiter = context.createDynamicsCompressor();
+    limiter.threshold.value = policy.limiter.thresholdDb;
+    limiter.knee.value = policy.limiter.kneeDb;
+    limiter.ratio.value = policy.limiter.ratio;
+    limiter.attack.value = policy.limiter.attackSeconds;
+    limiter.release.value = policy.limiter.releaseSeconds;
+    const output = context.createGain();
+    limiter.connect(output);
+    output.connect(context.destination);
+    mixer = { limiter, output };
+    mixers.set(context, mixer);
+  }
+  return mixer;
+}
+
+export const outputLevelOf = (sounds: SoundOptions): number =>
+  sounds.muted ? 0 : sounds.volumePercent / MAX_VOLUME_PERCENT;
+
+function buildGraph(context: AudioContext): Graph {
   const policy = AUDIO_POLICY;
-  const limiter = context.createDynamicsCompressor();
-  limiter.threshold.value = policy.limiter.thresholdDb;
-  limiter.knee.value = policy.limiter.kneeDb;
-  limiter.ratio.value = policy.limiter.ratio;
-  limiter.attack.value = policy.limiter.attackSeconds;
-  limiter.release.value = policy.limiter.releaseSeconds;
   const master = context.createGain();
   master.gain.value = policy.masterGain;
   const sfxBus = context.createGain();
   const musicBus = context.createGain();
   sfxBus.connect(master);
   musicBus.connect(master);
+  const { limiter } = mixerOf(context);
   master.connect(limiter);
-  limiter.connect(context.destination);
   return {
     context,
     master,
-    limiter,
     sfxBus,
     musicBus,
     sfx: new Synth(context, policy.maxSfxVoices, policy.noiseBufferSeconds),
@@ -66,8 +84,7 @@ export function buildGraph(context: AudioContext): Graph {
 export function createAudioFx(getContext: () => AudioContext | null): AudioFx {
   const policy = AUDIO_POLICY;
   let graph: Graph | null = null;
-  let muted = false;
-  let musicEnabled = true;
+  let sounds = DEFAULT_GAME_OPTIONS.sounds;
   let paused = false;
   let destroyed = false;
   let ended = false;
@@ -92,12 +109,14 @@ export function createAudioFx(getContext: () => AudioContext | null): AudioFx {
   };
 
   const musicTarget = (): number => {
-    if (muted || !musicEnabled || paused || ended) return 0;
+    if (sounds.muted || !sounds.music || paused || ended) return 0;
     return playing ? 1 : policy.countdownMusicLevel;
   };
 
   const applyLevels = (): void => {
     if (!graph) return;
+    const { muted } = sounds;
+    mixerOf(graph.context).output.gain.value = outputLevelOf(sounds);
     const now = graph.context.currentTime;
     const fade = policy.fade;
     const set = (param: AudioParam, target: number, tau: number, instant: boolean) => {
@@ -125,7 +144,16 @@ export function createAudioFx(getContext: () => AudioContext | null): AudioFx {
     return graph;
   };
 
+  /** The cues with a switch of their own; the rest follow "All effects" alone. */
+  const switchOf: Partial<Record<Cue["kind"], "almostHit" | "hitOnEnemy" | "enemyShots">> = {
+    graze: "almostHit",
+    weapon: "hitOnEnemy",
+    volley: "enemyShots",
+  };
+
   const playOne = (g: Graph, cue: Cue, now: number): void => {
+    const own = switchOf[cue.kind];
+    if (!sounds.allEffects || (own && !sounds[own])) return;
     if (limiters[cue.kind] && !limiters[cue.kind]!.allow(now)) return;
     cueCounts[cue.kind] = (cueCounts[cue.kind] ?? 0) + 1;
     playCue(g.sfx, g.sfxBus, cue.kind === "graze" ? { kind: "graze", step: grazeRun.next(now) } : cue, now);
@@ -167,17 +195,17 @@ export function createAudioFx(getContext: () => AudioContext | null): AudioFx {
         ended = true;
         applyLevels();
       }
-      if (muted) return;
+      if (sounds.muted) return;
       const g = ensureGraph();
       if (!g) return;
       const now = g.context.currentTime;
       for (const cue of cuesOf(frame)) playOne(g, cue, now);
-      if (!ended && playing && now >= nextHeartbeat && isLowHealth(frame.state.player.healthHp)) {
+      if (sounds.lowHealthHeartbeat && !ended && playing && now >= nextHeartbeat && isLowHealth(frame.state.player.healthHp)) {
         playHeartbeat(g.sfx, g.sfxBus, now);
         heartbeats++;
         nextHeartbeat = now + policy.heartbeat.periodSeconds;
       }
-      if (musicEnabled && !ended && !paused) scheduleMusic(g, frame, now);
+      if (sounds.music && !ended && !paused) scheduleMusic(g, frame, now);
     },
     reset() {
       ended = false;
@@ -199,13 +227,9 @@ export function createAudioFx(getContext: () => AudioContext | null): AudioFx {
       paused = next;
       applyLevels();
     },
-    setMuted(next) {
-      muted = next;
-      applyLevels();
-    },
-    setMusicEnabled(next) {
-      musicEnabled = next;
-      if (!next) graph?.music.stopAll();
+    setSounds(next) {
+      sounds = next;
+      if (!next.music) graph?.music.stopAll();
       applyLevels();
     },
     destroy() {
@@ -213,7 +237,7 @@ export function createAudioFx(getContext: () => AudioContext | null): AudioFx {
       if (!graph) return;
       graph.sfx.stopAll();
       graph.music.stopAll();
-      for (const node of [graph.sfxBus, graph.musicBus, graph.master, graph.limiter]) node.disconnect();
+      for (const node of [graph.sfxBus, graph.musicBus, graph.master]) node.disconnect();
       graph = null;
     },
     inspect() {

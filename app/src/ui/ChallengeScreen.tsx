@@ -54,8 +54,6 @@ export function ChallengeScreen({
   zoomPreference,
   overlaysPreference,
   zoomStorage,
-  muted,
-  music,
   history,
   historySnapshot,
   onHistoryChange,
@@ -68,8 +66,6 @@ export function ChallengeScreen({
   zoomPreference: RefObject<number>;
   overlaysPreference: RefObject<boolean>;
   zoomStorage: ZoomPreference;
-  muted: boolean;
-  music?: boolean;
   history: AttemptHistory;
   historySnapshot: HistorySnapshot;
   onHistoryChange: (snapshot: HistorySnapshot) => void;
@@ -259,8 +255,6 @@ export function ChallengeScreen({
       zoomPreference={zoomPreference}
       overlaysPreference={overlaysPreference}
       zoomStorage={zoomStorage}
-      muted={muted}
-      music={music}
       debugSettings={DEFAULT_DEBUG_SETTINGS}
       onHome={session.onPlaylists}
       history={history}

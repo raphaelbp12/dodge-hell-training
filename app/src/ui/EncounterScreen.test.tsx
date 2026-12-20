@@ -41,8 +41,7 @@ beforeEach(() => {
     pause: vi.fn(),
     retry: vi.fn(),
     applyDrill: vi.fn(),
-    setMuted: vi.fn(),
-    setMusicEnabled: vi.fn(),
+    setOptions: vi.fn(),
     setControlsOpen: vi.fn(),
     setDebugSettings: vi.fn(),
     advanceSubPhase: vi.fn(),
@@ -77,7 +76,6 @@ function mount(overrides: Partial<Props> = {}) {
     zoomPreference: { current: 1 },
     overlaysPreference: { current: true },
     zoomStorage: { set: zoomSet } as unknown as Props["zoomStorage"],
-    muted: false,
     debugSettings: DEFAULT_DEBUG_SETTINGS,
     onHome: vi.fn(),
     history,
@@ -229,10 +227,9 @@ test("Controls opens the dialog and closing it tells the handle", async () => {
   expect(screen.queryByRole("dialog", { name: "Controls" })).not.toBeInTheDocument();
 });
 
-test("a changed mute setting and debug settings reach the handle", () => {
+test("changed debug settings reach the handle", () => {
   const { rerender, props } = mount();
-  rerender(<EncounterScreen {...props} muted debugSettings={{ ...DEFAULT_DEBUG_SETTINGS }} />);
-  expect(handle.setMuted).toHaveBeenLastCalledWith(true);
+  rerender(<EncounterScreen {...props} debugSettings={{ ...DEFAULT_DEBUG_SETTINGS }} />);
   expect(handle.setDebugSettings).toHaveBeenCalled();
 });
 

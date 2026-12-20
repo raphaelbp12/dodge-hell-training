@@ -31,10 +31,11 @@ const adapter = vi.hoisted(() => ({
   pause: vi.fn(),
   applyDrill: vi.fn(),
   advanceSubPhase: vi.fn(),
-  setMuted: vi.fn(),
+  setOptions: vi.fn(),
   setControlsOpen: vi.fn(),
   setDebugSettings: vi.fn(),
   initialMuted: false,
+  initialMusic: true,
   initialZoom: undefined as number | undefined,
   drill: undefined as DrillSelection | null | undefined,
   onZoomChange: undefined as undefined | ((zoom: number) => void),
@@ -45,7 +46,7 @@ vi.mock("./game/phaser/encounter", () => ({
     host: HTMLElement,
     publish: (view: EncounterView) => void,
     options: {
-      initialMuted?: boolean;
+      initialOptions?: { sounds: { muted: boolean; music: boolean } };
       initialZoom?: number;
       drill?: { drill?: DrillSelection | null };
       onZoomChange?: (zoom: number) => void;
@@ -53,7 +54,8 @@ vi.mock("./game/phaser/encounter", () => ({
     },
   ) => {
     adapter.initialZoom = options.initialZoom;
-    adapter.initialMuted = options.initialMuted ?? false;
+    adapter.initialMuted = options.initialOptions?.sounds.muted ?? false;
+    adapter.initialMusic = options.initialOptions?.sounds.music ?? true;
     adapter.drill = options.drill?.drill ?? null;
     adapter.onZoomChange = options.onZoomChange;
     adapter.publish = publish;
@@ -68,7 +70,7 @@ vi.mock("./game/phaser/encounter", () => ({
       pause: adapter.pause,
       applyDrill: adapter.applyDrill,
       advanceSubPhase: adapter.advanceSubPhase,
-      setMuted: adapter.setMuted, setMusicEnabled: () => undefined,
+      setOptions: adapter.setOptions,
       setControlsOpen: adapter.setControlsOpen,
       setDebugSettings: adapter.setDebugSettings,
       destroy: () => {
@@ -547,25 +549,25 @@ test("Home includes description, accurate changelog, and delegated links", () =>
   );
 });
 
-test("visible mute is visit-local, survives Home and updates audio without recreating play", async () => {
+test("mute and music survive a reload and a change during a fight reaches the handle once", async () => {
   const user = userEvent.setup();
+  const first = render(<App />);
+  await user.click(screen.getByRole("checkbox", { name: "Mute hit audio" }));
+  await user.click(screen.getByRole("checkbox", { name: "Play music" }));
+  first.unmount();
   render(<App />);
-  const mute = screen.getByRole("checkbox", { name: "Mute hit audio" });
-  expect(mute).not.toBeChecked();
-  await user.click(mute);
   await user.click(screen.getByRole("button", { name: "Start" }));
-  expect(adapter.initialMuted).toBe(true);
+  expect([adapter.initialMuted, adapter.initialMusic]).toEqual([true, false]);
   // The session rail owns its own Mute checkbox, with the same state.
   const sessionMute = screen.getByRole("checkbox", { name: "Mute hit audio" });
   expect(sessionMute).toBeChecked();
+  adapter.setOptions.mockClear();
   await user.click(sessionMute);
-  expect(adapter.setMuted).toHaveBeenLastCalledWith(false);
+  expect(adapter.setOptions).toHaveBeenCalledTimes(1);
+  expect(adapter.setOptions.mock.lastCall![0].sounds).toMatchObject({ muted: false, music: false });
   expect(adapter.created).toBe(1);
   await user.click(screen.getByRole("button", { name: "Home" }));
-  expect(
-    screen.getByRole("checkbox", { name: "Mute hit audio" }),
-  ).not.toBeChecked();
-  expect(localStorage.getItem("dodge-hell-training.mute")).toBeNull();
+  expect(screen.getByRole("checkbox", { name: "Mute hit audio" })).not.toBeChecked();
 });
 
 test("HUD reads snapshots and results Retry keeps the runtime while Home cleans up", async () => {
