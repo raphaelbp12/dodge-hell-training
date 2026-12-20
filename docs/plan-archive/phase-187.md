@@ -4,7 +4,7 @@
 
 ### Step 187.1 - Open On Training
 
-Status: pending. Dependencies: 186.2.
+Status: complete. Dependencies: 186.2.
 
 **Implementation prompt**
 
@@ -22,7 +22,7 @@ Then fix every test that relied on the Challenge page being first, by opening th
 
 ### Step 187.2 - The Tour Bar
 
-Status: pending. Dependencies: 187.1.
+Status: complete. Dependencies: 187.1.
 
 **Implementation prompt**
 
@@ -49,7 +49,7 @@ Capture a screenshot into an `app/*.local` folder, or name the dev-server comman
 
 ### Step 187.3 - Browser Acceptance And Handoff
 
-Status: pending. Dependencies: 187.2.
+Status: complete. Dependencies: 187.2.
 
 **Implementation prompt**
 

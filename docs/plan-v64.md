@@ -73,12 +73,14 @@ Gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 187 | Training First And The Tab Tour | pending | 186 |
+| 187 | Training First And The Tab Tour | complete | 186 |
 
 ## Phase 187: Training First And The Tab Tour
 
-Status: pending. Dependencies: 186. [Step prompts](plan/phase-187.md).
+Status: complete. Dependencies: 186. [Phase 187 record](plan-archive/phase-187.md).
 
-- 187.1 Open On Training - pending. Dependencies: 186.2.
-- 187.2 The Tour Bar - pending. Dependencies: 187.1.
-- 187.3 Browser Acceptance And Handoff - pending. Dependencies: 187.2.
+The game opens on Training, and a tour bar on every menu page explains the Challenge, Replays and Training tabs.
+
+- 187.1 Open On Training - complete. Dependencies: 186.2.
+- 187.2 The Tour Bar - complete. Dependencies: 187.1.
+- 187.3 Browser Acceptance And Handoff - complete. Dependencies: 187.2.
