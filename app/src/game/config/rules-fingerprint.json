@@ -46,5 +46,13 @@
   "dancer-miko": {
     "rulesVersion": "dancer-miko-paladin-v2",
     "sha256": "279463beced105e219deed3e966e3f66fa36adc70cfc1fdc7748de7f6695f8d5"
+  },
+  "sage-genji": {
+    "rulesVersion": "sage-genji-paladin-v1",
+    "sha256": "0204ecc34e8ee43f4a6e50ceecdd8c743b4b3da6fb6f7d89c10eba7bd2c3841a"
+  },
+  "drummer-kaguya": {
+    "rulesVersion": "drummer-kaguya-paladin-v1",
+    "sha256": "d66cf3f3ed23210b0ca628b8b23da318f8c5ca1dcbb955e57a23e8803f338654"
   }
 }

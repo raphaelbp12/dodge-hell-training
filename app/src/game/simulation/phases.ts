@@ -4,7 +4,7 @@ import { applyOwnerDerivedInstance, bodyCenterOf, createEnemy, liveMinionCount }
 import { fireDueMarkedVolleys } from "./attacks";
 import { pushSimulationEvent } from "./state";
 import type { SimulationState } from "./state";
-import { archetypeOf } from "../config/encounter/lookup";
+import { archetypeOf, bulletOf } from "../config/encounter/lookup";
 import { arenaInradiusTiles, pointOnRing } from "./geometry";
 import { createAttackClocks, currentPhaseOf, isResting } from "./phase-queries";
 import { degreesToRadians } from "../config/encounter/build";
@@ -87,14 +87,20 @@ function despawnPhaseEntryMinions(state: SimulationState, ownerId: number, phase
  * keeps the minions of a phase-level spawn that sets `staysThroughSubPhases`.
  */
 function despawnExitedMinions(state: SimulationState, ownerId: number, subPhaseOnly = false): void {
-  state.enemies = state.enemies.filter(
-    (enemy) =>
-      !(
-        enemy.spawnedByEnemyId === ownerId &&
-        enemy.despawnOnExit &&
-        !(subPhaseOnly && enemy.staysThroughSubPhases)
-      ),
-  );
+  const removed = new Set<number>();
+  for (const enemy of state.enemies)
+    if (enemy.spawnedByEnemyId === ownerId && enemy.despawnOnExit && !(subPhaseOnly && enemy.staysThroughSubPhases))
+      removed.add(enemy.id);
+  if (removed.size === 0) return;
+  // What a leaving minion spawned leaves with it when a phase with a rest ends: `startRest` put it to rest with its owner
+  // (spawners precede what they spawn, so one pass reaches every descendant). So it does when the last phase ends, which has no
+  // rest and which only a drill leaves. Otherwise, and at a change of sub-phase, only the minions go: Miko's walkers and
+  // Orrery's stars go on after the spawner that made them.
+  const owner = state.enemies.find((enemy) => enemy.id === ownerId);
+  if (!subPhaseOnly && owner !== undefined && (isResting(owner) || owner.phaseIndex === archetypeOf(state.config, owner.archetypeId).phases.length - 1))
+    for (const enemy of state.enemies)
+      if (enemy.spawnedByEnemyId !== null && removed.has(enemy.spawnedByEnemyId)) removed.add(enemy.id);
+  state.enemies = state.enemies.filter((enemy) => !removed.has(enemy.id));
 }
 
 /** Normalizes an angle into [0, 2 pi), the application's clockwise heading range. */
@@ -363,8 +369,15 @@ function startRest(state: SimulationState, enemy: EnemyState, restSeconds: numbe
   fireDueMarkedVolleys(state, enemy);
   // Minions that leave with the phase stay through the rest, idle and untouchable; `enterPhase` removes them.
   // An endless rest keeps them from advancing a phase of their own.
+  // What they spawned leaves with them, so it rests too (spawners precede what they spawn in the list).
+  const leaving = new Set<number>();
   for (const minion of state.enemies)
-    if (minion.spawnedByEnemyId === enemy.id && minion.despawnOnExit && !isResting(minion)) {
+    if ((minion.spawnedByEnemyId === enemy.id && minion.despawnOnExit) || (minion.spawnedByEnemyId !== null && leaving.has(minion.spawnedByEnemyId)))
+      leaving.add(minion.id);
+  for (const minion of state.enemies)
+    if (leaving.has(minion.id) && !isResting(minion)) {
+      // The script ticks a phase before it ends it: the volley due on this step still leaves, from the helpers too.
+      fireDueMarkedVolleys(state, minion);
       minion.attackClocks = [];
       minion.invulnerableUntilSeconds = Infinity;
       minion.restUntilTick = Infinity;
@@ -373,6 +386,14 @@ function startRest(state: SimulationState, enemy: EnemyState, restSeconds: numbe
   enemy.invulnerableUntilSeconds = Infinity;
   enemy.restUntilTick = state.ticksElapsed + Math.round(restSeconds / state.config.simulation.fixedStepSeconds);
   if (enemy.archetypeId !== state.config.primaryArchetypeId) return;
+  // The script runs its pending actions before it ends a phase, then EndPhase clears the rest: a staged shot whose first stage
+  // ends on this step (`advanceProjectiles` runs after this) still lands; one that would change later was a cleared action.
+  const stepSeconds = state.config.simulation.fixedStepSeconds;
+  state.shards = state.shards.filter((shard) => {
+    const { motion } = bulletOf(state.config, shard.projectileId);
+    if (motion.kind !== "staged" || bulletOf(state.config, motion.nextProjectileId).damageHp <= 0) return true;
+    return shard.ageSeconds + stepSeconds >= shard.lifetimeSeconds * (1 - Number.EPSILON * 16);
+  });
   // The survive clock stands still in the primary's rest, so a helper whose phase ends on that clock, born a step
   // later, would never end: it rests with the primary instead, for the rest its own phase authors.
   for (const other of state.enemies) {

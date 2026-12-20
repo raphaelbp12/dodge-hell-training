@@ -379,6 +379,8 @@ export function shardOverlapsPlayer(
   // A staged shard's first stage is harmless; it only starts colliding after transforming.
   if (projectile.type === "bullet") {
     if (projectile.motion.kind === "staged") return false;
+    // Nor does a shot that does nothing, such as the end stage of a warning: a hit of 0 would break a no-hit clear.
+    if (projectile.damageHp === 0 && projectile.conditions.length === 0) return false;
     // The shot is a point, as in the source: its body, its heading and the player's outline play no part.
     if (projectile.hitSquareHalfTiles !== undefined)
       return segmentTouchesSquare(relativeStart, relativeEnd, projectile.hitSquareHalfTiles);

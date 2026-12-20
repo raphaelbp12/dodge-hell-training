@@ -767,7 +767,7 @@ Every jump uses the normal phase-entry path below. There is one phase machine an
 
 ### Normal Phase-Entry Semantics
 
-Every drill jump enters the target phase through `enterDrillPhase`. Health resets to the target phase's entry fraction, its telegraph and invulnerability window apply exactly as at an authored entry, authored minions marked `despawnOnExit` despawn when their owner leaves, and fired shards persist to their own lifetimes. Non-`despawnOnExit` minions stay in the fight. A drill jump is not a clean-slate clear of shards or minions (R13).
+Every drill jump enters the target phase through `enterDrillPhase`. Health resets to the target phase's entry fraction, its telegraph and invulnerability window apply exactly as at an authored entry, authored minions marked `despawnOnExit` despawn when their owner leaves, and fired shards persist to their own lifetimes. When a drill leaves the last phase, which has no rest, what those minions spawned leaves with them (2026-12-20; in the shipped fights only Drummer Kaguya's finale is affected). Non-`despawnOnExit` minions stay in the fight. A drill jump is not a clean-slate clear of shards or minions (R13).
 
 ### The Primary-Only Rule
 
@@ -1019,6 +1019,8 @@ An enemy's `body` may set `"ignoresWalls": true` (gap E15 of [the engine gaps](e
 
 A bullet of any motion kind except `staged` may set one of two fields, above 0 and at most 2 tiles, and never with `body` or on a bomb. The shot is then a point: it hits while its position is less than `hitSquareHalfTiles` from the player's position on each arena axis (no turning with the shot's heading), or less than `hitCircleRadiusTiles` away in a straight line. The edge and the corners miss, as in the recreation's client (`HitMe`: a miss when |dx| or |dy| is at least the half-width): a shot that only touches the edge, stands on it, runs along it or ends on it does not hit, and one that goes inside does, including the step after it ended on the edge. The client tests once per rendered frame; ours sweeps each fixed step, which is kept. The player's outline and the shot's own body play no part. The test is swept over each step, with the shot and the player both moving, so a fast shot cannot skip the area. Bombs, contact damage, terrain and walls are unchanged, and the practice bot grows the area by its margin.
 
+A bullet with 0 damage and no condition never hits, whatever its motion (owner's request, review of pull request #15, 2026-12-20). It is the end stage of a warning or a flash, and a hit of 0 used to raise `hitsTaken` and break a no-hit clear. It applies to Sage Genji, Drummer Kaguya and Dancer Miko (`miko-spent`). `dancer-miko-paladin-v2` stays: no damage, shot or timing changes, only a rare hit of 0 is no longer counted.
+
 The Moonlight Village fights use 0.5, the rule of the Exalted Sanctum extract; its evidence and limits are in [exalted-sanctum/hitbox-evidence.md](exalted-sanctum/hitbox-evidence.md). While such a fight runs, a thin square on the arena's axes shows the area around the player; it turns with the camera, like the arena.
 
 ### A Rest Between Two Phases (`restSeconds`)
@@ -1027,7 +1029,7 @@ A phase may set `restSeconds` (gap E19 of [the engine gaps](exalted-sanctum/engi
 
 - **When it starts:** marks due at the phase's end are fired. Minions with `despawnOnExit` stay where they are, drawn, but idle and untouchable like the resting enemy (no attacks, no contact damage, no movement, cannot be struck); they leave when the rest ends, just before the next phase spawns its own. Shots already in the air fly on.
 - **Minions across sub-phases.** A minion with `despawnOnExit` leaves when its owner changes sub-phase, whichever scope spawned it (Killer Bee Queen's Beehemoths rely on this). A phase-level spawn that sets `staysThroughSubPhases: true` keeps its minion through those changes; it leaves when the phase ends. Helpers of a phase with sub-phases (Miko's lanterns) use it.
-- **While it lasts:** the enemy stands still, fires nothing, starts no sub-phase, cannot be struck and does not hurt on contact. Minions that stay, `spawnWaves` and the arena's own hazards go on.
+- **While it lasts:** the enemy stands still, fires nothing, starts no sub-phase, cannot be struck and does not hurt on contact. Minions that stay and the arena's own hazards go on. A resting owner's `spawnWaves` stop, its `despawnOnExit` minions rest with it (no attacks, invulnerable) and leave when the phase ends together with what they spawned; the volley due on the step the phase ends still leaves, from them too. When the primary's rest starts, its staged shots still in their first stage whose next stage does damage are removed unless their stage ends on that very step (the script's EndPhase clears the pending hits after running those due). A phase without a rest takes only its direct `despawnOnExit` minions: what they spawned (Orrery's stars) lives on.
 - **The primary enemy's rest** also stops the survive clock and empties the survive zone, and the phase's `playerConditions` and `strikeClockMultiplier` are off.
 - **After it:** the next phase is entered as usual. Its telegraph, marks, cadences and exits count from that moment.
 
@@ -1088,6 +1090,22 @@ Dancer Miko (id `dancer-miko`, rules version `dancer-miko-paladin-v2`) is the fi
 - **Helpers.** Helpers (`miko-fan-caster`, `miko-wall-caster`, `miko-burst-spawner`, `miko-edge-spawner`, `miko-walker-1` and `-2`) fire the shots that do not leave from her; the fight allows 4 minions at once. A helper whose phase ends on the survive clock rests together with the primary (see "A Rest Between Two Phases").
 - **Projectiles.** 53 `miko-` shots (petals, bolts named by launch speed, leaves and the later phases' shots), every one a point that hits within 0.5 tiles of the player on each axis (`hitSquareHalfTiles`), and drawn at 1000 / Size or 2000 / Size pixels per tile.
 - **What is ours.** Her portrait, the leaf fans' bearings in steps of 2.5 degrees, the petals' curve as a chain of `path` legs and the corner draw (`neverRepeats`) are trainer-authored approximations; the record's difference tables list each one and why.
+
+## The Sage Genji Encounter (Exalted Sanctum Extract)
+
+Sage Genji (id `sage-genji`, rules version `sage-genji-paladin-v1`) is the second dancer of the Moonlight Village; his source record is [exalted-sanctum/moonlight-village.md](exalted-sanctum/moonlight-village.md) and his phase sheet [exalted-sanctum/sheets/genji.md](exalted-sanctum/sheets/genji.md). Training only, marked unpolished, in no Challenge playlist. He is built like Dancer Miko (above): the same `moonlight-courtyard`, the same lantern zone, the same struck area (2.0 x 2.0 tiles centred on his position), the same hit square of half a tile, shots drawn at 1000 / Size or 2000 / Size pixels per tile.
+
+- **Clock.** Eight phases and 425.6 s of survive clock: 1 Unyielding Water on Stone, 2 Bursting Fountain, 3 Torrent of Memories, 4 Crashing Waves, 5 Downpour on the Barren Fields, 6 Converging Tides, 7 Surging Rapids and 8 the finale, Tears in the Rain. Phases 1, 3, 5 and 8 are lantern phases of 60 s; 2, 4, 6 and 7 are damage phases of 46.4 s with `strikeClockMultiplier` 2. The rest is 5.4 s after a lantern phase, 5.2 s after a damage phase, 7.3 s before the finale (the script's `WaitMs` 7300) and none after it: 39.1 s of rests in all.
+- **Conditions.** Silenced in phases 1, 3 and 5; none in the damage phases; Sick, Drought, Pet Stasis and Silenced in the finale. Only Sick stops the lantern's 20 HP a second of Healing within 3.5 tiles, so the lantern heals in phases 1, 3 and 5 and not in the finale.
+- **Helpers and shots.** One rig helper for each phase (`genji-rig-1` to `-8`) and the lantern fire what Genji does not; the fight allows 4 minions at once. 71 `genji-` shots. A shot's spin is its drawing's (`spinDegreesPerSecond` from the extract's Rotation, whatever the motion): Twirl 382, Spinner 318, Bubble 159 and Scythe 239 degrees a second. Bubble's random pictures are drawn as one (looks only).
+
+## The Drummer Kaguya Encounter (Exalted Sanctum Extract)
+
+Drummer Kaguya (id `drummer-kaguya`, rules version `drummer-kaguya-paladin-v1`) is the third dancer; her phase sheet is [exalted-sanctum/sheets/kaguya.md](exalted-sanctum/sheets/kaguya.md). She is built like Dancer Miko and Sage Genji: the same courtyard, lantern, struck area, hit square and sprite scale. Training only, marked unpolished, in no Challenge playlist.
+
+- **Clock.** Seven phases and 365.6 s of survive clock: 1 Rhythm of an Empty Heart, 2 Thunder Dome, 3 Chorus of Thundering Drums, 4 Lightning Rod, 5 Sonic Projection, 6 Unfaltering Drums and 7 the finale, Light within the Storm. Phases 1, 3 and 7 are lantern phases of 60 s; 2, 4, 5 and 6 are damage phases of 46.4 s with `strikeClockMultiplier` 2. The rest is 5.4 s after a lantern phase, 5.2 s after a damage phase, 7.3 s before the finale and none after it: 33.7 s of rests in all.
+- **Conditions.** Pet Stasis in phases 1 and 3, none in the damage phases, Sick, Drought, Pet Stasis and Silenced in the finale. The lantern heals 20 HP a second within 3.5 tiles in phases 1 and 3, and not in the finale (Sick).
+- **Helpers and shots.** Each phase has its own helpers (centres, walls, drums, domes), 19 files in all with the lantern; the fight allows 5 minions at once. 57 `kaguya-` shots. Static Ball spins 159 and Small Static Ball 239 degrees a second, on every motion. Long Lightning's second random picture is not drawn (looks only).
 
 ## The Patience Encounter (Plan V47)
 

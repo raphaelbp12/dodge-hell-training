@@ -147,7 +147,7 @@ Stryker is interrupted after `DIFF_BUDGET_MINUTES` (24), inside the 30-minute jo
 
 ## Simulated soak (A25)
 
-**Catches:** a leak or unbounded growth in the session: live shards, bombs, enemies, condition entries, serialized state size and history length, over 10 simulated minutes of every Queen phase drilled and looped, plus 25 retries.
+**Catches:** a leak or unbounded growth in the session: live shards, bombs, enemies, condition entries, serialized state size and history length, over 10 simulated minutes of every Queen phase drilled and looped, plus 25 retries. It also holds the whole-fight checks of Sage Genji and Drummer Kaguya (`moonlight-*.soak.test.ts`), moved here on 2026-12-20 because they took the CI `Unit Tests` job to 9 min 49 s of its 10-minute limit.
 **Run:** `npm run test:soak:sim`. It is its own Vitest project and is excluded from `npm test`.
 **Reproduce:** the test prints the peak of each measure.
 

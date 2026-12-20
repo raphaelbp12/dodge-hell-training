@@ -1,0 +1,2606 @@
+{
+  "comment": "Drummer Kaguya, from the Exalted Sanctum extract (docs/exalted-sanctum/sheets/kaguya.md). She is the primary enemy. Her phases are listed in the sheet's order; each lantern phase lasts 60 s and each damage phase 46.4 s of the survive clock, and the next one starts after the script's rest.",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 2,
+    "heightTiles": 2,
+    "ignoresWalls": true
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "phase-1-rhythm-of-an-empty-heart",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "exitAfterClockSeconds": 60,
+      "attacks": [
+        {
+          "id": "rings-k-20",
+          "projectile": "kaguya-k-20",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 10,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 180,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 2,
+              "arcDegrees": 6
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                8.4,
+                8.81,
+                10.82,
+                14.23,
+                14.64,
+                16.65,
+                20.06,
+                20.47,
+                22.48,
+                25.89,
+                26.3,
+                28.31,
+                31.72,
+                32.13,
+                34.14,
+                37.55,
+                37.96,
+                39.97,
+                43.38,
+                43.79,
+                45.8,
+                49.21,
+                49.62,
+                51.63,
+                55.04,
+                55.45,
+                57.46
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "rings-k-21",
+          "projectile": "kaguya-k-21",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 10,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 198,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 2,
+              "arcDegrees": 6
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                9.61,
+                10.02,
+                15.44,
+                15.85,
+                21.27,
+                21.68,
+                27.1,
+                27.51,
+                32.93,
+                33.34,
+                38.76,
+                39.17,
+                44.59,
+                45,
+                50.42,
+                50.83,
+                56.25,
+                56.66
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        }
+      ],
+      "subPhases": [
+        {
+          "id": "walk-to-station",
+          "durationSeconds": 10.9,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": -7
+            },
+            "speedTilesPerSecond": 6
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-1-1",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -1.294935,
+              "y": -6.879182
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-1-2",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.545169,
+              "y": -6.520898
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-1-3",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -3.707545,
+              "y": -5.937517
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-1-4",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -4.741939,
+              "y": -5.149176
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-1-5",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -5.612644,
+              "y": -4.183088
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-1-6",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -6.289604,
+              "y": -3.072602
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-1-7",
+          "durationSeconds": 0.366667,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -6.765629,
+              "y": -1.796179
+            },
+            "speedTilesPerSecond": 3.715359
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-1-8",
+          "durationSeconds": 0.366667,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -6.985409,
+              "y": -0.451726
+            },
+            "speedTilesPerSecond": 3.715359
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "hold-1",
+          "durationSeconds": 3,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "stationary"
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-2-1",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -6.948408,
+              "y": 0.848306
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-2-2",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -6.671552,
+              "y": 2.119055
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-2-3",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -6.164397,
+              "y": 3.316656
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-2-4",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -5.444451,
+              "y": 4.399767
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-2-5",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -4.536566,
+              "y": 5.331001
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-2-6",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -3.47208,
+              "y": 6.078212
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-2-7",
+          "durationSeconds": 0.366667,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.229037,
+              "y": 6.635616
+            },
+            "speedTilesPerSecond": 3.715359
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-2-8",
+          "durationSeconds": 0.366667,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -0.901569,
+              "y": 6.941698
+            },
+            "speedTilesPerSecond": 3.715359
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "hold-2",
+          "durationSeconds": 3,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "stationary"
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-3-1",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0.398141,
+              "y": 6.988668
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-3-2",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 1.684108,
+              "y": 6.794393
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-3-3",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.91194,
+              "y": 6.36558
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-3-4",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 4.039253,
+              "y": 5.71703
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-3-5",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 5.027134,
+              "y": 4.871132
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-3-6",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 5.841481,
+              "y": 3.857084
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-3-7",
+          "durationSeconds": 0.366667,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 6.47794,
+              "y": 2.652602
+            },
+            "speedTilesPerSecond": 3.715359
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-3-8",
+          "durationSeconds": 0.366667,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 6.869049,
+              "y": 1.347654
+            },
+            "speedTilesPerSecond": 3.715359
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "hold-3",
+          "durationSeconds": 3,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "stationary"
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-4-1",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 6.999794,
+              "y": 0.053684
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-4-2",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 6.888911,
+              "y": -1.242139
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-4-3",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 6.540226,
+              "y": -2.495085
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-4-4",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 5.965776,
+              "y": -3.661901
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-4-5",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 5.185391,
+              "y": -4.70231
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-4-6",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 4.226009,
+              "y": -5.580399
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-4-7",
+          "durationSeconds": 0.366667,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 3.06511,
+              "y": -6.293259
+            },
+            "speedTilesPerSecond": 3.715359
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-4-8",
+          "durationSeconds": 0.366667,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 1.78812,
+              "y": -6.767764
+            },
+            "speedTilesPerSecond": 3.715359
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "hold-4",
+          "durationSeconds": 3,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "stationary"
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-5-1",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0.505285,
+              "y": -6.98174
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-5-2",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -0.794993,
+              "y": -6.95471
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-5-3",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.067828,
+              "y": -6.687607
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-5-4",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -3.269283,
+              "y": -6.189652
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-5-5",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -4.357884,
+              "y": -5.478033
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-5-6",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -5.296053,
+              "y": -4.577316
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-5-7",
+          "durationSeconds": 0.366667,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -6.082342,
+              "y": -3.464839
+            },
+            "speedTilesPerSecond": 3.715359
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-5-8",
+          "durationSeconds": 0.366667,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -6.638266,
+              "y": -2.221133
+            },
+            "speedTilesPerSecond": 3.715359
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "hold-5",
+          "durationSeconds": 3,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "stationary"
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-6-1",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -6.93458,
+              "y": -0.954779
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-6-2",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -6.991516,
+              "y": 0.344532
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-6-3",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -6.807109,
+              "y": 1.631951
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-6-4",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -6.387725,
+              "y": 2.863036
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-6-5",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -5.747839,
+              "y": 3.99529
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-6-6",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -4.909542,
+              "y": 4.989629
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-6-7",
+          "durationSeconds": 0.366667,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -3.850125,
+              "y": 5.84607
+            },
+            "speedTilesPerSecond": 3.715359
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-6-8",
+          "durationSeconds": 0.366667,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.644886,
+              "y": 6.481094
+            },
+            "speedTilesPerSecond": 3.715359
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "hold-6",
+          "durationSeconds": 3,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "stationary"
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-7-1",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -1.400294,
+              "y": 6.858511
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-7-2",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -0.107364,
+              "y": 6.999177
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-7-3",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 1.189271,
+              "y": 6.898234
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-7-4",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.444854,
+              "y": 6.559168
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-7-5",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 3.616041,
+              "y": 5.993684
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-7-6",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 4.662405,
+              "y": 5.221301
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-7-7",
+          "durationSeconds": 0.366667,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 5.585428,
+              "y": 4.21936
+            },
+            "speedTilesPerSecond": 3.715359
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-7-8",
+          "durationSeconds": 0.366667,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 6.296904,
+              "y": 3.057613
+            },
+            "speedTilesPerSecond": 3.715359
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "hold-7",
+          "durationSeconds": 3,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "stationary"
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-8-1",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 6.753851,
+              "y": 1.83997
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-8-2",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 6.977659,
+              "y": 0.558814
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-8-3",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 6.960602,
+              "y": -0.741633
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-8-4",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 6.703269,
+              "y": -2.016479
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-8-5",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 6.214542,
+              "y": -3.221718
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-8-6",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 5.511293,
+              "y": -4.315744
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-8-7",
+          "durationSeconds": 0.366667,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 4.571006,
+              "y": -5.3015
+            },
+            "speedTilesPerSecond": 3.715359
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-8-8",
+          "durationSeconds": 0.366667,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 3.457593,
+              "y": -6.086465
+            },
+            "speedTilesPerSecond": 3.715359
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "hold-8",
+          "durationSeconds": 3,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "stationary"
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-9-1",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.271977,
+              "y": -6.621036
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-9-2",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 1.007933,
+              "y": -6.927054
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-9-3",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -0.290904,
+              "y": -6.993953
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-9-4",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -1.579699,
+              "y": -6.819425
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-9-5",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.813963,
+              "y": -6.409494
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-9-6",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -3.951092,
+              "y": -5.778311
+            },
+            "speedTilesPerSecond": 3.715882
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-9-7",
+          "durationSeconds": 0.366667,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -4.995472,
+              "y": -4.903596
+            },
+            "speedTilesPerSecond": 3.715359
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "slide-9-8",
+          "durationSeconds": 0.366667,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -5.850652,
+              "y": -3.84316
+            },
+            "speedTilesPerSecond": 3.715359
+          },
+          "attacks": [],
+          "spawns": null
+        }
+      ],
+      "spawns": [
+        {
+          "archetype": "kaguya-centre-1",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.001
+          },
+          "staysThroughSubPhases": true
+        },
+        {
+          "archetype": "kaguya-lantern",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": -3,
+                  "y": 0
+                },
+                "headingDegrees": 0
+              }
+            ]
+          },
+          "staysThroughSubPhases": true
+        }
+      ],
+      "restSeconds": 5.4,
+      "playerConditions": [
+        "petStasis"
+      ]
+    },
+    {
+      "id": "phase-2-thunder-dome",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "orbit",
+        "radiusTiles": 1.15,
+        "degreesPerSecond": 35.8,
+        "direction": "ccw",
+        "approachSpeedTilesPerSecond": 8,
+        "initialPhaseDegrees": 0,
+        "chasesCirclingPoint": true
+      },
+      "progression": null,
+      "exitAfterClockSeconds": 46.4,
+      "strikeClockMultiplier": 2,
+      "attacks": [
+        {
+          "id": "bolts-a",
+          "projectile": "kaguya-k-4",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 3,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 270,
+            "clockwiseDegreesPerSecond": 0,
+            "perVolleyAdvanceDegrees": 30
+          },
+          "marks": {
+            "bursts": [
+              [
+                0
+              ]
+            ],
+            "periodSeconds": 1.6
+          }
+        },
+        {
+          "id": "bolts-b",
+          "projectile": "kaguya-k-4",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 3,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 330,
+            "clockwiseDegreesPerSecond": 0,
+            "perVolleyAdvanceDegrees": 30
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 1.6,
+            "initialDelaySeconds": 0.8
+          }
+        }
+      ],
+      "spawns": [
+        {
+          "archetype": "kaguya-centre-2",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.001
+          },
+          "staysThroughSubPhases": true
+        }
+      ],
+      "restSeconds": 5.2,
+      "subPhases": null
+    },
+    {
+      "id": "phase-3-chorus-of-thundering-drums",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "orbit",
+        "radiusTiles": 0.49,
+        "degreesPerSecond": 45.9,
+        "direction": "ccw",
+        "approachSpeedTilesPerSecond": 8,
+        "initialPhaseDegrees": 0,
+        "chasesCirclingPoint": true
+      },
+      "progression": null,
+      "exitAfterClockSeconds": 60,
+      "attacks": [
+        {
+          "id": "rings-k-30",
+          "projectile": "kaguya-k-30",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": -5,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 10
+                }
+              },
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 10,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 10
+                }
+              },
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 25,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 10
+                }
+              },
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 40,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 10
+                }
+              },
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 55,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 10
+                }
+              },
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 70,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 10
+                }
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.6
+              ]
+            ],
+            "periodSeconds": 2
+          }
+        }
+      ],
+      "spawns": [
+        {
+          "archetype": "kaguya-centre-3",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.001
+          },
+          "staysThroughSubPhases": true
+        },
+        {
+          "archetype": "kaguya-lantern",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 1,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.001
+          },
+          "staysThroughSubPhases": true
+        }
+      ],
+      "restSeconds": 5.4,
+      "playerConditions": [
+        "petStasis"
+      ],
+      "subPhases": null
+    },
+    {
+      "id": "phase-4-lightning-rod",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "move-to-point",
+        "target": "arena-center",
+        "speedTilesPerSecond": 8
+      },
+      "progression": null,
+      "exitAfterClockSeconds": 46.4,
+      "strikeClockMultiplier": 2,
+      "attacks": [],
+      "spawns": [
+        {
+          "archetype": "kaguya-centre-4",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.001
+          },
+          "staysThroughSubPhases": true
+        }
+      ],
+      "restSeconds": 5.2
+    },
+    {
+      "id": "phase-5-sonic-projection",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "orbit",
+        "radiusTiles": 2.4,
+        "degreesPerSecond": 31,
+        "direction": "ccw",
+        "approachSpeedTilesPerSecond": 8,
+        "initialPhaseDegrees": 0,
+        "chasesCirclingPoint": true
+      },
+      "progression": null,
+      "exitAfterClockSeconds": 46.4,
+      "strikeClockMultiplier": 2,
+      "attacks": [
+        {
+          "id": "rings-k-6",
+          "projectile": "kaguya-k-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "ring",
+                "arms": 10,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 0
+              },
+              {
+                "kind": "ring",
+                "arms": 10,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 12
+              },
+              {
+                "kind": "ring",
+                "arms": 10,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 24
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                4.04,
+                8.27,
+                9.68,
+                12.5,
+                19.55,
+                29.42,
+                30.83,
+                32.24,
+                33.65,
+                36.47,
+                44.93
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "rings-k-7",
+          "projectile": "kaguya-k-7",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "ring",
+                "arms": 9,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 0
+              },
+              {
+                "kind": "ring",
+                "arms": 9,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 10
+              },
+              {
+                "kind": "ring",
+                "arms": 9,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 20
+              },
+              {
+                "kind": "ring",
+                "arms": 9,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 30
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                5.45,
+                6.86,
+                13.91,
+                15.32,
+                16.73,
+                25.19,
+                35.06,
+                39.29,
+                40.7,
+                42.11,
+                43.52
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "rings-k-5",
+          "projectile": "kaguya-k-5",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "ring",
+                "arms": 12,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 0
+              },
+              {
+                "kind": "ring",
+                "arms": 12,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 10
+              },
+              {
+                "kind": "ring",
+                "arms": 12,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 20
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.22,
+                2.63,
+                11.09,
+                18.14,
+                20.96,
+                22.37,
+                23.78,
+                26.6,
+                28.01,
+                37.88,
+                46.34
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        }
+      ],
+      "spawns": [
+        {
+          "archetype": "kaguya-centre-5",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.001
+          },
+          "staysThroughSubPhases": true
+        }
+      ],
+      "restSeconds": 5.2,
+      "subPhases": null
+    },
+    {
+      "id": "phase-6-unfaltering-drums",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "orbit",
+        "radiusTiles": 0.78,
+        "degreesPerSecond": 71.5,
+        "direction": "ccw",
+        "approachSpeedTilesPerSecond": 8,
+        "initialPhaseDegrees": 0,
+        "chasesCirclingPoint": true
+      },
+      "progression": null,
+      "exitAfterClockSeconds": 46.4,
+      "strikeClockMultiplier": 2,
+      "attacks": [
+        {
+          "id": "rings-k-0",
+          "projectile": "kaguya-k-0",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": -10,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 20
+                }
+              },
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 5,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 20
+                }
+              },
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 20,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 20
+                }
+              },
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 35,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 20
+                }
+              },
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 50,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 20
+                }
+              },
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 65,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 20
+                }
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.37
+              ]
+            ],
+            "periodSeconds": 1.62
+          }
+        }
+      ],
+      "spawns": [
+        {
+          "archetype": "kaguya-centre-6",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.001
+          },
+          "staysThroughSubPhases": true
+        }
+      ],
+      "restSeconds": 7.3,
+      "subPhases": null
+    },
+    {
+      "id": "phase-7-light-within-the-storm",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "exitAfterClockSeconds": 60,
+      "playerConditions": [
+        "sick",
+        "drought",
+        "petStasis",
+        "silenced"
+      ],
+      "attacks": [],
+      "subPhases": [
+        {
+          "id": "catch",
+          "durationSeconds": 1.9995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 8
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.9395,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2189
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-east",
+          "durationSeconds": 1.995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.945,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-east",
+          "durationSeconds": 1.995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.945,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-east",
+          "durationSeconds": 1.995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.945,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-east",
+          "durationSeconds": 1.995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.945,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-east",
+          "durationSeconds": 1.995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.945,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-east",
+          "durationSeconds": 1.995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.945,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-east",
+          "durationSeconds": 1.995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.945,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-east",
+          "durationSeconds": 1.995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.945,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-east",
+          "durationSeconds": 1.995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.945,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-east",
+          "durationSeconds": 1.995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.945,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        }
+      ],
+      "spawns": [
+        {
+          "archetype": "kaguya-centre-7",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.001
+          },
+          "staysThroughSubPhases": true
+        },
+        {
+          "archetype": "kaguya-lantern",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 2,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.001
+          },
+          "staysThroughSubPhases": true
+        }
+      ]
+    }
+  ]
+}

@@ -438,6 +438,26 @@
       "heightPixels": 6,
       "rows": ["..AA..", ".AABA.", "CCBBBA", "CCCBAA", ".CCCA.", "..CC.."]
     },
+    "kaguya-strike-ring-15": {
+      "widthPixels": 15,
+      "heightPixels": 15,
+      "rows": [".....AAAAA.....", "...AAABBBAAA...", "..AABB...BBAA..", ".AAB.......BAA.", ".AB.........BA.", "AAB.........BAA", "AB...........BA", "AB...........BA", "AB...........BA", "AAB.........BAA", ".AB.........BA.", ".AAB.......BAA.", "..AABB...BBAA..", "...AAABBBAAA...", ".....AAAAA....."]
+    },
+    "kaguya-strike-disc-15": {
+      "widthPixels": 15,
+      "heightPixels": 15,
+      "rows": [".....AAAAA.....", "...AAABBBAAA...", "..AABBBBBBBAA..", ".AABBBCCCBBBAA.", ".ABBCCCCCCCBBA.", "AABBCCCCCCCBBAA", "ABBCCCCCCCCCBBA", "ABBCCCCCCCCCBBA", "ABBCCCCCCCCCBBA", "AABBCCCCCCCBBAA", ".ABBCCCCCCCBBA.", ".AABBBCCCBBBAA.", "..AABBBBBBBAA..", "...AAABBBAAA...", ".....AAAAA....."]
+    },
+    "kaguya-strike-ring-17": {
+      "widthPixels": 17,
+      "heightPixels": 17,
+      "rows": ["......AAAAA......", "....AABBBBBAA....", "..AABBB...BBBAA..", "..ABB.......BBA..", ".ABB.........BBA.", ".AB...........BA.", "ABB...........BBA", "AB.............BA", "AB.............BA", "AB.............BA", "ABB...........BBA", ".AB...........BA.", ".ABB.........BBA.", "..ABB.......BBA..", "..AABBB...BBBAA..", "....AABBBBBAA....", "......AAAAA......"]
+    },
+    "kaguya-strike-disc-17": {
+      "widthPixels": 17,
+      "heightPixels": 17,
+      "rows": ["......AAAAA......", "....AABBBBBAA....", "..AABBBBBBBBBAA..", "..ABBBBCCCBBBBA..", ".ABBBCCCCCCCBBBA.", ".ABBCCCCCCCCCBBA.", "ABBBCCCCCCCCCBBBA", "ABBCCCCCCCCCCCBBA", "ABBCCCCCCCCCCCBBA", "ABBCCCCCCCCCCCBBA", "ABBBCCCCCCCCCBBBA", ".ABBCCCCCCCCCBBA.", ".ABBBCCCCCCCBBBA.", "..ABBBBCCCBBBBA..", "..AABBBBBBBBBAA..", "....AABBBBBAA....", "......AAAAA......"]
+    },
     "genji-water-bolt": {
       "widthPixels": 8,
       "heightPixels": 8,
@@ -1237,13 +1257,6 @@
       "palette": { "A": "#FFAF00", "B": "#F7FF71", "C": "#FFD900", "D": "#FFFFFF" },
       "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE4 (Static Ball), Size 120, pixelsPerTile 1000 / 120; RealmEye drummer-kaguya page, Static Ball (image lpDU7QZ.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
     },
-    "kaguya-static-ball-140": {
-      "template": "kaguya-static-ball",
-      "spinDegreesPerSecond": 159,
-      "pixelsPerTile": 7.14,
-      "palette": { "A": "#FFAF00", "B": "#F7FF71", "C": "#FFD900", "D": "#FFFFFF" },
-      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE4 (Static Ball), Size 140, pixelsPerTile 1000 / 140; RealmEye drummer-kaguya page, Static Ball (image lpDU7QZ.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
-    },
     "kaguya-lightning-spike-80": {
       "template": "kaguya-lightning-spike",
       "pixelsPerTile": 12.5,
@@ -1387,6 +1400,30 @@
       "pixelsPerTile": 10,
       "palette": { "A": "#F7FF71", "B": "#FFFFFF", "C": "#FFC700" },
       "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE9 (Small Static Ball), Size 100, pixelsPerTile 1000 / 100; RealmEye drummer-kaguya page, Small Static Ball (image Zjqy259.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "kaguya-strike-ring-r": {
+      "template": "kaguya-strike-ring-15",
+      "pixelsPerTile": 9.375,
+      "palette": { "A": "#FFE45C", "B": "#FFB300", "C": "#FFFFFF" },
+      "source": "Our own drawing for the Kaguya unit: a circle as wide as the area of lightning strike R (radius 0.8 tiles, 15 cells over 1.6 tiles); the warning before the hit"
+    },
+    "kaguya-strike-flash-r": {
+      "template": "kaguya-strike-disc-15",
+      "pixelsPerTile": 9.375,
+      "palette": { "A": "#FFE45C", "B": "#FFB300", "C": "#FFFFFF" },
+      "source": "Our own drawing for the Kaguya unit: a circle as wide as the area of lightning strike R (radius 0.8 tiles, 15 cells over 1.6 tiles); the flash of the hit"
+    },
+    "kaguya-strike-ring-s": {
+      "template": "kaguya-strike-ring-17",
+      "pixelsPerTile": 9.4444,
+      "palette": { "A": "#9BE8FF", "B": "#4CB8FF", "C": "#FFFFFF" },
+      "source": "Our own drawing for the Kaguya unit: a circle as wide as the area of lightning strike S (radius 0.9 tiles, 17 cells over 1.8 tiles); the warning before the hit"
+    },
+    "kaguya-strike-flash-s": {
+      "template": "kaguya-strike-disc-17",
+      "pixelsPerTile": 9.4444,
+      "palette": { "A": "#9BE8FF", "B": "#4CB8FF", "C": "#FFFFFF" },
+      "source": "Our own drawing for the Kaguya unit: a circle as wide as the area of lightning strike S (radius 0.9 tiles, 17 cells over 1.8 tiles); the flash of the hit"
     },
     "genji-water-bolt-100": {
       "template": "genji-water-bolt",

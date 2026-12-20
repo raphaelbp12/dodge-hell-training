@@ -126,6 +126,10 @@ test("validateMovement keeps an orbit's start delay and initial phase", () => {
   expect(validateMovement(orbitBase, "m")).toEqual(orbitBase);
 });
 
+test("validateMovement keeps chasesCirclingPoint on an orbit", () => {
+  expect(validateMovement({ ...orbitBase, initialPhaseDegrees: 0, chasesCirclingPoint: true }, "m")).toMatchObject({ chasesCirclingPoint: true });
+});
+
 test.each([
   [{ ...orbitBase, startAfterSeconds: -1 }, "m.startAfterSeconds"],
   [{ ...orbitBase, initialPhaseDegrees: Number.NaN }, "m.initialPhaseDegrees"],
@@ -133,6 +137,8 @@ test.each([
   [{ kind: "chase", speedTilesPerSecond: 1, initialPhaseDegrees: 5 }, "m.initialPhaseDegrees"],
   [{ kind: "chase", speedTilesPerSecond: 1, startAfterSeconds: 5 }, "m.startAfterSeconds"],
   [{ kind: "stationary", initialPhaseDegrees: 5 }, "m.initialPhaseDegrees"],
+  [{ kind: "chase", speedTilesPerSecond: 1, chasesCirclingPoint: true }, "m.chasesCirclingPoint"],
+  [{ ...orbitBase, chasesCirclingPoint: "yes" }, "m.chasesCirclingPoint"],
 ])("validateMovement rejects %o at %s", (movement, path) => {
   expect(() => validateMovement(movement, "m")).toThrow(path);
 });

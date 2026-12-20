@@ -32,7 +32,7 @@ Shorthand for engine fields:
 | A lantern phase lasts 60 s alone, 54 s near, 36 s close | confirmed (30 steps of 2.0, 1.8 or 1.2 s) |
 | The finale's length | **60 s**, from the same lantern code; the plan's assumption was right. Genji's clock is 4 x 60 + 4 x 46.4 = **425.6 s**, not 414 |
 | A `ring` inside a `one-of` gives a random circle (porting guide) | **wrong.** Our engine ignores `initialPhaseDegrees` of a ring inside a `one-of`: every volley starts at 0. Use spreads (G2) |
-| A phase follows the one before at once | **wrong.** The script rests 5.4 s after a lantern phase and 5.2 s after a damage phase (G11) |
+| A phase follows the one before at once | **wrong.** The script rests 5.4 s after a lantern phase and 5.2 s after a damage phase, and 7.3 s before the finale (G11) |
 | Waves (`Amplitude`) are `wavy` | **imprecise.** Each shooter's shots bend first to one side, then to the other, in turn. Ours always bend to the clockwise side (G4) |
 | A warning is a shot with `damageHp: 0` | **wrong in our engine**: such a shot still counts as a hit when it touches the player. A `staged` shot is harmless while it flies (see [Shots](#shots)) |
 | The converter refuses H1:20, H1:21, H2:19, H2:20 | **a fault of the converter**, not a gap: it samples the curve across the bend at 0.333 s. Two legs fit within 0.004 tiles (see [Shots](#shots)) |
@@ -73,7 +73,7 @@ A new encounter `sage-genji`.
 
 **What the porting guide still needs:** the arena exists (`moonlight-courtyard`, 15 x 18 tiles). New are the projectiles and appearances of [Shots](#shots), three enemy files in `data.ts`, the encounter with its difficulties and fingerprints, a look in `looks.ts` (`none` for the two hidden ones), the boss card, and the tests and documents the guide lists.
 
-**Differences in every phase:** G8, G10, G11 and G12. In every lantern phase also G9. With the rests of G11 the whole fight would last 37.0 s longer, 462.6 s.
+**Differences in every phase:** G8, G10, G11 and G12. In every lantern phase also G9. With the rests of G11 the whole fight would last 39.1 s longer, 464.7 s.
 
 ## Phase 1: Unyielding Water On Stone (lantern, 60 s)
 
@@ -211,7 +211,7 @@ A spot that fires H1:21 warns with H1:47, one that fires H2:20 with H2:35.
 
 **MV-5 variant: "west, north, east, south, west, north".** The script draws six sides once per phase: west or east, then north or south, in turn. The holes and the loose shots stay random per wave.
 
-**Boss**: walks to the side of each slot: (∓7.5, 0) or (0, ∓10.5), at distance / time left, held between 2.6 and 8 tiles/s. He leaves for slot 0 at 0 and for slot j at 4.7 + 6.8 (j - 1), and stands there when the wave starts. Our walls stop his 1.4-tile body at x ±6.8 and y ±8.3 (**G7**). Engine: six `move-to-point` sub-phases to (-6.8, 0), (0, -8.3), (6.8, 0), (0, 8.3), (-6.8, 0), (0, -8.3) at 2.6 tiles/s, the first 4.7 s long, the next four 6.8 s, the last 60 s. He fires nothing.
+**Boss**: walks to the side of each slot: (∓7.5, 0) or (0, ∓10.5), at distance / time left, held between 2.6 and 8 tiles/s. He leaves for slot 0 at 0 and for slot j at 4.7 + 6.8 (j - 1), and stands there when the wave starts. He ignores the walls (`body.ignoresWalls`), so he reaches those places. Engine: six `move-to-point` sub-phases to (-7.5, 0), (0, -10.5), (7.5, 0), (0, 10.5), (-7.5, 0), (0, -10.5) at 2.6 tiles/s, the first 4.7 s long, the next four 6.8 s, the last 60 s. He fires nothing.
 
 **The waves.** Slot k starts at 2.9 + 6.8 k and has four waves, 1.4 s apart for west and east, 1.2 s for north and south. The last wave is at 40.5 s; after it only the ring fires. **The wall comes from the side opposite Genji and flies towards him; the loose shots start behind him and fly the other way.**
 
@@ -225,7 +225,7 @@ A spot that fires H1:21 warns with H1:47, one that fires H2:20 with H2:35.
 | 6 | H4 | H4:6 | as row 2 | loose, set x 1 | 90 | `ONE(90)`, `SETS(18 points, 6 sets)`, marks of row 2 |
 | 7 | H1 | H1:31 | as row 3 | loose, set x -1 | 180 | as row 5 |
 | 8 | H2 | H2:30 | as row 4 | loose, set x -1 | 270 | as row 6 |
-| 9 | HA x 4 | HA:1 | bursts of 3, 0.4 apart, from 7.2; the next burst starts 2.4, 2.6 or 2.8 s after the last one | radius 11.5 at 90 i - 21.3 (T - 6.8) | to the centre | four attacks: `RING(1, 11.5, 90 i + 144.84, -21.3, 180)`, `cadence {shotsPerBurst: 3, shotIntervalSeconds: 0.4, cooldownChoicesSeconds: [1.6, 1.8, 2.0], initialDelaySeconds: 7.2}`. The player gate is missing: **G5** |
+| 9 | HA x 4 | HA:1 | bursts of 3, 0.4 apart, from 7.2; the next burst starts 2.4, 2.6 or 2.8 s after the last one | radius 11.5 at 90 i - 21.3 (T - 6.8) | to the centre | four attacks: `RING(1, 11.5, 90 i + 144.84, -21.3, 180)`, `cadence {shotsPerBurst: 3, shotIntervalSeconds: 0.4, cooldownChoicesSeconds: [1.6, 1.8, 2.0], initialDelaySeconds: 7.2}`. The player gate is `playerWithinDegrees` 25 on each helper (built; **G5** is closed) |
 
 - **A wall** has two rows, row = 0 and 1, with the same holes. It is 1 tile thick and fills the side but for its holes. It does not follow anybody.
 - **Every wave needs its own inner burst** in `marks`. Waves written in one burst all draw the same holes.
@@ -245,7 +245,7 @@ A spot that fires H1:21 warns with H1:47, one that fires H2:20 with H2:35.
 
 **Remaining differences**
 
-- Row 9 fires at everybody. In the script a helper fires a shot only if the player is within 25 degrees of its line to the centre, and gives up the rest of the burst if not. Within 4.86 tiles of the centre that is always so. At 6 tiles from the centre 61% of the ring's places would fire, at 8 tiles 42%. Averaged over the whole floor it is 63%, so **ours fires about 1.6 times as many of these shots at a player who roams**, and all of them at one near the edge.
+- Row 9's player gate is built (`playerWithinDegrees` 25), so nothing is missing; this note no longer applies.
 - Genji stands 0.7 tiles nearer the centre at the west and east and **2.2 tiles nearer at the north and south**. He reaches his place up to 0.9 s early.
 - The sides come in a known order.
 
@@ -353,7 +353,7 @@ A spot that fires H1:21 warns with H1:47, one that fires H2:20 with H2:35.
 | 3 | H3 | H3:16 | 3 x 120 | list P16, after 31.4 | 0.8 | random | (0, 0) | end | `RANDOM(3, 0, 120, 12)`, P16, `periodSeconds: 31.4` |
 | 4 | H1 | H1:5 | 3 x 120 | 9 volleys 0.2 apart, then 1.4 | 0.2 | 287 + 5 per volley, never reset | (0, 0) | end | `RING(3, 0, 287, 0, 0)`, `perVolleyAdvanceDegrees: 5`, `MARKS([0.2, 0.4, .., 1.8], 3)` |
 | 5 | H1 | H1:30 | 3 x 120 | as row 4 | 0.2 | 289 + 5 per volley | (0, 0) | end | as row 4 with 289 |
-| 6 | G | G:2 | 3 x 20 in each of 3 arms 120 apart | 2.0 | 3.85 | outward + 139 | radius 9 at -73 - 16.25 T | end | nine attacks: `RING(1, 9, -73, -16.25, o)`, o = 139, 159, 179, each + 0, 120, 240, `MARKS([3.85], 2)` |
+| 6 | G | G:2 | 3 x 20 in each of 3 arcs 120 apart | 2.0 | 3.85 | outward + 139 | Genji, on the circle of radius 9 at -73 - 16.25 T | end | `MvFire.Of(' ', 2, 3, 20, 2000, 3850).Bearing(139).Arcs(3)` (Festival.cs.txt:1643): all nine shots leave Genji and only the heading turns 120 degrees for each arc. Nine attacks: `RING(1, 9, -73, -16.25, o)`, o = 139, 159, 179, 259, 279, 299, 19, 39, 59, `MARKS([3.85], 2)` |
 | 7 | HA | HA:0 | 1 from each of 2 places | 0.6, twice each | 8.08 and 8.28 | 90 | (x, -10) and (x - 7, -10), x random 0 to 7, the same for both volleys | end | as row 7 of phase 2 with `marks {bursts: [[8.08, 8.28]], periodSeconds: 0.6}` |
 
 **The times**, in seconds from the phase's start:
@@ -505,7 +505,7 @@ Columns: damage; conditions and seconds; `Speed`; life in seconds; motion in our
 - **Circle** (H1:19 to 21, H2:18 to 20): the shot flies straight for 0.333 s, then circles the point it left at 60.06 degrees/s counter-clockwise, at radius 1.0, 2.0, 2.33 or 3.0 tiles. `path` with `legs: [{seconds: 0.3333333333}, {seconds: 6.6666666667, turnDegrees: -90, turnRateDegreesPerSecond: -60.06, speedTilesPerSecond: v2}]`. Largest error 0.004 tiles. It ends after 400 degrees, so it goes round once and a little more.
 - **Standing** (G:8): the validator wants a positive speed, so `speedTilesPerSecond: 0.001`, `linear`, `rangeTiles: 0.011`, with the turn drawn from its appearance's `spinDegreesPerSecond`.
 - **Warnings** (0 damage): `motion {kind: "staged", firstStageSeconds: life, nextProjectileId: "genji-warning-end"}` at speed 0, 3 or 10. A staged shot cannot hit, and takes speed 0. The end stage is a shot of 0 damage, speed 0.001, `rangeTiles: 0.00001` and no visible sprite, which is gone after one step. Give it the smallest body allowed: for that one step it could count a hit. H4:9 ends outside the walls, where it cannot.
-- H1:47 and H2:35 have **no** `Speed`. The path formula then reads 100, so they fly 10 tiles north in their second. The other warnings say 0 and stand still. Whether the client really moves them cannot be settled in the extract; a recording can. They are harmless either way.
+- H1:47 and H2:35 have **no** `Speed`. The path formula then reads 100, so they fly 10 tiles north in their second. The other warnings say 0 and stand still. The recreation's client (GameData.cs) reads a shot's missing `Speed` as 100, so they do fly 10 tiles a second. They are harmless.
 - **Twirl**: the helper of phase 2, not a shot. `genji-twirl` is a warning at speed 0 and `genji-twirl-moving` one at 3.5 tiles/s, both 3.0 s.
 - **Mirrored** (H1:0, H1:28, H4:5): a `path`, launched with a fixed extra angle because a first leg may not turn.
 
@@ -558,10 +558,10 @@ The 8x8 sheet is `moonlightVillageObjects8x8`, the 16x16 one `moonlightVillageOb
 | G5 A shot fired only with the player in front | phase 4 row 9 | fire always. Lost: the ring spares a player who is away from the centre in the script; ours fires about 1.6 times as many of these shots | a condition on an attack, for example `playerWithinDegrees: 25`, read at each shot and ending the burst when false | yes |
 | G6 A boss on a path that is not a plain circle | phases 2, 4, 5, 6 (start), 7, 8 | chains of `move-to-point` sub-phases: 59, 6, 16, 2, 46 and 30. Lost: at most 0.35 tiles in phase 2, less elsewhere; the files are long | `waypoint-loop` with arena places, counted from the start of the phase | no |
 | G7 A boss outside the arena | phase 4 walk; 7 circle; 5 two corners | stop him at the wall; his shots still leave from the right place through the rig. Lost: he stands up to 2.2 tiles nearer, inside the player's floor | a flag on an enemy that leaves out the clamp to the arena | no |
-| G8 Drawing: two or three frames, a random picture | Bolt Variant, Warning; Bubble | one frame, the first picture. Lost: looks only (the spin now follows the drawing, on every motion) | frames in an appearance | no |
+| G8 Drawing: two frames, a random picture | Bolt Variant; Bubble | one frame, the first picture. Lost: looks only (the spin now follows the drawing, on every motion). The warnings' three colours are built (`tintCycle`) | frames in an appearance | no |
 | G9 The lantern | phases 1, 3, 5, 8 | `surviveZone` with radius 1.75 and `clockMultiplier: 2`. The script runs 1.67 times as fast within 1.75 tiles and 1.11 times within 3.5, and heals and cures Bleeding out to 3.5. Lost: the outer band, and the inner one is too fast (30 s instead of 36) | fractional multipliers and a second radius | no |
 | G10 In Combat | every damaging shot and lantern phase | left out. Lost: an icon | none | no |
-| G11 Rest between phases | all changes of phase: 5.4 s after a lantern phase, 5.2 s after a damage phase, 1.0 s before the first | a phase with no attacks and an `exitAfterSeconds` between two phases, on the boss and the rig. Lost: nothing in the fight; seven more entries in the phase lists, and the healing the player gets in the rest | none | no |
+| G11 Rest between phases | all changes of phase: 5.4 s after a lantern phase, 5.2 s after a damage phase, 7.3 s before the finale (after phase 7), 1.0 s before the first | a phase with no attacks and an `exitAfterSeconds` between two phases, on the boss and the rig. Lost: nothing in the fight; seven more entries in the phase lists, and the healing the player gets in the rest | none | no |
 | G12 The hit area is a square that does not turn | every shot | a body of 0.45 tiles is right from the side (0.503 tiles against 0.5), 0.04 short from above and 0.16 short on a diagonal; 85% of the area. A body of 0.50 gives 94%, and one of 0.53 gives 100% but reaches 0.04 too far sideways | a square player box for these shots. The plan fixes 0.45, so this is a question for the owner (closed by E18 (`hitSquareHalfTiles`)) | no |
 
 **Suspected, and closed by data alone:** the walls with holes, moving boss included (phases 4 and 5: a wall does not follow him, and its places are fixed); the helpers that appear where the boss is (phase 2: his path does not depend on the player); the lists of pauses (phase 7). The bolt columns and the twirls at the corners need nothing new.

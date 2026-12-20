@@ -1,0 +1,98 @@
+{
+  "comment": "One dome of Thunder Dome with shot K-3 (sheet phase 2): a hidden helper put at her place that draws one random heading, fires two rings of two arcs of nine from a circle of radius 12 (the second 0.2 s later and 7.5 degrees on) and leaves after 0.4 s.",
+  "drawAs": "hidden",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 0.1,
+    "heightTiles": 0.1
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "despawnAfterSeconds": 0.4,
+  "phases": [
+    {
+      "id": "phase-2-thunder-dome",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "drift-rest-orbit-cycle",
+        "driftSpeedTilesPerSecond": 0.0001,
+        "driftSeconds": 1,
+        "restSeconds": 0,
+        "orbitSeconds": 1,
+        "orbitDegreesPerSecond": 1,
+        "direction": "cw",
+        "orbitRadiusTiles": 1
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "dome-first",
+          "projectile": "kaguya-k-3",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 2,
+            "emitterRadiusTiles": 12,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 225,
+            "aim": "front",
+            "offsetDegrees": 105,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 9,
+              "arcDegrees": 120
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.0167
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "dome-second",
+          "projectile": "kaguya-k-3",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 2,
+            "emitterRadiusTiles": 12,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 225,
+            "aim": "front",
+            "offsetDegrees": 112.5,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 9,
+              "arcDegrees": 120
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.2167
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        }
+      ]
+    }
+  ]
+}

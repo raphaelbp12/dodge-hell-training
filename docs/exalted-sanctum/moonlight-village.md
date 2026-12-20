@@ -179,6 +179,266 @@ The extract's script repeats Beauty is Solitary for 60 s with the title "Finale"
 | ---- | ------ | --- |
 | The wiki describes a fight of its own ("Petals carried by the Wind") | The extract repeats her first lantern phase | Owner decision 2026-12-19: the extract is followed |
 
+## Sage Genji: Encounter `sage-genji`
+
+Built from [the sheet](sheets/genji.md), in the plan's order. Training only and marked Unpolished (MV-8). Genji is the primary enemy and the only one drawn. His shots that leave from his own place are his; every other shot of the script leaves a hidden **rig**, `genji-rig-N`, one for each phase, which stands at the arena centre and is spawned when the phase starts. A lantern phase's rig also spawns the lantern, `genji-lantern`, which carries the survive zone and leaves when the rig's phase ends. `surviveSeconds` is the sum of the phases' clocks, without the rests (60 s for a lantern phase, 46.4 s for a damage phase). The player starts 4 tiles south, as in the script.
+
+### Differences From The Sheet's Design And The Source
+
+| Ours | Source or the sheet | Why |
+| ---- | ------------------- | --- |
+| One rig for each phase, spawned by the boss when the phase starts, quiet after the phase's clock exit and removed a second later | one rig for the whole fight, with eight phases | a drill of a later phase has its rig, and no rest has to be kept in step. A rig stands 0.00075 tiles from the centre (`arena-ring`, the smallest fraction that is allowed) except in phase 1, where the boss is at the centre and the rig is spawned on him |
+| `maxConcurrentMinions` 4 | 2 | the previous phase's rig stays up to a second after its phase, and a short phase can end before the one before it is removed |
+| The warning flies as a harmless `staged` shot | a shot of 0 damage | our engine counts a 0-damage shot as a hit |
+| The player is Silenced in the lantern phases; In Combat is left out | Silenced and In Combat every 0.5 s | In Combat does not exist here |
+| Shots are points that hit within 0.5 tiles of the player on both axes | the same | `hitSquareHalfTiles: 0.5` on every shot |
+| The 1.0 s wait before the first phase is left out | the script waits 1.0 s | the fight starts at once; the 3 s countdown is ours |
+| A drill loop of phase 1 starts him where he stands, not at the centre | he starts at the centre | his path and his rig are laid out from the centre |
+| `genji-bolt-variant-*` draws one still frame, 0x76 (16 x 8 cells) | the extract animates two frames of 0.3 s, 0x76 and 0x154 (15 x 10 cells) | looks only (E16); not built. The frames differ in shape, not only in colour, so `tintCycle` cannot draw them |
+| `genji-bubble-*` is always the picture 0xDF | the extract picks one of three pictures (0xDF, 0xE2, 0xE3) at random | looks only (E16); not built. The three differ in shape and size, not only in colour, so `tintChoices` cannot draw them |
+
+### Phase 1: Unyielding Water On Stone
+
+Lantern phase, 60 s, Silenced. Rows of the sheet, each its own attack: row 1 (68 rings, one for each angle of the list, `rain-<j>` on Genji), row 2 (`warning`), rows 3 to 5 (`bolt-18/19/20-<spot>`), rows 6 and 7 (`line-west/east/north/south`). Genji walks north at 1.40625 tiles/s to 4.5 tiles and then clockwise at 19.1 deg/s; the lantern is on radius 4.3 from 1.7 s.
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| The sides of events 1, 2 and 3 of rows 6 and 7 are north, east, and west, east and south | each is a coin toss | MV-5: a fixed side for each, as the sheet says; the triples of places stay random |
+| The lantern is up to 0.74 tiles off in its first 1.5 s | exact | `orbit` walks straight |
+| Genji starts at the centre | first runs from (0, -3) | he is spawned at the centre |
+| The volley due at 60.0 s still leaves, as the phase ends | the phase ends at 60 s | marks due at a phase's end fire |
+
+### Phase 2: Bursting Fountain
+
+Damage phase, 46.4 s (the strike doubles the clock). Genji wanders along x = 2.8 sin(0.83 T), y = 2.8 sin(1.21 T + 1) as a chain of 59 chords of 0.8 s, within 0.4 tiles of the curve from 3 s on. The rig fires four circles of 6, 5, 3 and 4 bubbles from the centre (random start from 13 angles in -165 to -105), a twirl of four from each corner every 1.81 s in two interleaved series, three twirl crosses that follow his path, and two columns of bolts from the north wall.
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| A twirl's random turn is always 0 | a random turn | a shot's own turn is not random here |
+| The columns' x is one of 15 values, the same for both volleys of a burst | the same | one draw for each burst |
+| The wander is a chain of straight chords | a smooth curve | `move-to-point` only; the error stays under 0.4 tiles |
+| Genji is up to 3.3 tiles off the script's `Follow` from the same start in the first 2 s (chords of 0.4 s) | exact | a leg of 2 s to the script's point at 2 s; from 2.1 s within 0.2 tiles (`moonlight-paths-drills.soak.test.ts`). Nothing leaves his body then: this phase has no shot of his own, so only his sprite is off the path |
+
+### Phase 3: Torrent Of Memories
+
+Lantern phase, 60 s, Silenced. Genji stands at the centre; his three fans (rows 7 to 9) turn by a fixed 45.8 degrees a volley (MV-5, G3). The rig fires the walls of four from eight places (rows 2 and 3), four turning helpers on radius 12 (rows 4 to 6), random opposite pairs (rows 10 to 12) and twelve stars with their warnings (rows 13 and 14). The lantern is chased from the centre for 4.6 s in six legs and then runs the loop at 2.6 tiles/s in 14 legs.
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| Genji's fan always starts at angle 0 and turns by 45.8 degrees a volley | a random angle for each fan | three separate draws would break the fan apart (G3) |
+| The random pairs start from 1 of 12 angles, 15 degrees apart | any angle | a `one-of` of fixed bearings; up to 7.5 degrees off |
+| The lantern is up to 0.32 tiles off until 3.4 s | exact | its legs are straight |
+| The rig of phase 1 is removed when a drill enters a later phase, and so is the lantern of phase 1, which belongs to Genji | one rig that persists | a drill of a later phase would otherwise carry the first phase's shots; phases 2 on need no such removal, as only phase 1 is entered by the fight itself |
+
+### Phase 4: Crashing Waves
+
+Damage phase, 46.4 s. Genji walks to the west, north, east, south, west and north in turn at 2.6 tiles/s (six `move-to-point` sub-phases of 4.7, 6.8 x 4 and 60 s) to the script's real points (-7.5, 0), (0, -10.5), (7.5, 0), (0, 10.5). The rig fires the walls (rows 1 to 4), their loose shots (rows 5 to 8) and four helpers on radius 11.5 (row 9, `playerWithinDegrees` 25, bursts of 3).
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| The sides come in the order west, north, east, south, west, north | the same | MV-5 |
+| Row 9 uses the player gate of the engine, 25 degrees, for each of its four helpers | the same | the sheet's G5 is closed |
+| The first side is always west, then north, east, south, west, north | the script draws the first side at random (west or east, then north or south) | MV-5 |
+| Dodge check: survivable by a player who plans about 2 s ahead and stays within 3 x 4 tiles of the centre; a greedy bot that looks 1 s ahead takes 5 to 13 hits | - | the Opus study of the phase: every shot is ported correctly and 6 of 6 seeds were cleared with 0 hits on replayed routes |
+
+### Phase 5: Downpour On The Barren Fields
+
+Lantern phase, 60 s, Silenced. Genji walks from the centre to (7, 0) in 2.9 s and then round the diamond (7, 0), (0, 7), (-7, 0), (0, -7) at 2.47 tiles/s, in 16 `move-to-point` sub-phases whose running times are rounded to whole steps. He fires a standing shot east every 0.4 s from 3 s. The rig fires four warnings, four random circles of 16 from the diamond's corners, and eleven pairs of walls (rows 1 to 8 and 10). The lantern stays at the centre.
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| The masks of the walls come in the order 0, 1, 2 | a draw for each wall | MV-5 / G3: two walls of one event would draw different masks |
+| The random circles start from 1 of 9 angles, 2.5 degrees apart | any angle | up to 1.25 degrees off |
+| A wall's four shots of a place are two attacks: the place and its place + n forward, the place and its place - n back | one shooter in four directions | `ONE` fires from every origin in a set |
+| The bot clears the phase with 3 to 5 hits (HP 550 to 577 of 775) | - | the dodge check |
+| Genji is up to 2.2 tiles off the script's `Follow` from the same start in the first 2 s | exact | a leg of 2 s to the script's point at 2 s; from 2.1 s within 0.2 tiles. The standing shot starts at 3.0 s, so nothing leaves his body then |
+
+### Phase 6: Converging Tides
+
+Damage phase, 46.4 s, nothing random. Genji is one `orbit` of radius 4 at 20.1 deg/s clockwise with `chasesCirclingPoint`: from wherever he stands he walks at 8 tiles/s toward the point of the circle that has already turned, as the script's `Follow` does. The rig fires the converging waves of four helpers on radius 12 (the wave and its mirror on alternate volleys), the turning helpers of radius 6, ten shots from six places in turn, and the outward helpers of radius 9.8.
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| The mirrored wave leaves at 180 - 42.5 = 137.5 degrees from the volley's angle | 136.7812 (43.2188 less) | the shot's own note in `projectiles.json` says 42.5 and its path was fitted with that launch heading; the test allows 1 degree |
+| A volley whose time is not a whole step leaves one step late | exact | 60 Hz steps |
+| The bot clears the phase with 0 hits | - | the dodge check |
+
+### Phase 7: Surging Rapids
+
+Damage phase, 46.4 s, no conditions. Genji's path is authored with the script's real points: 46 chords of the circle of radius 9 at -73 - 16.25 T degrees (a first leg of 2 s at 8 tiles/s to the script's point at 2 s, the others of 1 s), and his own shots (row 6, `rapids-<arc>-<j>`, nine attacks) leave the rig from his one place on that circle, three arcs of three shots turned 120 degrees from each other (the source's `Arcs(3)`). The rig also fires three random circles from the centre on three lists of times (rows 1 to 3), two turning spirals of three arms (rows 4 and 5, 5 degrees a volley, never reset) and the two columns of bolts (row 7, `columns`).
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| Row 6 (`rapids-<arm>-<j>`) leaves the rig from the circle, not from Genji | G:2 leaves Genji | a ring restarts with every sub-phase, and his 46 chords are 46 sub-phases, so a ring on him would lose its spin; the rig's ring at radius 9 is on his circle within 0.1 tiles |
+| The random circles start from 12 angles, 10 degrees apart in rows 1 and 3 and 7.5 apart in row 2 | any angle | a `one-of` of fixed bearings (G2); up to 5 and 3.75 degrees off |
+| The volleys due at exactly 46.4 s still leave, from the helpers too | the phase ends at 46.4 s | the script ticks a phase before it ends it (`moonlight-genji-idle.soak.test.ts`) |
+| Genji is not on the circle at the start | exact | the first leg is 2 s long, from where he stood, to the script's point at 2 s |
+
+### Phase 8: Tears In The Rain
+
+Finale, lantern phase, 60 s. The player holds all three dancers' conditions in it, as the script's `AllAuras` gives them: Sick, Drought, Pet Stasis and Silenced (`playerConditions`; a test checks that they hold from the start to the end of the phase and that the phase before sets none). Genji walks (0, -3.5), (1.6, -3.5), (-1.6, -3.5) and back, a lap of 6.4 s, as 30 sub-phases, and fires rows 5 to 7 (`circle-8`, `circle-9`, `fan-<gap>`) from his place. The rig fires the two west streams (rows 1 and 2), the wall of 18 shots on 30 beats (row 3, `rain-h1-28-<k>`) and the 52 drops (row 4, `drop-<set>-h2-<shot>`, 14 attacks). The lantern is chased for 1.8 s and then runs its loop at 2 tiles/s; its phase is the last entry of `genji-lantern`, and the rig of phase 8 enters it through `startPhaseIndex`.
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| The drops fall in the fixed order of sets 0, 1, 2, 3, 4, 0, ... | one of five sets drawn for each drop | MV-5, G3: three shots of one drop must come from one set, and the draws cannot be shared |
+| Each stream of row 2 changes its side by volley (two to one side, two to the other) | each of the seven rows changes on its own | G4: mirrored shots and attacks on alternate volleys |
+| The mirrored waves are within 0.048 tiles of the script's | exact | G4: mirrored shots |
+| The volley due at exactly 60.0 s still leaves | the phase ends at 60 s | marks due at a phase's end fire |
+| The random circles start from 12 angles, 3.75 degrees (row 5) and 3.33 degrees (row 6) apart | any angle | a `one-of` of fixed bearings (G2); under 1.9 degrees off |
+| Row 8 (HD:2, 60 invisible shots of 0 damage, which only stops pets for 10 s) is left out | fired | no damage, and its only effect stops pets (Pet Stasis does nothing here) |
+| Genji is up to 0.5 tiles off during his first 1.6 s, the lantern up to 0.16 tiles during its first second | exact | the first chord and legs are straight |
+| The sky does not turn almost black | tint 0x0A0F14 | the arena's drawing, not this phase's |
+
+### Sizes Of Genji's Shots
+
+The Size of a shot's extract entry sets how large it is drawn: cells per tile is `1000 / Size` for the 8x8 sheet and `2000 / Size` for the 16x16 sheet (MV-19). The deviation is MEASURED: each drawing was rendered from the data's pixel grid at its `pixelsPerTile`, at 3000 pixels per tile, and the width of its opaque pixels was measured and compared with the cropped cell count divided by the exact 1000 / Size or 2000 / Size (images and complete tables in `app/moonlight-shots.local/comparison-<boss>.png/.md`, not committed; the render is of the unturned drawing, resolution about 0.03 percent). The running game was not measured.
+
+| Appearance | Drawing object | Size | Sheet | Cells per tile | Measured width against its expected width (cropped cells / (1000 or 2000 divided by Size)) | Shots (extract numbering) |
+| --- | --- | --- | --- | --- | --- | --- |
+| `genji-water-bolt-100` | MV Water Bolt | 100 | 8x8 | 10 | +0.00% | g-3, g-4, g-5 |
+| `genji-water-bolt-110` | MV Water Bolt | 110 | 8x8 | 9.09 | +0.00% | g-2 |
+| `genji-wave-120` | MV Wave | 120 | 16x16 | 16.67 | +0.00% | g-6, g-9 |
+| `genji-water-twirl-80` | MV Water Twirl | 80 | 8x8 | 12.5 | +0.00% | h1-30 |
+| `genji-water-twirl-90` | MV Water Twirl | 90 | 8x8 | 11.11 | +0.00% | h3-14 |
+| `genji-water-twirl-95` | MV Water Twirl | 95 | 8x8 | 10.53 | -0.04% | h1-37 |
+| `genji-water-twirl-100` | MV Water Twirl | 100 | 8x8 | 10 | +0.00% | h1-2, h2-2, h3-1, h4-1 |
+| `genji-water-twirl-105` | MV Water Twirl | 105 | 8x8 | 9.52 | +0.04% | h1-28, h1-28-mirror |
+| `genji-water-twirl-110` | MV Water Twirl | 110 | 8x8 | 9.09 | +0.00% | g-7, h1-0, h1-0-mirror, h1-5; and our own shots |
+| `genji-water-spinner-100` | MV Water Spinner | 100 | 8x8 | 10 | +0.00% | g-8 |
+| `genji-water-spinner-110` | MV Water Spinner | 110 | 8x8 | 9.09 | +0.00% | h3-33 |
+| `genji-bubble-70` | MV Bubble | 70 | 8x8 | 14.29 | -0.06% | h3-6, h3-7, h3-8 |
+| `genji-bubble-80` | MV Bubble | 80 | 8x8 | 12.5 | +0.00% | g-10, h3-2 |
+| `genji-bubble-85` | MV Bubble | 85 | 8x8 | 11.76 | +0.05% | h2-8, h2-9 |
+| `genji-bubble-87` | MV Bubble | 87 | 8x8 | 11.49 | +0.05% | h3-15 |
+| `genji-bubble-94` | MV Bubble | 94 | 8x8 | 10.64 | +0.00% | h3-16 |
+| `genji-bubble-95` | MV Bubble | 95 | 8x8 | 10.53 | -0.04% | h2-6, h2-7 |
+| `genji-bolt-variant-140` | MV Water Bolt Variant | 140 | 16x16 | 14.29 | -0.03% | h1-19, h2-18 |
+| `genji-bolt-variant-150` | MV Water Bolt Variant | 150 | 16x16 | 13.33 | +0.03% | h4-5, h4-5-mirror, ha-27, hb-8 |
+| `genji-bolt-variant-160` | MV Water Bolt Variant | 160 | 16x16 | 12.5 | +0.00% | h1-20, h1-31, h2-19, h2-30, h3-17, h4-6 |
+| `genji-bolt-variant-180` | MV Water Bolt Variant | 180 | 16x16 | 11.11 | +0.00% | h1-21, h2-20 |
+| `genji-warning-120` | MV Warning Projectile | 120 | 16x16 | 16.67 | -0.04% | h4-9 |
+| `genji-warning-150` | MV Warning Projectile | 150 | 16x16 | 13.33 | +0.03% | ha-40, hb-13, hc-3, hd-3 |
+| `genji-warning-170` | MV Warning Projectile | 170 | 16x16 | 11.76 | +0.03% | h1-47, h2-35 |
+| `genji-rain-drop-75` | MV Rain Drop | 75 | 8x8 | 13.33 | +0.00% | h2-14, h2-28 |
+| `genji-rain-drop-90` | MV Rain Drop | 90 | 8x8 | 11.11 | +0.00% | h2-0, h2-29 |
+| `genji-rain-drop-105` | MV Rain Drop | 105 | 8x8 | 9.52 | +0.05% | h2-15, h2-27 |
+| `genji-water-scythe-105` | MV Water Scythe | 105 | 8x8 | 9.52 | +0.05% | ha-2, hb-0 |
+| `genji-water-scythe-110` | MV Water Scythe | 110 | 8x8 | 9.09 | +0.00% | h4-2, ha-1 |
+| `genji-small-water-bolt-90` | MV Small Water Bolt | 90 | 8x8 | 11.11 | +0.00% | ha-0 |
+| `genji-ice-shard-105` | MV Ice Shard | 105 | 8x8 | 9.52 | +0.04% | ha-3, hb-1, hc-0, hd-0 |
+
+### The Circling Shots
+
+`genji-h1-19/20/21` and `genji-h2-18/19/20` fly straight for 0.333 s at their own speed and then circle the point they left (radius 1.0, 2.0, 3.0, 1.0, 2.0 and 2.33 tiles). `sage-genji-circles.test.ts` follows one shot of each in the fight at four ages (0.2, 1.0, 2.5, 5.0 s). The straight leg matches the formula to 1e-6 tiles. On the circle the engine's path wanders from the ideal one by up to 4 percent of the radius and 3.6 degrees round it (the largest seen is 0.07 tiles at radius 1.0 and 0.19 tiles at radius 3.0), because the engine turns once a step; the test accepts 6 percent and 4 degrees.
+The rest after Genji's phase 7 is 7.3 s, not 5.2 s: the script sets `WaitMs` 7300 before the last dancer's last phase (`MoonlightVillage.cs.txt`). The same holds for Kaguya's phase 6.
+
+## Drummer Kaguya: Encounter `drummer-kaguya`
+
+All seven phases are ported. Each phase spawns its own helpers and lantern (`despawnOnExit`, `staysThroughSubPhases`): at the start of a phase only its own exist (the helpers of helpers, walls and drums, leave with them), in a whole fight and in a drill from any phase. In a rest the helpers and everything they spawned stand idle and spawn no wave, so nothing fires there; only the volley due on the step a phase ends still leaves, from the helpers too, as the script ticks a phase before it ends it (`moonlight-kaguya-idle.soak.test.ts`). Nothing that can hurt is left to land in a rest: when the primary's rest starts, a staged shot still in its first stage whose next stage does damage (a strike, a drum shot) is removed unless its stage ends on that very step (the script runs its pending actions before EndPhase clears the rest), as the script's EndPhase clears its pending actions. The lantern's zone is the extract's: 1.75 tiles at x1.6667 (1 s of charge counts as 1/60 s), 3.5 tiles at x1.1111, 20 HP a second within 3.5 tiles unless the player is Sick, Bleeding cured. Her phases give Pet Stasis (In Combat does not exist here); only the finale gives Sick, Drought, Pet Stasis and Silenced. Follows `sheets/kaguya.md`.
+
+### Differences From The Source
+
+- Her nine slides are chains of eight `move-to-point` chords on the circle of radius 7 and not `orbit`: the config guard keeps orbit radius plus body circumradius inside the arena's 7.5, and her 2 x 2 body does not fit at radius 7. The chords leave her up to 0.04 tiles inside the circle.
+- A hold and slide window is 350 steps, 5.8333 s, against 5.83 s in the sheet: up to 0.03 s of drift by the ninth.
+- The lightning picture of a strike stays 0.4 s after its hit, not 2 s, so it does not read as a hazard. It is a harmless shot.
+- Strikes are drawn as a ring of the hit radius while they wait, and as a disc on the hit. The script marks a strike too, with a `CircleTelegraph` effect of 0.8 x 0.4 sent 0.2 s after it spawns the marker (MoonlightVillage.cs.txt:838-842); ours is our own ring and disc, drawn at the hit radius.
+- The script fires 1,856 strikes in phase 1; ours lists 1,458, those inside the arena (the others land outside it). A strike still waiting when the phase ends, which the lantern can bring on early, is cleared with the rest, as the script's EndPhase clears its pending actions (`moonlight-kaguya-follow*.soak.test.ts`).
+- Her first station in phase 1 is fixed, not drawn at random: it can be up to 180 degrees round the circle from the script's, and the steps after it are exact.
+- Her sprite is our own drawing (9 x 16 cells). It is drawn as Dancer Miko is: 1000 / 140 cells of the original per tile, feet 0.5 tiles below her position, because the recreation's client draws every shot 0.5 tiles above its point and we draw shots on their points. Her body is the extract's 2.0 x 2.0 tiles at her position, and she ignores walls.
+
+### Phase 2: Thunder Dome
+
+- Her circles (phases 2, 3, 5 and 6) are one `orbit` each with `chasesCirclingPoint`: she walks at 8 tiles/s toward the point of the circle that has already turned, as the script's `Follow` does, from wherever she stands, and is on the circle within 2 s. Phase 7 is a chain of legs that starts with a 2 s leg at 8 tiles/s to where the script has her; phase 1 starts with a 10.9 s leg at 6 tiles/s to her station, as the script does. Her bolts (2.1) leave from her body, as the script's `Mv.Volley(C.Dancer)` does, so in a whole fight the first volley leaves where she stood when the phase began. `moonlight-paths-drills.soak.test.ts` compares every phase with the script's formula, from the fight's own start and from seven starts, within 0.2 tiles from 2.1 s.
+- The opening of a dome is any angle (the width is exact), and K-2 or K-3 follow a fixed order (K-3, K-2, K-2, K-3, K-2, K-3, K-3), as the sheet proposes.
+- A mark is shown from 8.45 s, 1.38 s before its pairs, instead of 1.8 s.
+
+### Phase 3: Chorus Of Thundering Drums
+
+- She circles at radius 0.49 with one `orbit` and `initialPhaseDegrees 0`, as in phase 2 (her first 0.5 s differ by under 1 tile).
+- The drum helper is born one step before the script's tick, so its rows come up to 0.011 s earlier than the sheet's times.
+- Drum angles, the start of 3.1 and the singles of 3.9 are drawn from 6, 6 and 7 values instead of continuously, and the second set's angle is drawn like the others (not the first plus 60). The pair of 3.10 has no random 8 degrees.
+- The helper circle of 3.11 starts at bearing 0, not at the first set's angle; its random 6 to 11 degrees are six whole degrees. The second rings of 3.12 are written: 11 beats (2, 4, 7, 9, 12, 14, 17, 19, 22, 26, 29) alternately from the next helper and the one after.
+- 3.2 is left out (no damage, no picture). The lantern joins its circle at 1.2 s with two sub-phases, as the sheet proposes; it is up to 0.8 tiles from the script's chase before 1.54 s.
+- The dodge check (a greedy search of nine moves, 0.5 s ahead, every 0.1 s; HP floored at 400 so that healing shows) with the extract's zone and 20 HP/s healing: a bot that ignores the lantern is hit 17 times, loses 1,300 HP and is healed 366 (by chance, when it stands near the lantern); a bot that keeps within 3.5 tiles of the lantern when it can is hit 5 to 7 times, loses 255 to 315 HP and is healed 208 to 255, and the zone ends the phase at 47 to 50 s. The values are the script's; the heavy hits come from the 18-shot rings of the helper circle (HB-10, 40 damage), so the phase is meant to be fought from the lantern.
+- Her first helper rows are tested for the first set only; the later sets use the same attacks.
+
+### Phase 4: Lightning Rod
+
+- Only the variant "orbit" is built (the sheet's proposal); "own" and "marks" are never seen. In the extract one of the three is drawn for each run.
+- Each warning of 4.9 and 4.11 is two straight parts (a harmless shot cannot bend): the first from radius 12, the second 0.35 s later from radius 7.04. The ring turns 28.65 degrees a second, so each part comes up to 0.017 s late and up to 0.1 tiles from the sheet's place.
+- The dodge check (a greedy search of nine moves, 0.6 s ahead, every 0.1 s) is hit once (70 HP, a `kaguya-h1-6` shot at 22.4 s) in the 46.4 s; phase 2 is never hit.
+
+### Sonic Projection (phase 5, variant "own")
+
+Tested against the sheet by `drummer-kaguya-phase-5.test.ts`; fires 5.1 to 5.8 are all tested. Dodge check (throwaway, nine moves looked ahead 0.5 s every 0.1 s, one seed): cleared at 46.4 s with 3 hits, 240 of 775 HP; a bot that ignores the hexes died at 20 s, so the hexes and the rings near her are the phase's danger.
+
+- Her three rings of 5.3 are a written order, 11 volleys of each kind (a fixed shuffle), not a draw (gap G4). The start angle is random in steps of 12, 10 and 10 degrees from her own heading.
+- Stunned 1 s of the strike does not exist in this game: the strike deals 80 and nothing else.
+- Strikes: 760 are on the sheet's lines, all listed. 720 land, the last 4 on the step the phase ends; the last 40 would hit from 46.6 s on and are cleared, as the script does. The script fires 979 in this phase; the missing ones land outside the arena. A strike is a ring of radius 0.9 while it waits (0.8 s from 0.2 s after its time) and a disc on its hit; the disc stays 0.4 s, not 2.2 s (one still frame, G11). The hit is a circle of 0.9 around the player's point, the script's area.
+- Her first seconds: she chases the circling point at 8 tiles/s (`chasesCirclingPoint`), so from the centre she is on the circle at (2.31, -0.64) at 0.5 s, and from anywhere else a little later.
+- The hex helper steps 0.003 tiles a second toward the centre so that its five attacks read one heading; it stands 0.05 tiles from the centre at 0, 20 or 40 degrees, as on the sheet.
+- The two other sets of lines of the sheet ("orbit", "marks") are not built; this is "own".
+
+### Unfaltering Drums (phase 6)
+
+Tested by `drummer-kaguya-phase-6.test.ts`; fires 6.1 to 6.16 are all tested. Dodge check (throwaway bot, one seed): cleared at 46.4 s with 1 hit, 40 of 775 HP.
+
+- Drum warning and shot are one shot, `kaguya-drum-shot`: a still warning at each corner of the drum for 1.72 s, then `kaguya-hb-2`. The corners stand instead of a ring 1.2 tiles around the drum, and the warning ends with the shot instead of 0.7 s before it.
+- The three circling drum helpers are not enemies: the rings leave from the places of one hidden helper's `ring` and `LIST`. The fans of 6.8 to 6.13 use a list of the helper's places computed for each volley time (14 and 13 places).
+- Her ring 6.14 starts at one of six angles 15 degrees apart from her own heading, which turns. Her first volley (0.37 s) falls inside her 0.5 s walk to the circle, up to 1.5 tiles from the script.
+- The drums' places (6 pairs) are drawn once for each burst, both volleys of a burst the same.
+- A warning or a strike's flash that ends on the player is not a hit: a shot with no damage and no condition never collides (gap G2).
+- A drill enters its first phase by removing that phase's entry helpers and spawning them afresh, so a drill from any phase starts with only that phase's own helpers; `kaguya-b-test-support.ts` removes nothing. Real fights remove a phase's helpers, and what they spawned, when the phase ends; so does a drill that leaves the finale, which has no rest (`phase-exit-descendants.test.ts`).
+
+### Light within the Storm (phase 7, the finale)
+
+Tested by `drummer-kaguya-phase-7.test.ts`; fires 7.1 to 7.15 are tested (7.6 is left out). A test shows Sick, Drought and Silenced hold in the finale and not in Unfaltering Drums nor in the rest before it. Dodge check (throwaway bot, one seed): cleared at 40.6 s (in the zone) with 10 hits, 360 of 775 HP.
+
+- 7.1 and 7.2 are written the full way: one attack for each helper and volley (92), each a `one-of` of five tilts from -20 to 20 in steps of 10 (the script draws any tilt; up to 5 degrees, 1 tile at the centre).
+- Starts of 7.8 to 7.13 are three angles 10 degrees apart (up to 5 degrees). 7.12 fires 12 shots instead of 14 (two directions lose their second shot).
+- Bolts: 20 places (a grid of 16 within 0.4 of the centre and 4 at 4.7 tiles) instead of any; the order of cross and plus is written (crosses are bolts 3, 6 and 10 of each bag of ten). A bolt helper is spawned at 2.2 + 4 n s, so its first warning is at 3.0 s.
+- Her warning (7.7) stands at the script's places, not at where our Kaguya stands (up to 2.3 tiles in the first 2 s, 0.07 tiles of drift after).
+- Lantern: up to 0.35 tiles from the script in the first 1.8 s.
+
+- `kaguya-long-lightning-*` is always the picture 0xE5, the extract's first entry. The extract's Long Lightning picks one of two pictures (0xE5 and 0xEB) at random, and they differ in shape, not only in colour, so `tintChoices` cannot draw them. Looks only (E16); not built.
+
+### Sizes Of Kaguya's Shots
+
+The Size of a shot's extract entry sets how large it is drawn: cells per tile is `1000 / Size` for the 8x8 sheet and `2000 / Size` for the 16x16 sheet (MV-19). The deviation is MEASURED: each drawing was rendered from the data's pixel grid at its `pixelsPerTile`, at 3000 pixels per tile, and the width of its opaque pixels was measured and compared with the cropped cell count divided by the exact 1000 / Size or 2000 / Size (images and complete tables in `app/moonlight-shots.local/comparison-<boss>.png/.md`, not committed; the render is of the unturned drawing, resolution about 0.03 percent). The running game was not measured.
+
+| Appearance | Drawing object | Size | Sheet | Cells per tile | Measured width against its expected width (cropped cells / (1000 or 2000 divided by Size)) | Shots (extract numbering) |
+| --- | --- | --- | --- | --- | --- | --- |
+| `kaguya-white-sonic-boom-120` | MV White Sonic Boom | 120 | 16x16 | 16.67 | +0.00% | hb-2 |
+| `kaguya-white-sonic-boom-140` | MV White Sonic Boom | 140 | 16x16 | 14.29 | -0.04% | ha-39 |
+| `kaguya-white-sonic-boom-150` | MV White Sonic Boom | 150 | 16x16 | 13.33 | +0.04% | k-30 |
+| `kaguya-white-sonic-boom-180` | MV White Sonic Boom | 180 | 16x16 | 11.11 | +0.00% | k-0 |
+| `kaguya-static-ball-85` | MV Static Ball | 85 | 8x8 | 11.76 | +0.05% | h4-8 |
+| `kaguya-static-ball-90` | MV Static Ball | 90 | 8x8 | 11.11 | +0.00% | ha-29, ha-30 |
+| `kaguya-static-ball-100` | MV Static Ball | 100 | 8x8 | 10 | +0.00% | h2-12, k-2, k-3 |
+| `kaguya-static-ball-110` | MV Static Ball | 110 | 8x8 | 9.09 | +0.00% | h2-13, h3-3, h3-4, h4-0 |
+| `kaguya-static-ball-120` | MV Static Ball | 120 | 8x8 | 8.33 | +0.03% | k-8 |
+| `kaguya-lightning-spike-80` | MV Lightning Spike | 80 | 8x8 | 12.5 | +0.00% | h1-12 |
+| `kaguya-lightning-spike-90` | MV Lightning Spike | 90 | 8x8 | 11.11 | +0.00% | h1-11 |
+| `kaguya-lightning-spike-100` | MV Lightning Spike | 100 | 8x8 | 10 | +0.00% | h1-10 |
+| `kaguya-lightning-spike-120` | MV Lightning Spike | 120 | 8x8 | 8.33 | +0.04% | k-4 |
+| `kaguya-gold-sonic-boom-110` | MV Gold Sonic Boom | 110 | 16x16 | 18.18 | +0.00% | ha-12; and our own shots |
+| `kaguya-gold-sonic-boom-115` | MV Gold Sonic Boom | 115 | 16x16 | 17.39 | +0.03% | hb-10 |
+| `kaguya-gold-sonic-boom-120` | MV Gold Sonic Boom | 120 | 16x16 | 16.67 | +0.00% | k-5, k-6, k-7 |
+| `kaguya-gold-sonic-boom-140` | MV Gold Sonic Boom | 140 | 16x16 | 14.29 | -0.04% | h1-7 |
+| `kaguya-electric-spike-90` | MV Electric Spike | 90 | 8x8 | 11.11 | +0.00% | k-20, k-21 |
+| `kaguya-electric-spike-120` | MV Electric Spike | 120 | 8x8 | 8.33 | +0.05% | h1-6 |
+| `kaguya-warning-150` | MV Warning Projectile | 150 | 16x16 | 13.33 | +0.03% | ha-17, ha-20; and our own shots |
+| `kaguya-warning-160` | MV Warning Projectile | 160 | 16x16 | 12.5 | +0.00% | h1-38 |
+| `kaguya-warning-180` | MV Warning Projectile | 180 | 16x16 | 11.11 | +0.00% | ha-31 |
+| `kaguya-warning-200` | MV Warning Projectile | 200 | 16x16 | 10 | +0.00% | k-29 |
+| `kaguya-long-lightning-90` | MV Long Lightning | 90 | 8x8 | 11.11 | +0.00% | h2-31 |
+| `kaguya-long-lightning-100` | MV Long Lightning | 100 | 8x8 | 10 | +0.00% | h3-19, ha-10, ha-11, ha-4, ha-5, ha-6, ha-7, ha-8, ha-9 |
+| `kaguya-long-lightning-110` | MV Long Lightning | 110 | 8x8 | 9.09 | +0.00% | h1-13 |
+| `kaguya-warning-variant-120` | MV Warning Projectile Variant | 120 | 16x16 | 16.67 | -0.03% | h3-20 |
+| `kaguya-short-lightning-100` | MV Short Lightning | 100 | 8x8 | 10 | +0.00% | ha-13, ha-37 |
+| `kaguya-small-static-ball-100` | MV Small Static Ball | 100 | 8x8 | 10 | +0.00% | ha-28 |
+
+
 ## Shots Against The Wiki
 
 Read on 2026-12-19 in Chrome from the wiki pages of the three dancers (Exalt 5.2.0.0). Every wiki row was matched by damage, conditions, launch speed and range against the shots in `projectiles.json`, which equal the object XML (checked by `dancer-shots.test.ts`). **The extract's value stays** in every case below. Nothing in the extract's shot data was changed because of the wiki.

@@ -1,0 +1,1193 @@
+{
+  "comment": "Kaguya's pattern helper for Chorus of Thundering Drums (docs/exalted-sanctum/sheets/kaguya.md, phase 3): hidden and at the fight centre. It fires the rings of the helper circle (HB) and spawns a drum helper for each set of 15.1 s.",
+  "drawAs": "hidden",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 0.1,
+    "heightTiles": 0.1
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "spawnWaves": [
+    {
+      "archetype": "kaguya-drum",
+      "firstSpawnSeconds": 0.0433,
+      "everySeconds": 15.1,
+      "patterns": [
+        [
+          {
+            "x": 0.05,
+            "y": 0
+          }
+        ],
+        [
+          {
+            "x": 0.046985,
+            "y": 0.017101
+          }
+        ],
+        [
+          {
+            "x": 0.038302,
+            "y": 0.032139
+          }
+        ],
+        [
+          {
+            "x": 0.025,
+            "y": 0.043301
+          }
+        ],
+        [
+          {
+            "x": 0.008682,
+            "y": 0.04924
+          }
+        ],
+        [
+          {
+            "x": -0.008682,
+            "y": 0.04924
+          }
+        ]
+      ],
+      "maxConcurrent": 2,
+      "patternSelection": "random"
+    }
+  ],
+  "phases": [
+    {
+      "id": "phase-3-chorus-of-thundering-drums",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "circle-ring",
+          "projectile": "kaguya-hb-10",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "perVolleyAdvanceDegrees": 150.88,
+                "aim": "front",
+                "offsetDegrees": 41.71
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "perVolleyAdvanceDegrees": 150.88,
+                "aim": "front",
+                "offsetDegrees": 42.71
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "perVolleyAdvanceDegrees": 150.88,
+                "aim": "front",
+                "offsetDegrees": 43.71
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "perVolleyAdvanceDegrees": 150.88,
+                "aim": "front",
+                "offsetDegrees": 44.71
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "perVolleyAdvanceDegrees": 150.88,
+                "aim": "front",
+                "offsetDegrees": 45.71
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "perVolleyAdvanceDegrees": 150.88,
+                "aim": "front",
+                "offsetDegrees": 46.71
+              }
+            ]
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 1.6,
+            "initialDelaySeconds": 9.3
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 6.496261,
+                "y": 4.668897
+              },
+              {
+                "x": -7.947223,
+                "y": -0.917417
+              },
+              {
+                "x": 7.389165,
+                "y": -3.065982
+              },
+              {
+                "x": -4.963162,
+                "y": 6.274315
+              },
+              {
+                "x": 1.282495,
+                "y": -7.896531
+              },
+              {
+                "x": 2.72238,
+                "y": 7.522543
+              },
+              {
+                "x": -6.03905,
+                "y": -5.246891
+              },
+              {
+                "x": 7.829078,
+                "y": 1.644851
+              },
+              {
+                "x": -7.639953,
+                "y": 2.372999
+              },
+              {
+                "x": 5.519484,
+                "y": -5.790967
+              },
+              {
+                "x": -2.003716,
+                "y": 7.745006
+              },
+              {
+                "x": -2.018582,
+                "y": -7.741145
+              },
+              {
+                "x": 5.530591,
+                "y": 5.78036
+              },
+              {
+                "x": -7.644494,
+                "y": -2.358327
+              },
+              {
+                "x": 7.825906,
+                "y": -1.659879
+              },
+              {
+                "x": -6.028966,
+                "y": 5.258476
+              },
+              {
+                "x": 2.707933,
+                "y": -7.527755
+              },
+              {
+                "x": 1.297653,
+                "y": 7.894055
+              },
+              {
+                "x": -4.975198,
+                "y": -6.264775
+              },
+              {
+                "x": 7.395037,
+                "y": 3.05179
+              },
+              {
+                "x": -7.945447,
+                "y": 0.932673
+              },
+              {
+                "x": 6.487285,
+                "y": -4.68136
+              },
+              {
+                "x": -3.389169,
+                "y": 7.246622
+              },
+              {
+                "x": -0.565712,
+                "y": -7.979973
+              },
+              {
+                "x": 4.377585,
+                "y": 6.696025
+              },
+              {
+                "x": -7.082824,
+                "y": -3.719354
+              },
+              {
+                "x": 7.99756,
+                "y": -0.197551
+              },
+              {
+                "x": -6.890552,
+                "y": 4.064517
+              },
+              {
+                "x": 4.041645,
+                "y": -6.903992
+              },
+              {
+                "x": -0.171029,
+                "y": 7.998172
+              },
+              {
+                "x": -3.742822,
+                "y": -7.070452
+              },
+              {
+                "x": 6.710505,
+                "y": 4.355356
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "second-ring-2",
+          "projectile": "kaguya-hb-10",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 103.465
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 104.465
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 105.465
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 106.465
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 107.465
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 108.465
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                12.5
+              ]
+            ],
+            "periodSeconds": 1000
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -1.039364,
+                "y": 7.932195
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "second-ring-4",
+          "projectile": "kaguya-hb-10",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 165.225
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 166.225
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 167.225
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 168.225
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 169.225
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 170.225
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                15.7
+              ]
+            ],
+            "periodSeconds": 1000
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -7.479844,
+                "y": 2.837592
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "second-ring-7",
+          "projectile": "kaguya-hb-10",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 497.865
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 498.865
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 499.865
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 500.865
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 501.865
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 502.865
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                20.5
+              ]
+            ],
+            "periodSeconds": 1000
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -5.339022,
+                "y": 5.957755
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "second-ring-9",
+          "projectile": "kaguya-hb-10",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 559.625
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 560.625
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 561.625
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 562.625
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 563.625
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 564.625
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                23.7
+              ]
+            ],
+            "periodSeconds": 1000
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -7.774866,
+                "y": -1.88453
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "second-ring-12",
+          "projectile": "kaguya-hb-10",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 532.265
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 533.265
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 534.265
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 535.265
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 536.265
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 537.265
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                28.5
+              ]
+            ],
+            "periodSeconds": 1000
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -7.771234,
+                "y": 1.899453
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "second-ring-14",
+          "projectile": "kaguya-hb-10",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 594.025
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 595.025
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 596.025
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 597.025
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 598.025
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 599.025
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                31.7
+              ]
+            ],
+            "periodSeconds": 1000
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -5.35045,
+                "y": -5.947494
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "second-ring-17",
+          "projectile": "kaguya-hb-10",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 566.665
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 567.665
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 568.665
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 569.665
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 570.665
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 571.665
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                36.5
+              ]
+            ],
+            "periodSeconds": 1000
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -7.485278,
+                "y": -2.823227
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "second-ring-19",
+          "projectile": "kaguya-hb-10",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 628.425
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 629.425
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 630.425
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 631.425
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 632.425
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 633.425
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                39.7
+              ]
+            ],
+            "periodSeconds": 1000
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -1.054591,
+                "y": -7.930185
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "second-ring-22",
+          "projectile": "kaguya-hb-10",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 961.065
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 962.065
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 963.065
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 964.065
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 965.065
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 966.065
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                44.5
+              ]
+            ],
+            "periodSeconds": 1000
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -4.581174,
+                "y": -6.558418
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "second-ring-26",
+          "projectile": "kaguya-hb-10",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 964.585
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 965.585
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 966.585
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 967.585
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 968.585
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 969.585
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                50.9
+              ]
+            ],
+            "periodSeconds": 1000
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -4.169865,
+                "y": -6.827315
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "second-ring-29",
+          "projectile": "kaguya-hb-10",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 937.225
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 938.225
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 939.225
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 940.225
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 941.225
+              },
+              {
+                "kind": "ring",
+                "arms": 18,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 942.225
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                55.7
+              ]
+            ],
+            "periodSeconds": 1000
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -6.841105,
+                "y": -4.147201
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -56,7 +56,7 @@ const RULES: readonly MedalRule[] = [
   { id: "clear-5-hits", name: "Scarred Victor", description: "Clear a full fight taking at most 5 hits.", tier: "silver", glyph: SKULL, earned: clearedWithin(5) },
   { id: "clear-no-hit", name: "Flawless", description: "Clear a full fight without taking a hit.", tier: "gold", glyph: STAR, earned: clearedWithin(0) },
   { id: "try-every-boss", name: "Pilgrim", description: "Face every boss in a full fight.", tier: "silver", glyph: EYE, earned: (f) => f.encountersTried === ENCOUNTER_LIST.length },
-  { id: "clear-every-boss", name: "Twelve Crowns", description: "Clear every boss, in a full fight or in Challenge.", tier: "gold", glyph: CROWN, earned: (f) => f.encountersCleared === ENCOUNTER_LIST.length },
+  { id: "clear-every-boss", name: "Fourteen Crowns", description: "Clear every boss, in a full fight or in Challenge.", tier: "gold", glyph: CROWN, earned: (f) => f.encountersCleared === ENCOUNTER_LIST.length },
 ];
 
 export const MEDALS: readonly Medal[] = RULES.map(
@@ -66,10 +66,10 @@ export const MEDALS: readonly Medal[] = RULES.map(
 export const MEDAL_IDS: readonly string[] = MEDALS.map((medal) => medal.id);
 
 /**
- * The encounter a clear counts for in Twelve Crowns (once Nine Crowns, DC-V60-14, then Ten and Eleven Crowns;
+ * The encounter a clear counts for in Fourteen Crowns (once Nine Crowns, DC-V60-14, then Ten to Thirteen Crowns;
  * the id is unchanged, DC-V61-16): a full fight at its current rules, or a full Challenge entry at any
  * difficulty under the current difficulties. Four encounters have no boss to drain and can be cleared
- * only in Challenge, where they get a survive timer; Orrery, Kitsune Umi, Switchyard and Dancer Miko have none
+ * only in Challenge, where they get a survive timer; Orrery, Kitsune Umi, Switchyard, Dancer Miko, Sage Genji and Drummer Kaguya have none
  * either but carry their own survive goals, so a full fight clears them (DC-V59-25). Foundry has a boss to
  * drain, so a full fight clears it.
  */

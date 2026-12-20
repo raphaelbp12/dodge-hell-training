@@ -21,9 +21,9 @@ const shape = {
 } as const;
 
 describe("appearanceOptions", () => {
-  test("lists exactly the 164 catalog appearances in catalog order", () => {
+  test("lists exactly the 167 catalog appearances in catalog order", () => {
     const options = appearanceOptions();
-    expect(options).toHaveLength(164);
+    expect(options).toHaveLength(167);
     expect(options.map((option) => option.id)).toEqual([
       "red-stinger-small",
       "red-stinger-large",
@@ -131,7 +131,6 @@ describe("appearanceOptions", () => {
       "kaguya-static-ball-100",
       "kaguya-static-ball-110",
       "kaguya-static-ball-120",
-      "kaguya-static-ball-140",
       "kaguya-lightning-spike-80",
       "kaguya-lightning-spike-90",
       "kaguya-lightning-spike-100",
@@ -152,6 +151,10 @@ describe("appearanceOptions", () => {
       "kaguya-warning-variant-120",
       "kaguya-short-lightning-100",
       "kaguya-small-static-ball-100",
+      "kaguya-strike-ring-r",
+      "kaguya-strike-flash-r",
+      "kaguya-strike-ring-s",
+      "kaguya-strike-flash-s",
       "genji-water-bolt-100",
       "genji-water-bolt-110",
       "genji-wave-120",
@@ -203,7 +206,7 @@ describe("appearanceOptions", () => {
       "foundry-slag",
       "switchyard-crate",
     ]);
-    expect(options.filter((option) => !option.isBomb)).toHaveLength(158);
+    expect(options.filter((option) => !option.isBomb)).toHaveLength(161);
   });
 });
 

@@ -1,0 +1,376 @@
+{
+  "comment": "The hidden helpers of Sage Genji's phase 6, Converging Tides (docs/exalted-sanctum/sheets/genji.md): one enemy at the fight centre that fires what the script's pattern helpers fire, from their own places, and goes quiet when the phase ends on the survive clock. Spawned by the boss when the phase starts, so a drill of the phase has it too.",
+  "drawAs": "hidden",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 1,
+    "heightTiles": 1
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "work",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "exitAfterClockSeconds": 46.4,
+      "restSeconds": 5.2,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "subPhases": null,
+      "spawns": null,
+      "attacks": [
+        {
+          "id": "wave",
+          "projectile": "genji-h1-0",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 12,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 57.1,
+            "shotHeadingOffsetDegrees": 180
+          },
+          "marks": {
+            "bursts": [
+              [
+                0
+              ]
+            ],
+            "periodSeconds": 0.4
+          }
+        },
+        {
+          "id": "wave-mirrored",
+          "projectile": "genji-h1-0-mirror",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 12,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 57.1,
+            "shotHeadingOffsetDegrees": 137.5
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.2
+              ]
+            ],
+            "periodSeconds": 0.4
+          }
+        },
+        {
+          "id": "turning-149",
+          "projectile": "genji-h2-0",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 1,
+            "emitterRadiusTiles": 6,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 20,
+            "shotHeadingOffsetDegrees": 149
+          },
+          "marks": {
+            "bursts": [
+              [
+                0
+              ]
+            ],
+            "periodSeconds": 1.2
+          }
+        },
+        {
+          "id": "turning-174",
+          "projectile": "genji-h2-15",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 1,
+            "emitterRadiusTiles": 6,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 20,
+            "shotHeadingOffsetDegrees": 174
+          },
+          "marks": {
+            "bursts": [
+              [
+                0
+              ]
+            ],
+            "periodSeconds": 1.2
+          }
+        },
+        {
+          "id": "turning-163",
+          "projectile": "genji-h2-14",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 1,
+            "emitterRadiusTiles": 6,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 20,
+            "shotHeadingOffsetDegrees": 163
+          },
+          "marks": {
+            "bursts": [
+              [
+                3.6
+              ]
+            ],
+            "periodSeconds": 1.2
+          }
+        },
+        {
+          "id": "ten",
+          "projectile": "genji-h3-33",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 10,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 18,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0.841,
+                "y": 3.603
+              },
+              {
+                "x": -2.612,
+                "y": -2.62
+              },
+              {
+                "x": 3.6,
+                "y": 0.852
+              },
+              {
+                "x": -3.51,
+                "y": 1.171
+              },
+              {
+                "x": 2.367,
+                "y": -2.843
+              },
+              {
+                "x": -0.516,
+                "y": 3.664
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          },
+          "marks": {
+            "bursts": [
+              [
+                4.2
+              ]
+            ],
+            "periodSeconds": 8.1
+          }
+        },
+        {
+          "id": "ha-cw-151",
+          "projectile": "genji-ha-2",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 1,
+            "emitterRadiusTiles": 9.8,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 11.4,
+            "shotHeadingOffsetDegrees": 151
+          },
+          "marks": {
+            "bursts": [
+              [
+                6.6
+              ]
+            ],
+            "periodSeconds": 0.4
+          }
+        },
+        {
+          "id": "ha-cw-313",
+          "projectile": "genji-ha-2",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 1,
+            "emitterRadiusTiles": 9.8,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 11.4,
+            "shotHeadingOffsetDegrees": 313
+          },
+          "marks": {
+            "bursts": [
+              [
+                6.6
+              ]
+            ],
+            "periodSeconds": 0.4
+          }
+        },
+        {
+          "id": "ha-ccw-151",
+          "projectile": "genji-ha-2",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 1,
+            "emitterRadiusTiles": 9.8,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": -11.4,
+            "shotHeadingOffsetDegrees": 151
+          },
+          "marks": {
+            "bursts": [
+              [
+                6.6
+              ]
+            ],
+            "periodSeconds": 0.4
+          }
+        },
+        {
+          "id": "ha-ccw-313",
+          "projectile": "genji-ha-2",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 1,
+            "emitterRadiusTiles": 9.8,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": -11.4,
+            "shotHeadingOffsetDegrees": 313
+          },
+          "marks": {
+            "bursts": [
+              [
+                6.6
+              ]
+            ],
+            "periodSeconds": 0.4
+          }
+        },
+        {
+          "id": "hb-cw-176",
+          "projectile": "genji-hb-0",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 1,
+            "emitterRadiusTiles": 9.8,
+            "initialPhaseDegrees": 180,
+            "clockwiseDegreesPerSecond": 11.7,
+            "shotHeadingOffsetDegrees": -176
+          },
+          "marks": {
+            "bursts": [
+              [
+                6.6
+              ]
+            ],
+            "periodSeconds": 0.4
+          }
+        },
+        {
+          "id": "hb-cw-1",
+          "projectile": "genji-hb-0",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 1,
+            "emitterRadiusTiles": 9.8,
+            "initialPhaseDegrees": 180,
+            "clockwiseDegreesPerSecond": 11.7,
+            "shotHeadingOffsetDegrees": -1
+          },
+          "marks": {
+            "bursts": [
+              [
+                6.6
+              ]
+            ],
+            "periodSeconds": 0.4
+          }
+        },
+        {
+          "id": "hb-ccw-176",
+          "projectile": "genji-hb-0",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 1,
+            "emitterRadiusTiles": 9.8,
+            "initialPhaseDegrees": 180,
+            "clockwiseDegreesPerSecond": -11.7,
+            "shotHeadingOffsetDegrees": -176
+          },
+          "marks": {
+            "bursts": [
+              [
+                6.6
+              ]
+            ],
+            "periodSeconds": 0.4
+          }
+        },
+        {
+          "id": "hb-ccw-1",
+          "projectile": "genji-hb-0",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 1,
+            "emitterRadiusTiles": 9.8,
+            "initialPhaseDegrees": 180,
+            "clockwiseDegreesPerSecond": -11.7,
+            "shotHeadingOffsetDegrees": -1
+          },
+          "marks": {
+            "bursts": [
+              [
+                6.6
+              ]
+            ],
+            "periodSeconds": 0.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "quiet",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "subPhases": null,
+      "spawns": null,
+      "attacks": []
+    }
+  ]
+}

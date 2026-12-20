@@ -41,7 +41,6 @@ const SIZES: readonly (readonly [string, 8 | 16, number, string, string, number]
   ["kaguya-static-ball-100", 8, 100, "MV Static Ball", "MV Drummer Kaguya", 2],
   ["kaguya-static-ball-110", 8, 110, "MV Static Ball", "MV Pattern Helper 2", 13],
   ["kaguya-static-ball-120", 8, 120, "MV Static Ball", "MV Drummer Kaguya", 8],
-  ["kaguya-static-ball-140", 8, 140, "MV Static Ball", "MV Pattern Helper B", 3],
   ["kaguya-lightning-spike-80", 8, 80, "MV Lightning Spike", "MV Pattern Helper 1", 12],
   ["kaguya-lightning-spike-90", 8, 90, "MV Lightning Spike", "MV Pattern Helper 1", 11],
   ["kaguya-lightning-spike-100", 8, 100, "MV Lightning Spike", "MV Pattern Helper 1", 10],
@@ -106,5 +105,5 @@ test("every added dancer appearance is in the table", () => {
   const listed = new Set(SIZES.map(([id]) => id));
   const added = Object.keys(appearances.appearances).filter((id) => /^(miko|kaguya|genji)-.*-\d+$/.test(id));
   expect(added.filter((id) => !listed.has(id))).toEqual([]);
-  expect(listed.size).toBe(89);
+  expect(listed.size).toBe(88);
 });

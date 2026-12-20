@@ -6,7 +6,7 @@ import projectilesData from "../data/projectiles.json";
 // clockwise, for every shot with that object whatever its motion (the recreation's client, CombatSystem.cs, ShotTurn).
 // [appearance, extract object, Rotation, degrees a second, AngleCorrection]; Rotation 0 means the object has none and the picture stays still.
 const NONE = 0;
-// The drawing's `rotationOffsetDegrees` is AngleCorrection x 45 where our grid is the sheet cell unturned. Genji and Kaguya rows carry undefined and are not compared.
+// The drawing's `rotationOffsetDegrees` is AngleCorrection x 45 where our grid is the sheet cell unturned. Every Genji and Kaguya row is compared too; Rain Drop's AngleCorrection 7 is written -1 (315 degrees is -45).
 // Grids drawn turned, with the reason:
 const TURNED: Readonly<Record<string, readonly [number, string]>> = {
   "umi-marker": [0, "drawn upright on purpose; its silhouette is Umi Simulator's shot5, not the sheet cell, and no extract shot is recorded for it"],
@@ -59,25 +59,67 @@ const SPINS: readonly (readonly [string, string, number, number | undefined, num
   ["miko-warning-100", "MV Warning Projectile", NONE, undefined, 2],
   ["miko-warning-150", "MV Warning Projectile", NONE, undefined, 2],
   ["miko-warning-180", "MV Warning Projectile", NONE, undefined, 2],
-  // Moonlight Village's other two bosses carry the same rule.
-  ["kaguya-static-ball-85", "MV Static Ball", 360, 159, undefined],
-  ["kaguya-static-ball-90", "MV Static Ball", 360, 159, undefined],
-  ["kaguya-static-ball-100", "MV Static Ball", 360, 159, undefined],
-  ["kaguya-static-ball-110", "MV Static Ball", 360, 159, undefined],
-  ["kaguya-static-ball-120", "MV Static Ball", 360, 159, undefined],
-  ["kaguya-static-ball-140", "MV Static Ball", 360, 159, undefined],
-  ["kaguya-small-static-ball-100", "MV Small Static Ball", 240, 239, undefined],
-  ["genji-water-twirl-90", "MV Water Twirl", 150, 382, undefined],
-  ["genji-water-twirl-100", "MV Water Twirl", 150, 382, undefined],
-  ["genji-water-twirl-110", "MV Water Twirl", 150, 382, undefined],
-  ["genji-water-spinner-100", "MV Water Spinner", 180, 318, undefined],
-  ["genji-water-spinner-110", "MV Water Spinner", 180, 318, undefined],
-  ["genji-bubble-70", "MV Bubble", 360, 159, undefined],
-  ["genji-bubble-80", "MV Bubble", 360, 159, undefined],
-  ["genji-bubble-87", "MV Bubble", 360, 159, undefined],
-  ["genji-bubble-94", "MV Bubble", 360, 159, undefined],
-  ["genji-water-scythe-105", "MV Water Scythe", 240, 239, undefined],
-  ["genji-water-scythe-110", "MV Water Scythe", 240, 239, undefined],
+  // Sage Genji and Drummer Kaguya: every appearance of both, the still ones too.
+  ["kaguya-white-sonic-boom-120", "MV White Sonic Boom", NONE, undefined, 1],
+  ["kaguya-white-sonic-boom-140", "MV White Sonic Boom", NONE, undefined, 1],
+  ["kaguya-white-sonic-boom-150", "MV White Sonic Boom", NONE, undefined, 1],
+  ["kaguya-white-sonic-boom-180", "MV White Sonic Boom", NONE, undefined, 1],
+  ["kaguya-static-ball-85", "MV Static Ball", 360, 159, 0],
+  ["kaguya-static-ball-90", "MV Static Ball", 360, 159, 0],
+  ["kaguya-static-ball-100", "MV Static Ball", 360, 159, 0],
+  ["kaguya-static-ball-110", "MV Static Ball", 360, 159, 0],
+  ["kaguya-static-ball-120", "MV Static Ball", 360, 159, 0],
+  ["kaguya-lightning-spike-80", "MV Lightning Spike", NONE, undefined, 1],
+  ["kaguya-lightning-spike-90", "MV Lightning Spike", NONE, undefined, 1],
+  ["kaguya-lightning-spike-100", "MV Lightning Spike", NONE, undefined, 1],
+  ["kaguya-lightning-spike-120", "MV Lightning Spike", NONE, undefined, 1],
+  ["kaguya-gold-sonic-boom-110", "MV Gold Sonic Boom", NONE, undefined, 1],
+  ["kaguya-gold-sonic-boom-115", "MV Gold Sonic Boom", NONE, undefined, 1],
+  ["kaguya-gold-sonic-boom-120", "MV Gold Sonic Boom", NONE, undefined, 1],
+  ["kaguya-gold-sonic-boom-140", "MV Gold Sonic Boom", NONE, undefined, 1],
+  ["kaguya-electric-spike-90", "MV Electric Spike", NONE, undefined, 1],
+  ["kaguya-electric-spike-120", "MV Electric Spike", NONE, undefined, 1],
+  ["kaguya-warning-150", "MV Warning Projectile", NONE, undefined, 2],
+  ["kaguya-warning-160", "MV Warning Projectile", NONE, undefined, 2],
+  ["kaguya-warning-180", "MV Warning Projectile", NONE, undefined, 2],
+  ["kaguya-warning-200", "MV Warning Projectile", NONE, undefined, 2],
+  ["kaguya-long-lightning-90", "MV Long Lightning", NONE, undefined, 1],
+  ["kaguya-long-lightning-100", "MV Long Lightning", NONE, undefined, 1],
+  ["kaguya-long-lightning-110", "MV Long Lightning", NONE, undefined, 1],
+  ["kaguya-warning-variant-120", "MV Warning Projectile Variant", NONE, undefined, 0],
+  ["kaguya-short-lightning-100", "MV Short Lightning", NONE, undefined, 1],
+  ["kaguya-small-static-ball-100", "MV Small Static Ball", 240, 239, 0],
+  ["genji-water-bolt-100", "MV Water Bolt", NONE, undefined, 1],
+  ["genji-water-bolt-110", "MV Water Bolt", NONE, undefined, 1],
+  ["genji-wave-120", "MV Wave", NONE, undefined, 1],
+  ["genji-water-twirl-80", "MV Water Twirl", 150, 382, 0],
+  ["genji-water-twirl-90", "MV Water Twirl", 150, 382, 0],
+  ["genji-water-twirl-95", "MV Water Twirl", 150, 382, 0],
+  ["genji-water-twirl-100", "MV Water Twirl", 150, 382, 0],
+  ["genji-water-twirl-105", "MV Water Twirl", 150, 382, 0],
+  ["genji-water-twirl-110", "MV Water Twirl", 150, 382, 0],
+  ["genji-water-spinner-100", "MV Water Spinner", 180, 318, 0],
+  ["genji-water-spinner-110", "MV Water Spinner", 180, 318, 0],
+  ["genji-bubble-70", "MV Bubble", 360, 159, 0],
+  ["genji-bubble-80", "MV Bubble", 360, 159, 0],
+  ["genji-bubble-85", "MV Bubble", 360, 159, 0],
+  ["genji-bubble-87", "MV Bubble", 360, 159, 0],
+  ["genji-bubble-94", "MV Bubble", 360, 159, 0],
+  ["genji-bubble-95", "MV Bubble", 360, 159, 0],
+  ["genji-bolt-variant-140", "MV Water Bolt Variant", NONE, undefined, 0],
+  ["genji-bolt-variant-150", "MV Water Bolt Variant", NONE, undefined, 0],
+  ["genji-bolt-variant-160", "MV Water Bolt Variant", NONE, undefined, 0],
+  ["genji-bolt-variant-180", "MV Water Bolt Variant", NONE, undefined, 0],
+  ["genji-warning-120", "MV Warning Projectile", NONE, undefined, 2],
+  ["genji-warning-150", "MV Warning Projectile", NONE, undefined, 2],
+  ["genji-warning-170", "MV Warning Projectile", NONE, undefined, 2],
+  ["genji-rain-drop-75", "MV Rain Drop", NONE, undefined, -1],
+  ["genji-rain-drop-90", "MV Rain Drop", NONE, undefined, -1],
+  ["genji-rain-drop-105", "MV Rain Drop", NONE, undefined, -1],
+  ["genji-water-scythe-105", "MV Water Scythe", 240, 239, 0],
+  ["genji-water-scythe-110", "MV Water Scythe", 240, 239, 0],
+  ["genji-small-water-bolt-90", "MV Small Water Bolt", NONE, undefined, 1],
+  ["genji-ice-shard-105", "MV Ice Shard", NONE, undefined, 1],
 ];
 
 test.each(SPINS)("%s (%s, Rotation %i) turns %s degrees a second", (appearance, _object, rotation, degrees, angleCorrection) => {
@@ -85,6 +127,13 @@ test.each(SPINS)("%s (%s, Rotation %i) turns %s degrees a second", (appearance, 
   if (rotation !== NONE) expect(Math.round(57295.78 / rotation)).toBe(degrees);
   if (angleCorrection !== undefined)
     expect(AUTHORED_APPEARANCES.appearances[appearance]!.rotationOffsetDegrees ?? 0, "rotationOffsetDegrees").toBe(TURNED[appearance]?.[0] ?? angleCorrection * 45);
+});
+
+test("every Genji and Kaguya appearance is in the table, the still ones too", () => {
+  const listed = new Set(SPINS.map(([id]) => id));
+  const all = Object.keys(AUTHORED_APPEARANCES.appearances).filter((id) => /^(genji|kaguya)-/.test(id));
+  // Our own strike markers have no extract object.
+  expect(all.filter((id) => !listed.has(id) && !id.startsWith("kaguya-strike-"))).toEqual([]);
 });
 
 test("no projectile carries a motion spin: the turn belongs to the drawing", () => {

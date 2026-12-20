@@ -51,7 +51,7 @@ it("draws only the Umi boss; controller and lantern anchor are hidden", () => {
 const sprites = Object.entries(LOOKS).flatMap(([id, { sprite }]) => (sprite ? [{ id, ...sprite }] : []));
 
 it("draws the boss of every fight as a sprite", () => {
-  expect(new Set(sprites.map((sprite) => sprite.art)).size).toBe(12);
+  expect(new Set(sprites.map((sprite) => sprite.art)).size).toBe(14);
 });
 
 it("draws Dancer Miko as the sprite of her boss card, with her feet half a tile below her position, and hides her lantern anchor", () => {
@@ -104,8 +104,8 @@ it("centres the sprite of every boss that can be struck on its hit area, so the 
   for (const { id, positionShare } of sprites) {
     const { health, phases } = enemyFiles[`../../../data/enemies/${id}.json`]!;
     const struck = health !== undefined || phases.some((phase) => phase.strikeClockMultiplier !== undefined);
-    // Miko and Umi are the exceptions: the extract strikes them at their position, near their feet, and draws them above it.
-    if (struck && id !== "miko-dancer" && id !== "umi-boss") expect(positionShare, `${id}: move the hit area with body.offsetYTiles, not the sprite with positionShare`).toBe(0.5);
+    // The three dancers and Umi are the exceptions (the struck-area test above proves each dancer): the extract strikes them at their position, near their feet, and draws them above it.
+    if (struck && id !== "umi-boss" && !fromSource.has(id)) expect(positionShare, `${id}: move the hit area with body.offsetYTiles, not the sprite with positionShare`).toBe(0.5);
   }
 });
 
