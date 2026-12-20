@@ -290,6 +290,8 @@ Two production Chromium checks use built output without importing dev-only diagn
 
 ## Controls
 
+These are the default keys. The fight and camera keys can be changed in Options ([plan V63](docs/plan-v63.md)).
+
 | Input  | Action                                                               |
 | ------ | -------------------------------------------------------------------- |
 | WASD   | Move north/west/south/east; diagonals normalized                     |

@@ -22,6 +22,8 @@ Also check that the itch.io iframe spec still passes with the dialog opening at 
 
 **Acceptance:** every case passes ten repeats and under CPU load, and the gates of `AGENTS.md` pass once on the final version.
 
+**Execution record (2026-12-20).** Added the browser cases to `app/tests/options.spec.ts`; `app/tests/itch-frame.spec.ts` now starts from empty storage and closes the startup dialog inside the frame. The cases cover behaviour already shipped, so none was seen failing against missing behaviour. `npx tsc -b` and `npx oxlint` clean; `options` and `itch-frame` passed once, `options` 90/90 and `itch-frame` with `--repeat-each=10`, and all ten once under CPU load. `npm run verify`, the full browser suite, mutation and benchmark were not run.
+
 ### Step 186.2 - Documentation Handoff
 
 Status: pending. Dependencies: 186.1.
@@ -37,3 +39,5 @@ Status: pending. Dependencies: 186.1.
 **Focused checks:** none beyond a link check by eye; only documentation and changelog text change.
 
 **Acceptance:** no document says that keys are fixed, that the dialog is called Controls, or that D48 is still waiting.
+
+**Execution record (2026-12-20).** Updated `docs/itch-io/description.html`, `app/src/ui/Changelog.tsx` (one item under 20 Dec 2026), `docs/mechanics.md`, `docs/replays.md`, `docs/deferred-work.md`, the out-of-scope list of `AGENTS.md`, and one note above the key table of `README.md` (not named by the step; it would otherwise read as fixed keys). Dated historical records that mention the Controls dialog were left as written. `Changelog.test.tsx` passed (4). Owner action after merge: paste `docs/itch-io/description.html` into the itch.io page.

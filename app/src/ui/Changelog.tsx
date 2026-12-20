@@ -12,6 +12,7 @@ const ENTRIES: readonly ChangelogEntry[] = [
     date: "2026-12-20",
     label: "20 Dec 2026",
     items: [
+      "Controls is now Options (press K), with Mute and Music inside it. A speed slider sets your SPD from 0 to 75 in Training, with separate records for each speed, and you can change the fight and camera keys. On a non-QWERTY keyboard the movement keys now go by position; change them in the Keys tab.",
       "The hitbox is now the same in every fight. A shot hits when its centre comes within half a tile of you on each axis, whatever the shot looks like. The rim of a big shot can touch you without a hit. A bomb hits only when your centre is inside its circle.",
       "Your character now fills that square, one tile wide, and always stays upright on your screen. If you turn the camera, the hit square turns with the arena, so the two match only at the default angle. The thin square around your character in the Moonlight fights is gone.",
       "Narrow shots are harder to dodge, and big ones are easier. The ten fights that used the old rule start their best runs again from zero: your earlier bests stay in your history but are kept apart.",
