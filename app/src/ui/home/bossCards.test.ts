@@ -52,3 +52,11 @@ test("the best is the longest full-fight survival under the current rules only",
   // Three fights have three bests, so their shared card names none.
   expect(bestSecondsOf(cardOf("miasma"), records)).toBeNull();
 });
+
+test("a fight at another speed is not the card's best time", () => {
+  const queen = encounterConfigOf("killer-bee-queen").rulesVersion;
+  const records = [
+    { id: "a", rulesVersion: `${queen}-spd60`, elapsedSeconds: 99, hitsTaken: 0, outcome: "death" as const },
+  ];
+  expect(bestSecondsOf(cardOf("killer-bee-queen"), records)).toBeNull();
+});

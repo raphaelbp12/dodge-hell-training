@@ -7,8 +7,14 @@
  * applies that negation (step 101.2).
  */
 
-/** Camera rotation speed in radians per second; the user's "Normal" preset (D-24-1, plan V24 table). */
-export const CAMERA_ROTATION_RADIANS_PER_SECOND = 3.0;
+/** Camera rotation speeds in radians per second, the presets of D48 (DC-V63-13). */
+export const CAMERA_ROTATION_RADIANS_PER_SECOND: Readonly<Record<RotationSpeed, number>> = {
+  slow: 1.5,
+  normal: 3.0,
+  fast: 4.5,
+};
+
+import type { RotationSpeed } from "../config/options";
 
 const FULL_TURN_RADIANS = Math.PI * 2;
 
@@ -38,12 +44,13 @@ export function stepCameraRotation(
   state: CameraRotationState,
   input: CameraRotationInput,
   elapsedSeconds: number,
+  speed: RotationSpeed = "normal",
 ): CameraRotationState {
   if (!Number.isFinite(elapsedSeconds)) return state;
   const direction = Number(input.clockwise) - Number(input.counterClockwise);
   const angle =
     state.angleRadians +
-    direction * CAMERA_ROTATION_RADIANS_PER_SECOND * elapsedSeconds;
+    direction * CAMERA_ROTATION_RADIANS_PER_SECOND[speed] * elapsedSeconds;
   const wrapped =
     ((angle % FULL_TURN_RADIANS) + FULL_TURN_RADIANS) % FULL_TURN_RADIANS;
   // `%` by 2 pi is always below 2 pi, even when a tiny negative angle plus 2 pi rounds to 2 pi.

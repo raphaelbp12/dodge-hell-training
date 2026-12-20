@@ -140,3 +140,8 @@ test("once an attempt has a result the action row is inert and hidden", () => {
   expect(actions).toHaveAttribute("aria-hidden", "true");
   expect(actions).toHaveAttribute("inert");
 });
+
+test("the side menu shows the attempt's own speed", () => {
+  renderRail(encounterView({ playerSpeedStat: 60 }));
+  expect(screen.getByText("60 SPD")).toBeInTheDocument();
+});

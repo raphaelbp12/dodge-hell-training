@@ -72,7 +72,7 @@ import { EncounterFx } from "./fx/encounter-fx";
 export type EncounterView = {
   healthHp: number;
   elapsedSeconds: number;
-  hitsTaken: number;
+  hitsTaken: number; playerSpeedStat: number;
   status: "running" | "countdown" | "paused" | "ended";
   countdownRemainingSeconds: number;
   zoom: number;
@@ -185,6 +185,7 @@ class EncounterScene extends Phaser.Scene {
   >;
   private zoom: number;
   private graphics = DEFAULT_GAME_OPTIONS.graphics;
+  private rotationSpeed = DEFAULT_GAME_OPTIONS.cameraRotationSpeed;
   /** Hit zone, condition chips and time counter are drawn only while true (D-50-6); never simulated or recorded. */
   private overlaysVisible: boolean;
   private rotation = initialCameraRotation();
@@ -460,6 +461,8 @@ class EncounterScene extends Phaser.Scene {
 
   setOptions(options: GameOptions): void {
     const sounds = heardSounds(options);
+    this.session.setOptions(options);
+    this.rotationSpeed = options.cameraRotationSpeed;
     this.fx.setSounds(sounds);
     this.hitAudio.setSounds(sounds);
     if (!sounds.muted) this.hitAudio.unlock();
@@ -539,11 +542,7 @@ class EncounterScene extends Phaser.Scene {
       const rotationSeconds = delta / presentation.millisecondsPerSecond;
       if (rotationInput.clockwise !== rotationInput.counterClockwise)
         this.rotationTurningSeconds += rotationSeconds;
-      this.rotation = stepCameraRotation(
-        this.rotation,
-        rotationInput,
-        rotationSeconds,
-      );
+      this.rotation = stepCameraRotation(this.rotation, rotationInput, rotationSeconds, this.rotationSpeed);
     }
     // Intentional (D-31-4): the weapon is always on, so aim is passed every step regardless of `gameplayFocused`.
     const aimRadians = this.aimRadians();
@@ -610,7 +609,7 @@ class EncounterScene extends Phaser.Scene {
       healthHp: this.state.player.healthHp,
       elapsedSeconds: this.state.elapsedSeconds,
       ...surviveView(this.state),
-      hitsTaken: this.state.hitsTaken,
+      hitsTaken: this.state.hitsTaken, playerSpeedStat: this.session.playerSpeedStat,
       status:
         this.session.phase === "playing"
           ? "running"

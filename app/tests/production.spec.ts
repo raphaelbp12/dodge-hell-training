@@ -64,7 +64,7 @@ for (const width of [1440, 390]) {
       });
       await expect(dialog).toBeVisible();
       const close = dialog.getByRole("button", { name: "Close", exact: true });
-      await expect(dialog.getByRole("tab", { name: "Graphics", exact: true })).toBeFocused();
+      await expect(dialog.getByRole("tab", { name: "Game", exact: true })).toBeFocused();
       await dialog.getByRole("tab", { name: "Sounds", exact: true }).click();
       const mute = dialog.getByRole("checkbox", { name: "Mute", exact: true });
       await mute.check();

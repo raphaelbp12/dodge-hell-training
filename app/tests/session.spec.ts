@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { PALADIN_DERIVED_STATS } from "../src/game/config/stats.ts";
 import type { EnemyState, PlayerState, Vector2 } from "../src/game/models.ts";
 import type { AttemptResult } from "../src/game/session/session.ts";
 import type { AttemptRecord } from "../src/storage/attempts.ts";
@@ -94,6 +95,7 @@ test("held R restarts once, burst retry fully resets, and Escape resumes without
     positionTiles: { x: 0, y: 0 },
     healthHp: 775,
     combatRemainingSeconds: 0,
+    speedTilesPerSecond: PALADIN_DERIVED_STATS.speedTilesPerSecond,
     honeyContactSeconds: 0,
     nextHoneyDamageAtSeconds: 0,
     conditionSeconds: {
@@ -571,7 +573,7 @@ for (const closeBy of ["Escape", "k"] as const) {
     await expect(dialog).toBeVisible();
     // The dialog opens on its first tab, with its title in view.
     await expect(dialog.getByRole("heading", { name: "Options" })).toBeInViewport();
-    await expect(dialog.getByRole("tab", { name: "Graphics" })).toBeFocused();
+    await expect(dialog.getByRole("tab", { name: "Game" })).toBeFocused();
 
     await page.keyboard.press(closeBy);
     await expect(dialog).toHaveCount(0);

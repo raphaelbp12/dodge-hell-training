@@ -1,16 +1,19 @@
-import { drillRulesVersion } from "../game/config/drill";
+import { drillRulesVersion, speedRulesVersion } from "../game/config/drill";
 import type { EncounterConfig } from "../game/config/encounter";
+import { PALADIN_STATS } from "../game/config/stats";
 import type { DrillSelection } from "../game/models";
 import { retainedBestSeconds, surviveSecondsOf, type AttemptRecord } from "../storage/attempts";
 
 const DRILL_SUFFIX = /^-drill-p(\d+(?:-\d+)*)(-once)?$/;
+const SPEED_SUFFIX = /^(.*)-spd(\d+)$/;
 export const SPARKLINE_ATTEMPTS = 20;
 
 export function selectedRulesVersion(
   config: EncounterConfig,
   drill: DrillSelection | null,
+  speedStat: number = PALADIN_STATS.speed,
 ): string {
-  return drillRulesVersion(config.rulesVersion, drill);
+  return speedRulesVersion(drillRulesVersion(config.rulesVersion, drill), speedStat);
 }
 
 export type KnownEncounter = Readonly<{
@@ -25,6 +28,11 @@ export function describeRulesVersion(
   encounters: readonly KnownEncounter[],
 ): string {
   if (rulesVersion === selected) return "This selection";
+  const speed = SPEED_SUFFIX.exec(rulesVersion);
+  if (speed) {
+    const base = describeRulesVersion(speed[1], "", encounters);
+    return base === "Other rules" ? base : `${base}, ${speed[2]} SPD`;
+  }
   for (const encounter of encounters) {
     if (rulesVersion === encounter.rulesVersion)
       return `${encounter.displayName}, full fight`;

@@ -39,7 +39,6 @@
   "src/game/phaser/fx/audio/policy.ts": "constants only: audio levels, limits and rates",
   "src/ui/achievements/MedalToken.tsx": "static markup, rendered by MedalToast.test.tsx and MedalCase.test.tsx",
   "src/ui/home/HomeScreen.tsx": "exercised by App.test.tsx and the other App tests, which drive the Home screen through it",
-  "src/ui/home/PaladinCard.tsx": "static markup, rendered by the App tests through HomeScreen",
   "src/ui/home/TitleLogo.tsx": "static markup, rendered by the App tests",
   "src/ui/hud/useFullscreen.ts": "exercised by FullscreenButton.test.tsx"
 }

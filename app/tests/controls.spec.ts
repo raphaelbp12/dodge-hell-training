@@ -243,11 +243,11 @@ test("holding E turns the camera at the module's rate and Z resets it", async ({
 }) => {
   // Paused fake clock: the hold lasts exactly the simulated time stepped below.
   await launch(page, false);
-  const rate = (await sourceExport(
+  const { normal: rate } = (await sourceExport(
     page,
     "src/game/phaser/camera-rotation.ts",
     "CAMERA_ROTATION_RADIANS_PER_SECOND",
-  )) as number;
+  )) as { normal: number };
   await page
     .getByRole("region", { name: "Encounter", exact: true })
     .evaluate((element) => (element as HTMLElement).focus());

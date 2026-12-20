@@ -181,6 +181,8 @@ export type PlayerState = {
   phaseConditions: readonly ConditionKey[];
   /** Bleeding's tick phase and damage; its remaining time stays in `conditionSeconds.bleeding`. */
   bleeding: BleedingState | null;
+  /** Unhindered speed of this attempt, set once when it is created (DC-V63-8). */
+  speedTilesPerSecond: number;
   /** Seconds of unbroken honey contact; drives the W09 ramp, reset to 0 on leaving. */
   honeyContactSeconds: number;
   /** Simulation time the next honey tick is due; 0 means "due immediately" (W11). */

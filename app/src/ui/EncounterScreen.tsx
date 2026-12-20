@@ -27,7 +27,7 @@ import { KeyHints } from "./KeyHints";
 import { ResultsPanel } from "./ResultsPanel";
 import type { ReplayFile } from "../game/replay/replay";
 import type { ReplayLibrary } from "../storage/replays";
-import { drillRulesVersion } from "../game/config/drill";
+import { drillRulesVersion, speedRulesVersion } from "../game/config/drill";
 import { SessionRail } from "./SessionRail";
 import { ReplayTransport } from "./replays/ReplayTransport";
 import { formatSeconds } from "./format";
@@ -122,6 +122,8 @@ export function EncounterScreen({
   const { options } = useOptions();
   const graphics = shownGraphics(options);
   const initialOptions = useRef(options);
+  // The fight starts once, so only the option it started with decides whether the countdown is drawn.
+  const [countdownShown] = useState(options.startCountdown);
   const initialDebugSettings = useRef(debugSettings);
   // The launch selection is fixed for this runtime; live Apply updates the
   // session and the shared selector via the App-owned drill state.
@@ -139,6 +141,7 @@ export function EncounterScreen({
     surviveClockSeconds: 0,
     surviveZone: null,
     hitsTaken: 0,
+    playerSpeedStat: replayFile?.playerSpeedStat ?? (challenge || replayFile ? PALADIN_STATS.speed : options.playerSpeedStat),
     status: "countdown",
     countdownRemainingSeconds: config.session.startCountdownSeconds,
     zoom: zoomPreference.current,
@@ -287,7 +290,10 @@ export function EncounterScreen({
     runtime.current?.retry();
   };
   // A Challenge fight's replay brings its drill, which is part of the version it was recorded on.
-  const currentRulesVersion = drillRulesVersion(config.rulesVersion, drill);
+  const currentRulesVersion = speedRulesVersion(
+    drillRulesVersion(config.rulesVersion, drill),
+    replayFile?.playerSpeedStat ?? PALADIN_STATS.speed,
+  );
   const rulesVersionMismatch =
     replayFile !== null && replayFile.rulesVersion !== currentRulesVersion;
   const surviveSeconds =
@@ -370,7 +376,7 @@ export function EncounterScreen({
               {banner.label}
             </div>
           )}
-          {view.status === "countdown" && (
+          {countdownShown && view.status === "countdown" && (
             <div className={styles.countdown} aria-hidden="true">
               <b className={styles.introName} data-text={displayName} />
               <span key={Math.ceil(view.countdownRemainingSeconds)}>

@@ -1,5 +1,6 @@
 import type { DrillSelection } from "../models";
 import { primaryArchetype, type EncounterConfig } from "./encounter";
+import { PALADIN_STATS } from "./stats";
 
 /**
  * Validates and normalizes a drill selection at the simulation boundary: a
@@ -47,6 +48,11 @@ export function drillRulesVersion(
   if (!drill || drill.phaseIndices.length === 0) return baseRulesVersion;
   const suffix = `-drill-p${drill.phaseIndices.join("-")}`;
   return drill.loop ? `${baseRulesVersion}${suffix}` : `${baseRulesVersion}${suffix}-once`;
+}
+
+/** A fight at another speed than the Paladin's keeps its records apart, after any drill suffix (DC-V63-11). */
+export function speedRulesVersion(baseRulesVersion: string, speedStat: number): string {
+  return speedStat === PALADIN_STATS.speed ? baseRulesVersion : `${baseRulesVersion}-spd${speedStat}`;
 }
 
 /** Authored phase ids are `phase-<n>-<suffix>`; the suffix is optional. */

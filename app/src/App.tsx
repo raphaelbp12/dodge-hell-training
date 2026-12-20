@@ -136,7 +136,7 @@ export default function App() {
   useEffect(() => {
     if (!inFight) startButton.current?.focus();
   }, [inFight]);
-  const rulesVersion = selectedRulesVersion(selectedConfig, drill);
+  const rulesVersion = selectedRulesVersion(selectedConfig, drill, optionsValue.options.playerSpeedStat);
   // The page stays as it is while the replay plays, so Stop returns to Replays or to Training.
   const play = (fights: readonly ReplayFile[], index: number) => {
     setChosenEncounterId(fights[index].encounterId);

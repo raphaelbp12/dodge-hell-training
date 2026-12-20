@@ -17,6 +17,8 @@ Status: pending. Dependencies: 181.1.
 
 **Acceptance:** both options work in all three modes and no rules version changed.
 
+**Execution record:** `CAMERA_ROTATION_RADIANS_PER_SECOND` is now a slow/normal/fast record and `stepCameraRotation` takes the speed name (default normal). `SessionController.setOptions` carries the countdown switch; `EncounterScreen` draws the overlay only when the fight started with it on. The new `GameTab` is the first tab, and the dialog tests and specs that expected Graphics first now expect Game. The speed, countdown-off and overlay tests failed before the change.
+
 ### Step 183.2 - Player Speed In The Simulation, The Session And The Replay
 
 Status: pending. Dependencies: 180.3.
@@ -37,6 +39,8 @@ Three test fixtures write a `PlayerState` by hand (`conditions.test.ts` twice, `
 
 **Acceptance:** with no speed given, every state and every replay is the same as before. Then run `npm run bench` against the base commit and the benchmark gate once.
 
+**Execution record:** `createSimulation` validates `playerSpeedStat`, sets `PlayerState.speedTilesPerSecond` and adds `speedRulesVersion` after the drill suffix. The limits and `isPlayerSpeedStat` moved to `stats.ts` (re-exported by `options.ts`) so that the simulation does not import the options. The session, replay file, validator, playback, `EncounterView` and side menu carry the speed. The new tests failed before the change. `session.spec.ts` gained the new player field in its reset snapshot. The benchmark has not been run.
+
 ### Step 183.3 - Records Per Speed And The Slider
 
 Status: pending. Dependencies: 183.1, 183.2.
@@ -55,3 +59,5 @@ Keep records apart per speed and show which speed they belong to (DC-V63-11, DC-
 **Focused checks:** failing tests first for each bullet, above all that a fight at 60 SPD offered to the library leaves the stored best run in place, and that a replay at 60 SPD of the current rules is not called outdated.
 
 **Acceptance:** a player can train at any speed, see those records apart from the others, and lose nothing recorded at 41 SPD.
+
+**Execution record:** history, results, labels, the replay card and the replay notice use the fight's speed; `ReplayLibrary.offerBest` refuses another speed; the Game tab has the slider and `PaladinCard` shows the chosen speed. The new tests failed before the change, except the boss card and medal pins, which passed as the step expected. `PaladinCard` now has a test, so its test-presence allowlist entry was removed. An `App.test.tsx` case that looked for Mute without selecting the Sounds tab now selects it.

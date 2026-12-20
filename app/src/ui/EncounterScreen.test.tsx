@@ -64,8 +64,12 @@ afterEach(() => {
 
 type Props = Parameters<typeof EncounterScreen>[0];
 
-function mount(overrides: Partial<Props> = {}, graphics: Partial<GraphicsOptions> = {}) {
-  const options = { ...DEFAULT_GAME_OPTIONS, graphics: { ...DEFAULT_GAME_OPTIONS.graphics, ...graphics } };
+function mount(
+  overrides: Partial<Props> = {},
+  graphics: Partial<GraphicsOptions> = {},
+  game: Partial<typeof DEFAULT_GAME_OPTIONS> = {},
+) {
+  const options = { ...DEFAULT_GAME_OPTIONS, ...game, graphics: { ...DEFAULT_GAME_OPTIONS.graphics, ...graphics } };
   const saved: string[] = [];
   const history = new AttemptHistory(() => ({
     getItem: () => null,
@@ -574,4 +578,16 @@ test.each([
   };
   expect(shown({})).toEqual(all);
   expect(shown({ [key]: false })).toEqual(all.filter((name) => !(gone as readonly string[]).includes(name)));
+});
+
+test("with the start countdown off the overlay is never rendered", () => {
+  mount({}, {}, { startCountdown: false });
+  expect(screen.queryByLabelText("Fight keys")).not.toBeInTheDocument();
+  publish(encounterView({ status: "countdown", countdownRemainingSeconds: 0 }));
+  expect(screen.queryByLabelText("Fight keys")).not.toBeInTheDocument();
+});
+
+test("a replay at another speed of the current rules is not called outdated", () => {
+  mount({ replayFile: { ...replayFile, playerSpeedStat: 60, rulesVersion: `${config.rulesVersion}-spd60` } });
+  expect(screen.queryByRole("status", { name: "Rules version notice" })).not.toBeInTheDocument();
 });

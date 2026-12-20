@@ -7,6 +7,16 @@ export const PALADIN_BASE_STATS = {
   vitality: 42,
 } as const satisfies PrimaryStats;
 
+/** SPD stat an attempt may be played at, whole steps (DC-V63-9). */
+export const MIN_PLAYER_SPEED_STAT = 0;
+export const MAX_PLAYER_SPEED_STAT = 75;
+
+export const isPlayerSpeedStat = (value: unknown): value is number =>
+  typeof value === "number" &&
+  Number.isInteger(value) &&
+  value >= MIN_PLAYER_SPEED_STAT &&
+  value <= MAX_PLAYER_SPEED_STAT;
+
 export const PALADIN_EQUIPMENT_BONUSES = {
   archonSword: { healthHp: 0, defense: 0, speed: 0, vitality: 0 },
   vengeanceArmor: { healthHp: 0, defense: 22, speed: 0, vitality: 0 },

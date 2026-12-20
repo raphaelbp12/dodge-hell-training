@@ -233,7 +233,7 @@ const runningView: EncounterView = {
   elapsedSeconds: 12.25,
   surviveClockSeconds: 12.25,
   surviveZone: null,
-  hitsTaken: 1,
+  hitsTaken: 1, playerSpeedStat: 41,
   status: "running",
   countdownRemainingSeconds: 0,
   zoom: 1,
@@ -557,7 +557,10 @@ test("mute and music survive a reload and a change during a fight reaches the ha
   const user = userEvent.setup();
   const first = render(<App />);
   const box = (name: string) => screen.getByRole("checkbox", { name });
-  const openOptions = () => user.click(screen.getByRole("button", { name: "Options" }));
+  const openOptions = async () => {
+    await user.click(screen.getByRole("button", { name: "Options" }));
+    await user.click(screen.getByRole("tab", { name: "Sounds" }));
+  };
   const closeOptions = () => user.click(screen.getByRole("button", { name: "Close" }));
   // The sound switches live in the dialog only.
   expect(screen.queryByRole("checkbox", { name: "Mute" })).toBeNull();

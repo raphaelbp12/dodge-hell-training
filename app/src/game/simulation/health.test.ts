@@ -10,6 +10,7 @@ function player(): PlayerState {
     healthHp: 700,
     combatRemainingSeconds: 0,
     conditionSeconds: createConditionSeconds(),
+    speedTilesPerSecond: 7,
     honeyContactSeconds: 0,
     nextHoneyDamageAtSeconds: 0,
     permanentConditions: [],

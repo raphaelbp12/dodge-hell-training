@@ -4,6 +4,7 @@ import {
   type AnyReplayFile,
   type ReplayFile,
 } from "../game/replay/replay";
+import { PALADIN_STATS } from "../game/config/stats";
 
 export const REPLAY_DB_NAME = "dodge-hell-training.replays";
 export const REPLAY_DB_VERSION = 1;
@@ -21,6 +22,8 @@ export type ReplayFacts = Readonly<{
   /** For a Challenge run, the encounter of the fight it ended in. */
   encounterId: string;
   rulesVersion: string;
+  /** A Training fight at another speed than the Paladin's own. */
+  playerSpeedStat?: number;
   seed: number;
   durationSteps: number;
   fixedStepSeconds: number;
@@ -63,6 +66,7 @@ export function replayFactsOf(file: AnyReplayFile): ReplayFacts {
       fixedStepSeconds: file.fixedStepSeconds,
       hitsTaken: file.hitsTaken,
       outcome: outcomeOf(file),
+      ...(file.playerSpeedStat !== undefined && { playerSpeedStat: file.playerSpeedStat }),
     };
   const { fights } = file;
   const first = fights[0];
@@ -202,6 +206,9 @@ export class ReplayLibrary {
   /** Stores `file` when it beats the best run of its encounter, or of its playlist for a Challenge run. */
   async offerBest(file: AnyReplayFile, name: string): Promise<ReplayEntry | null> {
     const clean = cleanName(name);
+    // A best run on another rules version is replaced, so another speed would delete the one at 41 (DC-V63-35).
+    if (!isChallengeReplay(file) && (file.playerSpeedStat ?? PALADIN_STATS.speed) !== PALADIN_STATS.speed)
+      return null;
     const run = isChallengeReplay(file);
     const id = run ? `challenge:${file.playlistId}` : `best:${file.encounterId}`;
     return this.run(null, SAVE_WARNING, async (db) => {

@@ -220,3 +220,17 @@ test("the optional outcome accepts death, cleared and absence, and rejects anyth
     /outcome/,
   );
 });
+
+test("the player speed is a whole number from 0 to 75, and never on a Challenge fight", () => {
+  for (const playerSpeedStat of [0, 60, 75]) {
+    const file = validFile({ playerSpeedStat });
+    expect(validateReplayFile(file)).toBe(file);
+  }
+  for (const playerSpeedStat of [-1, 76, 41.5, "60", null])
+    expect(() => validateReplayFile(validFile({ playerSpeedStat }))).toThrow(
+      "Invalid replay file: playerSpeedStat must be a whole number from 0 to 75",
+    );
+  expect(() =>
+    validateReplayFile(validFile({ playerSpeedStat: 60, challenge: { difficulty: "easy" } })),
+  ).toThrow("Invalid replay file: playerSpeedStat is not allowed in a Challenge fight");
+});

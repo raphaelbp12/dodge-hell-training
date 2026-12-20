@@ -87,8 +87,9 @@ export class ReplayPlayback {
       Math.round(CHECKPOINT_INTERVAL_SECONDS / this.fixedStepSeconds),
     );
     // The same options a live session passes, so the two simulations start alike.
-    this.state = createSimulation(config, file.seed, { drill });
-    this.scanState = createSimulation(config, file.seed, { drill });
+    const options = { drill, playerSpeedStat: file.playerSpeedStat };
+    this.state = createSimulation(config, file.seed, options);
+    this.scanState = createSimulation(config, file.seed, options);
     this.lastScanPhaseIndex = primaryPhaseIndex(this.scanState);
     this.checkpoints.push(cloneSimulation(this.scanState));
     this.totalSteps = file.durationSteps;

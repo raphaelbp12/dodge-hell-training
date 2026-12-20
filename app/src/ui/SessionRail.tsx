@@ -122,7 +122,7 @@ export function SessionRail({
         </span>
         <span aria-label="Primary stats" className={styles.stats}>
           <span>{PALADIN_STATS.vitality} VIT</span>
-          <span>{PALADIN_STATS.speed} SPD</span>
+          <span>{view.playerSpeedStat} SPD</span>
           <span>{PALADIN_STATS.defense} DEF</span>
         </span>
       </div>

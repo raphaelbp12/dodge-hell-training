@@ -51,7 +51,7 @@ export function ResultsPanel({
   const result = view.result!;
   const [saving, setSaving] = useState(false);
   const [saveState, setSaveState] = useState<{ saved: string } | { warning: string } | null>(null);
-  const rulesVersion = selectedRulesVersion(config, view.drill);
+  const rulesVersion = selectedRulesVersion(config, view.drill, view.playerSpeedStat);
   const isDebug = result.rulesVersion === DEBUG_RULES_VERSION;
   const survive = challenge?.goal.surviveSeconds ?? null;
   const comparison = isDebug

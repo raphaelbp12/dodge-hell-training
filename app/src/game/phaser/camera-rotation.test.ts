@@ -14,7 +14,7 @@ const both = { counterClockwise: true, clockwise: true };
 const turn = Math.PI * 2;
 
 test("the rate is 3.0 rad/s and the state starts at angle 0", () => {
-  expect(CAMERA_ROTATION_RADIANS_PER_SECOND).toBe(3);
+  expect(CAMERA_ROTATION_RADIANS_PER_SECOND.normal).toBe(3);
   expect(initialCameraRotation()).toEqual({ angleRadians: 0 });
 });
 
@@ -103,4 +103,9 @@ test("input flags follow the held keys, gameplay focus and suppression", () => {
   expect(
     rotationInputOf({ q: true, e: true }, true, new Set(["KeyE"])),
   ).toEqual(counterClockwise);
+});
+
+test.each([["slow", 1.5], ["normal", 3], ["fast", 4.5]] as const)("one second of turning at %s is %s rad", (speed, radians) => {
+  const next = stepCameraRotation(initialCameraRotation(), clockwise, 1, speed);
+  expect(next.angleRadians).toBeCloseTo(radians, 10);
 });

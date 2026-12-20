@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type RefObject } from "react";
 import { KeyList } from "../KeyHints";
+import { GameTab } from "./GameTab";
 import { GraphicsTab } from "./GraphicsTab";
 import { useOptions } from "./OptionsContext";
 import { SoundsTab } from "./SoundsTab";
@@ -7,6 +8,7 @@ import styles from "./OptionsDialog.module.css";
 
 /** In the order shown; the dialog opens on the first. */
 const TABS = [
+  { id: "game", label: "Game" },
   { id: "graphics", label: "Graphics" },
   { id: "sounds", label: "Sounds" },
   { id: "keys", label: "Keys" },
@@ -86,7 +88,9 @@ export function OptionsDialog({
         className={styles.panel}
         tabIndex={0}
       >
-        {selected === "graphics" ? (
+        {selected === "game" ? (
+          <GameTab />
+        ) : selected === "graphics" ? (
           <GraphicsTab />
         ) : selected === "sounds" ? (
           <SoundsTab />

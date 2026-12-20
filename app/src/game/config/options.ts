@@ -1,10 +1,8 @@
-import { PALADIN_STATS } from "./stats";
+import { MAX_PLAYER_SPEED_STAT, MIN_PLAYER_SPEED_STAT, PALADIN_STATS } from "./stats";
 
 /** The player's options (plan V63). Read the graphics and sound switches through the two resolvers below. */
 
-/** SPD stat, whole steps (DC-V63-9). */
-export const MIN_PLAYER_SPEED_STAT = 0;
-export const MAX_PLAYER_SPEED_STAT = 75;
+export { MAX_PLAYER_SPEED_STAT, MIN_PLAYER_SPEED_STAT };
 /** Percent of today's loudness, whole steps (DC-V63-22). */
 export const MIN_VOLUME_PERCENT = 0;
 export const MAX_VOLUME_PERCENT = 100;

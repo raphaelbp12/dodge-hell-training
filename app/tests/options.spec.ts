@@ -9,7 +9,7 @@ test("a first visit opens Options; closing it leaves Enter to start the run", as
   await page.goto(seededUrl());
   const dialog = page.getByRole("dialog", { name: "Options", exact: true });
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("tab", { name: "Graphics" })).toBeFocused();
+  await expect(dialog.getByRole("tab", { name: "Game" })).toBeFocused();
 
   await dialog.getByRole("button", { name: "Close", exact: true }).click();
   await expect(dialog).toHaveCount(0);
