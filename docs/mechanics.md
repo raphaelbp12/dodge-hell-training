@@ -767,7 +767,7 @@ Every jump uses the normal phase-entry path below. There is one phase machine an
 
 ### Normal Phase-Entry Semantics
 
-Every drill jump enters the target phase through `enterDrillPhase`. Health resets to the target phase's entry fraction, its telegraph and invulnerability window apply exactly as at an authored entry, authored minions marked `despawnOnExit` despawn when their owner leaves, and fired shards persist to their own lifetimes. Non-`despawnOnExit` minions stay in the fight. A drill jump is not a clean-slate clear of shards or minions (R13).
+Every drill jump enters the target phase through `enterDrillPhase`. Health resets to the target phase's entry fraction, its telegraph and invulnerability window apply exactly as at an authored entry, authored minions marked `despawnOnExit` despawn when their owner leaves, and fired shards persist to their own lifetimes. When a drill leaves the last phase, which has no rest, what those minions spawned leaves with them (2026-12-20; in the shipped fights only Drummer Kaguya's finale is affected). Non-`despawnOnExit` minions stay in the fight. A drill jump is not a clean-slate clear of shards or minions (R13).
 
 ### The Primary-Only Rule
 
@@ -1018,6 +1018,8 @@ An enemy's `body` may set `"ignoresWalls": true` (gap E15 of [the engine gaps](e
 ### A Shot That Is A Point (`hitSquareHalfTiles`, `hitCircleRadiusTiles`)
 
 A bullet of any motion kind except `staged` may set one of two fields, above 0 and at most 2 tiles, and never with `body` or on a bomb. The shot is then a point: it hits while its position is less than `hitSquareHalfTiles` from the player's position on each arena axis (no turning with the shot's heading), or less than `hitCircleRadiusTiles` away in a straight line. The edge and the corners miss, as in the recreation's client (`HitMe`: a miss when |dx| or |dy| is at least the half-width): a shot that only touches the edge, stands on it, runs along it or ends on it does not hit, and one that goes inside does, including the step after it ended on the edge. The client tests once per rendered frame; ours sweeps each fixed step, which is kept. The player's outline and the shot's own body play no part. The test is swept over each step, with the shot and the player both moving, so a fast shot cannot skip the area. Bombs, contact damage, terrain and walls are unchanged, and the practice bot grows the area by its margin.
+
+A bullet with 0 damage and no condition never hits, whatever its motion (owner's request, review of pull request #15, 2026-12-20). It is the end stage of a warning or a flash, and a hit of 0 used to raise `hitsTaken` and break a no-hit clear. It applies to Sage Genji, Drummer Kaguya and Dancer Miko (`miko-spent`). `dancer-miko-paladin-v2` stays: no damage, shot or timing changes, only a rare hit of 0 is no longer counted.
 
 The Moonlight Village fights use 0.5, the rule of the Exalted Sanctum extract; its evidence and limits are in [exalted-sanctum/hitbox-evidence.md](exalted-sanctum/hitbox-evidence.md). While such a fight runs, a thin square on the arena's axes shows the area around the player; it turns with the camera, like the arena.
 

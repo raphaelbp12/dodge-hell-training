@@ -93,10 +93,11 @@ function despawnExitedMinions(state: SimulationState, ownerId: number, subPhaseO
       removed.add(enemy.id);
   if (removed.size === 0) return;
   // What a leaving minion spawned leaves with it when a phase with a rest ends: `startRest` put it to rest with its owner
-  // (spawners precede what they spawn, so one pass reaches every descendant). Otherwise, and at a change of sub-phase, only the
-  // minions go: Miko's walkers and Orrery's stars go on after the spawner that made them.
+  // (spawners precede what they spawn, so one pass reaches every descendant). So it does when the last phase ends, which has no
+  // rest and which only a drill leaves. Otherwise, and at a change of sub-phase, only the minions go: Miko's walkers and
+  // Orrery's stars go on after the spawner that made them.
   const owner = state.enemies.find((enemy) => enemy.id === ownerId);
-  if (!subPhaseOnly && owner !== undefined && isResting(owner))
+  if (!subPhaseOnly && owner !== undefined && (isResting(owner) || owner.phaseIndex === archetypeOf(state.config, owner.archetypeId).phases.length - 1))
     for (const enemy of state.enemies)
       if (enemy.spawnedByEnemyId !== null && removed.has(enemy.spawnedByEnemyId)) removed.add(enemy.id);
   state.enemies = state.enemies.filter((enemy) => !removed.has(enemy.id));

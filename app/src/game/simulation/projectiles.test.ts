@@ -560,3 +560,10 @@ test("a circle point shot on a slanted path hits when its closest point, neither
   expect(pointHits(at(-2, 0), at(0, 2), { shot: circle(1.41) })).toBe(false);
   expect(pointHits(at(0, 2), at(-2, 0), { shot: circle(1.43) })).toBe(true);
 });
+
+test("a shot with no damage and no condition never hits; one that carries a condition still does", () => {
+  const harmless: BulletSpec = { ...POINT_SHOT, damageHp: 0, conditions: [] };
+  expect(pointHits(ORIGIN, ORIGIN, { shot: harmless })).toBe(false);
+  expect(pointHits(ORIGIN, ORIGIN, { shot: { ...harmless, conditions: [{ key: "slowed", seconds: 1 }] } })).toBe(true);
+  expect(pointHits(ORIGIN, ORIGIN, { shot: { ...harmless, damageHp: 1 } })).toBe(true);
+});
