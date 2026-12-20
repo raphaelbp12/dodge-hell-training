@@ -826,6 +826,26 @@ The tool, with a 5-sprite list the user confirmed, scores 10% found and 20% fals
 
 **Fidelity gap this leaves.** Players whose browser has no graphics card may see turned sprites with pieces missing; the hit areas are unchanged.
 
+### D83 - Mouse Side Buttons As Fight Keys
+
+**What.** Let a player assign the two side buttons of a mouse (Back and Forward) to a fight or camera action.
+
+**Why deferred.** Plan V63 (DC-V63-28) allows only the right and middle buttons. Browsers use the side buttons for Back and Forward, and it is not established that every supported browser lets a page block that, so a press could leave the page during a fight.
+
+**Blocked on.** A test in each supported browser, also inside the itch.io iframe, that shows the navigation can be blocked, and a user decision.
+
+**Fidelity gap this leaves.** None for gameplay; players who use side buttons in other games must choose another key.
+
+### D84 - Player Speed In Challenge
+
+**What.** Let the player speed option of plan V63 apply to Challenge runs too.
+
+**Why deferred.** Plan V63 (DC-V63-8) keeps Challenge at the Paladin's 41 SPD, so that runs, bests and medals stay comparable.
+
+**Blocked on.** A user decision on how Challenge bests and medals are kept apart per speed.
+
+**Fidelity gap this leaves.** A player whose character has another speed can practise at that speed only in Training.
+
 ## Out Of Scope - Not Planned
 
 These are standing non-goals from the original draft and the confirmed design. They are listed so a step never proposes them as an improvement.
